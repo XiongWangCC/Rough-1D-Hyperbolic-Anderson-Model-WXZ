@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V08 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V09 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -81,9 +81,10 @@ rows:
     title: Squared Sobolev functions and variational scaling
     label: lem_prod
   class: outside
-  note: The pointwise Sobolev bound used in the proof holds for compactly supported real C¹ profiles.
-    The weighted Fourier estimate for all profiles in W^{1,2}(ℝ), positivity and finiteness of the variational constant,
-    and the dilation identity remain open.
+  note: The Sobolev bound holds for compactly supported C¹ profiles. Existing representatives of squared unit
+    profiles are unique with positive norm. Fourier interpolation applies to f,d in L¹ ∩ L² satisfying the
+    derivative multiplier identity. Its application to all weak profiles with f = g² and d = 2gg′, positivity
+    and finiteness of the variational constant, and its scaling remain open.
 - paper:
     number: Lemma 2.2
     title: Deterministic wave growth in a potential

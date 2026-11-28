@@ -51,3 +51,5 @@ import WXZ.GlobalMomentBounds
 import WXZ.PointwiseInitialVelocity
 import WXZ.InstantaneousWaveObstruction
 import WXZ.SobolevProfileBound
+import WXZ.ProfileFrequencyInterpolation
+import WXZ.VariationalWitness

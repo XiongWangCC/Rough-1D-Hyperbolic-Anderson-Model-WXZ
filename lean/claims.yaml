@@ -1359,3 +1359,45 @@ claims:
   keywords: [sobolev, variational]
   file: WXZ/SobolevProfileBound.lean
   status: internal
+- id: wxz-ham/unit-profile-zero-frequency
+  decl: WXZ.UnitProfile.fourier_sq_zero
+  kind: theorem
+  summary: The Fourier transform of g² at frequency zero equals one for every real unit L² profile g in the variational problem.
+  keywords: [fourier, variational]
+  file: WXZ/VariationalWitness.lean
+  status: internal
+- id: wxz-ham/squared-profile-representative-unique
+  decl: WXZ.RepresentsSquaredProfile.unique
+  kind: theorem
+  summary: Any two spectral Hilbert vectors representing the Fourier transform of the same squared unit profile coincide.
+  keywords: [fourier, variational]
+  file: WXZ/VariationalWitness.lean
+  status: internal
+- id: wxz-ham/squared-profile-positive-norm
+  decl: WXZ.RepresentsSquaredProfile.norm_pos
+  kind: theorem
+  summary: Whenever the Fourier transform of a squared unit profile has a representative in the noise Hilbert space, the norm of that representative is strictly positive.
+  keywords: [fourier, variational]
+  file: WXZ/VariationalWitness.lean
+  status: internal
+- id: wxz-ham/variational-constant-unique
+  decl: WXZ.IsVariationalConstant.unique
+  kind: theorem
+  summary: Any two real numbers satisfying the manuscript’s variational-constant predicate for the same H are equal.
+  keywords: [sobolev, variational]
+  file: WXZ/VariationalWitness.lean
+  status: internal
+- id: wxz-ham/spectral-energy-interpolation
+  decl: WXZ.spectralDensity_interpolation
+  kind: theorem
+  summary: For −1/2 ≤ H ≤ 1/2 and a nonnegative density with finite zeroth and second frequency moments, its WXZ-weighted integral is bounded by the product of the two (2π)⁻¹-normalized moments to powers 1/2+H and 1/2−H.
+  keywords: [fourier, variational]
+  file: WXZ/ProfileFrequencyInterpolation.lean
+  status: internal
+- id: wxz-ham/spectral-profile-interpolation
+  decl: WXZ.exists_spectralProfile_interpolation
+  kind: theorem
+  summary: For −1/2 ≤ H < 1/2, real f and d in L¹ ∩ L² with Fourier transforms satisfying the derivative identity −iξ admit a spectral representative for f with squared norm at most (∫ |f|²)^(1/2+H) (∫ |d|²)^(1/2−H).
+  keywords: [fourier, variational]
+  file: WXZ/ProfileFrequencyInterpolation.lean
+  status: internal

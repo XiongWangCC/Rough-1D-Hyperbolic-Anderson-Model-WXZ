@@ -37,7 +37,7 @@ The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates pr
 
 The Lean companion proves the optimal solvability threshold in Theorem 1.1 and the chaos criterion on finite or infinite horizons in Proposition 1.4. Proposition 4.2 gives a moment bound for every finite real order. The sharp asymptotic rate in Theorem 1.2 remains open in the Lean project. [Proof and build instructions](lean/README.md) · [Phased plan](lean/PHASED_FORMALIZATION_PLAN.md)
 
-Lean 已证明定理 1.1 的最优可解性阈值，以及命题 1.4 在有限或无限时间窗上的混沌判据。命题 4.2 的全实数阶粗矩界也已验证，定理 1.2 的精确渐近仍在进行中。[中文说明](lean/README.md#中文说明) · [源点验收表](lean/WXZ_源点分类与验收状态_V08.md)
+Lean 已证明定理 1.1 的最优可解性阈值，以及命题 1.4 在有限或无限时间窗上的混沌判据。命题 4.2 的全实数阶粗矩界也已验证，定理 1.2 的精确渐近仍在进行中。[中文说明](lean/README.md#中文说明) · [源点验收表](lean/WXZ_源点分类与验收状态_V09.md)
 
 ## Build the PDF
 

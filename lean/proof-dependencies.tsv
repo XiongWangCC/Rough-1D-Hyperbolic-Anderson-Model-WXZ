@@ -39,13 +39,13 @@ upper	moment	construct chaos_hyp claim lem_series coeff_scale	3066-3099	Use exac
 prop_mom	moment	lower upper	2873-2894,3066-3099	Two-sided inequalities for each ε, uniform multiplicative constant independent of t,x,p.
 thm_mom	root	prop_ham_up prop_mom	738-765,2855-2894	Joint limit at fixed x along t_(p,H)→∞ with real p≥2 and t>0, and finite Lp at all t≥0.
 cor_mom	root	thm_mom	767-791	Specialize to each fixed real p≥2 and each fixed positive t, preserve exact constants.
-smooth_extension	extension	thm_ham thm_mom BCC22	793-798	Separate comparison with BCC22 Thm 1.6 and spatial normalization for 1/2≤H<1.
+smooth_extension	extension	thm_ham thm_mom cor_mom BCC22	793-798	Separate comparison with BCC22 Thm 1.6 and spatial normalization for 1/2≤H<1.
 ker_scale	analysis	four_ker spectral	2599-2607	Exact dilation in time and frequency for ordered kernels.
 coeff_scale	analysis	ker_scale	3066-3075	Symmetrization commutes with dilation, giving exact coefficient scaling.
 remark_threshold	remark	thm_ham second_div	957-979	Dalang integral and the nonnegative covariance restriction of CDST25.
 remark_rough	remark	thm_mom lower lem_tail	980-1005	Compare BCC22 spectral scaling and admissible signs.
 remark_critical	remark	prop_exp lem_brown lower upper	1006-1035	Contradiction for strictly supercritical exponential moments. No assertion at the endpoint.
 rem_order	remark	def_sol wave rem_vel	1535-1565	Time convolution before divergence. For H≤0 the instantaneous wave kernel fails the spectral integrability test.
-rmk_loc-time	remark	brownian	1715-1728	Uniform cutoff bound and the reason for a two-path limit.
+rmk_loc-time	remark	brownian lem_tail_Y	1715-1728	Uniform cutoff bound and the reason for a two-path limit.
 rem_vel	remark	construct four_ker chaos_iso	2823-2845	Pointwise initial velocity vanishes when H>0, but the tested velocity is essential for −1/4<H≤0. Also labelled rem_init.
 BCC22	external-and-proof	-	793-798	BCC22 Theorem 1.6 under its own covariance assumptions, white endpoint and normalization crosswalk.
