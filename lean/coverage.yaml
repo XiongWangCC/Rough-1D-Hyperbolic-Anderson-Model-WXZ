@@ -45,7 +45,9 @@ rows:
     title: Chaos criterion on a finite or infinite time interval
     label: prop_chaos
   class: outside
-  note: The order-two necessity at the spatial origin is proved. All-order necessity, sufficiency and uniqueness in Definition 2.3 remain open.
+  note: The prescribed-noise multiple integrals exist on all closed symmetric tensor powers with the exact n!
+    norm. The order-two necessary energy bound at the origin is proved. The all-order coefficient identification,
+    expansion and divergence criterion for every candidate field remain open.
 - paper:
     number: Remark 1.5
     title: The solvability threshold
@@ -142,16 +144,17 @@ rows:
     title: Unsymmetrized wave kernel and factorial bounds
     label: lem_wker
   class: outside
-  note: The scalar and full spatial resolvent bounds and the Gamma-factorial inequality have compiled. The full
-    statement still needs a finite spectral tensor-kernel energy and its identification with the physical time-simplex
-    kernel.
+  note: The actual ordered and fully symmetrized physical time-simplex kernels satisfy the Gamma and factorial
+    bounds in squared product-spectral energy uniformly for every n ≥ 1, t ≥ 0 and x. Identifying those specific
+    representatives and their norms in the real noise tensor powers is still required for Lemma 4.1.
 - paper:
     number: Proposition 4.2
     title: Global solution and coarse moments
     label: prop_ham_up
   class: outside
-  note: Requires kernel summability, the Skorokhod-domain verification, both initial traces, chaos uniqueness and
-    hypercontractivity.
+  note: The physical Fourier kernel energy bounds and all-order multiple-integral isometry are available.
+    Constructing the solution still requires actual tensor representatives, chaos reconstruction, hypercontractivity,
+    the initial traces, the divergence-domain criterion and uniqueness.
 - paper:
     number: Remark 4.3
     title: Pointwise initial velocity
@@ -203,4 +206,6 @@ rows:
     title: Symmetrized kernel controlled by Brownian moments
     label: lem_brown
   class: outside
-  note: Requires kernel scaling, Laplace–Plancherel, the frequency-integrated bound and the gamma/factorial comparison.
+  note: The fully symmetrized physical kernel has exact time scaling and finite product-spectral energy.
+    Its sharp comparison with signed Brownian moments still requires the cross-frequency permutation estimates
+    and the exact Gamma and factorial factors.

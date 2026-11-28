@@ -26,3 +26,8 @@ import WXZ.SecondWaveTransform
 import WXZ.WaveSpectralTests
 import WXZ.SecondWickIsometry
 import WXZ.SecondSpectralIdentification
+import WXZ.PhysicalTimeSimplex
+import WXZ.OrderedKernelSpecializations
+import WXZ.PhysicalSymmetricFourier
+import WXZ.FiniteChaos
+import WXZ.SpectralTensorPower

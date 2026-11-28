@@ -568,3 +568,157 @@ claims:
   keywords: [solution, chaos]
   file: WXZ/SecondSpectralIdentification.lean
   status: internal
+- id: wxz-ham/physical-simplex
+  decl: WXZ.physicalOrderedKernel_eq_simplexIntegral
+  kind: theorem
+  summary: The ordered physical kernel equals the strict time-simplex integral of the product of wave kernels at every order and spatial point.
+  keywords: [wave, integration]
+  file: WXZ/PhysicalTimeSimplex.lean
+  status: internal
+- id: wxz-ham/physical-wave-mass
+  decl: WXZ.physicalOrderedKernel_mass
+  kind: theorem
+  summary: The spatial integral of the ordered physical kernel is t^(2n)/(2n)! at every nonnegative time.
+  keywords: [wave, integration]
+  file: WXZ/PhysicalOrderedKernel.lean
+  status: internal
+- id: wxz-ham/physical-ordered-transform
+  decl: WXZ.spatialFourier_physicalOrderedKernel
+  kind: theorem
+  summary: The full positive angular Fourier transform of the ordered physical wave kernel equals its translation phase times the ordered cumulative-frequency kernel.
+  keywords: [fourier, wave]
+  file: WXZ/PhysicalOrderedFourier.lean
+  status: internal
+- id: wxz-ham/kernel-zero-frequency
+  decl: WXZ.orderedSpectralKernel_zero_frequency
+  kind: theorem
+  summary: The all-order Fourier kernel at zero frequency equals the exact physical mass at every nonnegative time.
+  keywords: [fourier, wave]
+  file: WXZ/OrderedKernelSpecializations.lean
+  status: internal
+- id: wxz-ham/kernel-second-specialization
+  decl: WXZ.orderedSpectralKernel_two
+  kind: theorem
+  summary: The general frequency kernel at order two is the explicit two-frequency ordered kernel used in the negative solvability proof.
+  keywords: [fourier, chaos]
+  file: WXZ/OrderedKernelSpecializations.lean
+  status: internal
+- id: wxz-ham/physical-symmetric-transform
+  decl: WXZ.spatialFourier_physicalSymmetricKernel
+  kind: theorem
+  summary: The full positive Fourier transform of the spatially symmetrized physical kernel is the translation phase times the permutation-averaged spectral kernel.
+  keywords: [fourier, wave]
+  file: WXZ/PhysicalSymmetricFourier.lean
+  status: internal
+- id: wxz-ham/product-spectral-dilation
+  decl: WXZ.spectralMeasure_pi_map_dilate
+  kind: theorem
+  summary: The pushforward of the normalized product noise spectral measure under positive frequency dilation has the explicit dimensional power.
+  keywords: [fourier, integration]
+  file: WXZ/SpectralDilation.lean
+  status: internal
+- id: wxz-ham/physical-ordered-dilation
+  decl: WXZ.physicalOrderedEnergy_dilate
+  kind: theorem
+  summary: The extended spectral energy of the ordered physical kernel scales by c^((2H+2)n) under the time change t to c t.
+  keywords: [fourier, wave]
+  file: WXZ/PhysicalSymmetricFourier.lean
+  status: internal
+- id: wxz-ham/physical-symmetric-dilation
+  decl: WXZ.physicalSymmetricEnergy_dilate
+  kind: theorem
+  summary: The extended spectral energy of the fully symmetrized physical kernel obeys the same exact time dilation at every spatial point.
+  keywords: [fourier, wave]
+  file: WXZ/PhysicalSymmetricFourier.lean
+  status: internal
+- id: wxz-ham/ordered-joint-measurability
+  decl: WXZ.measurable_orderedSpectralKernel
+  kind: theorem
+  summary: The ordered complex Fourier kernel is jointly measurable in time and the frequency vector.
+  keywords: [fourier, integration]
+  file: WXZ/OrderedPlancherel.lean
+  status: internal
+- id: wxz-ham/physical-damped-resolvent
+  decl: WXZ.physicalOrderedEnergy_damped_eq
+  kind: theorem
+  summary: The damped physical Fourier energy equals the fully normalized time-frequency resolvent integral at every spatial point and order for H below one half.
+  keywords: [fourier, integration]
+  file: WXZ/PhysicalKernelEnergy.lean
+  status: internal
+- id: wxz-ham/physical-damped-bound
+  decl: WXZ.physicalOrderedEnergy_damped_bound
+  kind: theorem
+  summary: One geometric bound, uniform in the order and position, controls the damped physical spectral energy throughout the open solvability interval.
+  keywords: [fourier, wave]
+  file: WXZ/PhysicalKernelEnergy.lean
+  status: internal
+- id: wxz-ham/physical-ordered-kernel-bounds
+  decl: WXZ.physicalOrderedEnergy_gamma_factorial_bounds
+  kind: theorem
+  summary: At every positive order and nonnegative time the ordered physical Fourier energy is finite and satisfies the Gamma and factorial estimates uniformly in position.
+  keywords: [wave, integration]
+  file: WXZ/PhysicalKernelEnergy.lean
+  status: internal
+- id: wxz-ham/spectral-average-contraction
+  decl: WXZ.symmetrizedSpectralEnergy_le
+  kind: theorem
+  summary: The full permutation average contracts the extended squared spectral energy, including when the ordered energy is infinite.
+  keywords: [fourier, integration]
+  file: WXZ/PhysicalKernelEnergy.lean
+  status: internal
+- id: wxz-ham/physical-symmetric-kernel-bounds
+  decl: WXZ.physicalSymmetricEnergy_gamma_factorial_bounds
+  kind: theorem
+  summary: The Gamma and factorial estimates hold for the Fourier energy of the fully symmetrized physical kernel uniformly in the order, time and spatial position.
+  keywords: [wave, integration]
+  file: WXZ/PhysicalSymmetricFourier.lean
+  status: internal
+- id: wxz-ham/real-tensor-gram
+  decl: WXZ.spectralPureTensor_inner
+  kind: theorem
+  summary: The real inner product of two pure spectral tensors is the product of the single-factor inner products.
+  keywords: [chaos, fourier]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/diagonal-tensor-density
+  decl: WXZ.symmetricSpectralPower_dense
+  kind: theorem
+  summary: Pure diagonal powers have dense real span in the closed symmetric spectral power.
+  keywords: [chaos, fourier]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/wick-power-inner
+  decl: WXZ.inner_wickPowerLp
+  kind: theorem
+  summary: For the prescribed noise the Wick powers in any two directions have inner product zero at different orders and n! times the nth covariance power at equal orders.
+  keywords: [chaos, gaussian]
+  file: WXZ/FiniteChaos.lean
+  status: internal
+- id: wxz-ham/finite-hermite-inner
+  decl: WXZ.inner_wickCoordinateLp
+  kind: theorem
+  summary: Products of Hermite polynomials along a finite orthonormal family of Gaussian directions have the multi-index factorial inner product.
+  keywords: [chaos, gaussian]
+  file: WXZ/FiniteChaos.lean
+  status: internal
+- id: wxz-ham/spectral-wiener-ito-diagonal
+  decl: WXZ.spectralWienerIto_diagonal
+  kind: theorem
+  summary: At every order the multiple integral on a pure diagonal equals the corresponding Wick power of the prescribed noise.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/spectral-wiener-ito-inner
+  decl: WXZ.spectralWienerIto_inner
+  kind: theorem
+  summary: On the closed symmetric spectral tensor power the inner product of order n multiple integrals is n! times the tensor inner product.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/spectral-wiener-ito-norm
+  decl: WXZ.spectralWienerIto_norm_sq
+  kind: theorem
+  summary: The squared norm of the prescribed-noise multiple integral equals n! times the squared norm of its actual symmetric tensor input.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal

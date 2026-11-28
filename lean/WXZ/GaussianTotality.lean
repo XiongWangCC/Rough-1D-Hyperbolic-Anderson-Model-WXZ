@@ -162,10 +162,10 @@ private theorem weighted_paths_eq (g : Ω → ℝ) (hg : Measurable g) (hint : I
     fun I => ((isProjectiveLimit_map (X := W.sample) (P := νp) hpath.aemeasurable) I).trans (finite I)
   exact hp.unique (isProjectiveLimit_map (X := W.sample) (P := νm) hpath.aemeasurable)
 
-/-- A noise-observable square-integrable variable orthogonal to every
-Gaussian monomial vanishes, on an arbitrary ambient probability space. -/
-theorem polynomial_totality (z : Lp ℝ 2 P) (hz : NoiseObservable W z)
-    (hortho : ∀ (n : ℕ) (h : Fin n → spectralSpace H), inner ℝ z (W.monomial h) = 0) : z = 0 := by
+/-- Pure ordinary powers of single directions already separate the
+noise-observable L² variables. The directions range over the whole space. -/
+theorem pure_power_totality (z : Lp ℝ 2 P) (hz : NoiseObservable W z)
+    (hpow : ∀ (h : spectralSpace H) (n : ℕ), (∫ ω, W.sample h ω ^ n * z ω ∂P) = 0) : z = 0 := by
   obtain ⟨g, hg, hzg⟩ := hz
   have hgm : Measurable[W.noiseSigma] g := hg.measurable
   have hga : Measurable g := hgm.mono W.noiseSigma_le le_rfl
@@ -176,10 +176,7 @@ theorem polynomial_totality (z : Lp ℝ 2 P) (hz : NoiseObservable W z)
     · apply integral_congr_ae
       filter_upwards [hzg] with ω heq
       rw [heq]
-    · rw [← hortho n (fun _ => h), L2.inner_def]
-      apply integral_congr_ae
-      filter_upwards [W.monomial_ae (n := n) (fun _ => h)] with ω heq
-      simp [heq, mul_comm]
+    · exact hpow h n
   have hpaths := W.weighted_paths_eq g hga hint hchar
   let νp := P.withDensity fun ω => ENNReal.ofReal (g ω)
   let νm := P.withDensity fun ω => ENNReal.ofReal (-g ω)
@@ -204,6 +201,17 @@ theorem polynomial_totality (z : Lp ℝ 2 P) (hz : NoiseObservable W z)
   have hr := congrArg ENNReal.toReal hω
   rw [ENNReal.toReal_ofReal', ENNReal.toReal_ofReal'] at hr
   simpa only [heq, Pi.zero_apply] using (show g ω = 0 by linarith [max_zero_sub_eq_self (g ω)])
+
+/-- A noise-observable square-integrable variable orthogonal to every
+Gaussian monomial vanishes, on an arbitrary ambient probability space. -/
+theorem polynomial_totality (z : Lp ℝ 2 P) (hz : NoiseObservable W z)
+    (hortho : ∀ (n : ℕ) (h : Fin n → spectralSpace H), inner ℝ z (W.monomial h) = 0) : z = 0 := by
+  apply W.pure_power_totality z hz
+  intro h n
+  rw [← hortho n (fun _ => h), L2.inner_def]
+  apply integral_congr_ae
+  filter_upwards [W.monomial_ae (n := n) (fun _ => h)] with ω heq
+  simp [heq, mul_comm]
 
 /-- The maximal noise-observable divergence for this prescribed isonormal
 field is constructed from its adjoint graph. -/

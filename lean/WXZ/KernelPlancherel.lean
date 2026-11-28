@@ -55,6 +55,20 @@ private theorem dampedSignal_fourier (freqs : List ℝ) (ω : ℝ) :
     ring
   · simp [dampedSignal, indicator_of_notMem ht]
 
+private theorem dampedSignal_norm_sq {t : ℝ} (ht : 0 < t) (freqs : List ℝ) :
+    ‖dampedSignal freqs t‖ ^ 2 = Real.exp (-(2*t)) * ‖orderedWave freqs t‖ ^ 2 := by
+  simp only [dampedSignal, indicator_of_mem (show t ∈ Ioi 0 from ht), norm_mul, norm_exp,
+    neg_re, ofReal_re, mul_pow, sq (Real.exp (-t)), ← Real.exp_add]
+  rw [show -(2*t) = -t + -t by ring]
+
+/-- The damped time energy at each frequency list is a finite Bochner integral. -/
+theorem orderedWave_damped_sq_integrableOn (freqs : List ℝ) :
+    IntegrableOn (fun t => Real.exp (-(2*t)) * ‖orderedWave freqs t‖ ^ 2) (Ioi 0) := by
+  have h := dampedSignal_memLp freqs
+  apply ((memLp_two_iff_integrable_sq_norm h.aestronglyMeasurable).1 h).integrableOn.congr
+  filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioi] with t ht
+  exact dampedSignal_norm_sq ht freqs
+
 /-- The time Fourier integral equals the squared norm of the explicit
 Laplace resolvent with the paper's angular normalization. -/
 theorem orderedWave_plancherel (freqs : List ℝ) :
@@ -67,8 +81,6 @@ theorem orderedWave_plancherel (freqs : List ℝ) :
   apply integral_congr_ae
   filter_upwards with t
   by_cases ht : t ∈ Ioi (0:ℝ)
-  · simp only [dampedSignal, indicator_of_mem ht, norm_mul, norm_exp, neg_re, ofReal_re,
-      mul_pow, sq (Real.exp (-t)), ← Real.exp_add]
-    rw [show -(2*t) = -t + -t by ring]
+  · rw [indicator_of_mem (show t ∈ Ioi 0 from ht), dampedSignal_norm_sq ht]
   · simp [dampedSignal, indicator_of_notMem ht]
 end WXZ

@@ -1,14 +1,14 @@
 # WXZ 论文的 Lean 形式化计划
 
-目标是对给定噪声验证论文的可解性定理 `thm_ham`、精确矩渐近定理 `thm_mom` 及推论 `cor_mom`。在给定噪声上，临界点及以下区间的局部非存在性已通过 Lean 验证。确定性工作线已证明波核的复 Laplace 变换 `Lapa`、带权积分估计 `scalar_resolvent_bd` 及反向证明所需的二阶核能量发散。全篇另有 6 条编号备注，覆盖表逐条保留；光滑参数区间的文献延拓单独验收。
+目标是对给定噪声验证论文的可解性定理 `thm_ham`、精确矩渐近定理 `thm_mom` 及推论 `cor_mom`。在给定噪声上，临界点及以下区间的局部非存在性已通过 Lean 验证。V04 已证明实际有序及全对称核的谱能量 Gamma、阶乘界，并在给定噪声上构造了各阶 Wiener–Itô 映射。引理 4.1 的实张量范数对应、正向解构造与精确矩渐近尚待完成。全篇另有 6 条编号备注，覆盖表逐条保留；光滑参数区间的文献延拓单独验收。
 
 | 本目录的文件 | 用途 |
 |---|---|
 | [proof-dependencies.tsv](proof-dependencies.tsv) | 源码级工作图。每行列出节点、前置节点、证明或使用处的 TeX 行号和交付条件。节点粒度为可独立交付的引理或工作包。 |
 | [coverage.yaml](coverage.yaml) | 论文级覆盖表，收录全部 26 个编号项。按纸面标签或编号与源码对照。 |
 | [claims.yaml](claims.yaml) | WXZ 已登记的 Lean 声明。含已编译的局部证明及显式前提。 |
-| [V03 后的分阶段实施计划](PHASED_FORMALIZATION_PLAN.md) | 逐阶段入口、可并行的证明、交付条件和下一轮 D03 工作单。 |
-| [源点分类与验收状态（V03）](WXZ_源点分类与验收状态_V03.md) | 67 个源点的分类汇总、逐项状态与剩余验收条件。 |
+| [V04 后的分阶段实施计划](PHASED_FORMALIZATION_PLAN.md) | 逐阶段入口、可并行的证明、交付条件和下一轮 D10、S04、S05 与 S09 工作单。 |
+| [源点分类与验收状态（V04）](WXZ_源点分类与验收状态_V04.md) | 67 个源点的分类汇总、逐项状态与剩余验收条件。 |
 | [SOURCE_AND_REUSE.md](SOURCE_AND_REUSE.md) | 两条证明路线的数学接口、外部文献，以及两个上游库中 7 组有证明体的声明及其适用条件。 |
 
 源码基准是仓库提交 `be8541d48f6555502a03b859b5cf7c2608a40805`，TeX 的 SHA-256 是 `2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64`。本文中的行号均可在该快照复核。[论文源码](https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ/blob/be8541d48f6555502a03b859b5cf7c2608a40805/WXZ26_HAM_main.tex)
@@ -62,7 +62,7 @@ flowchart TD
 
 [版本与目标](#wxz-pkg) · [确定性核](#wxz-det) · [谱空间与混沌](#wxz-space) · [局部非存在性](#wxz-negative) · [全阶识别与构造](#wxz-construct) · [矩下界](#wxz-lower) · [矩上界](#wxz-upper) · [主矩定理](#wxz-limits) · [备注与延拓](#wxz-side) · [验收记录](#wxz-log)
 
-**负向可解性 N01–N09 已验收。** 二阶谱代表与显式核在乘积谱测度下几乎处处相等，其有限能量与 $H\le -1/4$ 时的发散排除了每个正时间窗上的解。正向构造仍需 D03 的全阶物理核识别和 S04 的全阶 Wiener–Itô 积分。矩下界从 M01、M02 开始，矩上界的概率部分从 M06 开始。
+**负向可解性 N01–N09 已验收。** 二阶谱代表与显式核在乘积谱测度下几乎处处相等，其有限能量与 $H\le -1/4$ 时的发散排除了每个正时间窗上的解。正向构造已取得全阶物理核的 Fourier 公式、谱能量界及实际多重积分的 $n!$ 等距。当前交接点是 D10 的具体实张量核、S04 的分级展开和 S05 的散度作用。矩下界从 M01、M02 开始，矩上界的概率部分从 M06 开始。
 
 | 状态 | 判定依据 |
 |---|---|
@@ -88,22 +88,22 @@ flowchart TD
 
 ### 1　波核、预解式与确定性谱能量
 
-本分支涉及时空中的物理核 $f_{n,t,x}$、按频率列表递归定义的复值函数 `orderedWave`、乘积谱测度下的 $L^2$ 等价类。D03、D09 和 D10 是三者之间仍需构造的接口。二阶核谱能量发散与候选解有限能量的矛盾见非存在性工作线。
+本分支涉及时空中的物理核 $f_{n,t,x}$、按频率列表递归定义的复值函数 `orderedWave`、乘积谱测度下的 $L^2$ 等价类。D03 与 D09 已将物理核接入有限谱能量。D10 负责把其 Fourier 代表送入实 Hilbert 张量空间。二阶核谱能量发散与候选解有限能量的矛盾见非存在性工作线。
 
 | ID | 论文源点（标签、TeX 行） | 前置 | 本行验收条件 | 当前状态及证据 |
 |---|---|---|---|---|
 | D01 | `four`、`mild_w`，530–554。`plan`，1065–1073 | 实线 Lebesgue 测度 | 对 $t\ge0$ 证明物理核可积，其正号、无归一化 Fourier 变换在所有实频率为 $t\,\mathrm{sinc}(t\xi)$，零频取 $t$。对 $L^1\cap L^2$ 函数证明同一约定的 Plancherel 平方范数公式，系数为 $1/(2\pi)$。 | **已验收**。[物理波核](WXZ/WaveFourier.lean) · [Plancherel](WXZ/Plancherel.lean) |
 | D02 | `Lapa`，1578–1589 | D01 | 对每个 $\operatorname{Re}z>0$ 和 $\eta\in\mathbb R$ 证明阻尼乘子在正半轴绝对可积，积分等于 $(z^2+\eta^2)^{-1}$。包括 $\eta=0$ 和后续使用的 $z=1-i\omega$。 | **已验收**。`fourierPositive_waveKernel_laplace` 直接作用于物理核的 Fourier 变换。[证明](WXZ/WaveLaplace.lean) |
-| D03 | `ker_w`，822–837。`four_ker`，1568–1577 | D01 | 对任意 $n\ge1$ 定义时间单纯形上的物理核。给出足够的绝对可积性以交换空间及时间积分。证明其 $n$ 维 Fourier 变换等于 $e^{ix\sum_j\xi_j}$ 乘以按正确次序传入累计频率 $\eta_j$ 的 `orderedWave`。另列 $f_0=1$、$t=0$ 的边界。 | **部分完成**。已有频率递归、累计频率映射，以及二阶在原点的逐频识别。任意阶的物理积分与该递归尚待证明。[递归函数](WXZ/OrderedKernel.lean) · [二阶实例](WXZ/SecondWaveTransform.lean) |
-| D04 | `Lapa`，1580–1589。`lem_wker` 证明，2514–2556 | D01、D02 | 固定任意长度的实频率列表，证明正半轴递归信号的 Laplace 变换等于 $z^{-1}\prod_j(z^2+\eta_j^2)^{-1}$。对 $z=1-i\omega$ 的时间 Plancherel 公式保留 $1/(2\pi)$ 及 $(1+\omega^2)^{-1}$。 | **已验收**。`orderedWave_laplace`、`orderedWave_plancherel` 覆盖递归信号。用于论文实际 $f_n$ 还须 D03。[Laplace](WXZ/OrderedKernel.lean) · [时间能量](WXZ/KernelPlancherel.lean) |
+| D03 | `ker_w`，822–837。`four_ker`，1568–1577 | D01 | 对任意 $n\ge1$ 定义时间单纯形上的物理核。给出足够的绝对可积性以交换空间及时间积分。证明其 $n$ 维 Fourier 变换等于 $e^{ix\sum_j\xi_j}$ 乘以按正确次序传入累计频率 $\eta_j$ 的 `orderedWave`。另列 $f_0=1$、$t=0$ 的边界。 | **已验收 · V04**。`physicalOrderedKernel_eq_simplexIntegral` 将递归核与严格时间单纯形积分逐点对应，`physicalOrderedKernel_mass` 给出空间质量，`spatialFourier_physicalOrderedKernel` 给出任意阶、任意空间点的相位与反序累积频率。已核对零阶、零时间、零频及二阶特化 `orderedSpectralKernel_zero_frequency`、`orderedSpectralKernel_two`。[单纯形](WXZ/PhysicalTimeSimplex.lean) · [Fourier 公式](WXZ/PhysicalOrderedFourier.lean) · [特例](WXZ/OrderedKernelSpecializations.lean) |
+| D04 | `Lapa`，1580–1589。`lem_wker` 证明，2514–2556 | D01、D02 | 固定任意长度的实频率列表，证明正半轴递归信号的 Laplace 变换等于 $z^{-1}\prod_j(z^2+\eta_j^2)^{-1}$。对 $z=1-i\omega$ 的时间 Plancherel 公式保留 $1/(2\pi)$ 及 $(1+\omega^2)^{-1}$。 | **已验收**。`orderedWave_laplace`、`orderedWave_plancherel` 覆盖递归信号。D03、D09 已将其应用于论文的全阶实际物理核。[Laplace](WXZ/OrderedKernel.lean) · [时间能量](WXZ/KernelPlancherel.lean) |
 | D05 | `scalar_resolvent_bd`，2487–2512 | 实数与复数积分 | 对每个 $0\le\alpha<3$，先选定 $C_\alpha>0$，对所有实 $\omega$ 同时证明绝对可积性和带权上界 $C_\alpha(1+\omega^2)^{(\alpha-2)/2}$。 | **已验收**。已有分母精确分解及上述统一估计。[标量预解式](WXZ/ScalarResolvent.lean) |
 | D06 | `inner1`，2557–2595 | D05 | 证明累计频率换元保 Lebesgue 测度。将 $a=1-2H$ 的相邻差权重展开成至多 $2^n$ 项。每坐标幂次在 $\{0,a,2a\}$ 且总和为 $an$。验证 $-1/4<H<1/2$ 时 $2a<3$，推得全部空间积分可积且至多 $C_H^n(1+\omega^2)^{-(1+2H)n/2}$。 | **已验收**。最终的 `spatial_resolvent_bound` 在 $n,\omega$ 之前选取常数。[累计换元](WXZ/CumulativeFrequency.lean) · [幂次分配](WXZ/FrequencySheets.lean) · [积分结论](WXZ/KernelWeight.lean) |
-| D07 | `ker_scale`，2599–2607。`coeff_scale`，3066–3075 | D01、D03 | 对所有 $c>0$，完成 $t\mapsto ct$ 的逐频伸缩并消去平移相位。对归一化乘积谱测度换元，推出未对称及全对称能量均乘以 $t^{(2H+2)n}$。能量尚未证有限时使用非负扩展积分。 | **部分完成**。`orderedWave_dilate` 已给出逐频因子 $c^{2n}$。实际物理核和对称核的加权范数伸缩仍待接入。[伸缩](WXZ/OrderedKernel.lean) · [排列作用](WXZ/Symmetrization.lean) |
+| D07 | `ker_scale`，2599–2607。`coeff_scale`，3066–3075 | D01、D03 | 对所有 $c>0$，完成 $t\mapsto ct$ 的逐频伸缩并消去平移相位。对归一化乘积谱测度换元，推出未对称及全对称能量均乘以 $t^{(2H+2)n}$。能量尚未证有限时使用非负扩展积分。 | **已验收 · V04**。`spectralMeasure_pi_map_dilate` 给出归一化乘积测度的换元。`physicalOrderedEnergy_dilate`、`physicalSymmetricEnergy_dilate` 对所有正伸缩因子和任意空间点给出有序及全对称核的扩展实能量伸缩，因子为 $c^{(2H+2)n}$。[测度换元](WXZ/SpectralDilation.lean) · [物理能量](WXZ/PhysicalSymmetricFourier.lean) |
 | D08 | `sym_bd`，1592–1603。`lem_wker` 前，2446–2454 | 乘积谱测度上的 $L^2$ | 给定乘积空间的 $L^2$ 核，证明全排列平均收缩。固定最后一个积分变量时，证明前面变量的排列平均同样收缩。保留这两个不同的算子。 | **已验收**。已有 `symmetrizeKernel_norm_le`、`symmetrizeExceptLast_norm_le`。[对称化](WXZ/Symmetrization.lean) |
-| D09 | `inner1` 及其后，2540–2607 | D03、D04、D06、D07 | 定义实际核的谱能量为乘积谱测度下的非负扩展积分。证明时间与频率联合可测，交换非负积分，带入 D06 并在 $\omega$ 上积分，得到阻尼时间积分上界 $C_H^n$。用 D07 的伸缩推出每个 $t>0$ 的能量有限，另证 $t=0$ 的值。 | **部分完成**。固定频率的时间等式和对每个固定 $\omega$ 的空间界已具备。尚缺实际谱能量的 Tonelli 等式、$2\pi$ 系数及从时间积分到逐点有限性的组装。[时间等式](WXZ/KernelPlancherel.lean) · [空间界](WXZ/KernelWeight.lean) |
-| D10 | `cov`，519–529。`four_ker`、`lem_wker`，1568–1577、2454–2470 | D03、D09。谱空间的张量积实现 | 将有限能量的核构造成 $\mathcal H^{\otimes n}$ 元素。证明该元素的谱代表确为 D03 的物理 Fourier 核，且其平方范数等于 D09 的能量。为全对称化和保留积分变量的部分对称化给出一致的代表。 | **待证明**。单变量实 Schwartz 谱测试张成稠密的结论和一般乘积 $L^2$ 对称化可作为输入。[单变量闭包](WXZ/WaveSpectralTests.lean) · [乘积核](WXZ/Symmetrization.lean) |
+| D09 | `inner1` 及其后，2540–2607 | D03、D04、D06、D07 | 定义实际核的谱能量为乘积谱测度下的非负扩展积分。证明时间与频率联合可测，交换非负积分，带入 D06 并在 $\omega$ 上积分，得到阻尼时间积分上界 $C_H^n$。用 D07 的伸缩推出每个 $t>0$ 的能量有限，另证 $t=0$ 的值。 | **已验收 · V04**。`measurable_orderedSpectralKernel` 与 `orderedSpectralEnergy_damped_eq` 给出联合可测性与 Tonelli–Plancherel 恒等式，总系数为 $(2\pi)^{-(n+1)}$。`physicalOrderedEnergy_damped_bound` 和伸缩给出每个正时间的有限能量，正阶的零时间由 `physicalOrderedEnergy_time_zero` 验证。[谱积分](WXZ/OrderedSpectralEnergy.lean) · [物理核](WXZ/PhysicalKernelEnergy.lean) |
+| D10 | `cov`，519–529。`four_ker`、`lem_wker`，1568–1577、2454–2470 | D03、D09。谱空间的张量积实现 | 将有限能量的核构造成 $\mathcal H^{\otimes n}$ 元素。证明该元素的谱代表确为 D03 的物理 Fourier 核，且其平方范数等于 D09 的能量。为全对称化和保留积分变量的部分对称化给出一致的代表。 | **部分完成 · V04**。`spectralTensorPower`、`symmetricSpectralPower` 在乘积谱 $L^2$ 中实现实纯张量与对角张量张成的闭空间。`spectralPureTensor_inner`、`spectralPureTensor_sum_norm_sq` 给出 Gram 公式。须证明具体有序、全对称及保留末变量的核属于对应实张量空间，并将其平方范数识别为 D09 的积分。[张量实现](WXZ/SpectralTensorPower.lean) |
 | D11 | `gam_low`，1611–1623。`gamma_id`，3311–3326 | Gamma 积分 | 对精确伸缩的标量质量 $m(t)=t^b m(1)$、$b>-1$，计算 $e^{-2t}$ 加权积分为 $2^{-(b+1)}\Gamma(b+1)m(1)$。另对任意 $a>0,n\ge1$ 给出 $\Gamma(an+1)\ge e^{-2n}(n!)^a$。 | **已验收**。前一式的伸缩前提是其接口。后一式为独立的不等式，不能代替锋利渐近式 `stir`。[Gamma 积分](WXZ/KernelTime.lean) |
-| D12 | `lem_wker`、`unsym_resolvent_bd`、`wker_bd`，2456–2470、2594–2615 | D07–D11 | 对 $-1/4<H<1/2$、所有 $t\ge0$、$x\in\mathbb R$、$n\ge1$，先证明未对称平方范数至多 $C_H^n t^{(2H+2)n}/\Gamma((2H+2)n+1)$，再推出阶乘分母及全对称核界。常数对 $n,t,x$ 一致。 | **部分完成**。已有 Gamma、空间估计及条件性的 `kernel_mass_le_of_damped_bound`。尚缺 D09、D10 的具体核实例。[条件界](WXZ/KernelTime.lean) · [论文覆盖表](coverage.yaml) |
+| D12 | `lem_wker`、`unsym_resolvent_bd`、`wker_bd`，2456–2470、2594–2615 | D07–D11 | 对 $-1/4<H<1/2$、所有 $t\ge0$、$x\in\mathbb R$、$n\ge1$，先证明未对称平方范数至多 $C_H^n t^{(2H+2)n}/\Gamma((2H+2)n+1)$，再推出阶乘分母及全对称核界。常数对 $n,t,x$ 一致。 | **部分完成 · V04**。`physicalOrderedEnergy_gamma_factorial_bounds`、`physicalSymmetricEnergy_gamma_factorial_bounds` 已在 $-1/4<H<1/2$ 证明两类物理核的谱能量界，常数可由有序核经 `symmetrizedSpectralEnergy_le` 共用，对所有 $n\ge1,t\ge0,x$ 一致。余项是在 D10 的概率模型实张量范数中陈述同一结论。[有序界及收缩](WXZ/PhysicalKernelEnergy.lean) · [全对称界](WXZ/PhysicalSymmetricFourier.lean) |
 | D13 | 引理 2.5 `lem_series`（1611–1647） | D11、Stirling 公式、Ger12 定理 1 | 对每个实数 $a>0$，给出 `stir` 和 `series-asymp` 的完整渐近等价，包括幂前因子和首项常数。 | **部分完成**。已有 Gamma 下界和带任意小速率余量的阶乘幂级数上界。两个完整等价式待证。[Gamma 比较](WXZ/KernelTime.lean) · [级数界](WXZ/FactorialRate.lean) |
 
 <a id="wxz-space"></a>
@@ -115,7 +115,7 @@ flowchart TD
 | S01 | `cov`, `four`, `ss_FGF`（520–532，1082–1111） | 给定论文的空间等距高斯场 | 对任意 $H<1/2$，以实 Schwartz 函数的正号角频率 Fourier 像的实线性张成闭包实现噪声 Hilbert 空间。证明检验函数的协方差和平方范数对应谱密度 $(2\pi)^{-1}\lvert\xi\rvert^{1-2H}$。 | **已验收**。以给定噪声为模型数据，`spectralSpace_norm_sq`、`SpatialGaussianField.test_covariance` 保留归一化。[谱空间与噪声](WXZ/RandomField.lean#L141) |
 | S02 | `def_sol`, `mild_w`（542–554，1495–1533） | S01 | 编码正时间窗内的联合可测与噪声可测代表、局部矩形 $L^2$ 界、初位移、Schwartz 测试的零初速度、先作物理时间卷积再取散度、逐点 $L^2$ 温和等式及逐点唯一性的比较关系。 | **已验收（定义）**。`IsSkorokhodSolutionOn`、`EqualOnHorizon` 和缩短时间窗引理已实现。空间 Fourier 代表明确要求几乎处处空间可积、并与每个空间截面的 $L^2$ 类相符。解的构造见 S10–S14。[解谓词](WXZ/RandomField.lean#L326) |
 | S03 | `ss_chaos_sol`, 散度与多项式对偶（1443–1470，1480–1493） | S01 | 在噪声可测的 $L^2$ 子空间中证明高斯多项式全性。以所有柱多项式的分部积分公式构造闭的部分线性散度算子，并证明其图唯一。 | **已验收**。`polynomial_totality` 和 `divergence` 给出特定高斯场上的算子。与齐次混沌系数逐项作用的等价性列于 S05。[全性与构造](WXZ/GaussianTotality.lean#L167) · [图的闭性](WXZ/GaussianCore.lean#L134) |
-| S04 | `iso`, Wiener–Itô 唯一展开（1443–1470） | S01、S03 | 从给定 $W$ 构造每个对称阶 $I_n$，证明 $E[I_m(f)I_n(g)]=0$（不同阶）及同阶的 $n!$ 等距关系，并证明像的正交直和张成 $L^2(\sigma(W))$。包含零阶常数与 Hilbert 值版本。 | **部分完成 · V02**。二阶已由 N07 实例化。已证多项式全性。抽象正交等距族的收敛和范数结论已编译，实际的 Wiener–Itô 等距族与分级完备性仍待构造。[正交级数](WXZ/ChaosSeries.lean#L104) · [现有全性](WXZ/GaussianTotality.lean#L167) |
+| S04 | `iso`, Wiener–Itô 唯一展开（1443–1470） | S01、S03 | 从给定 $W$ 构造每个对称阶 $I_n$，证明 $E[I_m(f)I_n(g)]=0$（不同阶）及同阶的 $n!$ 等距关系，并证明像的正交直和张成 $L^2(\sigma(W))$。包含零阶常数与 Hilbert 值版本。 | **部分完成 · V04**。给定噪声的 `inner_wickPowerLp`、`inner_wickCoordinateLp` 给出纯 Hermite 幂及有限正交坐标的内积。所有阶的 `spectralWienerIto` 已作用于闭对称实张量空间，`spectralWienerIto_diagonal` 与 `spectralWienerIto_norm_sq` 给出对角取值与 $n!$ 等距。V04 还须衔接其像、分级完备性、标量 Parseval 及 Hilbert 值展开。[有限混沌](WXZ/FiniteChaos.lean) · [多重积分](WXZ/SpectralTensorPower.lean) |
 | S05 | `div`, `sym_bd`（1480–1493，1592–1602，2449–2454） | S03、S04 | 对 $v\in L^2(\Omega;\mathcal H)$ 的实际混沌系数证明 $v\in\mathrm{Dom}(\delta)$ 当且仅当提升一阶并完全对称化后的级数在 $L^2$ 收敛。证明其和等于 S03 构造的散度。 | **部分完成**。完全与保留最后一个坐标的部分对称化已在乘积空间 $L^2$ 上证明收缩。还须与 Hilbert 张量实现及散度图对应。[对称化](WXZ/Symmetrization.lean#L45) · [散度图](WXZ/GaussianCore.lean#L97) |
 | S06 | `chaos_hyp`（1470–1478） | S04 | 对所有有限实数 $p\ge2$ 及每阶对称核证明 $\lVert I_n(f)\rVert_p\le(p-1)^{n/2}\sqrt{n!}\lVert f\rVert$。若先引用 Nourdin–Peccati，明确登记未消去的输入。 | **待证明**。现有 [级数估计](WXZ/ChaosSeries.lean#L75) 以项的范数界为前提。 |
 | S07 | 谱对偶 `Hast`、`id_lap-phi-psi`（1112–1155） | S01、D01 | 在论文的加权对偶空间上证明分数 Laplacian 与谱对偶的配对恒等式，并验证后续极化、变分中使用的测试类在相应空间稠密。 | **部分完成**。单变量噪声空间的实 Schwartz 闭包已有证明。对偶空间、离零测试及其配对仍需识别。[谱空间](WXZ/RandomField.lean) · [测试闭包](WXZ/WaveSpectralTests.lean#L400) |
@@ -180,7 +180,7 @@ flowchart TD
 | M09 | `lem_band, band_lap, band_kill`，1845–1865、2113–2253 | M01、M06、MV16 平移轨道紧化及占用测度 LDP、DZ10 的 Varadhan 引理 | 对每个截断半径证明截断泛函在紧化空间上的有界连续性，得到固定时间的精确速率上界，并在随机时钟处对 $0<\lambda<\lambda_*/2$ 证明指数可积。 | **待证明**。需形成 MV16 第 3.3 推论、第 4.1 定理以及 DZ10 第 4.3.1 定理的 Lean 接口，并验证本截断核满足其条件。 [来源](SOURCE_AND_REUSE.md) |
 | M10 | `prop_exp, ieq_exp`，1732–1747、1879–1921 | M07、M09 | 对模型实际构造的 $\mathbf Y$ 和每一个 $0<\lambda<(2/G)^{(1+H)/2}$ 证明 $\mathbb E e^{\lambda\sqrt{\lvert\mathbf Y\rvert}}<\infty$。 | **待证明**。 `coefficient_bound_of_brownian_comparison` 的 `hexp` 参数精确标出了这一输入。 [来源](WXZ/BrownianMoments.lean) |
 | M11 | `freq_def, lem_tail, freq_int`，3102–3142、3203–3309 | Fourier 核、复预解式、M08 | 按排列首坐标分组，比较两个平移的实预解式乘积，证明 $\int F_n(\omega)/(1+\omega^2)\,d\omega\le C_H n^{3/2-H}F_n(0)$ 并识别 $F_n(0)=(2^H\pi)^n\mathbb E[\mathbf Y^n]$。 | **待证明**。 `scalarResolvent_integral_bound` 和 `spatial_resolvent_bound` 处理有序核的粗界。这里另需对对称排列和作保持指数常数的比较。 [来源](WXZ/KernelWeight.lean) |
-| M12 | `coeff_scale, lem_brown, gamma_id`，3066–3075、3144–3155、3311–3347 | M08、M11、对称核、时间 Plancherel、Gamma/Stirling | 得到时间一的实际对称核平方范数上界 `brown_bd`，保留 $n^2/(n!)^{2H+4}$、$[2^{H-1}/(1+H)^{2+2H}]^n$ 和有符号矩。尺度恒等式对任意 $t>0,n\ge0$ 成立。 | **部分完成**。 `orderedWave_plancherel` 已证明固定频率下的有序波核恒等式，`symmetrizeKernel_norm_le` 已证明范数收缩。全对称和的时间伸缩、交叉项的积分、Gamma 常数及有符号矩识别仍需合并。 [来源](WXZ/KernelPlancherel.lean) |
+| M12 | `coeff_scale, lem_brown, gamma_id`，3066–3075、3144–3155、3311–3347 | M08、M11、对称核、时间 Plancherel、Gamma/Stirling | 得到时间一的实际对称核平方范数上界 `brown_bd`，保留 $n^2/(n!)^{2H+4}$、$[2^{H-1}/(1+H)^{2+2H}]^n$ 和有符号矩。尺度恒等式对任意 $t>0,n\ge0$ 成立。 | **部分完成**。 `orderedWave_plancherel` 已证明固定频率下的有序波核恒等式，`symmetrizeKernel_norm_le` 已证明范数收缩。D07 已给出全对称核的时间伸缩。余项是保持交叉项的频率比较、Gamma 常数及有符号矩识别。[时间恒等式](WXZ/KernelPlancherel.lean) · [全对称能量](WXZ/PhysicalSymmetricFourier.lean) |
 | M13 | `claim, ieq_claim`，3056–3064、3157–3195 | M01、M10、M12 | 对每个 $\delta>0$ 得到时间一实际对称核的 带任意小速率余量的精确系数界，用同一个常数控制所有 $n\ge0$。 | **条件通过**。 `coefficient_bound_of_brownian_comparison` 由可测实随机量、阈值以下的指数可积性与 `brown_bd` 推出精确结论。`brownian_rate_identity`、`VariationalConstant.精确Coefficient_base` 核定常数。待实例化 $G$、$\mathbf Y$ 及实际对称核范数。 [来源](WXZ/BrownianMoments.lean) |
 | M14 | `series-asymp, coeff_scale, mom_bounds` 上界，1611–1647、3066–3099 | M12、M13、解的混沌表示、实阶超压缩 | 对任意 $\varepsilon>0$，从时间一核界和 $(p-1)^{n/2}$ 得到 $\lVert u(t,x)\rVert_p\le C_{H,\varepsilon}e^{(K+\varepsilon)S}$。可在所需的上界处直接用带任意小余量的阶乘幂级数估计。 | **部分完成**。 `factorial_power_series_exp_slack` 已给出该级数上界。Ger12 的完整渐近等价仍属 `lem_series` 独立目标。待接实际解的核伸缩、超压缩、空间平稳性和 $L^p$ 收敛。 [来源](WXZ/FactorialRate.lean) |
 
@@ -226,6 +226,9 @@ flowchart TD
 | V01 · 2026-11-28 | `9c58af1` | 全表首次核对。各 ID 的初始状态见下方 V01 快照。 | `lake build WXZ`、`LEAN_NUM_THREADS=1 lake env leanchecker --verbose WXZ` 通过。`lake env lean Audit.lean` 检查 527 个 WXZ 声明。`lean-pkg` 离线检查通过 52 个登记声明、26 个论文编号项。5 项需注册资料、比较配置或收据的检查跳过。 | 各行列明余项。论文覆盖为 0 项同假设、3 项带输入、23 项在覆盖外。 |
 | V02 · 2026-11-28 | WXZ/WickFourthMoment.lean (c869dcc8f840)、WXZ/SecondWickIsometry.lean (e80209305702) | N07 待证明 → 已验收。N08、N09 仍待证明。S04 仍为部分完成。 | 全包构建通过，公理审计检查 547 个 WXZ 声明，两新增模块均经 leanchecker 回放。lean-pkg 离线检查共 56 个登记声明、26 项论文覆盖，5 项跳过。 | N08 需将候选解的二阶张量代表与显式核几乎处处对应。N09 仍需有限能量与发散的矛盾。 |
 | V03 · 2026-11-28 | 基于 1ac3824 的本地差异，入口与 10 个涉及的 Lean 模块内容摘要 918952376fe9。主声明位于 [SecondSpectralIdentification](WXZ/SecondSpectralIdentification.lean#L159)。 | N08、N09 待证明 → 已验收。S16 待证明 → 部分完成。S09、R01 仍为部分完成。 | 全包构建、涉及模块及全包 leanchecker 回放通过。公理审计通过 599 个 WXZ 声明。另行实例化了临界点的无限时间窗和负向定理的完整时间量词。lean-pkg 离线检查通过 64 个登记声明和 26 个论文条目，跳过 5 项外部核对。 | N08、N09 均已达到验收条件。S16 的正向全局存在与唯一性仍待证明。 |
+| V04 · 2026-11-28 | 数学基线 `30c2710`，计划基线 `ee1d1ef`。本轮改动的 20 个 Lean 文件按路径排序，依次拼接 UTF-8 路径、NUL、文件内容、NUL，SHA-256 前缀为 `765360a97f37`。本轮入口为 [WXZ.lean](WXZ.lean)，包括 [零频与二阶验证](WXZ/OrderedKernelSpecializations.lean)。 | D03、D07、D09 部分完成 → 已验收。D10 待证明 → 部分完成。D12、S04 保持部分完成。 | `lake build WXZ` 通过（3401 项），全包 leanchecker 回放通过。`Audit.lean` 通过 794 个 WXZ 声明，仅用 `propext`、`Classical.choice`、`Quot.sound`。86 个已登记 Lean 声明全部由 `import WXZ` 后的 `#check` 核对。`lean-pkg` 离线通过 86 个声明、26 个编号条目，0 项同假设、3 项带输入、23 项覆盖外，5 项外部检查跳过。 | D10 须证具体物理核属于实张量空间及范数识别，D12 须据此给出引理 4.1 的实张量版本。S04 仍需各阶像的完备性与 Hilbert 值展开。 |
+
+当前 V04 共 67 项，24 项已验收、3 项条件通过、20 项部分完成、19 项待证明、1 项待核对。[V04 逐项快照](WXZ_源点分类与验收状态_V04.md) · [V03 历史快照](WXZ_源点分类与验收状态_V03.md)
 
 V01 的逐项快照如下。后续更新当前状态时保留此快照。
 
@@ -237,7 +240,7 @@ V01 的逐项快照如下。后续更新当前状态时保留此快照。
 | 待证明 | D10、S06、N07、N08、N09、S11、S12、S14、S15、S16、M02、M05、M07、M08、M09、M10、M11、M15、R02、R03、R06、R07、R08、R09 |
 | 待核对 | P03 |
 
-以后按 **V04、V05、…** 追加，每次写明被验的代码版本或可定位的本地差异、各 ID 的前后状态和验证结果。历史轮次保留原记录。
+以后按 **V05、V06、…** 追加，每次写明被验的代码版本或可定位的本地差异、各 ID 的前后状态和验证结果。历史轮次保留原记录。
 
 ## 两种验收各检查什么
 
