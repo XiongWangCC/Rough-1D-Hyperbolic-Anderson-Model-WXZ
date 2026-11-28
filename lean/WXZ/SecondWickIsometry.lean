@@ -117,6 +117,30 @@ private theorem extendPair_norm_sq (f : SymmetricHilbertSquare K) :
     rw [extendPair, ContinuousLinearMap.fromCompletion_apply_coe, Completion.norm_coe]
     exact wickLinear_norm_sq B hb x
 
+/-- Extend a realization of symmetric elementary tensors with their Hilbert Gram matrix. -/
+theorem exists_symmetric_realization (R : K → K → L)
+    (hR : ∀ h k a b, 2 * inner ℝ (R h k) (R a b) =
+      inner ℝ h a * inner ℝ k b + inner ℝ h b * inner ℝ k a) :
+    ∃ U : SymmetricHilbertSquare K →L[ℝ] L,
+      (∀ h k, U (symmetricHilbertPair K h k) = R h k) ∧ ∀ f, ‖U f‖ = ‖f‖ := by
+  let s := Real.sqrt 2
+  have hs : s^2 = 2 := Real.sq_sqrt (by norm_num)
+  have hp : 0 < s := Real.sqrt_pos.2 (by norm_num)
+  let B := fun h k => s • R h k
+  have hb h k a b : inner ℝ (B h k) (B a b) =
+      inner ℝ h a * inner ℝ k b + inner ℝ h b * inner ℝ k a := by
+    simp only [B, real_inner_smul_left, real_inner_smul_right, ← hR h k a b]
+    linear_combination inner ℝ (R h k) (R a b) * hs
+  refine ⟨s⁻¹ • extendPair B hb, ?_, ?_⟩
+  · intro h k
+    simp [extendPair_pair, B, smul_smul, hp.ne']
+  · intro f
+    rw [smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hp),
+      inv_mul_eq_div, div_eq_iff hp.ne']
+    have hn := extendPair_norm_sq B hb f
+    have hs' : (‖f‖ * s)^2 = 2 * ‖f‖^2 := by rw [mul_pow, hs, mul_comm]
+    exact (sq_eq_sq₀ (norm_nonneg _) (mul_nonneg (norm_nonneg f) hp.le)).mp (hn.trans hs'.symm)
+
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {H : ℝ} (W : SpatialGaussianField H P)
 

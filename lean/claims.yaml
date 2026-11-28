@@ -512,3 +512,59 @@ claims:
   keywords: [chaos, gaussian]
   file: WXZ/SecondWickIsometry.lean
   status: internal
+- id: wxz-ham/second-tensor-energy
+  decl: WXZ.secondTensorOf_energy
+  kind: theorem
+  summary: The half-adjoint of the second Wiener–Itô integral extracts a tensor with twice its squared norm bounded by the squared norm of the observable.
+  keywords: [chaos, gaussian]
+  file: WXZ/CandidateSecondTensor.lean
+  status: internal
+- id: wxz-ham/second-product-representative
+  decl: WXZ.IsSkorokhodSolutionOn.exists_second_spectral_rep
+  kind: theorem
+  summary: One finite-energy product-space representative of a local candidate gives every mixed Schwartz contraction at a fixed interior time and spatial origin.
+  keywords: [chaos, solution]
+  file: WXZ/SpectralTensorProduct.lean
+  status: internal
+- id: wxz-ham/hermitian-fourier-tests
+  decl: WXZ.exists_angularSchwartz_of_hermitian
+  kind: theorem
+  summary: Every Hermitian Schwartz spectral function is the positive-sign angular Fourier transform of a real Schwartz function.
+  keywords: [fourier, chaos]
+  file: WXZ/HermitianSchwartz.lean
+  status: internal
+- id: wxz-ham/local-product-test-separation
+  decl: WXZ.ae_zero_of_local_product_tests
+  kind: theorem
+  summary: A locally integrable real function on a product of two sigma-finite real-line measures vanishes almost everywhere if all its compactly supported smooth product tests vanish.
+  keywords: [fourier, integration]
+  file: WXZ/SpectralTestSeparation.lean
+  status: internal
+- id: wxz-ham/second-tensor-identification
+  decl: WXZ.IsSkorokhodSolutionOn.second_tensor_representative
+  kind: theorem
+  summary: At every positive interior time, a finite-energy real representative of the candidate tensor agrees almost everywhere with the explicit symmetric kernel and gives its contractions on all Schwartz tensor tests.
+  keywords: [chaos, solution]
+  file: WXZ/SecondSpectralIdentification.lean
+  status: internal
+- id: wxz-ham/necessary-second-kernel-energy
+  decl: WXZ.IsSkorokhodSolutionOn.second_kernel_energy
+  kind: theorem
+  summary: Twice the integral of the squared explicit kernel against the product spectral measure is bounded by the squared norm of the centered candidate at the spatial origin.
+  keywords: [chaos, solution]
+  file: WXZ/SecondSpectralIdentification.lean
+  status: internal
+- id: wxz-ham/product-spectral-divergence
+  decl: WXZ.SecondChaos.spectral_energy_eq_top
+  kind: theorem
+  summary: The squared second kernel has infinite integral against the product noise measure at every positive time for H at or below minus one quarter.
+  keywords: [chaos, integration]
+  file: WXZ/SecondEnergyObstruction.lean
+  status: internal
+- id: wxz-ham/no-local-solution
+  decl: WXZ.no_local_solution_of_le_neg_quarter
+  kind: theorem
+  summary: For every prescribed noise and divergence in the WXZ model, no square-integrable Skorokhod random-field solution exists on any positive horizon when H is at or below minus one quarter.
+  keywords: [solution, chaos]
+  file: WXZ/SecondSpectralIdentification.lean
+  status: internal

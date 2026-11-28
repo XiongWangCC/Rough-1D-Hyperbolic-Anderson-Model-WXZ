@@ -25,3 +25,4 @@ import WXZ.SpectralPairing
 import WXZ.SecondWaveTransform
 import WXZ.WaveSpectralTests
 import WXZ.SecondWickIsometry
+import WXZ.SecondSpectralIdentification

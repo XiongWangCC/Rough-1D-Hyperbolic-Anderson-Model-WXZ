@@ -101,7 +101,7 @@ in RoughSheSwe/UnitaryFourier.lean, copyright (c) 2026 Rough-SHE-SWE contributor
 (Apache-2.0), revision 1966ec294520a4cc9446f575107b314080e66cc5. The WXZ
 formula uses a reflected frequency and no amplitude prefactor.
 https://github.com/XiongWangCC/Rough-SHE-SWE-public/blob/1966ec294520a4cc9446f575107b314080e66cc5/Lean/RoughSheSwe/UnitaryFourier.lean -/
-private def angularFrequencyChange : ℝ ≃L[ℝ] ℝ :=
+def angularFrequencyChange : ℝ ≃L[ℝ] ℝ :=
   ContinuousLinearEquiv.smulLeft
     (Units.mk0 (-2 * Real.pi) (mul_ne_zero (by norm_num) Real.pi_ne_zero))⁻¹
 

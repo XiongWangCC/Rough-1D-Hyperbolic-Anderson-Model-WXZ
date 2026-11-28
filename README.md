@@ -35,9 +35,9 @@ The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates pr
 
 ## Lean formalization
 
-The Lean companion verifies parts of the proof, including the complex wave resolvent and divergence of the explicit second kernel at the critical threshold. The coverage table records the remaining steps for the two main theorems. [Build and verification](lean/README.md) · [Manuscript coverage](lean/coverage.yaml)
+The Lean companion verifies parts of the proof, including the complex wave resolvent and local nonexistence throughout $H\le-1/4$, including the critical point. The coverage table records the remaining steps for the two main theorems. [Build and verification](lean/README.md) · [Manuscript coverage](lean/coverage.yaml)
 
-Lean 项目已验证部分证明，包括波核的复预解式和临界点的显式二阶核发散。两条主定理的完整形式化仍在进行中。[中文说明](lean/README.md#中文说明) · [证明依赖图](lean/FORMALIZATION_PLAN.md)
+Lean 项目已验证部分证明，包括波核的复预解式和 $H\le-1/4$ 时任意正时间窗上的局部非存在性（含临界点）。两条主定理的完整形式化仍在进行中。[中文说明](lean/README.md#中文说明) · [证明依赖图](lean/FORMALIZATION_PLAN.md)
 
 ## Build the PDF
 

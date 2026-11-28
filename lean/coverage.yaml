@@ -15,9 +15,7 @@ rows:
     title: Optimal solvability
     label: thm_ham
   class: outside
-  note: The explicit second kernel has divergent energy for H ≤ −1/4 and agrees with candidate solutions on Schwartz Wick tests.
-    The second Wiener–Itô isometry is proved for the prescribed noise. The finite-energy tensor and the explicit
-    kernel still need to be identified almost everywhere. Global existence and uniqueness in the positive regime are open.
+  note: The negative direction is proved for the prescribed noise on every positive horizon, including H = −1/4 and infinite time. Global existence and uniqueness for −1/4 < H < 1/2 remain open.
 - paper:
     number: Theorem 1.2
     title: Exact joint moment asymptotics
@@ -47,13 +45,12 @@ rows:
     title: Chaos criterion on a finite or infinite time interval
     label: prop_chaos
   class: outside
-  note: Requires necessity, sufficiency and uniqueness in Definition 2.3, including the divergence domain.
+  note: The order-two necessity at the spatial origin is proved. All-order necessity, sufficiency and uniqueness in Definition 2.3 remain open.
 - paper:
     number: Remark 1.5
     title: The solvability threshold
   class: outside
-  note: Requires the scalar spectral integral criterion and the second-chaos obstruction; the comparison with CDST25
-    uses its covariance assumption.
+  note: The second-chaos obstruction for local solutions is proved. The scalar integral criterion and the comparison with the covariance assumption of CDST25 remain open.
 - paper:
     number: Remark 1.6
     title: Exact moment asymptotics for rough noise
