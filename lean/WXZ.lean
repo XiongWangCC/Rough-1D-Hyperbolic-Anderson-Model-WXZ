@@ -31,3 +31,6 @@ import WXZ.OrderedKernelSpecializations
 import WXZ.PhysicalSymmetricFourier
 import WXZ.FiniteChaos
 import WXZ.SpectralTensorPower
+import WXZ.PhysicalPartialTensor
+import WXZ.SpectralWienerItoLowOrder
+import WXZ.PhysicalChaosSeries

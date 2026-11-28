@@ -15,7 +15,9 @@ rows:
     title: Optimal solvability
     label: thm_ham
   class: outside
-  note: The negative direction is proved for the prescribed noise on every positive horizon, including H = −1/4 and infinite time. Global existence and uniqueness for −1/4 < H < 1/2 remain open.
+  note: For H ≤ −1/4, every positive local horizon is excluded, including the critical value. In the positive
+    range the actual physical kernels give an L² candidate. Its global mild equation and uniqueness for
+    arbitrary solutions still require proof.
 - paper:
     number: Theorem 1.2
     title: Exact joint moment asymptotics
@@ -45,9 +47,9 @@ rows:
     title: Chaos criterion on a finite or infinite time interval
     label: prop_chaos
   class: outside
-  note: The prescribed-noise multiple integrals exist on all closed symmetric tensor powers with the exact n!
-    norm. The order-two necessary energy bound at the origin is proved. The all-order coefficient identification,
-    expansion and divergence criterion for every candidate field remain open.
+  note: The scalar Wiener–Itô theorem on the prescribed noise and the square-summability of the explicit
+    candidate kernels in the positive range are proved. Necessity for every order of an arbitrary solution,
+    the mild equation for the candidate, and uniqueness on a given finite or infinite horizon remain open.
 - paper:
     number: Remark 1.5
     title: The solvability threshold
@@ -143,18 +145,20 @@ rows:
     number: Lemma 4.1
     title: Unsymmetrized wave kernel and factorial bounds
     label: lem_wker
-  class: outside
-  note: The actual ordered and fully symmetrized physical time-simplex kernels satisfy the Gamma and factorial
-    bounds in squared product-spectral energy uniformly for every n ≥ 1, t ≥ 0 and x. Identifying those specific
-    representatives and their norms in the real noise tensor powers is still required for Lemma 4.1.
+  class: same-assumptions
+  claims:
+  - wxz-ham/physical-tensor-gamma-factorial
+  note: For each −1/4 < H < 1/2 one constant works for all positive orders, nonnegative times and spatial
+    points for the actual real noise tensors. The physical Fourier representatives, including the ordered
+    time-simplex normalization, are identified in the project.
 - paper:
     number: Proposition 4.2
     title: Global solution and coarse moments
     label: prop_ham_up
   class: outside
-  note: The physical Fourier kernel energy bounds and all-order multiple-integral isometry are available.
-    Constructing the solution still requires actual tensor representatives, chaos reconstruction, hypercontractivity,
-    the initial traces, the divergence-domain criterion and uniqueness.
+  note: The actual chaos sum exists in the prescribed noise L² space, converges uniformly on bounded time strips
+    over the whole spatial line and has the stated second moment. The solution, its divergence and uniqueness
+    still have to be verified, as does the coarse moment estimate for all real p ≥ 2.
 - paper:
     number: Remark 4.3
     title: Pointwise initial velocity

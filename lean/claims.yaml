@@ -722,3 +722,150 @@ claims:
   keywords: [chaos, gaussian]
   file: WXZ/SpectralTensorPower.lean
   status: internal
+- id: wxz-ham/hermitian-spectral-space
+  decl: WXZ.mem_spectralSpace_iff_hermitian
+  kind: theorem
+  summary: Membership in the one-dimensional real noise space is equivalent to the almost-everywhere Hermitian symmetry.
+  keywords: [spectral, density]
+  file: WXZ/HermitianSpectralSpace.lean
+  status: internal
+- id: wxz-ham/spectral-product-totality
+  decl: WXZ.spectralPureTensor_complex_dense
+  kind: theorem
+  summary: Elementary tensors from the real noise space have dense complex span at every order.
+  keywords: [spectral, density]
+  file: WXZ/SpectralProductDensity.lean
+  status: internal
+- id: wxz-ham/real-tensor-from-hermitian
+  decl: WXZ.mem_spectralTensorPower_of_hermitian
+  kind: theorem
+  summary: A complex square-integrable kernel with simultaneous Hermitian symmetry belongs to the ordered real tensor power.
+  keywords: [spectral, tensor]
+  file: WXZ/RealSpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/spectral-tensor-polarization
+  decl: WXZ.symmetrizeKernel_mem_symmetricSpectralPower
+  kind: theorem
+  summary: The full permutation average of an ordered real tensor belongs to the closed span of diagonal powers.
+  keywords: [tensor, polarization]
+  file: WXZ/SymmetricTensorAverage.lean
+  status: internal
+- id: wxz-ham/ordered-tensor-representative
+  decl: WXZ.physicalOrderedTensor_ae
+  kind: theorem
+  summary: The ordered real tensor has the Fourier transform of the physical ordered kernel as its representative.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalTensorPower.lean
+  status: internal
+- id: wxz-ham/symmetric-tensor-representative
+  decl: WXZ.physicalSymmetricTensor_ae
+  kind: theorem
+  summary: The fully symmetric real tensor represents the Fourier transform of the physical symmetric kernel.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalTensorPower.lean
+  status: internal
+- id: wxz-ham/ordered-tensor-energy
+  decl: WXZ.physicalOrderedTensor_norm_sq
+  kind: theorem
+  summary: The squared norm of the ordered physical tensor equals its product-spectral energy.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalTensorPower.lean
+  status: internal
+- id: wxz-ham/symmetric-tensor-energy
+  decl: WXZ.physicalSymmetricTensor_norm_sq
+  kind: theorem
+  summary: The squared norm of the symmetric physical tensor equals its product-spectral energy.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalTensorPower.lean
+  status: internal
+- id: wxz-ham/physical-tensor-gamma-factorial
+  decl: WXZ.physicalTensor_gamma_factorial_bounds
+  kind: theorem
+  summary: The real tensors of the paper satisfy the ordered Gamma and factorial bounds and full symmetrization contracts their norms, uniformly in order, time and space.
+  keywords: [wave, factorial]
+  file: WXZ/PhysicalTensorPower.lean
+  status: internal
+- id: wxz-ham/partial-tensor-representative
+  decl: WXZ.physicalPartialTensor_ae
+  kind: theorem
+  summary: Averaging the first n variables while reserving the final variable gives the stated physical Fourier representative.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalPartialTensor.lean
+  status: internal
+- id: wxz-ham/partial-tensor-contraction
+  decl: WXZ.physicalPartialTensor_norm_le
+  kind: theorem
+  summary: The real partially symmetrized tensor has norm at most that of the ordered tensor.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalPartialTensor.lean
+  status: internal
+- id: wxz-ham/chaos-cross-orthogonality
+  decl: WXZ.spectralWienerIto_cross_inner
+  kind: theorem
+  summary: Multiple integrals of different orders are orthogonal on the given noise.
+  keywords: [chaos, gaussian]
+  file: WXZ/WienerItoDecomposition.lean
+  status: internal
+- id: wxz-ham/scalar-wiener-ito-expansion
+  decl: WXZ.exists_spectralWienerIto_expansion
+  kind: theorem
+  summary: Every square-integrable noise-observable scalar admits a physical spectral tensor expansion with Parseval weights n!.
+  keywords: [chaos, gaussian]
+  file: WXZ/WienerItoDecomposition.lean
+  status: internal
+- id: wxz-ham/scalar-wiener-ito-uniqueness
+  decl: WXZ.spectralWienerIto_expansion_unique
+  kind: theorem
+  summary: Two spectral kernel expansions with the same scalar sum agree at every order.
+  keywords: [chaos, gaussian]
+  file: WXZ/WienerItoDecomposition.lean
+  status: internal
+- id: wxz-ham/spectral-order-zero
+  decl: WXZ.spectralWienerIto_zero_equiv
+  kind: theorem
+  summary: The order-zero integral agrees with the constant random variable under an onto isometry.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralWienerItoLowOrder.lean
+  status: internal
+- id: wxz-ham/spectral-order-one
+  decl: WXZ.spectralWienerIto_one_equiv
+  kind: theorem
+  summary: The order-one integral agrees with the isonormal field under an onto isometry.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralWienerItoLowOrder.lean
+  status: internal
+- id: wxz-ham/spectral-order-two
+  decl: WXZ.spectralWienerIto_two_compat
+  kind: theorem
+  summary: The order-two integral intertwines the spectral tensor realization and the completed symmetric square used for the nonexistence theorem.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralWienerItoLowOrder.lean
+  status: internal
+- id: wxz-ham/physical-chaos-summable
+  decl: WXZ.physicalChaosTerm_hasSum
+  kind: theorem
+  summary: The multiple integrals of the physical symmetric kernels sum in L² at each nonnegative time and spatial point.
+  keywords: [chaos, wave]
+  file: WXZ/PhysicalChaosSeries.lean
+  status: internal
+- id: wxz-ham/physical-chaos-uniform
+  decl: WXZ.physicalChaosTerm_uniform
+  kind: theorem
+  summary: The actual chaos series converges uniformly in L² on every bounded nonnegative time interval and the entire spatial line.
+  keywords: [chaos, wave]
+  file: WXZ/PhysicalChaosSeries.lean
+  status: internal
+- id: wxz-ham/physical-chaos-noise-l2
+  decl: WXZ.physicalChaosCandidate_mem_noiseL2
+  kind: theorem
+  summary: Each value of the candidate lies in the closed L² subspace measurable with respect to the prescribed noise.
+  keywords: [chaos, gaussian]
+  file: WXZ/PhysicalChaosSeries.lean
+  status: internal
+- id: wxz-ham/candidate-second-moment
+  decl: WXZ.physicalChaosCandidate_norm_sq
+  kind: theorem
+  summary: The squared L² norm of the candidate is the sum of n! times the actual symmetric spectral energies, including order zero.
+  keywords: [chaos, energy]
+  file: WXZ/PhysicalChaosSeries.lean
+  status: internal
