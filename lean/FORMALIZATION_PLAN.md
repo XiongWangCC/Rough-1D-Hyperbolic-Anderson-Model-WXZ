@@ -7,6 +7,8 @@
 | [proof-dependencies.tsv](proof-dependencies.tsv) | 源码级工作图。每行列出节点、前置节点、证明或使用处的 TeX 行号和交付条件。节点粒度为可独立交付的引理或工作包。 |
 | [coverage.yaml](coverage.yaml) | 论文级覆盖表，收录全部 26 个编号项。按纸面标签或编号与源码对照。 |
 | [claims.yaml](claims.yaml) | WXZ 已登记的 Lean 声明。含已编译的局部证明及显式前提。 |
+| [V03 后的分阶段实施计划](PHASED_FORMALIZATION_PLAN.md) | 逐阶段入口、可并行的证明、交付条件和下一轮 D03 工作单。 |
+| [源点分类与验收状态（V03）](WXZ_源点分类与验收状态_V03.md) | 67 个源点的分类汇总、逐项状态与剩余验收条件。 |
 | [SOURCE_AND_REUSE.md](SOURCE_AND_REUSE.md) | 两条证明路线的数学接口、外部文献，以及两个上游库中 7 组有证明体的声明及其适用条件。 |
 
 源码基准是仓库提交 `be8541d48f6555502a03b859b5cf7c2608a40805`，TeX 的 SHA-256 是 `2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64`。本文中的行号均可在该快照复核。[论文源码](https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ/blob/be8541d48f6555502a03b859b5cf7c2608a40805/WXZ26_HAM_main.tex)
