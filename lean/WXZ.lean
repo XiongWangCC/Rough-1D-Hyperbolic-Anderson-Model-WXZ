@@ -42,3 +42,8 @@ import WXZ.PartialTensorPolarization
 import WXZ.DivergenceTensorTest
 import WXZ.VectorSpectralIntegral
 import WXZ.PhysicalChaosDivergence
+import WXZ.ChaosSolvabilityCriterion
+import WXZ.WeightedSpectralDuality
+import WXZ.FirstChaosHypercontractivity
+import WXZ.MehlerChaosHypercontractivity
+import WXZ.BochnerPhysicalConvolution

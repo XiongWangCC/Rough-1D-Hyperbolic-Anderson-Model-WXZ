@@ -7,17 +7,21 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: This local checkpoint tracks individual Lean proofs and states explicitly which inputs are needed to connect
-  them to the numbered manuscript results.
+summary: V07 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+  external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
     number: Theorem 1.1
     title: Optimal solvability
     label: thm_ham
-  class: outside
-  note: Uniqueness holds on every common horizon. For H ≤ −1/4 no positive local horizon admits a solution.
-    For −1/4 < H < 1/2 the candidate satisfies both initial conditions and its vector chaos integrand has the
-    required divergence. Identifying the integrand with the Fourier transform of the physical convolution remains open.
+  class: same-assumptions
+  claims:
+  - wxz-ham/optimal-solvability
+  - wxz-ham/global-physical-solution
+  - wxz-ham/bochner-chaos-mild-equivalence
+  note: For H < 1/2 on the prescribed noise, global existence and pointwise L² uniqueness hold exactly when H > −1/4.
+    For H ≤ −1/4 there is no solution on any positive time horizon. The Bochner Fourier and fully symmetrized
+    divergence formulations agree under the field conditions of Definition 2.3.
 - paper:
     number: Theorem 1.2
     title: Exact joint moment asymptotics
@@ -46,15 +50,20 @@ rows:
     number: Proposition 1.4
     title: Chaos criterion on a finite or infinite time interval
     label: prop_chaos
-  class: outside
-  note: Uniqueness for any two solutions on the same horizon follows from the directional Wick recursion on the
-    prescribed noise. Identifying every coefficient of an arbitrary solution with the explicit physical tensor
-    and proving sufficiency on finite and infinite horizons still require the global existence argument.
+  class: same-assumptions
+  claims:
+  - wxz-ham/physical-chaos-characterization
+  - wxz-ham/finite-horizon-chaos-criterion
+  - wxz-ham/bochner-chaos-mild-equivalence
+  note: For H < 1/2 and every positive finite or infinite horizon, existence is equivalent to finiteness of the
+    positive-order energy series at every point. The same theorem gives pointwise uniqueness, the convergent
+    physical expansion with uniquely determined symmetric kernels, and the second moment with constant term one.
 - paper:
     number: Remark 1.5
     title: The solvability threshold
   class: outside
-  note: The second-chaos obstruction for local solutions is proved. The scalar integral criterion and the comparison with the covariance assumption of CDST25 remain open.
+  note: The physical second-chaos energy at every positive time is finite exactly for H > −1/4 in the stated
+    range H < 1/2. The separate scalar integral criterion and comparison with the covariance assumption of CDST25 remain open.
 - paper:
     number: Remark 1.6
     title: Exact moment asymptotics for rough noise
@@ -83,15 +92,14 @@ rows:
     number: Definition 2.3
     title: Skorokhod random-field solution
     label: def_sol
-  class: inputs-supplied
-  note: Includes rectangle-local bounds, weak Schwartz-tested velocity, a jointly measurable spatially L1 Fourier
-    representative of the time convolution and the mild equation in L². Equivalence of the chosen representative
-    requirements with the paper formulation remains to be shown. The constructed divergence now has the paper’s
-    fully symmetrized order-raising Wiener–Itô action on the prescribed noise.
+  class: same-assumptions
   claims:
   - wxz-ham/skorokhod-solution
-  inputs:
-  - The equivalence of the spatial Fourier representative requirements with the manuscript formulation.
+  - wxz-ham/physical-bochner-fourier-equivalence
+  - wxz-ham/bochner-chaos-mild-equivalence
+  note: The field is jointly measurable and noise-measurable, with rectangle-local L² bounds, both initial traces
+    and an L² mild equation. Joint measurability, the local bound and time integrability suffice for equivalence of
+    the pathwise Fourier representative with the Bochner transform. The divergence agrees with the fully symmetrized raised series.
 - paper:
     number: Remark 2.4
     title: Weak initial velocity and order of integration
@@ -156,9 +164,9 @@ rows:
     title: Global solution and coarse moments
     label: prop_ham_up
   class: outside
-  note: The actual candidate has a jointly measurable representative, L² continuity on time and space, uniform
-    L² bounds on finite strips and both initial traces. The divergence of its vector chaos integrand has been
-    computed. The physical Fourier representative and the moment estimates for all real p ≥ 2 remain open.
+  note: The explicit physical candidate is a unique global solution for −1/4 < H < 1/2 and has finite second
+    moments. The all-order Lᵖ kernel estimate currently takes the dimension-uniform standard Gaussian Mehler
+    contraction as an input. The proposition’s moment bounds for the full solution at every real p ≥ 2 remain open.
 - paper:
     number: Remark 4.3
     title: Pointwise initial velocity

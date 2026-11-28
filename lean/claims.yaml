@@ -1065,3 +1065,150 @@ claims:
   keywords: [chaos, solution]
   file: WXZ/PhysicalChaosDivergence.lean
   status: internal
+- id: wxz-ham/spectral-dual-norm
+  decl: WXZ.dualSpectralSpace_norm_sq
+  kind: theorem
+  summary: The squared dual norm is the reciprocal-weighted Fourier energy with exponent 2H−1 and factor 1/(2π).
+  keywords: [spectral, duality]
+  file: WXZ/WeightedSpectralDuality.lean
+  status: internal
+- id: wxz-ham/spectral-dual-test-density
+  decl: WXZ.closure_dualAwayFourierTests
+  kind: theorem
+  summary: For H < 1/2 real Schwartz tests whose Fourier transforms have compact support away from zero give a dense test class in the reciprocal-weighted dual space.
+  keywords: [spectral, density]
+  file: WXZ/WeightedSpectralDuality.lean
+  status: internal
+- id: wxz-ham/spectral-dual-complex-pair
+  decl: WXZ.dualSpectralToFunctional_complex
+  kind: theorem
+  summary: On the real noise and dual spaces the Fourier integral against the conjugate noise vector gives the exact Riesz pairing with factor 1/(2π).
+  keywords: [spectral, duality]
+  file: WXZ/WeightedSpectralDuality.lean
+  status: internal
+- id: wxz-ham/spectral-dual-physical-pair
+  decl: WXZ.dualSpectralToFunctional_physical
+  kind: theorem
+  summary: For a real Schwartz potential and a noise vector represented by an ordinary real L² function, the dual functional equals the physical-space integral of their product.
+  keywords: [fourier, duality]
+  file: WXZ/WeightedSpectralDuality.lean
+  status: internal
+- id: wxz-ham/physical-second-energy-threshold
+  decl: WXZ.physicalSymmetricEnergy_two_lt_top_iff
+  kind: theorem
+  summary: For H < 1/2 and any positive time the physical symmetrized second-chaos energy is finite precisely when H > −1/4.
+  keywords: [chaos, energy]
+  file: WXZ/PhysicalSecondEnergyCriterion.lean
+  status: internal
+- id: wxz-ham/partial-coefficient-fourier-recursion
+  decl: WXZ.physicalPartialCoefficient_fourier_recursion
+  kind: theorem
+  summary: At each order, the partially symmetric physical coefficient is the output Fourier transform of the wave-time convolution of the preceding symmetric Fourier kernel.
+  keywords: [fourier, convolution]
+  file: WXZ/PhysicalConvolutionIdentification.lean
+  status: internal
+- id: wxz-ham/partial-coefficient-tested-convolution
+  decl: WXZ.physicalPartialCoefficient_contraction
+  kind: theorem
+  summary: Pairing the partial coefficient against a diagonal input tensor agrees almost everywhere in the free frequency with the Fourier transform of the tested scalar time convolution.
+  keywords: [fourier, convolution]
+  file: WXZ/PhysicalConvolutionContraction.lean
+  status: internal
+- id: wxz-ham/candidate-fourier-weighted-expectation
+  decl: WXZ.physicalCandidateField_weighted_fourier
+  kind: theorem
+  summary: Every L² scalar test commutes with the positive Fourier transform of the jointly represented wave convolution in weighted expectation.
+  keywords: [fourier, convolution]
+  file: WXZ/PhysicalConvolutionFourier.lean
+  status: internal
+- id: wxz-ham/vector-wick-moment-representative
+  decl: WXZ.physicalVectorWickMoment_ae
+  kind: theorem
+  summary: At almost every output frequency the Wick-weighted vector moment is n! times the contraction of the actual partial physical tensor with the conjugate diagonal input.
+  keywords: [chaos, convolution]
+  file: WXZ/PhysicalConvolutionPairing.lean
+  status: internal
+- id: wxz-ham/physical-wick-fourier-identification
+  decl: WXZ.physicalCandidateField_wick_fourier_eq_vectorMoment
+  kind: theorem
+  summary: For every Wick order and direction, the tested pathwise Fourier transform equals the value of the vector chaos moment almost everywhere in output frequency.
+  keywords: [fourier, chaos]
+  file: WXZ/PhysicalConvolutionContraction.lean
+  status: internal
+- id: wxz-ham/joint-spectral-wick-uniqueness
+  decl: WXZ.joint_spectral_wick_unique
+  kind: theorem
+  summary: Matching all Wick tests on noise-observable frequency slices identifies two jointly measurable representatives almost surely and then at almost every spectral frequency.
+  keywords: [chaos, measure]
+  file: WXZ/ConvolutionFourierUniqueness.lean
+  status: internal
+- id: wxz-ham/candidate-convolution-fourier
+  decl: WXZ.physicalCandidateField_convolution_fourier
+  kind: theorem
+  summary: The Fourier transform of the candidate field’s physical time convolution equals the partially symmetric vector chaos series almost surely at almost every frequency.
+  keywords: [fourier, solution]
+  file: WXZ/GlobalSolvability.lean
+  status: internal
+- id: wxz-ham/global-physical-solution
+  decl: WXZ.physicalCandidateField_global_solution
+  kind: theorem
+  summary: For −1/4 < H < 1/2 the specified jointly measurable physical chaos field is a global Skorokhod solution on the prescribed noise.
+  keywords: [solution, existence]
+  file: WXZ/GlobalSolvability.lean
+  status: internal
+- id: wxz-ham/optimal-solvability
+  decl: WXZ.optimalSolvability
+  kind: theorem
+  summary: On the prescribed spatial Gaussian field with H < 1/2 there is a unique global solution precisely above −1/4, while at or below the threshold every positive local horizon is impossible.
+  keywords: [solution, threshold]
+  file: WXZ/GlobalSolvability.lean
+  status: internal
+- id: wxz-ham/finite-horizon-chaos-criterion
+  decl: WXZ.chaosSolvabilityCriterion
+  kind: theorem
+  summary: For H < 1/2 on any positive finite or infinite horizon, a solution exists exactly when the factorially weighted positive-order physical energies are summable at every interior space-time point and at time zero.
+  keywords: [chaos, existence]
+  file: WXZ/ChaosSolvabilityCriterion.lean
+  status: internal
+- id: wxz-ham/physical-chaos-characterization
+  decl: WXZ.physicalChaosCharacterization
+  kind: theorem
+  summary: On each positive horizon the chaos criterion characterizes existence, and every solution is pointwise L² unique with the explicit convergent physical expansion, its unique symmetric kernels and the exact second moment.
+  keywords: [chaos, uniqueness]
+  file: WXZ/ChaosSolvabilityCriterion.lean
+  status: internal
+- id: wxz-ham/first-chaos-real-moment-bound
+  decl: WXZ.spectralWienerIto_one_lpNorm_le
+  kind: theorem
+  summary: For every finite real p ≥ 2, the Lᵖ norm of the first-order Wiener–Itô integral is at most √(p−1) times the kernel norm.
+  keywords: [chaos, moments]
+  file: WXZ/FirstChaosHypercontractivity.lean
+  status: internal
+- id: wxz-ham/homogeneous-wick-mehler-eigenvalue
+  decl: WXZ.cylindricalMehler_homogeneousWick
+  kind: theorem
+  summary: Every finite linear combination of degree-n diagonal Wick polynomials on the given noise is a Mehler eigenfunction with eigenvalue ρⁿ, including degenerate families of directions.
+  keywords: [chaos, mehler]
+  file: WXZ/WickMehler.lean
+  status: internal
+- id: wxz-ham/physical-bochner-fourier-equivalence
+  decl: WXZ.PhysicalConvolutionConditions.representsConvolution_iff_bochnerFourier
+  kind: theorem
+  summary: Under the joint measurability, time integrability and local bound furnished by Definition 2.3, the samplewise convolution represents a given spectral vector iff its L²-valued Bochner Fourier transform does.
+  keywords: [fourier, solution]
+  file: WXZ/BochnerPhysicalConvolution.lean
+  status: internal
+- id: wxz-ham/bochner-chaos-mild-equivalence
+  decl: WXZ.PhysicalConvolutionConditions.mild_iff_bochner_chaos
+  kind: theorem
+  summary: On the prescribed noise the mild equation in the pointwise Fourier representation is equivalent to the Bochner Fourier representation and convergence to the field minus one of the fully symmetrized order-raised chaos series.
+  keywords: [chaos, solution]
+  file: WXZ/BochnerPhysicalConvolution.lean
+  status: internal
+- id: wxz-ham/wiener-ito-bound-from-standard-mehler
+  decl: WXZ.spectralWienerIto_hypercontractivity_of_standardMehler
+  kind: theorem
+  summary: A dimension-uniform L²-to-Lᵖ contraction for the standard Gaussian Mehler operator at ρ = 1/√(p−1) gives Lᵖ membership and the factor (p−1)^(n/2)√(n!) for every actual order-n symmetric kernel and real p ≥ 2.
+  keywords: [chaos, hypercontractivity]
+  file: WXZ/MehlerChaosHypercontractivity.lean
+  status: internal

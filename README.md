@@ -35,9 +35,9 @@ The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates pr
 
 ## Lean formalization
 
-The Lean companion verifies parts of the proof, including the complex wave resolvent and local nonexistence throughout $H\le-1/4$, including the critical point. The coverage table records the remaining steps for the two main theorems. [Build and verification](lean/README.md) · [Manuscript coverage](lean/coverage.yaml)
+The Lean companion proves the optimal solvability threshold in Theorem 1.1 and the chaos criterion on finite or infinite horizons in Proposition 1.4. Work on the real-order moment estimates and Theorem 1.2 continues. [Proof and build instructions](lean/README.md) · [Phased plan](lean/PHASED_FORMALIZATION_PLAN.md)
 
-Lean 项目已验证部分证明，包括波核的复预解式和 $H\le-1/4$ 时任意正时间窗上的局部非存在性（含临界点）。两条主定理的完整形式化仍在进行中。[中文说明](lean/README.md#中文说明) · [证明依赖图](lean/FORMALIZATION_PLAN.md)
+Lean 已证明定理 1.1 的最优可解性阈值，以及命题 1.4 在有限或无限时间窗上的混沌判据。后续工作包括实数阶矩估计和定理 1.2 的精确渐近。[中文说明](lean/README.md#中文说明) · [源点验收表](lean/WXZ_源点分类与验收状态_V07.md)
 
 ## Build the PDF
 

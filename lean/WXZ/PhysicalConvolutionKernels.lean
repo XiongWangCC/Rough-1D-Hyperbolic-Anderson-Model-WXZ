@@ -87,10 +87,9 @@ theorem sampleWaveConvolution_ae {u : SquareIntegrableField P}
     rw [h₁, Pi.smul_apply, h₂, smul_eq_mul]
 
 omit [IsProbabilityMeasure P] in
-/-- The L² cone envelope of the convolution uses only the norm bound on
-the time strip. -/
-theorem physicalConvolution_strip_envelope {u : SquareIntegrableField P} (t x : ℝ)
-    {C : ℝ} (hc : 0 ≤ C) (hb : ∀ s ∈ Ioc 0 t, ∀ y, ‖u.value s y‖ ≤ C) (y : ℝ) :
+/-- A bound on the finite wave cone controls the time convolution. -/
+theorem physicalConvolution_cone_envelope {u : SquareIntegrableField P} (t x : ℝ)
+    {C : ℝ} (hc : 0 ≤ C) (hb : ∀ s ∈ Ioc 0 t, ∀ y ∈ Icc (x-t) (x+t), ‖u.value s y‖ ≤ C) (y : ℝ) :
     ‖physicalConvolution u t x y‖ ≤
       (Icc (x-t) (x+t)).indicator (fun _ => C * volume.real (Ioc 0 t)) y := by
   let B := C * volume.real (Ioc 0 t)
@@ -103,9 +102,36 @@ theorem physicalConvolution_strip_envelope {u : SquareIntegrableField P} (t x : 
     by_cases hin : x-y ∈ Ioo (-(t-s)) (t-s)
     · simp only [waveKernel, indicator_of_mem hin, norm_smul, Real.norm_eq_abs,
         abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
-      linarith [hb s hs y, norm_nonneg (u.value s y)]
+      linarith [hb s hs y hy, norm_nonneg (u.value s y)]
     · simpa only [waveKernel, indicator_of_notMem hin, zero_smul, norm_zero] using hc
   · simp [b, indicator_of_notMem hy, physicalConvolution_outside hy]
+
+omit [IsProbabilityMeasure P] in
+/-- The L² cone envelope of the convolution uses only the norm bound on
+the time strip. -/
+theorem physicalConvolution_strip_envelope {u : SquareIntegrableField P} (t x : ℝ)
+    {C : ℝ} (hc : 0 ≤ C) (hb : ∀ s ∈ Ioc 0 t, ∀ y, ‖u.value s y‖ ≤ C) (y : ℝ) :
+    ‖physicalConvolution u t x y‖ ≤
+      (Icc (x-t) (x+t)).indicator (fun _ => C * volume.real (Ioc 0 t)) y :=
+  physicalConvolution_cone_envelope t x hc (fun s hs y _ => hb s hs y) y
+
+/-- The sample convolution is spatially integrable almost surely. The finite
+wave cone and the local rectangle bound also give joint probability-space × space L¹. -/
+theorem integrable_sampleWaveConvolution_on_cone {u : SquareIntegrableField P}
+    (hu : Measurable (fun p : (ℝ × ℝ) × Ω => u.sample p.1.1 p.1.2 p.2)) (t x : ℝ)
+    (hi : ∀ y, IntegrableOn (fun s => waveKernel (t-s) (x-y) • u.value s y) (Ioc 0 t))
+    {C : ℝ} (hc : 0 ≤ C) (hb : ∀ s ∈ Ioc 0 t, ∀ y ∈ Icc (x-t) (x+t), ‖u.value s y‖ ≤ C) :
+    Integrable (Function.uncurry (sampleWaveConvolution u t x)) (P.prod volume) := by
+  let B := C * volume.real (Ioc 0 t)
+  let b := (Icc (x-t) (x+t)).indicator (fun _ : ℝ => B)
+  have hbInt : Integrable b := (integrable_indicator_iff measurableSet_Icc).2
+    (integrableOn_const measure_Icc_lt_top.ne)
+  have rep := sampleWaveConvolution_ae hu t x
+  have hbound := physicalConvolution_cone_envelope (u := u) t x hc hb
+  exact (integrable_joint_rep (physicalConvolution u t x)
+    (fun p : ℝ × Ω => sampleWaveConvolution u t x p.2 p.1)
+    ((measurable_sampleWaveConvolution hu t x).comp measurable_swap)
+    (fun y => rep y (hi y)) hbInt (.of_forall hbound)).swap
 
 /-- The sample convolution is spatially integrable almost surely. The finite
 wave cone and the strip bound also give joint probability-space × space L¹. -/
@@ -113,17 +139,8 @@ theorem integrable_sampleWaveConvolution {u : SquareIntegrableField P}
     (hu : Measurable (fun p : (ℝ × ℝ) × Ω => u.sample p.1.1 p.1.2 p.2)) (t x : ℝ)
     (hi : ∀ y, IntegrableOn (fun s => waveKernel (t-s) (x-y) • u.value s y) (Ioc 0 t))
     {C : ℝ} (hc : 0 ≤ C) (hb : ∀ s ∈ Ioc 0 t, ∀ y, ‖u.value s y‖ ≤ C) :
-    Integrable (Function.uncurry (sampleWaveConvolution u t x)) (P.prod volume) := by
-  let B := C * volume.real (Ioc 0 t)
-  let b := (Icc (x-t) (x+t)).indicator (fun _ : ℝ => B)
-  have hbInt : Integrable b := (integrable_indicator_iff measurableSet_Icc).2
-    (integrableOn_const measure_Icc_lt_top.ne)
-  have rep := sampleWaveConvolution_ae hu t x
-  have hbound := physicalConvolution_strip_envelope (u := u) t x hc hb
-  exact (integrable_joint_rep (physicalConvolution u t x)
-    (fun p : ℝ × Ω => sampleWaveConvolution u t x p.2 p.1)
-    ((measurable_sampleWaveConvolution hu t x).comp measurable_swap)
-    (fun y => rep y (hi y)) hbInt (.of_forall hbound)).swap
+    Integrable (Function.uncurry (sampleWaveConvolution u t x)) (P.prod volume) :=
+  integrable_sampleWaveConvolution_on_cone hu t x hi hc (fun s hs y _ => hb s hs y)
 
 /-- The physical chaos candidate supplies the very same joint sample
 representative to the spatial Fourier transform for every section y. -/
