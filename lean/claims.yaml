@@ -1401,3 +1401,202 @@ claims:
   keywords: [fourier, variational]
   file: WXZ/ProfileFrequencyInterpolation.lean
   status: internal
+- id: wxz-ham/weak-sobolev-test-density
+  decl: WXZ.weakH1_testApprox_real
+  kind: theorem
+  summary: Every real L² function with an L² weak derivative on ℝ admits compact smooth approximants converging together with their derivatives in L².
+  keywords: [sobolev, approximation]
+  file: WXZ/WeakProfileDensity.lean
+  status: internal
+- id: wxz-ham/weak-sobolev-square-rule
+  decl: WXZ.weakDerivative_sq_of_profile_approx
+  kind: theorem
+  summary: Convergence of compact smooth tests to a profile and its derivative in L² gives the weak derivative 2gg′ of g² against every smooth compact test.
+  keywords: [sobolev, derivative]
+  file: WXZ/WeakProfileSquare.lean
+  status: internal
+- id: wxz-ham/weak-fourier-derivative
+  decl: WXZ.fourierPositive_weak_derivative
+  kind: theorem
+  summary: If a real integrable function has an integrable weak derivative, their positive-sign angular Fourier transforms satisfy the derivative formula with multiplier −iξ at every ξ.
+  keywords: [fourier, derivative]
+  file: WXZ/ProfileFourierDerivative.lean
+  status: internal
+- id: wxz-ham/compact-test-unit-profile
+  decl: WXZ.exists_unitProfile_of_compact_test
+  kind: theorem
+  summary: Each nonzero real smooth compactly supported function normalizes to a unit Sobolev profile whose L² weak derivative is its rescaled classical derivative.
+  keywords: [sobolev, variational]
+  file: WXZ/UnitTestProfile.lean
+  status: internal
+- id: wxz-ham/unit-profile-dilation-onto
+  decl: WXZ.UnitProfile.dilate_surjective
+  kind: theorem
+  summary: For each positive scale a, the dilation g ↦ √a g(a·) maps the full class of normalized weak Sobolev profiles onto itself.
+  keywords: [sobolev, dilation]
+  file: WXZ/VariationalDilation.lean
+  status: internal
+- id: wxz-ham/squared-profile-norm-dilation
+  decl: WXZ.RepresentsSquaredProfile.norm_eq_of_dilate
+  kind: theorem
+  summary: If normalized profiles are related by a positive dilation a, the norms of their squared-profile representatives in the spectral Hilbert space differ by a factor a^(1−H) for H < 1/2.
+  keywords: [fourier, dilation]
+  file: WXZ/SquaredProfileDilation.lean
+  status: internal
+- id: wxz-ham/weak-profile-product-bound
+  decl: WXZ.weakProfile_product_bound
+  kind: theorem
+  summary: For −1/4 < H < 1/2, every real L² function g with L² weak derivative d has a spectral representative v of its square satisfying ‖v‖ ≤ 4 ‖g‖₂^(1+H) ‖d‖₂^(1−H), including when g is zero.
+  keywords: [sobolev, fourier]
+  file: WXZ/VariationalProfileTheorem.lean
+  status: internal
+- id: wxz-ham/variational-constant-positive-scaling
+  decl: WXZ.variationalConstant_positive_scaling
+  kind: theorem
+  summary: For −1/4 < H < 1/2 the squared-profile payoff has a finite strictly positive supremum G_H over all unit profiles, and the supremum at each positive coefficient κ equals κ^(2/(1+H)) G_H.
+  keywords: [variational, dilation]
+  file: WXZ/VariationalProfileTheorem.lean
+  status: internal
+- id: wxz-ham/potential-picard-term-bound
+  decl: WXZ.potentialPicardTerm_norm_le
+  kind: theorem
+  summary: For each bounded measurable real potential with |V| ≤ M, the nth physical Picard integral is bounded in absolute value by Mⁿ t^(2n)/(2n)! at every x and t ≥ 0.
+  keywords: [wave, potential]
+  file: WXZ/PotentialPicard.lean
+  status: internal
+- id: wxz-ham/potential-picard-uniform-limit
+  decl: WXZ.potentialPicard_uniform
+  kind: theorem
+  summary: For every bounded measurable real potential, the partial sums of the physical Picard series converge uniformly to its sum on the whole strip [0,T] × ℝ for each finite T.
+  keywords: [wave, convergence]
+  file: WXZ/PotentialPicard.lean
+  status: internal
+- id: wxz-ham/potential-picard-cosh-bound
+  decl: WXZ.potentialPicard_sup_norm_le_cosh
+  kind: theorem
+  summary: For a bounded measurable real potential with |V| ≤ M and every t ≥ 0, the spatial supremum of the absolute physical Picard sum is at most cosh(t√M).
+  keywords: [wave, potential]
+  file: WXZ/PotentialPicard.lean
+  status: internal
+- id: wxz-ham/potential-wave-picard-mild
+  decl: WXZ.potentialPicard_mild
+  kind: theorem
+  summary: For every bounded measurable real potential and t ≥ 0, the physical Picard sum equals one plus the full-space Duhamel integral of the product of the wave kernel, the potential and the same Picard sum.
+  keywords: [wave, potential]
+  file: WXZ/PotentialWaveEquation.lean
+  status: internal
+- id: wxz-ham/potential-wave-mild-uniqueness
+  decl: WXZ.potentialPicard_unique_on_strip
+  kind: theorem
+  summary: With a bounded measurable real potential, every jointly measurable solution of the unit-displacement Duhamel equation bounded on a finite strip agrees there at every point with the physical Picard sum.
+  keywords: [wave, uniqueness]
+  file: WXZ/PotentialWaveEquation.lean
+  status: internal
+- id: wxz-ham/positive-spectral-value-compact-test
+  decl: WXZ.exists_compact_test_of_potentialSpectralValue_pos
+  kind: theorem
+  summary: If the variational spectral value of a bounded measurable real potential is positive, some compact smooth test normalized in L² has strictly positive Rayleigh payoff.
+  keywords: [wave, variational]
+  file: WXZ/PotentialSpectralValue.lean
+  status: internal
+- id: wxz-ham/potential-spectral-value-dilation
+  decl: WXZ.potentialSpectralValue_dilate
+  kind: theorem
+  summary: For a bounded measurable real potential and every positive scale a, the variational spectral value of a²V(a·) is a² times the original value.
+  keywords: [variational, dilation]
+  file: WXZ/PotentialSpectralValue.lean
+  status: internal
+- id: wxz-ham/physical-dual-sphere-pairings
+  decl: WXZ.potentialSpherePairings_isLUB
+  kind: theorem
+  summary: For each squared dual radius κ > 0 and squared unit-profile representative f, the least upper bound of the physical pairings with real admissible Schwartz potentials on the sphere is √κ ‖f‖.
+  keywords: [duality, variational]
+  file: WXZ/PotentialSphere.lean
+  status: internal
+- id: wxz-ham/physical-dual-sphere-values
+  decl: WXZ.potentialSphereValues_isLUB
+  kind: theorem
+  summary: For −1/4 < H < 1/2 and κ > 0, the supremum of Λ(V) over the admissible physical Schwartz potentials of squared dual norm κ equals κ^(1/(1+H)) G_H.
+  keywords: [duality, variational]
+  file: WXZ/PotentialOptimization.lean
+  status: internal
+- id: wxz-ham/physical-potential-optimization
+  decl: WXZ.common_C
+  kind: theorem
+  summary: For −1/4 < H < 1/2, the supremum of √Λ(V) − ‖V‖²/2 over real admissible Schwartz potentials of positive variational spectral value equals the manuscript's K_H with its defining G_H.
+  keywords: [potential, variational]
+  file: WXZ/PotentialOptimization.lean
+  status: internal
+- id: wxz-ham/physical-potential-dual-dilation
+  decl: WXZ.SchwartzPotentialRep.dilate
+  kind: theorem
+  summary: For H < 1/2 and a > 0, an admissible real Schwartz potential remains admissible after V(x) ↦ a²V(ax), and its squared dual norm is multiplied by a^(2H+2).
+  keywords: [duality, dilation]
+  file: WXZ/SchwartzPotentialDilation.lean
+  status: internal
+- id: wxz-ham/wick-exponential-chaos-expansion
+  decl: WXZ.wickExponential_spectral_hasSum
+  kind: theorem
+  summary: For H < 1/2, the Gaussian Wick exponential in each spectral direction h equals the L² sum of all Wiener–Itô integrals of h tensor powers divided by n!.
+  keywords: [gaussian, chaos]
+  file: WXZ/WickExponentialExpansion.lean
+  status: internal
+- id: wxz-ham/wick-exponential-cross-moment
+  decl: WXZ.integral_wickExponential_mul_wickPower
+  kind: theorem
+  summary: Testing the Wick exponential in spectral direction h against the nth Wick power in direction k gives the nth power of their real Hilbert inner product.
+  keywords: [gaussian, chaos]
+  file: WXZ/WickExponentialExpansion.lean
+  status: internal
+- id: wxz-ham/physical-solution-wick-exponential-pairing
+  decl: WXZ.physicalCandidateField_wickExponential_hasSum
+  kind: theorem
+  summary: For every nonnegative time and spatial point, testing the global physical solution against the Wick exponential gives the sum of its physical symmetric spectral kernels paired with the matching tensor powers of h.
+  keywords: [solution, chaos]
+  file: WXZ/WickExponentialExpansion.lean
+  status: internal
+- id: wxz-ham/physical-potential-dual-translation
+  decl: WXZ.SchwartzPotentialRep.translate
+  kind: theorem
+  summary: For H < 1/2, translating an admissible real Schwartz potential preserves admissibility and the norm of its dual spectral representative.
+  keywords: [duality, translation]
+  file: WXZ/PotentialTranslation.lean
+  status: internal
+- id: wxz-ham/physical-picard-translation
+  decl: WXZ.potentialPicard_translate
+  kind: theorem
+  summary: Translating a bounded measurable real potential by a translates its physical Picard sum by the same a at every nonnegative time and spatial point.
+  keywords: [wave, translation]
+  file: WXZ/PotentialTranslation.lean
+  status: internal
+- id: wxz-ham/positive-eigenfunction-exponential-decay
+  decl: WXZ.groundState_exponential_decay
+  kind: theorem
+  summary: For a real Schwartz potential and a positive C² square-integrable eigenfunction at eigenvalue −Λ, the function and its first two derivatives decay at every exponential rate 0 < b < √Λ.
+  keywords: [potential, decay]
+  file: WXZ/GroundStateDecay.lean
+  status: internal
+- id: wxz-ham/picard-pairing-initial-velocity
+  decl: WXZ.groundStateWavePairing_initialVelocity
+  kind: theorem
+  summary: For bounded measurable real potentials, the actual physical Picard sum paired with any integrable spatial weight has zero right derivative at its initial time.
+  keywords: [wave, potential]
+  file: WXZ/GroundStateWaveTest.lean
+  status: internal
+- id: wxz-ham/conditional-ground-state-wave-growth
+  decl: WXZ.potentialPicard_cosh_le_sup_of_classical_eigenfunction
+  kind: theorem
+  summary: A nonnegative eigenfunction of positive mass and integrable first two derivatives, together with classical wave regularity and stripwise bounds for the physical Picard field, implies its spatial supremum norm is at least cosh(t√Λ) when Λ > 0.
+  keywords: [potential, wave]
+  file: WXZ/GroundStateWaveTest.lean
+  status: internal
+- id: wxz-ham/deterministic-wave-growth-with-inputs
+  decl: WXZ.potentialWave_growth_of_inputs
+  kind: theorem
+  summary: For a real Schwartz potential of positive variational spectral value Λ(V), the spatial supremum of the actual Picard solution dominates cosh(t√Λ(V)) at each t ≥ 0, given a positive eigenfunction at −Λ(V) and classical regularity of that solution.
+  keywords: [wave, potential]
+  file: WXZ/PotentialGrowth.lean
+  status: internal
+  hypotheses:
+  - WXZ.HasPositivePotentialEigenfunction
+  - WXZ.HasClassicalPotentialWave

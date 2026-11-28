@@ -21,7 +21,8 @@ private theorem measurable_density_all (H : ℝ) : Measurable (spectralDensity H
   unfold spectralDensity
   fun_prop
 
-private theorem equivalent_spectral_ae (H : ℝ) {E : Type*} {f g : ℝ → E} :
+/-- The spectral density is positive Lebesgue-almost everywhere for every exponent. -/
+theorem equivalent_spectral_ae (H : ℝ) {E : Type*} {f g : ℝ → E} :
     f =ᵐ[spectralMeasure H] g ↔ f =ᵐ[volume] g := by
   refine withDensity_ae_eq (measurable_density_all H).ennreal_ofReal.aemeasurable ?_
   filter_upwards [(volume : Measure ℝ).ae_ne 0] with ξ hξ

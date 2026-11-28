@@ -51,6 +51,18 @@ private theorem angular_eq_cycles (f : ℝ → ℂ) (ξ : ℝ) :
   rw [show -2 * Real.pi * x * (ξ / (-2 * Real.pi)) = ξ * x by
     field_simp [Real.pi_ne_zero], smul_eq_mul]
 
+/-- On L¹ ∩ L² the ordinary positive angular Fourier transform agrees almost
+everywhere with the Hilbert-space transform evaluated at the reflected cycle frequency. -/
+theorem fourierPositive_ae_fourierLp {f : ℝ → ℂ} (h₁ : Integrable f) (h₂ : MemLp f 2) :
+    fourierPositive f =ᵐ[volume]
+      fun ξ => (𝓕 (h₂.toLp f) : Lp ℂ 2 (volume : Measure ℝ)) ((-2 * Real.pi)⁻¹ * ξ) := by
+  have h := (Measure.quasiMeasurePreserving_smul (volume : Measure ℝ)
+    (r := (-2 * Real.pi)⁻¹) (inv_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero))).ae_eq_comp
+      (cycles_fourier_ae h₁ h₂).symm
+  filter_upwards [h] with ξ hξ
+  rw [angular_eq_cycles, div_eq_inv_mul]
+  exact hξ
+
 private theorem norm_sq_eq_mass (u : Lp ℂ 2 (volume : Measure ℝ)) :
     ‖u‖^2 = ∫ x : ℝ, ‖u x‖ ^ 2 := by
   rw [← real_inner_self_eq_norm_sq, L2.inner_def]

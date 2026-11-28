@@ -53,3 +53,10 @@ import WXZ.InstantaneousWaveObstruction
 import WXZ.SobolevProfileBound
 import WXZ.ProfileFrequencyInterpolation
 import WXZ.VariationalWitness
+import WXZ.VariationalProfileTheorem
+import WXZ.PotentialWaveEquation
+import WXZ.PotentialOptimization
+import WXZ.PotentialTranslation
+import WXZ.SchwartzPotentialDilation
+import WXZ.WickExponentialExpansion
+import WXZ.PotentialGrowth

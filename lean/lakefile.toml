@@ -14,3 +14,8 @@ name = "WXZ"
 name = "MarkovSemigroups"
 srcDir = "third-party/markov-semigroups"
 globs = ["MarkovSemigroups.+"]
+
+[[lean_lib]]
+name = "ChenH1"
+srcDir = "third-party/chen-h1"
+globs = ["ChenH1.+"]
