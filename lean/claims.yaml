@@ -484,3 +484,31 @@ claims:
   keywords: [solution, fourier]
   file: WXZ/WaveSpectralTests.lean
   status: internal
+- id: wxz-ham/mixed-gaussian-fourth-moment
+  decl: WXZ.SpatialGaussianField.mixedFourthMoment
+  kind: theorem
+  summary: The fourth mixed moment of four prescribed noise coordinates is the sum of the three covariance pairings.
+  keywords: [gaussian, moment]
+  file: WXZ/WickFourthMoment.lean
+  status: internal
+- id: wxz-ham/mixed-wick-inner
+  decl: WXZ.wickPair_inner
+  kind: theorem
+  summary: Centering each quadratic product leaves exactly the two cross contractions in its real L2 inner product.
+  keywords: [chaos, gaussian]
+  file: WXZ/WickFourthMoment.lean
+  status: internal
+- id: wxz-ham/second-wiener-ito-pair
+  decl: WXZ.secondWienerIto_pair
+  kind: theorem
+  summary: The continuous second integral on the completed symmetric square sends each averaged elementary tensor to its mixed Wick pair on the given noise.
+  keywords: [chaos, gaussian]
+  file: WXZ/SecondWickIsometry.lean
+  status: internal
+- id: wxz-ham/second-wiener-ito-norm
+  decl: WXZ.secondWienerIto_norm_sq
+  kind: theorem
+  summary: For every tensor in the completed symmetric square of the spectral noise space, the squared L2 norm of its second Wiener–Itô integral equals twice the squared Hilbert tensor norm.
+  keywords: [chaos, gaussian]
+  file: WXZ/SecondWickIsometry.lean
+  status: internal

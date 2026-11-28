@@ -15,9 +15,9 @@ rows:
     title: Optimal solvability
     label: thm_ham
   class: outside
-  note: The symmetrized second coefficient has infinite energy for each positive time when H ≤ −1/4. A solution
-    still has to be shown to have this coefficient, and the positive regime requires the global existence and uniqueness
-    construction.
+  note: The explicit second kernel has divergent energy for H ≤ −1/4 and agrees with candidate solutions on Schwartz Wick tests.
+    The second Wiener–Itô isometry is proved for the prescribed noise. The finite-energy tensor and the explicit
+    kernel still need to be identified almost everywhere. Global existence and uniqueness in the positive regime are open.
 - paper:
     number: Theorem 1.2
     title: Exact joint moment asymptotics
