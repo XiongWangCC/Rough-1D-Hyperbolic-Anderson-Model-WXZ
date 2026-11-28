@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V10 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V11 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -27,8 +27,8 @@ rows:
     title: Exact joint moment asymptotics
     label: thm_mom
   class: outside
-  note: The solution is in Lᵖ for every finite real p ≥ 2. Its exact joint logarithmic asymptotics with the
-    variational constant still require the sharp two-sided bounds of Proposition 5.1.
+  note: The actual solution has all finite real moments of order p ≥ 2 and satisfies the sharp lower
+    moment bound with K_H. The joint limit still requires the matching upper bound of Proposition 5.1.
 - paper:
     number: Corollary 1.3
     title: Fixed-order and fixed-time limits
@@ -69,13 +69,15 @@ rows:
     number: Remark 1.6
     title: Exact moment asymptotics for rough noise
   class: outside
-  note: Compare homogeneity and sign restrictions with BCC22 and track the lower and upper proof inputs separately.
+  note: For H ≤ 0 every admissible real Schwartz potential has zero spatial integral and each nonzero one
+    takes both signs. The covariance comparison and the external comparison with BCC22 remain open.
 - paper:
     number: Remark 1.7
     title: Critical Brownian exponential moment
   class: outside
-  note: Requires subcritical finiteness and the contradiction from supercritical finiteness using the sharp wave
-    lower bound. The boundary value is not asserted.
+  note: The sharp wave lower bound is available. Subcritical exponential integrability and the argument
+    excluding supercritical finiteness for the two-path Brownian interaction remain open. The statement concerns
+    the supremum of admissible parameters.
 - paper:
     number: Lemma 2.1
     title: Squared Sobolev functions and variational scaling
@@ -91,17 +93,15 @@ rows:
     number: Lemma 2.2
     title: Deterministic wave growth in a potential
     label: wave_grow
-  class: inputs-supplied
+  class: same-assumptions
   claims:
-  - wxz-ham/deterministic-wave-growth-with-inputs
-  inputs:
-  - hypothesis: WXZ.HasPositivePotentialEigenfunction
-    text: For this real Schwartz potential, a strictly positive C² square-integrable eigenfunction exists at the actual variational eigenvalue −Λ(V).
-  - hypothesis: WXZ.HasClassicalPotentialWave
-    text: The physical Picard solution has the indicated first and second space and time derivatives, satisfies the classical wave equation, and meets the stated measurability and finite-strip bounds.
-  note: Testing the physical Picard solution against the positive eigenfunction gives the sharp lower bound
-    for all t ≥ 0. Exponential decay and integrability of the eigenfunction and its first two derivatives,
-    and the pairing's initial data and scalar ODE, follow from the two named inputs.
+  - wxz-ham/physical-wave-sharp-growth
+  - wxz-ham/classical-physical-picard-wave
+  - wxz-ham/positive-potential-eigenfunction
+  - wxz-ham/potential-variational-maximizer
+  note: For every real Schwartz potential with positive variational value Λ(V), the spatial supremum of the
+    physical Picard wave at each t ≥ 0 dominates cosh(t√Λ(V)). The variational maximizer yields a positive
+    classical eigenfunction, and direct differentiation supplies the required wave regularity.
 - paper:
     number: Definition 2.3
     title: Skorokhod random-field solution
@@ -224,17 +224,22 @@ rows:
     title: Sharp two-sided moment bounds
     label: prop_mom
   class: outside
-  note: Requires the profile lower bound and its variational optimization, the refined chaos estimate, and summation
-    with the exact exponential rate.
+  note: The sharp lower half, with the variational constant K_H, holds for every solution before its horizon.
+    The sharp upper half still requires the Brownian kernel comparison and summation with the exact exponential rate.
 - paper:
     number: Lemma 5.2
     title: Lower bound for a fixed potential
     label: lem_prof
-  class: outside
-  note: The Wick test of the solution has the physical spectral kernel expansion. The dual norm and Λ(V)
-    obey the required dilation laws. Translating the potential preserves its dual norm and translates the
-    Picard sum. Identification with the physical Picard integrals at all frequencies and the wave growth
-    lower bound for general admissible potentials remain.
+  class: same-assumptions
+  claims:
+  - wxz-ham/fixed-potential-log-moment-lower
+  - wxz-ham/physical-picard-coefficient-pairing
+  - wxz-ham/physical-potential-s-transform
+  - wxz-ham/physical-picard-holder-cost
+  note: For each admissible real Schwartz potential of positive Λ(V), real p ≥ 2 and positive time before
+    a solution’s horizon, its log moment obeys the manuscript’s lower bound with cost ‖V‖²/2 and additive
+    term −log 2. The Wick pairing gives the physical Picard series. Translating the potential gives the
+    spatial supremum at the prescribed field point.
 - paper:
     number: Lemma 5.3
     title: Optimized profile equals the leading constant

@@ -60,3 +60,5 @@ import WXZ.PotentialTranslation
 import WXZ.SchwartzPotentialDilation
 import WXZ.WickExponentialExpansion
 import WXZ.PotentialGrowth
+import WXZ.PotentialMomentLower
+import WXZ.PotentialSign

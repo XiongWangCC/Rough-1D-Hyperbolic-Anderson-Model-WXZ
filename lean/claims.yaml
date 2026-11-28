@@ -1600,3 +1600,101 @@ claims:
   hypotheses:
   - WXZ.HasPositivePotentialEigenfunction
   - WXZ.HasClassicalPotentialWave
+- id: wxz-ham/weak-profile-potential-energy
+  decl: WXZ.potentialEnergy_tendsto_of_profile_weak_limit
+  kind: theorem
+  summary: For an integrable real potential, weak L² convergence of normalized profiles and of their uniformly bounded weak derivatives implies convergence of the potential energies.
+  keywords: [potential, compactness]
+  file: WXZ/PotentialMaximizerCompactness.lean
+  status: internal
+- id: wxz-ham/potential-variational-maximizer
+  decl: WXZ.exists_potentialProfile_maximizer
+  kind: theorem
+  summary: Every real Schwartz potential with positive variational value Λ(V) admits a unit weak Sobolev profile attaining that value.
+  keywords: [potential, variational]
+  file: WXZ/PotentialMaximizer.lean
+  status: internal
+- id: wxz-ham/potential-maximizer-classical
+  decl: WXZ.potentialMaximizer_classical
+  kind: theorem
+  summary: A unit Sobolev profile maximizing the Rayleigh payoff of a real Schwartz potential has a C² representative solving the eigenfunction equation pointwise at Λ(V).
+  keywords: [potential, regularity]
+  file: WXZ/PotentialEigenfunctionRegularity.lean
+  status: internal
+- id: wxz-ham/classical-physical-picard-wave
+  decl: WXZ.hasClassicalPotentialWave
+  kind: theorem
+  summary: For every real Schwartz potential the physical Picard wave satisfies the classical potential wave equation throughout t ≥ 0, with its first and second time and space derivatives bounded on every finite strip.
+  keywords: [wave, regularity]
+  file: WXZ/PotentialClassical.lean
+  status: internal
+- id: wxz-ham/physical-potential-character
+  decl: WXZ.SchwartzPotentialRep.integral_noiseFourier_phase
+  kind: theorem
+  summary: For an admissible real Schwartz potential and every point y, the character integral of its conjugated noise spectrum against the WXZ spectral measure equals V(y).
+  keywords: [duality, fourier]
+  file: WXZ/SchwartzPotentialPhase.lean
+  status: internal
+- id: wxz-ham/physical-picard-coefficient-pairing
+  decl: WXZ.SchwartzPotentialRep.inner_diagonal_eq_potentialPicardTerm
+  kind: theorem
+  summary: For every admissible real Schwartz potential, its diagonal noise tensor of any order pairs with the corresponding physical symmetric kernel to give the ordered spatial Picard coefficient at every nonnegative time and spatial position.
+  keywords: [potential, chaos]
+  file: WXZ/PhysicalPotentialPairing.lean
+  status: internal
+- id: wxz-ham/physical-potential-s-transform
+  decl: WXZ.SchwartzPotentialRep.expectation_wickExponential_eq_potentialPicard
+  kind: theorem
+  summary: For every admissible real Schwartz potential and every point in nonnegative time, the expectation of the physical solution sample times the Wick exponential of its dual noise vector equals the deterministic physical Picard sum.
+  keywords: [potential, solution]
+  file: WXZ/PhysicalPotentialPairing.lean
+  status: internal
+- id: wxz-ham/physical-picard-holder-cost
+  decl: WXZ.potentialPicard_sup_le_physicalMoment
+  kind: theorem
+  summary: The spatial supremum of the deterministic Picard wave at time t is bounded by the Lᵖ norm of the physical random field at any chosen spatial point times exp(‖v‖²/(2(p−1))), for every admissible potential and real p ≥ 2.
+  keywords: [potential, moments]
+  file: WXZ/PotentialMomentLower.lean
+  status: internal
+- id: wxz-ham/positive-potential-eigenfunction
+  decl: WXZ.hasPositivePotentialEigenfunction
+  kind: theorem
+  summary: Every real Schwartz potential with Λ(V) > 0 admits a strictly positive C² and square-integrable eigenfunction of the Schrödinger operator at −Λ(V).
+  keywords: [potential, variational]
+  file: WXZ/PotentialEigenfunction.lean
+  status: internal
+- id: wxz-ham/physical-wave-sharp-growth
+  decl: WXZ.potentialWaveGrowth
+  kind: theorem
+  summary: For every real Schwartz potential with Λ(V) > 0 and every nonnegative t, the spatial supremum of the absolute physical Picard solution is at least cosh(t√Λ(V)).
+  keywords: [wave, potential]
+  file: WXZ/PotentialMomentLower.lean
+  status: internal
+- id: wxz-ham/fixed-potential-log-moment-lower
+  decl: WXZ.IsSkorokhodSolutionOn.fixedPotential_log_lower
+  kind: theorem
+  summary: For every admissible real Schwartz potential of positive variational spectral value and each solution before its horizon, the actual log moment at p ≥ 2 and t > 0 is at least t_{p,H}(√Λ(V) − ‖V‖²/2) − log 2.
+  keywords: [potential, moments]
+  file: WXZ/PotentialMomentLower.lean
+  status: internal
+- id: wxz-ham/physical-sharp-moment-lower
+  decl: WXZ.IsSkorokhodSolutionOn.sharpMoment_lower
+  kind: theorem
+  summary: Every Skorokhod solution before its horizon satisfies the lower moment bound exp(K_H t_{p,H})/2 with the variational leading constant, for every real p ≥ 2, t ≥ 0 and spatial point.
+  keywords: [solution, moments]
+  file: WXZ/PotentialMomentLower.lean
+  status: internal
+- id: wxz-ham/rough-potential-zero-mean
+  decl: WXZ.SchwartzPotentialRep.integral_eq_zero_of_nonpos
+  kind: theorem
+  summary: For H ≤ 0 the reciprocal spectral weight forces the integral of every admissible real Schwartz potential to vanish.
+  keywords: [potential, fourier]
+  file: WXZ/PotentialSign.lean
+  status: internal
+- id: wxz-ham/rough-potential-both-signs
+  decl: WXZ.SchwartzPotentialRep.takes_both_signs
+  kind: theorem
+  summary: At every H ≤ 0 each nonzero admissible real Schwartz potential takes both a strictly positive and a strictly negative value.
+  keywords: [potential, rough-noise]
+  file: WXZ/PotentialSign.lean
+  status: internal
