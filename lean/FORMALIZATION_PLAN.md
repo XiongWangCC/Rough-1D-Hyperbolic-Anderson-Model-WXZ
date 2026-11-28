@@ -86,3 +86,11 @@ lean-pkg coverage check --file lean/coverage.yaml --claims lean/claims.yaml
 已验证物理卷积的均值等于确定性三角核，且二阶 Wick 测试的两项等于与谱向量 $\mathbb E[W(k)v]$、$\mathbb E[W(h)v]$ 的内积。仍须在支集避开零频的光滑谱测试函数上，把这些 Bochner 均值与物理空间的 Fourier 积分配对，再用一阶测试迭代得到显式二阶核。物理卷积代表按空间点几乎处处相等，谱代表按样本和谱测度几乎处处相等，这一步需要相应的积分交换。[卷积测试证明](WXZ/ConvolutionTests.lean)
 
 已证明物理卷积在闭光锥外为零，从局部矩形界得到其截面 L² 范数的可积空间上界。对任意平方可积随机权重与定义中的任一联合可测物理代表，已验证加权期望与空间 Fourier 积分逐频交换。取单位权重得到确定性三角核的 Fourier 变换。接下来需要在谱 Hilbert 空间中将这一物理公式与 Bochner 均值的等价类配对，再用一阶测试迭代并识别对称二阶核。[Fourier 积分交换](WXZ/ConvolutionFubini.lean)
+
+### 已完成两个一阶配对的计算
+
+对任意谱 Hilbert 空间测试方向，`spectral_weighted_pair` 把加权 Bochner 均值的内积写成谱测度下的 Fourier 配对。`secondWick_deterministic` 从温和方程出发，对每一对测试方向给出两个确定性迭代积分之和。`secondTest_bessel` 进一步证明，若所取的 Wick 测试向量正交归一，则任一有限族的系数平方和都由同一个候选解在该点的中心化二阶矩控制。[谱配对和有限能量界](WXZ/SpectralPairing.lean)
+
+在空间原点，`physicalSecondTransform_symm` 对所有实频率（包括零频）证明，两个有序物理波核的逐频变换取平均恰等于 `SecondChaos.symmetricCoefficient`。要完成非存在性证明，还需在稠密的共轭对称谱测试类上证明上述迭代积分等于与此系数的双谱积分，核对 Wick 测试对应的因子 2，并由谱能量发散构造突破有限能量界的测试族。这两条定理目前分别以任意谱方向和固定频率为输入。[显式波核的逐频计算](WXZ/SecondWaveTransform.lean)
+
+其中最内层三角核的时空换序已由 `triangle_transform` 验证。`first_spectral_multiplier` 因而直接用平移相位乘时间积分的 sinc 乘子给出任意候选解在任意位置的一阶 Gaussian 测试值。剩余的换序涉及外层谱测试和第二个波核。[一阶显式谱乘子](WXZ/SecondWaveTransform.lean)

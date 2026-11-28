@@ -435,3 +435,38 @@ claims:
   keywords: [fourier, wave]
   file: WXZ/ConvolutionFubini.lean
   status: internal
+- id: wxz-ham/weighted-spectral-pairing
+  decl: WXZ.IsSkorokhodSolutionOn.spectral_weighted_pair
+  kind: theorem
+  summary: Pairing the weighted mean of a spectral representative against any noise direction gives the physical weighted Fourier formula integrated against that direction.
+  keywords: [fourier, convolution, solution]
+  file: WXZ/SpectralPairing.lean
+  status: internal
+- id: wxz-ham/deterministic-second-wick-test
+  decl: WXZ.IsSkorokhodSolutionOn.secondWick_deterministic
+  kind: theorem
+  summary: Every local candidate's mixed Wick test equals the sum of two deterministic iterated integrals in the two test directions.
+  keywords: [chaos, convolution, solution]
+  file: WXZ/SpectralPairing.lean
+  status: internal
+- id: wxz-ham/finite-wick-test-energy
+  decl: WXZ.IsSkorokhodSolutionOn.secondTest_bessel
+  kind: theorem
+  summary: Finite sums of squared deterministic contractions for an orthonormal family of Wick pairs are bounded by the centered candidate's squared L2 norm.
+  keywords: [chaos, solution]
+  file: WXZ/SpectralPairing.lean
+  status: internal
+- id: wxz-ham/physical-second-wave-transform
+  decl: WXZ.physicalSecondTransform_symm
+  kind: theorem
+  summary: At the spatial origin the symmetrized two-frequency transform of the ordered physical wave factors equals the explicit second-chaos coefficient for all angular frequencies.
+  keywords: [wave, fourier, chaos]
+  file: WXZ/SecondWaveTransform.lean
+  status: internal
+- id: wxz-ham/first-spectral-multiplier
+  decl: WXZ.IsSkorokhodSolutionOn.first_spectral_multiplier
+  kind: theorem
+  summary: Every candidate's first Gaussian test is given by the translated time-integrated sinc multiplier on every spectral test direction.
+  keywords: [fourier, chaos, wave]
+  file: WXZ/SecondWaveTransform.lean
+  status: internal
