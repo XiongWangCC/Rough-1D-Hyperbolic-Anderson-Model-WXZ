@@ -6,10 +6,10 @@ Xiong Wang, Panqiu Xia, and Guangqu Zheng
 
 ## Manuscript
 
-| File | Description |
+| File | Description / 文件说明 |
 | --- | --- |
-| [WXZ26_HAM_main.pdf](WXZ26_HAM_main.pdf) | Current manuscript. |
-| [WXZ26_HAM_main.tex](WXZ26_HAM_main.tex) | LaTeX source, including the bibliography. |
+| [WXZ26_HAM_main.pdf](WXZ26_HAM_main.pdf) | Current manuscript.<br>当前版本的论文全文（PDF）。 |
+| [WXZ26_HAM_main.tex](WXZ26_HAM_main.tex) | LaTeX source, including the bibliography.<br>论文的 LaTeX 源文件，内含参考文献。 |
 
 ## Overview and main results
 
@@ -20,6 +20,18 @@ We study the one-dimensional hyperbolic Anderson model driven by a time-independ
 - **Full spectral range.** Combined with known results for $\tfrac12\le H<1$, these conclusions give optimal solvability and the same sharp moment formula throughout $-\tfrac14<H<1$.
 
 The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates preserving wave-kernel cancellation, Gaussian exponential duality and ground-state testing, complex-resolvent comparison, and two-path Brownian occupation estimates.
+
+### 中文简介
+
+本文研究一维双曲 Anderson 模型在 Skorokhod 意义下的随机场解。驱动模型的高斯噪声与时间无关，其空间谱密度为 $(2\pi)^{-1}|\xi|^{1-2H}$，其中 $H<1/2$。空间谱参数 $H$ 可以取零或负值，超出了通常的分数布朗运动框架。
+
+- **可解的充要条件。** 当且仅当 $H>-1/4$ 时，模型存在唯一的全局平方可积随机场解。当 $H\le -1/4$ 时，二阶 Wiener–Itô 混沌项的平方范数发散，因此即使在任意短的正时间区间内也不存在平方可积随机场解。
+- **矩的精确渐近。** 在 $-1/4<H<1/2$ 内，论文用变分公式给出 $\log\|u(t,x)\|_p$ 在长时间与高阶矩联合极限下的精确首项系数。该结果适用于所有实数阶 $p\ge 2$，也涵盖固定矩阶而时间趋于无穷、或固定正时间而矩阶趋于无穷的情形。
+- **完整的谱参数范围。** 结合 $1/2\le H<1$ 时的已有结果，上述可解性结论和矩渐近公式覆盖整个区间 $-1/4<H<1$。
+
+证明通过 Wiener–Itô 混沌展开和保留波核抵消效应的 Fourier–Plancherel 估计确定可解性阈值，并借助高斯对偶、基态检验、预解算子比较和两条布朗路径的占用时间估计求得矩的渐近常数。
+
+[阅读论文（PDF）](WXZ26_HAM_main.pdf) · [查看 LaTeX 源文件](WXZ26_HAM_main.tex) · [本地编译说明](#build-the-pdf)
 
 ## Build the PDF
 
@@ -32,9 +44,3 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error WXZ26_HAM_main.tex
 Alternatively, run `pdflatex WXZ26_HAM_main.tex` repeatedly until cross-references stabilize. The bibliography is embedded in the source.
 
 The source uses `\date{\today}`, so a rebuilt PDF displays its compilation date.
-
-## 中文简介
-
-本文研究由时间无关的空间粗糙高斯噪声驱动的一维双曲 Anderson 模型。在空间谱参数 $H<1/2$ 的范围内，模型存在唯一平方可积的 Skorokhod 随机场解，当且仅当 $H>-1/4$。在此可解范围内，论文还给出了解在长时间与高阶矩联合极限下的精确渐近常数。
-
-[阅读论文（PDF）](WXZ26_HAM_main.pdf) · [查看 LaTeX 源文件](WXZ26_HAM_main.tex) · [本地编译说明](#build-the-pdf)
