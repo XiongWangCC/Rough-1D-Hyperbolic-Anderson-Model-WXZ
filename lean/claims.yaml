@@ -400,3 +400,10 @@ claims:
   - divergence
   file: WXZ/GaussianCore.lean
   status: internal
+- id: wxz-ham/second-wick-test
+  decl: WXZ.IsSkorokhodSolutionOn.secondWick_test
+  kind: theorem
+  summary: Every local candidate solution satisfies the mixed second Wick testing identity with its represented physical time convolution.
+  keywords: [chaos, divergence, solution]
+  file: WXZ/SolutionTests.lean
+  status: internal

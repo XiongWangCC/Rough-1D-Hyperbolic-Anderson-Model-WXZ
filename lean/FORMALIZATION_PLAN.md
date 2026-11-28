@@ -78,3 +78,7 @@ Armstrong 的 `build-proof-dependency-graph` 将“作者已批准且冻结的�
 lean-pkg claims check --file lean/claims.yaml
 lean-pkg coverage check --file lean/coverage.yaml --claims lean/claims.yaml
 ```
+
+## 二阶系数识别进度
+
+已从任意局部候选解的温和方程推出混合二阶 Wick 测试恒等式。卷积代表在选择两个测试方向之前固定，因此同一个代表适用于所有测试对。下一步须把右侧两个一阶配对化为确定性时间积分，并在谱测试方向的稠密类上识别其对称 Fourier 核。完成该识别后，还需把候选解的有限二阶投影能量与已证的无穷谱能量联系起来。[Lean 声明](WXZ/SolutionTests.lean)

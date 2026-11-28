@@ -43,4 +43,46 @@ theorem IsSkorokhodSolutionOn.expectation_eq_one [IsProbabilityMeasure P]
   rw [integral_congr_ae hrep, integral_add hint (integrable_const _), hzero]
   simp
 
+/-- Mixed quadratic testing of the mild equation for any candidate solution.
+Both terms come from differentiating the two Gaussian coordinates. -/
+theorem IsSkorokhodSolutionOn.quadratic_test [IsProbabilityMeasure P]
+    {T : ℝ≥0∞} {δ : GaussianDivergence W} {u : SquareIntegrableField P}
+    (hu : IsSkorokhodSolutionOn T W δ u) {t x : ℝ} (ht : 0 < t)
+    (hT : ENNReal.ofReal t < T) :
+    ∃ v : Lp (spectralSpace H) 2 P, RepresentsConvolution (physicalConvolution u t x) v ∧
+      ∀ h k : spectralSpace H,
+        (∫ ω, (u.value t x - unitField P) ω * (W.sample h ω * W.sample k ω) ∂P) =
+        ∫ ω, W.sample k ω * inner ℝ h (v ω) + W.sample h ω * inner ℝ k (v ω) ∂P := by
+  obtain ⟨v, hv, hd⟩ := hu.polynomial_test (x := x) ht hT
+  refine ⟨v, hv, fun h k => ?_⟩
+  have erase_one : ({0, 1} : Finset (Fin 2)).erase 1 = {0} := by decide
+  simpa [Fin.prod_univ_two, Fin.sum_univ_two,
+    Finset.univ_fin2, erase_one] using (hd 2 ![h,k]).2.2
+
+/-- Subtracting the covariance gives the second Wick polynomial. The
+constant term vanishes against the centered divergence output. -/
+theorem PolynomialDuality.wickPair {v : Lp (spectralSpace H) 2 P} {z : Lp ℝ 2 P}
+    (hd : PolynomialDuality W v z) (h k : spectralSpace H) :
+    (∫ ω, z ω * (W.sample h ω * W.sample k ω - inner ℝ h k) ∂P) =
+      ∫ ω, W.sample k ω * inner ℝ h (v ω) + W.sample h ω * inner ℝ k (v ω) ∂P := by
+  have erase_one : ({0, 1} : Finset (Fin 2)).erase 1 = {0} := by decide
+  have htest := hd 2 ![h,k]
+  simp [Finset.univ_fin2, erase_one] at htest
+  simp_rw [mul_sub]
+  rw [integral_sub htest.1 (hd.centered.1.mul_const _), integral_mul_const,
+    hd.centered.2, zero_mul, sub_zero]
+  exact htest.2.2
+
+theorem IsSkorokhodSolutionOn.secondWick_test [IsProbabilityMeasure P]
+    {T : ℝ≥0∞} {δ : GaussianDivergence W} {u : SquareIntegrableField P}
+    (hu : IsSkorokhodSolutionOn T W δ u) {t x : ℝ} (ht : 0 < t)
+    (hT : ENNReal.ofReal t < T) :
+    ∃ v : Lp (spectralSpace H) 2 P, RepresentsConvolution (physicalConvolution u t x) v ∧
+      ∀ h k : spectralSpace H,
+        (∫ ω, (u.value t x - unitField P) ω *
+          (W.sample h ω * W.sample k ω - inner ℝ h k) ∂P) =
+        ∫ ω, W.sample k ω * inner ℝ h (v ω) + W.sample h ω * inner ℝ k (v ω) ∂P := by
+  obtain ⟨v, hv, hd⟩ := hu.polynomial_test (x := x) ht hT
+  exact ⟨v, hv, hd.wickPair⟩
+
 end WXZ
