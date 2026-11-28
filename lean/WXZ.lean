@@ -23,3 +23,4 @@ import WXZ.ConvolutionTests
 import WXZ.ConvolutionFubini
 import WXZ.SpectralPairing
 import WXZ.SecondWaveTransform
+import WXZ.WaveSpectralTests

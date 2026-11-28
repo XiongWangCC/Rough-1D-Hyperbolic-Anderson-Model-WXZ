@@ -94,3 +94,11 @@ lean-pkg coverage check --file lean/coverage.yaml --claims lean/claims.yaml
 在空间原点，`physicalSecondTransform_symm` 对所有实频率（包括零频）证明，两个有序物理波核的逐频变换取平均恰等于 `SecondChaos.symmetricCoefficient`。要完成非存在性证明，还需在稠密的共轭对称谱测试类上证明上述迭代积分等于与此系数的双谱积分，核对 Wick 测试对应的因子 2，并由谱能量发散构造突破有限能量界的测试族。这两条定理目前分别以任意谱方向和固定频率为输入。[显式波核的逐频计算](WXZ/SecondWaveTransform.lean)
 
 其中最内层三角核的时空换序已由 `triangle_transform` 验证。`first_spectral_multiplier` 因而直接用平移相位乘时间积分的 sinc 乘子给出任意候选解在任意位置的一阶 Gaussian 测试值。剩余的换序涉及外层谱测试和第二个波核。[一阶显式谱乘子](WXZ/SecondWaveTransform.lean)
+
+### 二阶核已在实 Schwartz 谱测试方向上识别
+
+对任意局部候选解、任意正时间（严格小于其存在时限）和任意两个实 Schwartz 测试函数，`secondWick_schwartz_kernel` 在空间原点把二阶 Wick 测试值写成乘积谱测度下的单个积分。被积函数是两个 Fourier 测试函数乘积的实部乘以 `2 * SecondChaos.symmetricCoefficient`。因子 2 来自两种时间次序。证明利用一阶测试的共轭对称性，并以绝对可积估计分别交换时间、空间和频率积分。`spectralSpace_eq_schwartz_test_closure` 证明这些测试方向的实线性张成稠密。[二阶核识别及稠密性](WXZ/WaveSpectralTests.lean)
+
+**非存在性仍待证明。** 现在需要将测试恒等式提升为对称 Hilbert 张量空间中的有限能量表示。须处理二阶 Wick 测试的正交归一化（包括对角项），并证明该表示与显式核作为局部可积函数几乎处处相等，或直接构造违反有限 Bessel 界的测试族。单凭谱噪声空间里测试方向的稠密性，还无法对能量无穷的核使用 Parseval 等式。
+
+`schwartz_kernel_energy_bound` 已将 Bessel 界直接写成显式对称核积分的有限平方和，条件是所选混合 Wick 测试向量正交归一。若沿测试族构造路线继续，现在可以直接针对该不等式给出反例族。[有限能量约束](WXZ/WaveSpectralTests.lean)

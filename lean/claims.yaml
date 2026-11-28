@@ -470,3 +470,17 @@ claims:
   keywords: [fourier, chaos, wave]
   file: WXZ/SecondWaveTransform.lean
   status: internal
+- id: wxz-ham/schwartz-second-wick-kernel
+  decl: WXZ.IsSkorokhodSolutionOn.secondWick_schwartz_kernel
+  kind: theorem
+  summary: At the spatial origin every local candidate's mixed Wick test on real Schwartz directions equals the double spectral integral of twice the explicit symmetric second coefficient against the real part of the product of the two Fourier tests.
+  keywords: [solution, chaos, fourier]
+  file: WXZ/WaveSpectralTests.lean
+  status: internal
+- id: wxz-ham/schwartz-test-closure
+  decl: WXZ.spectralSpace_eq_schwartz_test_closure
+  kind: theorem
+  summary: The embedded real Schwartz test directions in the mixed Wick identity have dense real linear span in the spectral noise Hilbert space when H is less than one half.
+  keywords: [solution, fourier]
+  file: WXZ/WaveSpectralTests.lean
+  status: internal
