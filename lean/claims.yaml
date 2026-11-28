@@ -1,0 +1,402 @@
+schema: claims/1
+package: wxz-ham
+claims:
+- id: wxz-ham/frequency-sheet-expansion
+  decl: WXZ.FrequencySheets.expand
+  kind: theorem
+  summary: The finite product of adjacent sums expands over endpoint choices, with each coordinate raised to its
+    fiber multiplicity.
+  keywords:
+  - frequency
+  - expansion
+  file: WXZ/FrequencySheets.lean
+  status: internal
+- id: wxz-ham/frequency-sheet-multiplicities
+  decl: WXZ.FrequencySheets.multiplicity_le_two
+  kind: theorem
+  summary: At most two adjacent factors can contribute power to a given cumulative frequency.
+  keywords:
+  - frequency
+  - multiplicity
+  file: WXZ/FrequencySheets.lean
+  status: internal
+- id: wxz-ham/frequency-sheet-degree
+  decl: WXZ.FrequencySheets.multiplicity_sum
+  kind: theorem
+  summary: The sum of the endpoint multiplicities equals the number of factors.
+  keywords:
+  - frequency
+  - degree
+  file: WXZ/FrequencySheets.lean
+  status: internal
+- id: wxz-ham/factorial-series-rate
+  decl: WXZ.factorial_power_series_exp_slack
+  kind: theorem
+  summary: For each a and epsilon positive, the factorial power series at s is bounded by C exp((a+epsilon)s), uniformly
+    for s nonnegative.
+  keywords:
+  - factorial
+  - asymptotics
+  file: WXZ/FactorialRate.lean
+  status: internal
+- id: wxz-ham/chaos-factorial-summability
+  decl: WXZ.summable_factorial_mul_kernel_sq
+  kind: theorem
+  summary: A nonnegative sequence dominated by the factorial kernel estimate has summable chaos energies after multiplication
+    by n!.
+  keywords:
+  - chaos
+  - factorial
+  file: WXZ/ChaosSeries.lean
+  status: internal
+- id: wxz-ham/chaos-uniform-convergence
+  decl: WXZ.uniform_chaos_of_factorial_bound
+  kind: theorem
+  summary: A uniform factorial majorant on a set implies uniform convergence of the corresponding series there.
+  keywords:
+  - chaos
+  - convergence
+  file: WXZ/ChaosSeries.lean
+  status: internal
+- id: wxz-ham/orthogonal-chaos-energy
+  decl: WXZ.norm_sq_orthogonal_series
+  kind: theorem
+  summary: For a supplied orthogonal family of linear isometries the squared norm of a convergent Wiener-normalized
+    sum is the factorially weighted sum of squared inputs.
+  keywords:
+  - chaos
+  - hilbert
+  file: WXZ/ChaosSeries.lean
+  status: internal
+- id: wxz-ham/scalar-variational-maximum
+  decl: WXZ.VariationalConstant.isGreatest_profile
+  kind: theorem
+  summary: Given G positive and H above the threshold, the scalar variational objective attains its explicit maximum.
+  keywords:
+  - variational
+  - optimization
+  file: WXZ/VariationalConstant.lean
+  status: internal
+- id: wxz-ham/sharp-coefficient-identity
+  decl: WXZ.VariationalConstant.sharpCoefficient_base
+  kind: theorem
+  summary: The explicit positive scalar bases in the upper and lower sharp-constant calculations agree.
+  keywords:
+  - variational
+  - coefficients
+  file: WXZ/VariationalConstant.lean
+  status: internal
+- id: wxz-ham/test-potential-dilation
+  decl: WXZ.VariationalConstant.testPotential_scaling
+  kind: theorem
+  summary: The deterministic test-potential scale satisfies the two dilation identities for p at least two and positive
+    time.
+  keywords:
+  - variational
+  - scaling
+  file: WXZ/VariationalConstant.lean
+  status: internal
+- id: wxz-ham/moment-squeeze
+  decl: WXZ.MomentLimits.jointLimit_of_exp_bounds
+  kind: theorem
+  summary: Uniform upper exponential bounds with arbitrarily small slack and the lower bound imply the joint logarithmic
+    asymptotic for the supplied norm function.
+  keywords:
+  - moments
+  - limits
+  file: WXZ/MomentLimits.lean
+  status: internal
+- id: wxz-ham/fixed-order-limit
+  decl: WXZ.MomentLimits.fixedOrder
+  kind: theorem
+  summary: Specializing the joint limit of a given log-moment function at a fixed real p gives the large-time coefficient.
+  keywords:
+  - moments
+  - limits
+  file: WXZ/MomentLimits.lean
+  status: reusable
+  hypotheses:
+  - WXZ.MomentLimits.JointLimit
+- id: wxz-ham/fixed-time-limit
+  decl: WXZ.MomentLimits.fixedTime
+  kind: theorem
+  summary: Specializing the joint limit of a given log-moment function at a fixed positive time gives the large-order
+    coefficient.
+  keywords:
+  - moments
+  - limits
+  file: WXZ/MomentLimits.lean
+  status: reusable
+  hypotheses:
+  - WXZ.MomentLimits.JointLimit
+- id: wxz-ham/cumulative-frequency-jacobian
+  decl: WXZ.cumulativeFrequency_measurePreserving
+  kind: theorem
+  summary: The coordinate map from increments to cumulative frequencies preserves Lebesgue measure on every finite
+    real product.
+  keywords:
+  - frequency
+  - measure
+  file: WXZ/CumulativeFrequency.lean
+  status: internal
+- id: wxz-ham/cumulative-frequency-inverse
+  decl: WXZ.difference_cumulativeFrequency
+  kind: theorem
+  summary: The first difference of the cumulative frequency vector recovers every original increment, including
+    the first coordinate.
+  keywords:
+  - frequency
+  - coordinates
+  file: WXZ/CumulativeFrequency.lean
+  status: internal
+- id: wxz-ham/full-symmetrization
+  decl: WXZ.symmetrizeKernel_norm_le
+  kind: theorem
+  summary: Averaging all permutations of a spectral product kernel contracts its L2 norm for a sigma-finite factor
+    measure.
+  keywords:
+  - kernel
+  - symmetry
+  file: WXZ/Symmetrization.lean
+  status: internal
+- id: wxz-ham/partial-symmetrization
+  decl: WXZ.symmetrizeExceptLast_norm_le
+  kind: theorem
+  summary: Averaging permutations of the active variables while fixing the reserved coordinate contracts the product
+    L2 norm.
+  keywords:
+  - kernel
+  - symmetry
+  file: WXZ/Symmetrization.lean
+  status: internal
+- id: wxz-ham/brownian-coefficient-bound
+  decl: WXZ.coefficient_bound_of_brownian_comparison
+  kind: theorem
+  summary: Subcritical exponential integrability and the signed Brownian moment comparison yield the sharp factorial
+    coefficient bound for a supplied energy sequence.
+  keywords:
+  - brownian
+  - moments
+  - kernel
+  file: WXZ/BrownianMoments.lean
+  status: reusable
+- id: wxz-ham/wave-fourier
+  decl: WXZ.fourierPositive_waveKernel
+  kind: theorem
+  summary: The positive-sign angular Fourier transform of the physical interval wave kernel is t sinc(t xi) including
+    frequency zero.
+  keywords:
+  - fourier
+  - wave
+  file: WXZ/WaveFourier.lean
+  status: internal
+- id: wxz-ham/wave-laplace
+  decl: WXZ.fourierPositive_waveKernel_laplace
+  kind: theorem
+  summary: For every frequency and Re z positive the damped Fourier multiplier of the physical wave kernel is integrable
+    with Laplace transform 1/(z²+xi²).
+  keywords:
+  - laplace
+  - wave
+  file: WXZ/WaveLaplace.lean
+  status: internal
+- id: wxz-ham/scalar-resolvent
+  decl: WXZ.scalarResolvent_integral_bound
+  kind: theorem
+  summary: The scalar wave resolvent squared is integrable against the power alpha for 0 ≤ alpha < 3, with a uniform-in-frequency
+    bound.
+  keywords:
+  - resolvent
+  - integral
+  file: WXZ/ScalarResolvent.lean
+  status: internal
+- id: wxz-ham/spatial-resolvent
+  decl: WXZ.spatial_resolvent_bound
+  kind: theorem
+  summary: The genuine adjacent-difference numerator divided by the resolvent product on R^n is integrable, with
+    one constant C(H) for all n and omega.
+  keywords:
+  - resolvent
+  - kernel
+  file: WXZ/KernelWeight.lean
+  status: internal
+- id: wxz-ham/second-chaos-divergence
+  decl: WXZ.SecondChaos.symmetricCoefficient_energy_eq_top
+  kind: theorem
+  summary: The normalized spectral energy of the explicitly symmetrized second coefficient is infinite at each positive
+    time when H ≤ -1/4, including equality.
+  keywords:
+  - chaos
+  - divergence
+  file: WXZ/SecondChaos.lean
+  status: internal
+- id: wxz-ham/gamma-factorial
+  decl: WXZ.gamma_factorial_lower
+  kind: theorem
+  summary: For b > 0 and integer n at least one, Euler’s Gamma integral dominates exp(-2n) times (n!)^b.
+  keywords:
+  - gamma
+  - factorial
+  file: WXZ/KernelTime.lean
+  status: internal
+- id: wxz-ham/occupation-multiplier
+  decl: WXZ.Occupation.multiplier_eq_fourier
+  kind: theorem
+  summary: The pathwise time-integrated phase equals the Fourier integral of the occupation measure of a measurable
+    path.
+  keywords:
+  - occupation
+  - fourier
+  file: WXZ/Occupation.lean
+  status: internal
+- id: wxz-ham/truncated-interaction-bound
+  decl: WXZ.Occupation.interaction_norm_le
+  kind: theorem
+  summary: A pathwise bound for the band-limited two-path interaction has the cutoff power R^(2-2H) and is linear
+    in both times.
+  keywords:
+  - occupation
+  - truncation
+  file: WXZ/Occupation.lean
+  status: internal
+- id: wxz-ham/ordered-kernel-laplace
+  decl: WXZ.orderedWave_laplace
+  kind: theorem
+  summary: The positive-time Laplace transform of the recursively ordered wave kernel factors into the initial 1/z
+    and one resolvent for each cumulative frequency.
+  keywords:
+  - laplace
+  - kernel
+  file: WXZ/OrderedKernel.lean
+  status: internal
+- id: wxz-ham/ordered-kernel-dilation
+  decl: WXZ.orderedWave_dilate
+  kind: theorem
+  summary: Scaling time by c>0 multiplies the ordered kernel by c^(2n) and multiplies each frequency by c.
+  keywords:
+  - kernel
+  - scaling
+  file: WXZ/OrderedKernel.lean
+  status: internal
+- id: wxz-ham/angular-plancherel
+  decl: WXZ.fourierPositive_plancherel
+  kind: theorem
+  summary: For L1 and L2 functions, the literal positive-sign angular Fourier integral satisfies the Plancherel
+    identity with factor 1/(2π).
+  keywords:
+  - fourier
+  - integral
+  file: WXZ/Plancherel.lean
+  status: internal
+- id: wxz-ham/ordered-kernel-plancherel
+  decl: WXZ.orderedWave_plancherel
+  kind: theorem
+  summary: The squared norm of the damped ordered time kernel integrates to the squared modulus of the product of
+    complex wave resolvents, at each fixed frequency vector.
+  keywords:
+  - kernel
+  - fourier
+  - resolvent
+  file: WXZ/KernelPlancherel.lean
+  status: internal
+- id: wxz-ham/schwartz-spectral-test
+  decl: WXZ.fourierPositive_memLp_spectral
+  kind: theorem
+  summary: For H < 1/2 the Fourier transform of every real Schwartz test is square integrable against the WXZ spectral
+    measure.
+  keywords:
+  - spectral
+  - fourier
+  - noise
+  file: WXZ/RandomField.lean
+  status: internal
+- id: wxz-ham/gaussian-test-covariance
+  decl: WXZ.SpatialGaussianField.test_covariance
+  kind: theorem
+  summary: The covariance on real Schwartz tests is their real inner product in the prescribed weighted Fourier
+    realization.
+  keywords:
+  - noise
+  - covariance
+  file: WXZ/RandomField.lean
+  status: internal
+- id: wxz-ham/wick-exponential-norm
+  decl: WXZ.wickExponential_lpNorm
+  kind: theorem
+  summary: For a given isonormal Gaussian field, the Wick exponential has its exact Lq norm for every real q > 0.
+  keywords:
+  - gaussian
+  - moments
+  file: WXZ/WickExponential.lean
+  status: internal
+- id: wxz-ham/solution-mean
+  decl: WXZ.IsSkorokhodSolutionOn.expectation_eq_one
+  kind: theorem
+  summary: Every solution in the stated class has expectation one at each positive time in its horizon and each
+    spatial point.
+  keywords:
+  - solution
+  - expectation
+  file: WXZ/SolutionTests.lean
+  status: internal
+- id: wxz-ham/polynomial-test
+  decl: WXZ.IsSkorokhodSolutionOn.polynomial_test
+  kind: theorem
+  summary: Testing a solution against Gaussian monomials yields the adjoint relation for its represented physical
+    time convolution.
+  keywords:
+  - solution
+  - gaussian
+  file: WXZ/RandomField.lean
+  status: internal
+- id: wxz-ham/solution-joint-limit-corollary
+  decl: WXZ.corollary_of_exactMoments
+  kind: theorem
+  summary: The assumed exact joint asymptotic for the actual solution moment yields both one-parameter limits, with
+    the same variational constant.
+  keywords:
+  - moments
+  - limits
+  file: WXZ/Manuscript.lean
+  status: reusable
+  hypotheses:
+  - WXZ.ExactMomentAsymptotics
+- id: wxz-ham/skorokhod-solution
+  decl: WXZ.IsSkorokhodSolutionOn
+  kind: definition
+  summary: Definition 2.3 in a spectral realization with chosen measurable representatives, weak initial velocity
+    and a domain-bearing divergence acting on the time convolution.
+  keywords:
+  - solution
+  - definition
+  file: WXZ/RandomField.lean
+  status: reusable
+- id: wxz-ham/gaussian-polynomial-totality
+  decl: WXZ.SpatialGaussianField.polynomial_totality
+  kind: theorem
+  summary: A noise-observable L2 variable orthogonal to all Gaussian monomials is zero, for an arbitrary prescribed
+    spatial isonormal process on a probability space.
+  keywords:
+  - gaussian
+  - density
+  file: WXZ/GaussianTotality.lean
+  status: internal
+- id: wxz-ham/polynomial-divergence
+  decl: WXZ.SpatialGaussianField.divergence
+  kind: construction
+  summary: The polynomial adjoint graph determines a domain-bearing divergence for the prescribed isonormal noise
+    on its observable subspace.
+  keywords:
+  - gaussian
+  - divergence
+  file: WXZ/GaussianTotality.lean
+  status: internal
+- id: wxz-ham/closed-divergence
+  decl: WXZ.GaussianDivergence.isClosed
+  kind: theorem
+  summary: The observable Gaussian polynomial adjoint graph is closed in the product of the two L2 spaces.
+  keywords:
+  - gaussian
+  - divergence
+  file: WXZ/GaussianCore.lean
+  status: internal

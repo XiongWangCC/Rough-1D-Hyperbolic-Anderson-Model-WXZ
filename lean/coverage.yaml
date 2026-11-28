@@ -1,0 +1,209 @@
+schema: coverage/1
+kind: paper
+package: wxz-ham
+manuscript:
+  title: 'Hyperbolic Anderson model with time-independent rough noise: solvability and exact asymptotics'
+  version:
+    repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
+    commit: be8541d48f6555502a03b859b5cf7c2608a40805
+    sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
+summary: This local checkpoint tracks individual Lean proofs and states explicitly which inputs are needed to connect
+  them to the numbered manuscript results.
+rows:
+- paper:
+    number: Theorem 1.1
+    title: Optimal solvability
+    label: thm_ham
+  class: outside
+  note: The symmetrized second coefficient has infinite energy for each positive time when H ≤ −1/4. A solution
+    still has to be shown to have this coefficient, and the positive regime requires the global existence and uniqueness
+    construction.
+- paper:
+    number: Theorem 1.2
+    title: Exact joint moment asymptotics
+    label: thm_mom
+  class: outside
+  note: Requires Proposition 5.1 for the actual Skorokhod solution, every real p ≥ 2 and the full joint scaling.
+- paper:
+    number: Corollary 1.3
+    title: Fixed-order and fixed-time limits
+    label: cor_mom
+  class: inputs-supplied
+  note: The package also specializes the joint limit for the actual moment norm at each spatial point. Theorem 1.2
+    remains an explicit input.
+  claims:
+  - wxz-ham/fixed-order-limit
+  - wxz-ham/fixed-time-limit
+  - wxz-ham/solution-joint-limit-corollary
+  inputs:
+  - hypothesis: WXZ.MomentLimits.JointLimit
+    text: At each fixed spatial point the supplied log-moment function has the joint limit of Theorem 1.2 with the
+      specified variational constant.
+  - hypothesis: WXZ.ExactMomentAsymptotics
+    text: Theorem 1.2 for the concrete random field, including the variational constant and its joint logarithmic
+      moment limit.
+- paper:
+    number: Proposition 1.4
+    title: Chaos criterion on a finite or infinite time interval
+    label: prop_chaos
+  class: outside
+  note: Requires necessity, sufficiency and uniqueness in Definition 2.3, including the divergence domain.
+- paper:
+    number: Remark 1.5
+    title: The solvability threshold
+  class: outside
+  note: Requires the scalar spectral integral criterion and the second-chaos obstruction; the comparison with CDST25
+    uses its covariance assumption.
+- paper:
+    number: Remark 1.6
+    title: Exact moment asymptotics for rough noise
+  class: outside
+  note: Compare homogeneity and sign restrictions with BCC22 and track the lower and upper proof inputs separately.
+- paper:
+    number: Remark 1.7
+    title: Critical Brownian exponential moment
+  class: outside
+  note: Requires subcritical finiteness and the contradiction from supercritical finiteness using the sharp wave
+    lower bound. The boundary value is not asserted.
+- paper:
+    number: Lemma 2.1
+    title: Squared Sobolev functions and variational scaling
+    label: lem_prod
+  class: outside
+  note: Requires the weighted Fourier product estimate, positivity and finiteness of the variational constant, and
+    the dilation identity.
+- paper:
+    number: Lemma 2.2
+    title: Deterministic wave growth in a potential
+    label: wave_grow
+  class: outside
+  note: Requires a positive ground state for a real Schwartz potential and the spectral bottom identity.
+- paper:
+    number: Definition 2.3
+    title: Skorokhod random-field solution
+    label: def_sol
+  class: inputs-supplied
+  note: Includes rectangle-local bounds, weak Schwartz-tested velocity, a jointly measurable spatially L1 Fourier
+    representative of the time convolution and the mild equation in L². Equivalence of the chosen representative
+    requirements with the paper formulation remains to be shown.
+  claims:
+  - wxz-ham/skorokhod-solution
+  inputs:
+  - The identification of the constructed polynomial-adjoint divergence with the paper’s Wiener–Itô series action,
+    and the equivalence of the spatial Fourier representative requirements.
+- paper:
+    number: Remark 2.4
+    title: Weak initial velocity and order of integration
+    label: rem_order
+  class: outside
+  note: Requires the first-chaos and spectral norm calculations at H ≤ 0; form the time integral before applying
+    the spatial divergence.
+- paper:
+    number: Lemma 2.5
+    title: Gamma and factorial-series asymptotics
+    label: lem_series
+  class: outside
+  note: The Gamma lower bound and an exponential bound with arbitrary rate slack are proved. The sharp factorial-series
+    asymptotic, including its prefactor, remains open.
+- paper:
+    number: Remark 3.1
+    title: Truncated occupation and the rough two-path pairing
+    label: rmk_loc-time
+  class: outside
+  note: The cutoff occupation Fourier formula and pathwise bound have been checked. The untruncated two-path Brownian
+    limit and its pairing remain open.
+- paper:
+    number: Proposition 3.2
+    title: Subcritical exponential integrability
+    label: prop_exp
+  class: outside
+  note: Requires the high-frequency remainder estimate and the fixed-band bound, combined for two independent Brownian
+    paths and clocks.
+- paper:
+    number: Lemma 3.3
+    title: Existence and high-frequency tail of the two-path limit
+    label: lem_tail_Y
+  class: outside
+  note: Requires L² convergence, a measurable version compatible with random times, even-moment decay and the exponential
+    tail estimate.
+- paper:
+    number: Lemma 3.4
+    title: Fixed-band Laplace bound and exponential killing
+    label: lem_band
+  class: outside
+  note: Requires continuity on the compactified occupation-measure space, the MV16 large-deviation principle and
+    the Varadhan bound.
+- paper:
+    number: Lemma 3.5
+    title: Two-sided factorial growth of Brownian moments
+    label: rmk_Y-moment
+  class: outside
+  note: Requires the killed two-path symmetrized moment integral and its lower and upper estimates for every positive
+    integer n.
+- paper:
+    number: Lemma 4.1
+    title: Unsymmetrized wave kernel and factorial bounds
+    label: lem_wker
+  class: outside
+  note: The scalar and full spatial resolvent bounds and the Gamma-factorial inequality have compiled. The full
+    statement still needs a finite spectral tensor-kernel energy and its identification with the physical time-simplex
+    kernel.
+- paper:
+    number: Proposition 4.2
+    title: Global solution and coarse moments
+    label: prop_ham_up
+  class: outside
+  note: Requires kernel summability, the Skorokhod-domain verification, both initial traces, chaos uniqueness and
+    hypercontractivity.
+- paper:
+    number: Remark 4.3
+    title: Pointwise initial velocity
+    label: rem_init
+  class: outside
+  note: Requires the first-chaos lower bound for H ≤ 0 and the positive-H upper estimate; the paper also labels
+    this remark rem_vel.
+- paper:
+    number: Proposition 5.1
+    title: Sharp two-sided moment bounds
+    label: prop_mom
+  class: outside
+  note: Requires the profile lower bound and its variational optimization, the refined chaos estimate, and summation
+    with the exact exponential rate.
+- paper:
+    number: Lemma 5.2
+    title: Lower bound for a fixed potential
+    label: lem_prof
+  class: outside
+  note: Requires Gaussian exponential duality, deterministic wave growth, translation invariance and potential scaling.
+- paper:
+    number: Lemma 5.3
+    title: Optimized profile equals the leading constant
+    label: common_C
+  class: outside
+  note: Requires covariance-space duality and the variational dilation and scalar optimization.
+- paper:
+    number: Lemma 5.4
+    title: Sharp factorial bound for the unit-time chaos kernel
+    label: claim
+  class: inputs-supplied
+  note: The conclusion for the supplied sequence retains the full factorial exponent, the arbitrarily small rate
+    slack and n = 0.
+  claims:
+  - wxz-ham/brownian-coefficient-bound
+  inputs:
+  - Subcritical integrability of exp(lambda sqrt(abs(Y))) for the Brownian interaction of Proposition 3.2.
+  - Identify raw(n) with the squared norm of the symmetrized unit-time WXZ kernel, G with the variational constant,
+    and supply its signed-moment comparison from Lemma 5.6.
+- paper:
+    number: Lemma 5.5
+    title: Frequency-integrated comparison with Brownian moments
+    label: lem_tail
+  class: outside
+  note: Requires the Brownian moment formula and polynomial loss when comparing all temporal frequencies with frequency
+    zero.
+- paper:
+    number: Lemma 5.6
+    title: Symmetrized kernel controlled by Brownian moments
+    label: lem_brown
+  class: outside
+  note: Requires kernel scaling, Laplace–Plancherel, the frequency-integrated bound and the gamma/factorial comparison.

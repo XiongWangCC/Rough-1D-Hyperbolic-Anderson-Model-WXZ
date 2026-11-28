@@ -1,0 +1,11 @@
+Rough-SHE-SWE
+Original project contributions: Copyright (c) 2026 Rough-SHE-SWE contributors.
+Original project software and documentation are licensed under Apache 2.0.
+
+WXZ/RandomField.lean adapts the angular rescaling of the Fourier transform from
+Lean/RoughSheSwe/UnitaryFourier.lean, using WXZ's positive sign and an
+unnormalized transform. WXZ/WaveFourier.lean adapts the interval substitution
+in Lean/RoughSheSwe/HeatWaveKernels.lean to that convention for the
+one-dimensional displacement kernel.
+WXZ/Plancherel.lean adapts the compact-test argument from Lean/RoughSheSwe/FourierL1L2.lean to the cycle transform and converts its normalization to the WXZ convention.
+Source: https://github.com/XiongWangCC/Rough-SHE-SWE-public/tree/1966ec294520a4cc9446f575107b314080e66cc5

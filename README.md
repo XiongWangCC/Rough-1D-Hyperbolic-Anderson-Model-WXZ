@@ -33,6 +33,12 @@ The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates pr
 
 [阅读论文（PDF）](WXZ26_HAM_main.pdf) · [查看 LaTeX 源文件](WXZ26_HAM_main.tex) · [本地编译说明](#build-the-pdf)
 
+## Lean formalization
+
+The Lean companion verifies parts of the proof, including the complex wave resolvent and divergence of the explicit second kernel at the critical threshold. The coverage table records the remaining steps for the two main theorems. [Build and verification](lean/README.md) · [Manuscript coverage](lean/coverage.yaml)
+
+Lean 项目已验证部分证明，包括波核的复预解式和临界点的显式二阶核发散。两条主定理的完整形式化仍在进行中。[中文说明](lean/README.md#中文说明) · [证明依赖图](lean/FORMALIZATION_PLAN.md)
+
 ## Build the PDF
 
 Use a TeX distribution such as TeX Live or MiKTeX with the packages required by the source, and run the following command from the repository root.

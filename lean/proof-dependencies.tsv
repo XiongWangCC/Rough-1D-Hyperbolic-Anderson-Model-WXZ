@@ -1,0 +1,51 @@
+id	kind	prerequisites	TeX lines	work item and acceptance condition
+model	input	-	504-554	Real spatial isonormal noise with the prescribed covariance, constant displacement 1 and zero initial velocity. H<1/2 overall.
+spectral	definition	model	1052-1155	Weighted Fourier realization, tensor powers, dual pairing and density away from frequency zero. Valid wherever used, including H≤−1/4 for necessity.
+wave	definition	-	550-554	Physical one-dimensional indicator kernel and its Fourier sinc formula, including ξ=0.
+ker_w	definition	wave	813-837	Time simplex and ordered product, full and partial symmetrizations distinguished.
+four_ker	analysis	ker_w	1568-1577	Joint spatial Fourier formula with translation phase and cumulative frequencies.
+Lapa	analysis	wave	1578-1589	Complex Laplace transform on Re z>0, zero-frequency extension and absolute integrability.
+scalar_resolvent_bd	analysis	-	2487-2512	Bound with C depending only on α for 0≤α<3, uniformly in ω.
+lem_series	external-and-proof	-	1611-1647	Stirling comparison and Gerhold's precise factorial-series asymptotic. Keep the sharp coefficient for later use.
+lem_wker	analysis	spectral four_ker Lapa scalar_resolvent_bd lem_series ker_scale	2446-2615	Time Plancherel, power expansion, dilation, Gamma estimate, then symmetrization. Bound unsymmetrized kernels first.
+second_div	analysis	four_ker spectral	2374-2439	Two-frequency strip lower bound for the symmetrized second kernel; infinite lintegral at every positive time for H≤−1/4.
+chaos_iso	external-and-proof	spectral	1440-1469	Symmetric multiple integrals, orthogonality with n!, completeness in the noise sigma-algebra (Nualart).
+chaos_hyp	external-and-proof	chaos_iso	1468-1480	Real-p hypercontractivity with (p−1)^(n/2) for p≥2.
+div	external-and-proof	chaos_iso	1478-1493	Hilbert-valued chaos, closed divergence and its exact domain test by full symmetrization.
+def_sol	definition	model spectral wave div	1495-1533	Joint and noise measurability, local bounds, both initial conditions, physical convolution, spectral representative, divergence domain and identity.
+identify	chaos	def_sol chaos_iso div ker_w spectral	2764-2821	Test any solution, recurse, polarize on the dense test class, identify all symmetric kernels, deduce necessity and uniqueness.
+construct	solution	def_sol lem_wker chaos_iso chaos_hyp div lem_series four_ker	2646-2749	Convergent series, measurable version, stationarity, tested velocity, partial symmetrization, matching both limits, closed divergence. Delivers existence and the coarse moment estimate.
+prop_ham_up	solution	construct identify	2632-2752	Unique global solution in the admissible range with the uniform upper moment bound.
+prop_chaos	solution	identify second_div construct	847-864,2754-2821	Both directions on [0,T) for finite or infinite T. For the converse, the deterministic second-chaos bound forces H>−1/4.
+thm_ham	root	identify second_div prop_ham_up	722-726,2374-2442,2847-2852	Sharp iff for H<1/2, including local nonexistence at H=−1/4.
+lem_prod	analysis	spectral	1165-1274	Product estimate, finite positive variational supremum and exact scaling in the coupling.
+ground_state	external-and-proof	-	1275-1317,1378-1410	Rayleigh quotient, existence, positivity and decay for the negative ground-state energy of the 1D Schrödinger operator.
+wave_grow	analysis	ground_state wave	1275-1439	Picard wave with real potential, ground-state pairing and the scalar ODE yield cosh.
+wick_test	external-and-proof	chaos_iso	2928-2969	Generate all chaoses of the Wick exponential and compute Gaussian Lq norm with its exact coefficient.
+lem_prof	moment	construct wick_test spectral wave_grow	2918-2995	Use covariance duality and stationarity, then dilate potentials to obtain the profile lower bound.
+common_C	analysis	lem_prod spectral	3000-3041	Optimize over the finite-dual-norm test potentials with positive spectral value, preserving the exact coefficient.
+lower	moment	lem_prof common_C construct	3043-3047	Lower bound with prefactor 1/2 for every real p≥2.
+brownian	input-and-construction	-	1652-1730	Two independent Brownian motions and two independent unit-rate exponential clocks independent of the paths; Fourier occupation representation.
+lem_tail_Y	probability	brownian	1820-1844,1923-2111	Ordered times, even moments, cutoff removal, jointly measurable two-time limit and evaluation at random clocks.
+eq_Y-moment	probability	lem_tail_Y brownian	2254-2287	Signed moments of Y at exponential clocks via permutations, including the frequency normalization.
+occupation_LDP	external-and-proof	brownian	1866-1876,2113-2207	Mukherjee–Varadhan compactified occupation-measure LDP plus Varadhan integral lemma for the cutoff functional.
+lem_band	probability	occupation_LDP lem_prod	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.
+prop_exp	probability	lem_tail_Y lem_band	1732-1747,1879-1921	Strictly subcritical exponential integrability of sqrt(abs(Y)); keep λ* exact.
+rmk_Y-moment	side-result	eq_Y-moment prop_exp	2289-2365	Factorial bounds for signed moments with nonsharp constants; independent side target.
+lem_tail	analysis	eq_Y-moment	3133-3142,3203-3309	Compare complex-frequency permutation sum with its zero-frequency value; retain the polynomial loss in n.
+lem_brown	moment	lem_tail coeff_scale Lapa lem_series	3144-3155,3102-3130,3311-3347	Time Plancherel and scaling of the symmetrized kernel, Gamma/Stirling and Brownian moment identity.
+claim	moment	lem_brown prop_exp lem_series	3056-3064,3157-3195	Use exponential integrability and nth roots to recover the sharp exponential coefficient.
+upper	moment	construct chaos_hyp claim lem_series coeff_scale	3066-3099	Use exact coefficient scaling and factorial series, choose δ depending on ε, uniformly in real p,t,x.
+prop_mom	moment	lower upper	2873-2894,3066-3099	Two-sided inequalities for each ε, uniform multiplicative constant independent of t,x,p.
+thm_mom	root	prop_ham_up prop_mom	738-765,2855-2894	Joint limit at fixed x along t_(p,H)→∞ with real p≥2 and t>0, and finite Lp at all t≥0.
+cor_mom	root	thm_mom	767-791	Specialize to each fixed real p≥2 and each fixed positive t, preserve exact constants.
+smooth_extension	extension	thm_ham thm_mom BCC22	793-798	Separate comparison with BCC22 Thm 1.6 and spatial normalization for 1/2≤H<1.
+ker_scale	analysis	four_ker spectral	2599-2607	Exact dilation in time and frequency for ordered kernels.
+coeff_scale	analysis	ker_scale	3066-3075	Symmetrization commutes with dilation, giving exact coefficient scaling.
+remark_threshold	remark	thm_ham second_div	957-979	Dalang integral and the nonnegative covariance restriction of CDST25.
+remark_rough	remark	thm_mom lower lem_tail	980-1005	Compare BCC22 spectral scaling and admissible signs.
+remark_critical	remark	prop_exp lem_brown lower upper	1006-1035	Contradiction for strictly supercritical exponential moments. No assertion at the endpoint.
+rem_order	remark	def_sol wave rem_vel	1535-1565	Time convolution before divergence. For H≤0 the instantaneous wave kernel fails the spectral integrability test.
+rmk_loc-time	remark	brownian	1715-1728	Uniform cutoff bound and the reason for a two-path limit.
+rem_vel	remark	construct four_ker chaos_iso	2823-2845	Pointwise initial velocity vanishes when H>0, but the tested velocity is essential for −1/4<H≤0. Also labelled rem_init.
+BCC22	external-and-proof	-	793-798	BCC22 Theorem 1.6 under its own covariance assumptions, white endpoint and normalization crosswalk.
