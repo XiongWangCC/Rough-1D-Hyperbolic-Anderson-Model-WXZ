@@ -421,3 +421,17 @@ claims:
   keywords: [wave, convolution]
   file: WXZ/ConvolutionTests.lean
   status: internal
+- id: wxz-ham/weighted-fourier-fubini
+  decl: WXZ.IsSkorokhodSolutionOn.fourier_weighted_convolution
+  kind: theorem
+  summary: For each physical convolution representative and each square-integrable random weight, expectation commutes with its spatial Fourier integral at every frequency.
+  keywords: [fourier, convolution, solution]
+  file: WXZ/ConvolutionFubini.lean
+  status: internal
+- id: wxz-ham/mean-fourier-triangle
+  decl: WXZ.IsSkorokhodSolutionOn.mean_fourier_triangle
+  kind: theorem
+  summary: The expected physical Fourier transform equals the positive-sign Fourier transform of the deterministic triangular kernel at every frequency.
+  keywords: [fourier, wave]
+  file: WXZ/ConvolutionFubini.lean
+  status: internal
