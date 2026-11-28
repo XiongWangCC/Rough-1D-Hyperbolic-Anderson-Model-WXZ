@@ -407,3 +407,17 @@ claims:
   keywords: [chaos, divergence, solution]
   file: WXZ/SolutionTests.lean
   status: internal
+- id: wxz-ham/second-coefficient-means
+  decl: WXZ.IsSkorokhodSolutionOn.second_coefficient_means
+  kind: theorem
+  summary: Both contractions of the second Wick test equal Hilbert pairings with the Bochner first moments of the spectral convolution representative.
+  keywords: [chaos, solution, convolution]
+  file: WXZ/ConvolutionTests.lean
+  status: internal
+- id: wxz-ham/physical-mean-convolution
+  decl: WXZ.IsSkorokhodSolutionOn.mean_time_convolution
+  kind: theorem
+  summary: The physical convolution paired with the unit random variable equals the deterministic time integral of the wave kernel.
+  keywords: [wave, convolution]
+  file: WXZ/ConvolutionTests.lean
+  status: internal

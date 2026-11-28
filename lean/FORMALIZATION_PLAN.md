@@ -82,3 +82,5 @@ lean-pkg coverage check --file lean/coverage.yaml --claims lean/claims.yaml
 ## 二阶系数识别进度
 
 已从任意局部候选解的温和方程推出混合二阶 Wick 测试恒等式。卷积代表在选择两个测试方向之前固定，因此同一个代表适用于所有测试对。下一步须把右侧两个一阶配对化为确定性时间积分，并在谱测试方向的稠密类上识别其对称 Fourier 核。完成该识别后，还需把候选解的有限二阶投影能量与已证的无穷谱能量联系起来。[Lean 声明](WXZ/SolutionTests.lean)
+
+已验证物理卷积的均值等于确定性三角核，且二阶 Wick 测试的两项等于与谱向量 $\mathbb E[W(k)v]$、$\mathbb E[W(h)v]$ 的内积。仍须在支集避开零频的光滑谱测试函数上，把这些 Bochner 均值与物理空间的 Fourier 积分配对，再用一阶测试迭代得到显式二阶核。物理卷积代表按空间点几乎处处相等，谱代表按样本和谱测度几乎处处相等，这一步需要相应的积分交换。[卷积测试证明](WXZ/ConvolutionTests.lean)

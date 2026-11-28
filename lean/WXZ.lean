@@ -19,3 +19,4 @@ import WXZ.MomentLimits
 import WXZ.VariationalConstant
 import WXZ.BrownianMoments
 import WXZ.Manuscript
+import WXZ.ConvolutionTests
