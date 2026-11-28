@@ -18,7 +18,8 @@ private theorem norm_integral_l2_bound {E : Type*} [NormedAddCommGroup E] (u : L
   rw [Lp.norm_def, ← ENNReal.toReal_ofReal (integral_nonneg (fun _ => norm_nonneg _)), he]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top u) (eLpNorm_le_eLpNorm_of_exponent_le (by norm_num))
 
-private theorem integrable_joint_rep {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {S : Type*} [MeasurableSpace S] {ν : Measure S}
+/-- A jointly measurable representative of an L² family with an integrable norm envelope is jointly L¹. -/
+theorem integrable_joint_rep {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {S : Type*} [MeasurableSpace S] {ν : Measure S}
     (F : S → Lp E 2 P) (g : S × Ω → E) (hg : Measurable g)
     (rep : ∀ s, (fun ω => g (s,ω)) =ᵐ[P] F s)
     {b : S → ℝ} (hb : Integrable b ν) (bound : ∀ᵐ s ∂ν, ‖F s‖ ≤ b s) :

@@ -47,3 +47,7 @@ import WXZ.WeightedSpectralDuality
 import WXZ.FirstChaosHypercontractivity
 import WXZ.MehlerChaosHypercontractivity
 import WXZ.BochnerPhysicalConvolution
+import WXZ.GlobalMomentBounds
+import WXZ.PointwiseInitialVelocity
+import WXZ.InstantaneousWaveObstruction
+import WXZ.SobolevProfileBound

@@ -9,3 +9,8 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "WXZ"
+
+[[lean_lib]]
+name = "MarkovSemigroups"
+srcDir = "third-party/markov-semigroups"
+globs = ["MarkovSemigroups.+"]

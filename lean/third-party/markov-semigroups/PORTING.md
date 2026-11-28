@@ -1,0 +1,7 @@
+# Finite-dimensional Gaussian hypercontractivity
+
+These modules come from Michael R. Douglas's MarkovSemigroups at commit `acf649108ea2222f4a8544a2782f448cb502492a`. The library target contains the transitive imports of `GaussianFin.stdGaussianFin_isHypercontractive`. Its standard Gaussian Mehler operator acts on the product of one-dimensional standard Gaussian laws. [Upstream source](https://github.com/mrdouglasny/markov-semigroups/tree/acf649108ea2222f4a8544a2782f448cb502492a) · [Apache 2.0 license](LICENSE)
+
+The upstream toolchain was Lean and Mathlib 4.30. This copy builds with the WXZ toolchain. Changes cover the measure and Gaussian law APIs, derivative and measurability lemmas, simplification transparency and finite-measure integration. In GrossODE, the auxiliary integral-of-absolute-value identity uses the norm of the measurable absolute value at the call site, in accordance with the 4.35 definition of the extended norm. The forward Gross theorem and its concrete Gaussian instance retain their hypotheses.
+
+The upstream abstract Hypercontractivity module also contained three postulated interfaces for Stroock–Varopoulos and the forward and converse Gross implications, plus convenience theorems using them. This copy omits these unused declarations. The concrete Gaussian proof uses the diffusion identity and the proved forward implication under its analytic hypotheses. The WXZ entry point specializes the resulting Gaussian theorem and compares its operator to the integral used for the prescribed noise.

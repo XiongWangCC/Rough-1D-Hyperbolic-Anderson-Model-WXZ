@@ -1,17 +1,17 @@
 # WXZ 分阶段 Lean 形式化计划
 
-本计划覆盖论文的 67 个源点。V07 在给定噪声上给出了全局随机场解，证明了定理 1.1 的阈值。下一项优先交付是命题 4.2 中对所有有限实数 $p\ge2$ 的粗矩界。其后，变分下界和 Brownian 上界可并行，最终在定理 1.2 汇合。逐项状态、版本和验收证据见分类表。[V07 源点表](WXZ_源点分类与验收状态_V07.md) · [逐轮验收记录](FORMALIZATION_PLAN.md#wxz-log)
+本计划覆盖论文的 67 个源点。V08 已验证定理 1.1、命题 1.4，以及命题 4.2 对所有有限实数 $p\ge2$ 的矩上界。当前主线进入阶段 4 的变分常数与矩下界，阶段 5 的 Brownian 构造可并行启动。两条路线将在定理 1.2 汇合。[V08 验收表](WXZ_源点分类与验收状态_V08.md) · [逐轮验收记录](FORMALIZATION_PLAN.md#wxz-log)
 
-V07 的 67 项中，36 项已验收、2 项条件通过、15 项部分完成、13 项待证明、1 项待作者核对。
+V08 共 41 项已验收、2 项条件通过、11 项部分完成、12 项待证明、1 项待作者核对。
 
 ## 里程碑与执行顺序
 
 | 阶段 | 源点 | 可复用的结果 | 本阶段的交付与验收 |
 |---|---|---|---|
 | 0　模型与负向阈值 | P01–P03、N01–N09 | 给定噪声、解类型、二阶 Wick 等距、临界及以下局部非存在性 | P03 单独记录作者对量词、等价关系和归一化的核对。证明工作可继续。 |
-| 1　确定性核与积分 | D01–D13 | D01–D12 已在实际核上验收，含引理 4.1 | D13 单独补引理 2.5 的两个完整渐近等价式，含首项常数。当前阶乘级数上界足以推进粗矩界。 |
-| 2　给定噪声上的混沌 | S01–S08 | 标量与向量 Wiener–Itô 展开、闭散度判据、实谱对偶 | 优先 S06，从有限维 Gaussian Mehler 算子得到实数阶收缩，延拓到同阶闭空间，常数对维数一致。S08 已验证任意局部场的 Bochner Fourier 表述与样本代表表述等价。 |
-| 3　可解性及粗矩界 | S09–S16 | 定理 1.1、命题 1.4 的时间窗判据、实际解的展开及二阶矩 | 将 S06 与 D12 用于同一实际解，依次完成 S10 的条带一致收敛及 S14 的命题 4.2。 |
+| 1　确定性核与积分 | D01–D13 | D01–D12 已在实际核上验收，含引理 4.1 | D13 单独补引理 2.5 的两个完整渐近等价式，含首项常数。现有阶乘级数上界已用于命题 4.2。 |
+| 2　给定噪声上的混沌 | S01–S08 | 标量与向量 Wiener–Itô 展开、闭散度判据、实谱对偶 | S06 已由维数一致的有限维 Mehler 收缩、同阶本征式与闭包延拓验收。S08 已验证任意局部场的 Bochner Fourier 表述与样本代表表述等价。 |
+| 3　可解性及粗矩界 | S09–S16 | 定理 1.1、命题 1.4 的时间窗判据、实际解的展开及二阶矩 | S09–S16 均已验收。S10 的条带一致收敛与 S14 的粗矩界已在同一实际解上证明。 |
 | 4　变分问题与下界 | M01–M05 | S07 的谱对偶、Wick 指数的矩、标量优化及实际随机解 | M01 与 M02 分开启动，汇入 M03、M04，验收 M05 对实际解的精确下界。 |
 | 5　Brownian 表示与上界 | M06–M14 | 截断估计、核伸缩、给定数学输入时的系数界及级数速率上界 | 构造随机时钟与相互作用；分别证明指数可积性和排列交叉项比较。汇入 M13 再推出 M14，保持精确指数。 |
 | 6　矩渐近 | M15–M17 | 从双边界到联合极限，以及联合极限的两个特化 | 用同一解、同一组常数接上 M05 和 M14，依次验收命题 5.1、定理 1.2 和推论 1.3。 |
@@ -39,7 +39,7 @@ V07 的 67 项中，36 项已验收、2 项条件通过、15 项部分完成、1
 1. **S04 的标量展开。** 在给定 $W$ 生成的 $L^2(\sigma(W))$ 上，`homogeneousChaos_isHilbertSum`、`exists_spectralWienerIto_expansion` 和 `spectralWienerIto_expansion_unique` 给出直和、唯一系数、重建及含 $n!$ 的 Parseval。`spectralWienerIto_zero_equiv`、`spectralWienerIto_one_equiv`、`spectralWienerIto_two_compat` 在整个相应空间上对应常数、原噪声和原有二阶张量积分。[标量分解](WXZ/WienerItoDecomposition.lean) · [低阶兼容](WXZ/SpectralWienerItoLowOrder.lean)
 2. **S04 的 Hilbert 值系数。** `vectorHomogeneousChaos_isHilbertSum` 对任意完备实 Hilbert 目标给出噪声可测空间的正交直和。在 $\mathcal H$ 值情形，`vectorSpectralIntegral` 积分前 $n$ 个对称坐标，保留末坐标为输出。`vectorSpectralCoefficient_expansion` 给出原变量的 $L^2$ 重建及带 $n!$ 的 Parseval，S05 可对其系数作全对称化。[向量直和](WXZ/HilbertChaos.lean) · [向量谱积分与系数](WXZ/VectorSpectralIntegral.lean)
 3. **S05、S08 的散度对应。** `domain_iff_chaosSummable` 与 `graph_iff_chaosSeries` 已将向量系数全对称化、提升一阶的级数与给定噪声的闭散度定义域及散度值对应。S08 从任意场的联合可测性、局部矩形界和时间 Bochner 可积性出发，已证明物理卷积的 Bochner Fourier 代表与逐样本代表等价，且原温和方程与同一噪声上的升阶级数表述等价。[解定义的对应](WXZ/BochnerPhysicalConvolution.lean)[散度图与级数判据](WXZ/ChaosDivergenceCriterion.lean) · [本地代表谓词](WXZ/RandomField.lean)
-4. **S06 与 S07 分别验收。** S06 先对有限高斯多项式证明实数 $p\ge2$ 的超压缩，再延拓至同阶空间，保留因子 $(p-1)^{n/2}$。S07 已证明加权谱对偶、带 $1/(2\pi)$ 的物理配对、离零光滑测试的稠密性，以及 $H\le0$ 时连续对偶谱代表的零频条件，供 M04 与 R02 调用。[加权谱对偶](WXZ/WeightedSpectralDuality.lean)N08 的二阶乘积测试分离引理可作低阶校验。
+4. **S06 与 S07 分别验收。** S06 已在给定噪声的同阶空间中证明实数 $p\ge2$ 的超压缩，保留因子 $(p-1)^{n/2}$。S07 已证明加权谱对偶、带 $1/(2\pi)$ 的物理配对、离零光滑测试的稠密性，以及 $H\le0$ 时连续对偶谱代表的零频条件，供 M04 与 R02 调用。[加权谱对偶](WXZ/WeightedSpectralDuality.lean)N08 的二阶乘积测试分离引理可作低阶校验。
 
 上游复用按声明和具体假设核对。Rough-SHE-SWE 的 Fourier 归一化、Chen 项目的有限 Wick 公式和 Sobolev 接口均有固定版本索引。每次接入时验证适用的噪声、测度和常数。尤其要检查超压缩依赖链中的数学公理。[二阶基准](WXZ/SecondWickIsometry.lean) · [多项式全性](WXZ/GaussianTotality.lean) · [上游复用清单](SOURCE_AND_REUSE.md)
 
@@ -51,32 +51,25 @@ V07 的 67 项中，36 项已验收、2 项条件通过、15 项部分完成、1
 | S13 | 每阶、每个方向的 Wick 配对都给出同一个保留末频率的部分对称核。取可数稠密方向并交换零集后，在固定 $(t,x)$ 上，物理时间卷积的空间 Fourier 变换对几乎每个样本与向量混沌的谱代表几乎处处相等。调用已证散度，得到该场的温和方程。[逐阶配对](WXZ/PhysicalConvolutionContraction.lean) · [代表识别和全局解](WXZ/GlobalSolvability.lean) |
 | S16 | `optimalSolvability` 在每个给定 $W$ 上成立。$-1/4<H<1/2$ 时存在唯一全局解，唯一性按每个固定时空点的 $L^2$ 等价类理解；$H\le-1/4$ 时每个正时限均无解，含临界值。[定理 1.1](WXZ/GlobalSolvability.lean) |
 | S09、S15 | 将实际全局解限制在任意 $0<T\le\infty$，由局部唯一性识别任意解的全部核系数及二阶矩。反向从实际二阶核在正时间的发散推出阈值。验收命题 1.4 的逐点条件、两个方向以及含单位零阶项的展开。[二阶实际能量](WXZ/PhysicalSecondEnergyCriterion.lean) · [时间窗判据](WXZ/ChaosSolvabilityCriterion.lean) |
-| S10、S14 | 已有在 $[0,T]\times\mathbb R$ 一致的 $L^2$ 收敛及实际解的二阶矩。尚需对每个实数 $p>2$ 把同一序列的 $L^p$ 极限识别为该解，证明单一 $C_H$ 对所有 $p,t,x$ 有效。下表给出拆分。 |
+| S10、S14 | 在任意有限时间条带和全空间，对每个有限实数 $p\ge2$，实际混沌和在 $L^p$ 中一致收敛到同一解。单一 $C_H$ 对全部 $p,t,x$ 给出 $\|u(t,x)\|_p\le C_H e^{C_Ht_{p,H}}$，并已转移至任意给定噪声上存在时限内的每个局部解。[命题 4.2 及其推广](WXZ/GlobalMomentBounds.lean) |
 
-#### 下一轮优先工作单
-
-定义 $t_{p,H}=(p-1)^{1/(2H+1)}t^{(2H+2)/(2H+1)}$。以下按依赖顺序推进，每一步都可单独编译；整行源点按最后一列验收。
-
-| 顺序 | 前置 | 可独立验证的任务 | 完成标志 |
-|---|---|---|---|
-| 1 · S06 有限维收缩 | S04、有限 Wick 和的 Mehler 本征式及一阶实数矩界 | 在标准有限维 Gaussian 测度上验证 $\|T_\rho f\|_p\le\|f\|_2$，$p\ge2$，$\rho=(p-1)^{-1/2}$。任意有限组相关噪声方向到标准正交坐标的归约已具备。 | $p$ 为任意有限实数，常数与维数无关。覆盖 $p=2$ 及退化方向。 |
-| 2 · S06 应用闭包延拓 | 上一步、已证的同阶闭包延拓与 $n!$ 等距 | 在有限同阶和上代入本征值 $\rho^n$。调用已证的延拓定理，将有限和的界传给实际 $I_n(f)$。 | 对每个实际核得 $\|I_n(f)\|_p\le(p-1)^{n/2}\sqrt{n!}\,\|f\|$，含 $n=0$。此时验收 S06。 |
-| 3 · S10 一致收敛 | S06、D12、已验收的实际解 | 以 $[C_H\sqrt{p-1}\, T^{H+1}]^n/(n!)^{H+1/2}$ 控制条带上每个混沌项，用统一尾和给出 $L^p$ 极限，再与实际场的 $L^2$ 极限对应。 | 每个有限 $T$、每个有限实数 $p\ge2$，截断对 $0\le t\le T$、所有 $x$ 一致收敛至同一个解。此时验收 S10。 |
-| 4 · S14 求和 | S10、阶乘幂级数上界、全局解 | 对同一尾界在实际 $t$ 上求和，吸收零阶常数，使用已证解唯一性和核平方可和性。 | 给出仅依赖 $H$ 的 $0<C_H<\infty$，同时满足所有 $p,t,x$ 的 $\|u(t,x)\|_p\le C_H\exp(C_Ht_{p,H})$。此时验收命题 4.2。 |
-
-第一步优先复用已锁定版本的 MarkovSemigroups。用 `GaussianFin.stdGaussianFin_isHypercontractive` 的 $L^2\to L^p$ 结论，结合 `ouSemigroupFinLp_coeFn_ae` 将其算子识别为本项目的 `standardCoordinateMehler`。取半群时间 $s=\log(p-1)/2$，得到 $\rho=e^{-s}$；$p=2$ 直接用恒等算子。上游固定版本使用 Lean/Mathlib 4.30，WXZ 使用 4.35。源码检查在目标的导入链中定位到 17 个 MarkovSemigroups 模块；隔离试编译中，将底层 `Abstract.DirichletForm` 的导入 `MeasureTheory.Measure.MeasureSpace` 换成 `MeasureTheory.Measure.Basic` 后，该模块通过 4.35 编译。下一步沿同一链编译有限维 OU 算子及收缩定理，核对标准高斯乘积测度和算子作用，再对接 WXZ。以 WXZ 工具链上的无条件 `StandardMehlerL2Bound` 和最终全阶定理通过内核及公理审计作为验收依据。[上游版本与具体调用链](SOURCE_AND_REUSE.md) · [本项目目标](WXZ/FiniteMehlerCoordinates.lean#L113)
-
-S06 已证明每个一阶核在所有实数 $p\ge2$ 的界、有限 Wick 和的 Mehler 本征式，以及从有限 Wick 和到完整同阶空间的延拓。`spectralWienerIto_hypercontractivity_of_standardMehler` 已把一般阶归结为单个有限维标准 Gaussian 收缩命题。[一阶界](WXZ/FirstChaosHypercontractivity.lean) · [Mehler 本征式](WXZ/WickMehler.lean) · [同阶闭包延拓](WXZ/ChaosHypercontractiveExtension.lean) · [有限维收缩至全阶估计](WXZ/MehlerChaosHypercontractivity.lean)
-
-M01 的平方剖面与伸缩、M06 的路径与时钟构造可与此工作单并行。M03 的 Wick 测试可直接使用已构造的全局解，另需建立该解的空间平稳性，或对每个 $x$ 直接证明同一估计。[阶乘级数](WXZ/ChaosSeries.lean) · [已证明的解](WXZ/GlobalSolvability.lean)
+S06 的决定性输入在本项目的 Lean/Mathlib 4.35 下已从源码构建。取 $p>2$ 和半群时间 $s=\log\sqrt{p-1}$，高斯 Mehler 算子给出精确的 $(p-1)^{n/2}$ 因子；$p=2$ 用恒等算子。该定理和应用它的矩界均无外部数学前提。[标准高斯收缩及全阶估计](WXZ/StandardMehlerBound.lean) · [17 个上游模块的移植记录](third-party/markov-semigroups/PORTING.md)
 
 ### 阶段 4　变分常数与下界
 
-- **M01、M02 可先行。** M01 为每个单位 $W^{1,2}$ 剖面的平方构造谱代表，证明乘积界、$0<\mathsf G_H<\infty$ 和耦合参数的精确伸缩。M02 对实势构造确定性 Picard 解，用一维 Schrödinger 正基态的配对和标量微分方程导出所需的双曲余弦下界。这两项都能先于随机场构造开展。
+| 优先顺序 | 可单独编译的结果 | 源点验收 |
+|---|---|---|
+| M01 · 一维 Sobolev 估计 | 已对实 $C^1$ 紧支撑函数证明逐点 $\lvert g(x)\rvert^2\le 2\|g\|_2\|g'\|_2$，保留论文常数。将 Chen 的 $\mathbb R^1$ 测试函数逼近运输到本项目的实线弱导数表示，逼近需同时控制 $g$ 和 $g'$。[已验证的光滑情形](WXZ/SobolevProfileBound.lean) | 对一般 $W^{1,2}(\mathbb R)$ 的函数和差取得一致有界代表，包含零函数。 |
+| M01 · 平方剖面的谱代表 | 证明 $(g^2)'=2gg'$。取 $s=1/2-H$，对 Fourier 域的零阶和一阶平方能量做 Hölder 插值。WXZ 使用正号角频，导数乘子为 $-i\xi$，谱密度带 $1/(2\pi)$。 | 为所有 $g$ 构造 Hermitian 谱代表并证 $\|g^2\|_{\mathcal H}\le C_H\|g\|_2^{1+H}\|g'\|_2^{1-H}$。 |
+| M01 · 变分常数 | 对归一化剖面取 $g_a(x)=\sqrt a\,g(ax)$。验证两个范数的伸缩、逆伸缩及正测试剖面；用乘积上界控制上确界。 | 对同一 $\mathsf G_H$ 证明 $0<\mathsf G_H<\infty$，并对所有 $\kappa>0$ 得到 $\mathsf G_H(\kappa)=\kappa^{2/(1+H)}\mathsf G_H$。 |
+| M02 · 确定性势方程 | 对实 Schwartz 势构造 Picard 解。当变分谱值 $\Lambda(V)>0$ 时，用一维 Schrödinger 正基态配对得到标量常微分方程。 | 对单位初位移、零初速度及所有 $t\ge0$，得到 $\sup_x\lvert w_V(t,x)\rvert\ge\cosh(t\sqrt{\Lambda(V)})$。可与 M01 并行。 |
+
 - **M03、M04 分开交付。** M03 接入同一解的平稳性、实际混沌展开和 Wick 指数，在势测试下逐项识别确定性 Picard 系数。M04 用 M01 和 S07 在对偶范数球面上证明优化公式，处理 $H\le0$ 的零平均约束，并保留正谱值条件。
 - **M05 验收。** 对同一解、所有 $p\ge2,t\ge0,x$，证明下界 $\tfrac12\exp(\mathsf K_H t_{p,H})$。零时间由初值处理。这里的 $\mathsf G_H$ 也是阶段 5 的输入。以该变分定义确定上下界共同使用的 $\mathsf K_H$。[变分定义](WXZ/Manuscript.lean) · [标量优化](WXZ/VariationalConstant.lean) · [Wick 指数](WXZ/WickExponential.lean)
 
 ### 阶段 5　Brownian 输入与上界
+
+M06 的第一个接口是两条具有连续轨道的标准 Brownian 路径和两个 Exp(1) 时钟的联合概率律。Mathlib 已有有限维高斯投影族、独立增量的性质及指数分布。需要在同一概率空间实现这些过程、取得连续可测版本，并验证路径与时钟的独立性，之后才能在随机时刻代入截断积分。
 
 | 工作单元 | 交付与验收 |
 |---|---|
@@ -96,7 +89,7 @@ M01 的平方剖面与伸缩、M06 的路径与时钟构造可与此工作单并
 | 源点 | 可启动的工作 | 最终验收节点 |
 |---|---|---|
 | R01、R02 | 先算标量积分阈值，核对协方差符号、零平均势及 BCC22 参数 | R01 接入 S16 并核对 CDST25。R02 接入 M05、M11、M16 比较尺度 |
-| R04、R07 | 单独证明瞬时波核的谱可积性分界 | 正向解构造后比较弱初速度和点态初速度，分开 $H>0,H=0,H<0$ 三种情况 |
+| R04、R07 | 瞬时波核谱能量、任意解的均值障碍及点态初速度已验证 | 空间测试的弱初速度在存在区间内为零。逐点情形在 $H>0$ 时关于 $x$ 一致趋零，$H=0$ 时有严格正下界，$H<0$ 时范数趋于无穷。[积分顺序](WXZ/InstantaneousWaveObstruction.lean) · [初速度](WXZ/PointwiseInitialVelocity.lean) |
 | R05、R06 | 随 M06、M07 记录截断量、随机时钟和全频极限 | R05 验证双路径解释。R06 由 M08、M10 得到包括奇数阶下界的双侧阶乘界 |
 | R03 | 从 M10 得到严格次临界一侧 | 合并 M05、M12、M14 做严格超临界反证，识别上确界。端点取值依论文保留开放 |
 | R08、R09 | R08 可先对照 BCC22 的参数、白噪声端点与归一化 | R09 在 R08、S16、M16、M17 后拼接到 $1/2\le H<1$ |
@@ -108,7 +101,7 @@ M01 的平方剖面与伸缩、M06 的路径与时钟构造可与此工作单并
 ```sh
 lake build WXZ
 lake env lean Audit.lean
-LEAN_NUM_THREADS=1 lake env leanchecker --verbose WXZ
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose WXZ MarkovSemigroups
 lean-pkg claims check --file claims.yaml
 lean-pkg coverage check --file coverage.yaml --claims claims.yaml
 ```

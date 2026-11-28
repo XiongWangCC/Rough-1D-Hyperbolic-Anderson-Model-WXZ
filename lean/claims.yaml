@@ -1212,3 +1212,150 @@ claims:
   keywords: [chaos, hypercontractivity]
   file: WXZ/MehlerChaosHypercontractivity.lean
   status: internal
+- id: wxz-ham/critical-standard-mehler
+  decl: WXZ.standardMehlerL2Bound_critical
+  kind: theorem
+  summary: In every finite dimension the standard Gaussian Mehler operator with correlation 1/√(p−1) contracts L² to Lᵖ for every finite real p ≥ 2, including p = 2.
+  keywords: [gaussian, hypercontractivity]
+  file: WXZ/StandardMehlerBound.lean
+  status: internal
+- id: wxz-ham/wiener-ito-hypercontractivity
+  decl: WXZ.spectralWienerIto_hypercontractivity
+  kind: theorem
+  summary: For H < 1/2 on the prescribed noise, every symmetric kernel f of order n ≥ 0 has Iₙ(f) in Lᵖ, with norm at most (p−1)^(n/2) √(n!) ‖f‖ for each finite real p ≥ 2.
+  keywords: [chaos, hypercontractivity]
+  file: WXZ/StandardMehlerBound.lean
+  status: internal
+- id: wxz-ham/first-velocity-integrability
+  decl: WXZ.firstVelocityIntegrand_integrable
+  kind: theorem
+  summary: For −1/4 < H < 1/2 the Lebesgue integrand (1−cos ξ)² / |ξ|^(3+2H) in the first-chaos velocity is integrable over the whole line.
+  keywords: [fourier, velocity]
+  file: WXZ/FirstVelocityEnergy.lean
+  status: internal
+- id: wxz-ham/first-velocity-positivity
+  decl: WXZ.firstVelocityEnergy_pos
+  kind: theorem
+  summary: The normalized unit-time first-chaos velocity energy is strictly positive for every −1/4 < H < 1/2.
+  keywords: [fourier, velocity]
+  file: WXZ/FirstVelocityEnergy.lean
+  status: internal
+- id: wxz-ham/first-velocity-energy
+  decl: WXZ.physicalChaosTerm_one_norm_sq
+  kind: theorem
+  summary: At unit time and every x, the squared L² norm of the physical first chaos is exactly (2π)⁻¹ times the integral of (1−cos ξ)² / |ξ|^(3+2H).
+  keywords: [fourier, velocity]
+  file: WXZ/FirstVelocityEnergy.lean
+  status: internal
+- id: wxz-ham/pointwise-velocity-upper
+  decl: WXZ.pointwiseVelocityNorm_le
+  kind: theorem
+  summary: For each global solution and 0 < t ≤ 1, the L² norm of the difference quotient (u(t,x)−1)/t is at most t^H times a finite deterministic series depending only on H.
+  keywords: [solution, velocity]
+  file: WXZ/PointwiseInitialVelocity.lean
+  status: internal
+- id: wxz-ham/pointwise-velocity-uniform-limit
+  decl: WXZ.pointwiseVelocityNorm_uniform_zero
+  kind: theorem
+  summary: For 0 < H < 1/2, the supremum over all x of the L² norm of the global solution’s initial difference quotient tends to zero as t decreases to zero.
+  keywords: [solution, velocity]
+  file: WXZ/PointwiseInitialVelocity.lean
+  status: internal
+- id: wxz-ham/pointwise-velocity-lower
+  decl: WXZ.pointwiseVelocityNorm_sq_lower
+  kind: theorem
+  summary: For every global solution in the solvable range, every t > 0 and every x, the squared L² norm of (u(t,x)−1)/t is at least t^(2H) times the normalized first-chaos Fourier energy.
+  keywords: [chaos, velocity]
+  file: WXZ/PointwiseInitialVelocity.lean
+  status: internal
+- id: wxz-ham/pointwise-velocity-critical
+  decl: WXZ.pointwiseVelocityNorm_critical
+  kind: theorem
+  summary: At H = 0 the normalized first-chaos energy is strictly positive and is a lower bound for the squared L² norm of the initial difference quotient at every t > 0 and x.
+  keywords: [solution, velocity]
+  file: WXZ/PointwiseInitialVelocity.lean
+  status: internal
+- id: wxz-ham/pointwise-velocity-divergence
+  decl: WXZ.pointwiseVelocityNorm_tendsto_atTop_of_neg
+  kind: theorem
+  summary: For −1/4 < H < 0 and every x the L² norm of the global solution’s initial difference quotient tends to infinity as t decreases to zero.
+  keywords: [solution, velocity]
+  file: WXZ/PointwiseInitialVelocity.lean
+  status: internal
+- id: wxz-ham/physical-real-moments
+  decl: WXZ.physicalCandidateField_all_moments
+  kind: theorem
+  summary: The actual global Skorokhod solution belongs pointwise to Lᵖ for every finite real p ≥ 2, every nonnegative time and every spatial point.
+  keywords: [solution, moments]
+  file: WXZ/GlobalMomentBounds.lean
+  status: internal
+- id: wxz-ham/physical-chaos-lp-tail
+  decl: WXZ.physicalChaosLp_tail
+  kind: theorem
+  summary: For the physical chaos sums through N and M, the Lᵖ norm of their difference is bounded by the sum from N+1 to M of [B√(p−1)t^(H+1)]ⁿ/(n!)^(H+1/2), with one B depending only on H.
+  keywords: [chaos, moments]
+  file: WXZ/GlobalMomentBounds.lean
+  status: internal
+- id: wxz-ham/physical-chaos-lp-uniform
+  decl: WXZ.physicalChaos_uniform_Lp
+  kind: theorem
+  summary: For every finite real p ≥ 2 and finite T, the chaos sums converge in Lᵖ uniformly on [0,T] × ℝ to the sample of the same global solution.
+  keywords: [chaos, solution]
+  file: WXZ/GlobalMomentBounds.lean
+  status: internal
+- id: wxz-ham/physical-rough-moments
+  decl: WXZ.physicalRoughMomentProposition
+  kind: theorem
+  summary: Throughout −1/4 < H < 1/2, the pointwise kernel energy criterion, unique global solution and coarse exponential bound of Proposition 4.2 hold on each prescribed noise, with a single positive constant depending only on H.
+  keywords: [solution, moments]
+  file: WXZ/GlobalMomentBounds.lean
+  status: internal
+- id: wxz-ham/local-solution-rough-moments
+  decl: WXZ.physicalRoughMomentBound_all_solutions
+  kind: theorem
+  summary: The same H-dependent moment bound applies to the sample of every solution on its horizon, for all finite real p ≥ 2 and each point before the horizon.
+  keywords: [solution, moments]
+  file: WXZ/GlobalMomentBounds.lean
+  status: internal
+- id: wxz-ham/instantaneous-wave-energy
+  decl: WXZ.instantaneousWave_energy_eq
+  kind: theorem
+  summary: At each lag r > 0 and spatial point, the squared extended spectral norm of the translated wave kernel equals (2π)⁻¹ times the integral of sin²(rξ)/|ξ|^(1+2H).
+  keywords: [fourier, wave]
+  file: WXZ/InstantaneousWaveEnergy.lean
+  status: internal
+- id: wxz-ham/instantaneous-wave-divergence
+  decl: WXZ.instantaneousWave_energy_eq_top
+  kind: theorem
+  summary: The squared extended spectral norm of the translated instantaneous wave kernel is infinite for every H ≤ 0, positive lag and spatial point, including the critical case H = 0.
+  keywords: [fourier, wave]
+  file: WXZ/InstantaneousWaveEnergy.lean
+  status: internal
+- id: wxz-ham/instantaneous-wave-threshold
+  decl: WXZ.instantaneousWave_memLp_iff
+  kind: theorem
+  summary: For H < 1/2 the Fourier transform of the translated wave kernel at every positive lag belongs to spectral L² exactly when H > 0.
+  keywords: [fourier, wave]
+  file: WXZ/InstantaneousWaveEnergy.lean
+  status: internal
+- id: wxz-ham/instantaneous-wave-mean
+  decl: WXZ.IsSkorokhodSolutionOn.instantaneousWave_spectral_mean
+  kind: theorem
+  summary: For any solution, the spectral representative of the mean of a putative instantaneous integrand equals the Fourier transform of the deterministic translated wave kernel almost everywhere.
+  keywords: [fourier, solution]
+  file: WXZ/InstantaneousWaveObstruction.lean
+  status: internal
+- id: wxz-ham/instantaneous-wave-obstruction
+  decl: WXZ.IsSkorokhodSolutionOn.no_instantaneousWave_representative
+  kind: theorem
+  summary: For H ≤ 0, every time s in a solution’s horizon, later t and spatial point x, the instantaneous product G_(t−s)(x−·)u(s,·) has no L²(Ω;ℋ) representative.
+  keywords: [solution, wave]
+  file: WXZ/InstantaneousWaveObstruction.lean
+  status: internal
+- id: wxz-ham/compact-profile-sobolev-bound
+  decl: WXZ.sq_abs_le_two_mul_lpNorm_mul_lpNorm_deriv
+  kind: theorem
+  summary: Every compactly supported real C¹ function φ on ℝ satisfies |φ(x)|² ≤ 2 ‖φ‖₂ ‖φ′‖₂ at every x, the compactly supported case of the Sobolev estimate used in Lemma 2.1.
+  keywords: [sobolev, variational]
+  file: WXZ/SobolevProfileBound.lean
+  status: internal

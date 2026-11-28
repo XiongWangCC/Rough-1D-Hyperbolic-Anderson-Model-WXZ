@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V07 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V08 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -27,7 +27,8 @@ rows:
     title: Exact joint moment asymptotics
     label: thm_mom
   class: outside
-  note: Requires Proposition 5.1 for the actual Skorokhod solution, every real p ≥ 2 and the full joint scaling.
+  note: The solution is in Lᵖ for every finite real p ≥ 2. Its exact joint logarithmic asymptotics with the
+    variational constant still require the sharp two-sided bounds of Proposition 5.1.
 - paper:
     number: Corollary 1.3
     title: Fixed-order and fixed-time limits
@@ -80,8 +81,9 @@ rows:
     title: Squared Sobolev functions and variational scaling
     label: lem_prod
   class: outside
-  note: Requires the weighted Fourier product estimate, positivity and finiteness of the variational constant, and
-    the dilation identity.
+  note: The pointwise Sobolev bound used in the proof holds for compactly supported real C¹ profiles.
+    The weighted Fourier estimate for all profiles in W^{1,2}(ℝ), positivity and finiteness of the variational constant,
+    and the dilation identity remain open.
 - paper:
     number: Lemma 2.2
     title: Deterministic wave growth in a potential
@@ -104,9 +106,21 @@ rows:
     number: Remark 2.4
     title: Weak initial velocity and order of integration
     label: rem_order
-  class: outside
-  note: Requires the first-chaos and spectral norm calculations at H ≤ 0; form the time integral before applying
-    the spatial divergence.
+  class: same-assumptions
+  claims:
+  - wxz-ham/skorokhod-solution
+  - wxz-ham/full-weak-initial-velocity
+  - wxz-ham/pointwise-velocity-critical
+  - wxz-ham/pointwise-velocity-divergence
+  - wxz-ham/solution-mean
+  - wxz-ham/instantaneous-wave-energy
+  - wxz-ham/instantaneous-wave-divergence
+  - wxz-ham/instantaneous-wave-mean
+  - wxz-ham/instantaneous-wave-obstruction
+  note: For −1/4 < H ≤ 0 the spatially tested velocity vanishes and the pointwise L² velocity fails.
+    For every H ≤ 0 and r > 0 the normalized instantaneous wave energy is infinite. At every time s before
+    a solution’s horizon its mean is one, so the instantaneous product at lag r has no L²(Ω;ℋ) representative.
+    The mild equation takes the divergence of the time-integrated convolution.
 - paper:
     number: Lemma 2.5
     title: Gamma and factorial-series asymptotics
@@ -163,17 +177,36 @@ rows:
     number: Proposition 4.2
     title: Global solution and coarse moments
     label: prop_ham_up
-  class: outside
-  note: The explicit physical candidate is a unique global solution for −1/4 < H < 1/2 and has finite second
-    moments. The all-order Lᵖ kernel estimate currently takes the dimension-uniform standard Gaussian Mehler
-    contraction as an input. The proposition’s moment bounds for the full solution at every real p ≥ 2 remain open.
+  class: same-assumptions
+  claims:
+  - wxz-ham/physical-rough-moments
+  - wxz-ham/physical-real-moments
+  - wxz-ham/physical-chaos-lp-uniform
+  - wxz-ham/physical-chaos-lp-tail
+  - wxz-ham/wiener-ito-hypercontractivity
+  - wxz-ham/local-solution-rough-moments
+  note: For −1/4 < H < 1/2, the physical kernel energy series is finite at each point, and the global solution
+    is unique on the given noise. One C_H > 0 bounds its Lᵖ norm by C_H exp(C_H (p−1)^(1/(2H+1)) t^((2H+2)/(2H+1)))
+    for every finite real p ≥ 2, t ≥ 0 and x in ℝ. The chaos sums converge to this solution in Lᵖ uniformly
+    on every finite time strip.
 - paper:
     number: Remark 4.3
     title: Pointwise initial velocity
     label: rem_init
-  class: outside
-  note: Requires the first-chaos lower bound for H ≤ 0 and the positive-H upper estimate; the paper also labels
-    this remark rem_vel.
+  class: same-assumptions
+  claims:
+  - wxz-ham/first-velocity-integrability
+  - wxz-ham/first-velocity-positivity
+  - wxz-ham/first-velocity-energy
+  - wxz-ham/pointwise-velocity-upper
+  - wxz-ham/pointwise-velocity-uniform-limit
+  - wxz-ham/pointwise-velocity-lower
+  - wxz-ham/pointwise-velocity-critical
+  - wxz-ham/pointwise-velocity-divergence
+  - wxz-ham/full-weak-initial-velocity
+  note: For every global solution in −1/4 < H < 1/2, the L² initial velocity tends to zero uniformly in x for
+    H > 0. The exact first-chaos lower bound has factor t^(2H)/(2π). At H = 0 it stays positive, and for H < 0
+    the norm diverges at each x. The spatially tested velocity is zero throughout. The paper also labels this remark rem_vel.
 - paper:
     number: Proposition 5.1
     title: Sharp two-sided moment bounds
