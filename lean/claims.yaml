@@ -869,3 +869,199 @@ claims:
   keywords: [chaos, energy]
   file: WXZ/PhysicalChaosSeries.lean
   status: internal
+- id: wxz-ham/continuous-physical-chaos
+  decl: WXZ.continuous_physicalChaosCandidate
+  kind: theorem
+  summary: The actual scalar chaos candidate is jointly continuous as an L²-valued function of nonnegative time and space.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalChaosContinuity.lean
+  status: internal
+- id: wxz-ham/measurable-physical-chaos
+  decl: WXZ.stronglyMeasurable_physicalChaosCandidate
+  kind: theorem
+  summary: The nonnegative-time candidate is jointly strongly measurable with values in the ambient probability L² space.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalTensorMeasurable.lean
+  status: internal
+- id: wxz-ham/joint-noise-representative
+  decl: WXZ.exists_joint_noise_representative
+  kind: theorem
+  summary: A strongly measurable family in noise-observable L² has a jointly measurable representative with noise-measurable sections at every parameter.
+  keywords: [chaos, solution]
+  file: WXZ/JointNoiseRepresentative.lean
+  status: internal
+- id: wxz-ham/candidate-joint-field
+  decl: WXZ.physicalCandidateField_joint
+  kind: theorem
+  summary: The chosen physical candidate has a jointly measurable random-field representative.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalCandidateField.lean
+  status: internal
+- id: wxz-ham/candidate-strip-bound
+  decl: WXZ.physicalCandidateField_strip_bound
+  kind: theorem
+  summary: The field representative has a uniform L² norm bound on finite time strips over the entire spatial line.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalCandidateField.lean
+  status: internal
+- id: wxz-ham/candidate-test-integrable
+  decl: WXZ.physicalCandidateField_test_integrable
+  kind: theorem
+  summary: The centered candidate can be integrated in L² against every real spatial Schwartz test.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalCandidateField.lean
+  status: internal
+- id: wxz-ham/candidate-time-integrable
+  decl: WXZ.physicalCandidateField_time_integrable
+  kind: theorem
+  summary: The time convolution of the wave kernel with the candidate field is Bochner integrable at each spatial pair.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalCandidateField.lean
+  status: internal
+- id: wxz-ham/directional-wick-recursion
+  decl: WXZ.IsSkorokhodSolutionOn.wickPower_time_recursion
+  kind: theorem
+  summary: For arbitrary solutions the pairing with a directional Wick power of order n+1 reduces to the order-n physical time-convolution test.
+  keywords: [chaos, solution]
+  file: WXZ/WickDirectionalDuality.lean
+  status: internal
+- id: wxz-ham/local-solution-uniqueness
+  decl: WXZ.IsSkorokhodSolutionOn.equalOnHorizon
+  kind: theorem
+  summary: Any two Skorokhod random-field solutions for the same noise on a common horizon agree in L² at each interior time and spatial point.
+  keywords: [chaos, solution]
+  file: WXZ/WickDirectionalDuality.lean
+  status: internal
+- id: wxz-ham/diagonal-wick-divergence
+  decl: WXZ.GaussianDivergence.graph_iff_wickDirectionalDuality
+  kind: theorem
+  summary: For the prescribed divergence the constant and all positive-degree directional Wick tests characterize the graph on noise-observable variables.
+  keywords: [chaos, solution]
+  file: WXZ/WickDualityCharacterization.lean
+  status: internal
+- id: wxz-ham/vector-chaos-parseval
+  decl: WXZ.vectorChaosComponents_parseval
+  kind: theorem
+  summary: Noise-observable variables taking values in a real Hilbert space satisfy Parseval for their homogeneous components.
+  keywords: [chaos, solution]
+  file: WXZ/HilbertChaos.lean
+  status: internal
+- id: wxz-ham/candidate-initial-position
+  decl: WXZ.physicalChaosCandidate_initial
+  kind: theorem
+  summary: At time zero the physical candidate equals the unit constant in L².
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalInitialTrace.lean
+  status: internal
+- id: wxz-ham/candidate-initial-limit
+  decl: WXZ.physicalChaosCandidate_initial_limit
+  kind: theorem
+  summary: The physical candidate converges to the unit constant in L² as time decreases to zero.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalInitialTrace.lean
+  status: internal
+- id: wxz-ham/initial-velocity-chaos-tail
+  decl: WXZ.physicalChaosTail_initial_velocity
+  kind: theorem
+  summary: The spatial Schwartz pairing of chaos orders at least two vanishes in L² after division by time at the initial boundary.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalInitialTrace.lean
+  status: internal
+- id: wxz-ham/threshold-from-global-existence
+  decl: WXZ.optimalSolvability_of_global_existence
+  kind: theorem
+  summary: Global existence on the positive parameter interval for the prescribed divergence implies the full threshold theorem, using proved uniqueness and nonexistence.
+  keywords: [chaos, solution]
+  file: WXZ/PositiveSolvability.lean
+  status: internal
+- id: wxz-ham/actual-partial-coefficient-raise
+  decl: WXZ.symmetrize_physicalPartialCoefficient
+  kind: theorem
+  summary: Full symmetrization of the actual partially symmetric convolution coefficient gives the next symmetric physical tensor.
+  keywords: [chaos, solution]
+  file: WXZ/PartialTensorPolarization.lean
+  status: internal
+- id: wxz-ham/spectral-symmetry-diagonal-pair
+  decl: WXZ.diagonal_inner_symmetrizeKernel
+  kind: theorem
+  summary: Pairing against a pure diagonal symmetric tensor commutes with the full coordinate permutation average.
+  keywords: [chaos, solution]
+  file: WXZ/DivergenceTensorTest.lean
+  status: internal
+- id: wxz-ham/candidate-solution-from-mild
+  decl: WXZ.physicalCandidateField_solution_of_mild
+  kind: theorem
+  summary: The physical candidate is a global solution given its divergence-domain mild equation, with both initial traces already established.
+  keywords: [chaos, solution]
+  file: WXZ/PositiveSolvability.lean
+  status: internal
+- id: wxz-ham/vector-wiener-ito-generator
+  decl: WXZ.vectorSpectralIntegral_generator
+  kind: theorem
+  summary: On a pure partially symmetric tensor the vector integral is the scalar Wick power multiplied by its free output direction.
+  keywords: [chaos, solution]
+  file: WXZ/VectorSpectralIntegral.lean
+  status: internal
+- id: wxz-ham/vector-spectral-parseval
+  decl: WXZ.vectorSpectralCoefficient_expansion
+  kind: theorem
+  summary: The actual partially symmetric coefficients reconstruct each noise-observable spectral-space-valued L² variable and satisfy Parseval with factorial weights.
+  keywords: [chaos, solution]
+  file: WXZ/VectorSpectralIntegral.lean
+  status: internal
+- id: wxz-ham/vector-spectral-inner
+  decl: WXZ.vectorSpectralIntegral_inner
+  kind: theorem
+  summary: The inner product of equal-order vector Wiener–Itô integrals is the partial-tensor inner product multiplied by n!.
+  keywords: [chaos, solution]
+  file: WXZ/VectorSpectralIntegral.lean
+  status: internal
+- id: wxz-ham/full-weak-initial-velocity
+  decl: WXZ.physicalCandidateField_initial_velocity
+  kind: theorem
+  summary: The chosen jointly measurable physical field has zero weak initial velocity against every real Schwartz test throughout the positive solvability range.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalInitialVelocity.lean
+  status: internal
+- id: wxz-ham/divergence-domain-chaos
+  decl: WXZ.GaussianDivergence.domain_iff_chaosSummable
+  kind: theorem
+  summary: A noise-observable spectral-space-valued L² variable belongs to the divergence domain exactly when its fully symmetrized raised series converges.
+  keywords: [chaos, solution]
+  file: WXZ/ChaosDivergenceCriterion.lean
+  status: internal
+- id: wxz-ham/divergence-value-chaos
+  decl: WXZ.GaussianDivergence.graph_iff_chaosSeries
+  kind: theorem
+  summary: The maximal divergence graph is identified on the prescribed noise with the sum of the fully symmetrized order-raised Wiener–Itô kernels.
+  keywords: [chaos, solution]
+  file: WXZ/ChaosDivergenceCriterion.lean
+  status: internal
+- id: wxz-ham/physical-vector-chaos-coefficient
+  decl: WXZ.physicalVectorChaosCandidate_coefficient
+  kind: theorem
+  summary: At each nonnegative time and spatial point the vector convolution candidate has exactly the partially symmetric physical kernels as coefficients.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalVectorChaos.lean
+  status: internal
+- id: wxz-ham/integrable-sample-convolution
+  decl: WXZ.physicalCandidateField_convolution_rep
+  kind: theorem
+  summary: The physical time convolution has a jointly measurable representative agreeing at every spatial section, with almost surely integrable spatial paths.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalConvolutionKernels.lean
+  status: internal
+- id: wxz-ham/physical-vector-divergence
+  decl: WXZ.physicalVectorChaosCandidate_divergence
+  kind: theorem
+  summary: The concrete vector chaos candidate is in the divergence domain and its divergence is the physical scalar candidate minus its unit initial term.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalChaosDivergence.lean
+  status: internal
+- id: wxz-ham/global-solution-from-fourier-identification
+  decl: WXZ.physicalCandidateField_solution_of_convolution_fourier
+  kind: theorem
+  summary: Almost sure equality of the spatial Fourier transform of the actual convolution with the vector chaos series implies the global mild solution statement.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalChaosDivergence.lean
+  status: internal

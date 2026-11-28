@@ -15,9 +15,9 @@ rows:
     title: Optimal solvability
     label: thm_ham
   class: outside
-  note: For H ≤ −1/4, every positive local horizon is excluded, including the critical value. In the positive
-    range the actual physical kernels give an L² candidate. Its global mild equation and uniqueness for
-    arbitrary solutions still require proof.
+  note: Uniqueness holds on every common horizon. For H ≤ −1/4 no positive local horizon admits a solution.
+    For −1/4 < H < 1/2 the candidate satisfies both initial conditions and its vector chaos integrand has the
+    required divergence. Identifying the integrand with the Fourier transform of the physical convolution remains open.
 - paper:
     number: Theorem 1.2
     title: Exact joint moment asymptotics
@@ -47,9 +47,9 @@ rows:
     title: Chaos criterion on a finite or infinite time interval
     label: prop_chaos
   class: outside
-  note: The scalar Wiener–Itô theorem on the prescribed noise and the square-summability of the explicit
-    candidate kernels in the positive range are proved. Necessity for every order of an arbitrary solution,
-    the mild equation for the candidate, and uniqueness on a given finite or infinite horizon remain open.
+  note: Uniqueness for any two solutions on the same horizon follows from the directional Wick recursion on the
+    prescribed noise. Identifying every coefficient of an arbitrary solution with the explicit physical tensor
+    and proving sufficiency on finite and infinite horizons still require the global existence argument.
 - paper:
     number: Remark 1.5
     title: The solvability threshold
@@ -86,12 +86,12 @@ rows:
   class: inputs-supplied
   note: Includes rectangle-local bounds, weak Schwartz-tested velocity, a jointly measurable spatially L1 Fourier
     representative of the time convolution and the mild equation in L². Equivalence of the chosen representative
-    requirements with the paper formulation remains to be shown.
+    requirements with the paper formulation remains to be shown. The constructed divergence now has the paper’s
+    fully symmetrized order-raising Wiener–Itô action on the prescribed noise.
   claims:
   - wxz-ham/skorokhod-solution
   inputs:
-  - The identification of the constructed polynomial-adjoint divergence with the paper’s Wiener–Itô series action,
-    and the equivalence of the spatial Fourier representative requirements.
+  - The equivalence of the spatial Fourier representative requirements with the manuscript formulation.
 - paper:
     number: Remark 2.4
     title: Weak initial velocity and order of integration
@@ -156,9 +156,9 @@ rows:
     title: Global solution and coarse moments
     label: prop_ham_up
   class: outside
-  note: The actual chaos sum exists in the prescribed noise L² space, converges uniformly on bounded time strips
-    over the whole spatial line and has the stated second moment. The solution, its divergence and uniqueness
-    still have to be verified, as does the coarse moment estimate for all real p ≥ 2.
+  note: The actual candidate has a jointly measurable representative, L² continuity on time and space, uniform
+    L² bounds on finite strips and both initial traces. The divergence of its vector chaos integrand has been
+    computed. The physical Fourier representative and the moment estimates for all real p ≥ 2 remain open.
 - paper:
     number: Remark 4.3
     title: Pointwise initial velocity

@@ -34,3 +34,11 @@ import WXZ.SpectralTensorPower
 import WXZ.PhysicalPartialTensor
 import WXZ.SpectralWienerItoLowOrder
 import WXZ.PhysicalChaosSeries
+import WXZ.PhysicalChaosContinuity
+import WXZ.PositiveSolvability
+import WXZ.HilbertChaos
+import WXZ.WickDualityCharacterization
+import WXZ.PartialTensorPolarization
+import WXZ.DivergenceTensorTest
+import WXZ.VectorSpectralIntegral
+import WXZ.PhysicalChaosDivergence
