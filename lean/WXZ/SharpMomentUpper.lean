@@ -101,22 +101,20 @@ private theorem sharp_chaos_term (W : SpatialGaussianField H P) {p : ℝ} (hp : 
     ← Real.rpow_pow_comm hs (H+1/2) n, show s^(H+1/2) = _ from scale_rpow_half hlo hp t, mul_pow]
   ring
 
-/-- The M13 input for the physical time-one kernels gives the sharp uniform
-upper half of Proposition 5.1 for every noise realization and every p ≥ 2. -/
-theorem physicalMoment_sharp_upper (hcoef : SharpUnitKernelBound hlo hhi)
+/-- A uniform exponential rate for the solution with an arbitrary positive
+coefficient rate. This keeps the moment parameter available in Remark 1.7. -/
+theorem physicalMoment_upper_of_coefficient_rate {K : ℝ} (hK : 0 < K)
+    (hcoef : ∀ δ : ℝ, 0 < δ → ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ,
+      ‖physicalSymmetricTensor hlo hhi zero_le_one n 0‖^2 ≤ C/(n.factorial:ℝ)^(2*H+2) *
+        (2*K/(1+2*H)+δ)^((1+2*H)*(n:ℝ)))
     {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
       (W : SpatialGaussianField H P) {p : ℝ} (_hp : 2 ≤ p) (t : ℝ≥0) (x : ℝ),
       lpNorm ((physicalCandidateField W hlo hhi).sample t x) (ENNReal.ofReal p) P ≤
-        C * Real.exp ((leadingConstant H (variationalSupremum H 1) + ε) * MomentLimits.scale H (p,t)) := by
+        C * Real.exp ((K + ε) * MomentLimits.scale H (p,t)) := by
   let a := H+1/2
-  let K := leadingConstant H (variationalSupremum H 1)
   have ha : 0 < a := by dsimp [a]; linarith
   have hd : 0 < 1+2*H := by linarith
-  have hG := (variationalConstant_positive_scaling hlo hhi).1
-  have hK : 0 < K := by
-    unfold K leadingConstant VariationalConstant.optimizer
-    exact mul_pos (div_pos hd (by norm_num)) (Real.rpow_pos_of_pos (div_pos (Real.sqrt_pos.mpr hG) (by linarith)) _)
   let δ := ε/(2*a)
   have hδ : 0 < δ := div_pos hε (mul_pos (by norm_num) ha)
   let B := 2*K/(1+2*H)+δ
@@ -159,5 +157,20 @@ theorem physicalMoment_sharp_upper (hcoef : SharpUnitKernelBound hlo hhi)
     _ ≤ _ := by
       rw [← mul_assoc (a+η), eq₁, ← mul_assoc]
       exact mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.exp_pos _).le
+
+/-- The M13 input for the physical time-one kernels gives the sharp uniform
+upper half of Proposition 5.1 for every noise realization and every p ≥ 2. -/
+theorem physicalMoment_sharp_upper (hcoef : SharpUnitKernelBound hlo hhi)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+      (W : SpatialGaussianField H P) {p : ℝ} (_hp : 2 ≤ p) (t : ℝ≥0) (x : ℝ),
+      lpNorm ((physicalCandidateField W hlo hhi).sample t x) (ENNReal.ofReal p) P ≤
+        C * Real.exp ((leadingConstant H (variationalSupremum H 1) + ε) * MomentLimits.scale H (p,t)) := by
+  have hd : 0 < 1+2*H := by linarith
+  have hG := (variationalConstant_positive_scaling hlo hhi).1
+  have hK : 0 < leadingConstant H (variationalSupremum H 1) := by
+    unfold leadingConstant VariationalConstant.optimizer
+    exact mul_pos (div_pos hd (by norm_num)) (Real.rpow_pos_of_pos (div_pos (Real.sqrt_pos.mpr hG) (by linarith)) _)
+  exact physicalMoment_upper_of_coefficient_rate hlo hhi hK hcoef hε
 
 end WXZ

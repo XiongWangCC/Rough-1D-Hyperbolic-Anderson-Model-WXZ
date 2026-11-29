@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V26 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V27 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -97,8 +97,19 @@ rows:
 - paper:
     number: Remark 1.7
     title: Critical Brownian exponential moment
-  class: outside
-  note: The sharp wave lower bound and strictly subcritical exponential integrability are proved. Exclusion of strictly supercritical parameters remains open in Lean.
+  class: same-assumptions
+  claims:
+  - wxz-ham/parameter-kernel-envelope
+  - wxz-ham/solution-upper-at-coefficient-rate
+  - wxz-ham/stopped-absolute-moment-root
+  - wxz-ham/parameter-solution-upper
+  - wxz-ham/parameter-solution-order-two-limsup
+  - wxz-ham/supercritical-rate-strict
+  - wxz-ham/stopped-supercritical-nonintegrable
+  - wxz-ham/stopped-critical-supremum
+  - wxz-ham/actual-stopped-subcritical-integrability
+  - wxz-ham/physical-symmetric-brownian-comparison
+  note: Strict supercritical divergence follows by testing physical kernels against unit Schwartz potentials on the same Brownian model. Both limsup estimates retain the parameter. The critical endpoint is open.
 - paper:
     number: Lemma 2.1
     title: Squared Sobolev functions and variational scaling
@@ -159,7 +170,7 @@ rows:
     title: Gamma and factorial-series asymptotics
     label: lem_series
   class: outside
-  note: The sharp one-sided real-parameter Gamma comparison needed for Lemma 5.6 and the factorial-series rate bound are proved. The two full equivalents with their leading constants remain open.
+  note: Part (i), including the real-parameter Gamma equivalent with its leading constant, and both global estimates are proved. The exact factorial-series equivalent in part (ii) remains open in Lean.
 - paper:
     number: Remark 3.1
     title: Truncated occupation and the rough two-path pairing
@@ -301,8 +312,13 @@ rows:
     number: Lemma 3.5
     title: Two-sided factorial growth of Brownian moments
     label: rmk_Y-moment
-  class: outside
-  note: The full signed-moment identity with its frequency normalization holds for all positive orders. The lower and upper factorial estimates remain open.
+  class: same-assumptions
+  claims:
+  - wxz-ham/frequency-integral-factorial-lower
+  - wxz-ham/stopped-signed-factorial-bounds
+  - wxz-ham/actual-stopped-subcritical-integrability
+  - wxz-ham/stopped-signed-moment-limit
+  note: The signed moments at every positive integer order, including odd orders, satisfy the factorial-squared bounds with constants depending only on H.
 - paper:
     number: Lemma 4.1
     title: Unsymmetrized wave kernel and factorial bounds

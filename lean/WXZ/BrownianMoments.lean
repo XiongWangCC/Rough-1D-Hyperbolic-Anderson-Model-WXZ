@@ -171,6 +171,47 @@ theorem brownian_rate_identity {H G : ℝ} (hH : -1 < H) (hG : 0 < G) :
             ne_of_gt (Real.rpow_pos_of_pos hb (2 + 2 * H))]
     _ = _ := by rw [hfour, div_self (ne_of_gt (Real.rpow_pos_of_pos ht _)), one_mul]
 
+/-- Keep the exponential parameter free when converting signed Brownian
+moments into an envelope for the squared physical kernels. -/
+theorem coefficient_envelope_of_brownian_comparison {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {Y : Ω → ℝ} (hY : Measurable Y) {H D A lamStar : ℝ}
+    (hs : 0 < lamStar)
+    (hexp : ∀ lam : ℝ, 0 < lam → lam < lamStar →
+      Integrable (fun ω => Real.exp (lam * Real.sqrt |Y ω|)) μ)
+    (hD : 0 < D) (hA : 0 < A) {raw : ℕ → ℝ}
+    (hbrown : ∀ n : ℕ, 0 < n → raw n ≤
+      A * (n : ℝ)^2 / (n.factorial : ℝ)^(2*H+4) * D^n * ∫ ω, (Y ω)^n ∂μ)
+    {r : ℝ} (hrate : (4 / lamStar^2) * D < r) :
+    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, raw n ≤ C / (n.factorial : ℝ)^(2*H+2) * r^n := by
+  let f (n : ℕ) := raw n * (n.factorial : ℝ) ^ (2 * H + 2)
+  have hcoef (n : ℕ) (hn : 0 < n) : f n ≤ A * (n : ℝ) ^ 2 * D ^ n *
+      ((∫ ω, |Y ω| ^ n ∂μ) / (n.factorial : ℝ) ^ 2) := by
+    have hhalf : 0 < lamStar / 2 := by positivity
+    have habs := (absoluteMoment_bound_of_sqrt_exp hY hhalf
+      (hexp _ hhalf (by change lamStar / 2 < lamStar; linarith)) n).1
+    have hsigned : Integrable (fun ω => (Y ω) ^ n) μ :=
+      habs.mono' (hY.pow_const n).aestronglyMeasurable
+        (Filter.Eventually.of_forall fun ω => by simp [Real.norm_eq_abs])
+    have hcmp := integral_mono hsigned habs fun ω => by
+      simpa only [← abs_pow] using le_abs_self (Y ω ^ n)
+    have hfac : 0 < (n.factorial : ℝ) := by positivity
+    have hn' : raw n ≤ A * (n : ℝ) ^ 2 / (n.factorial : ℝ) ^ (2 * H + 4) *
+        D ^ n * ∫ ω, |Y ω| ^ n ∂μ :=
+      (hbrown n hn).trans (mul_le_mul_of_nonneg_left hcmp (by positivity))
+    have hsplit : (n.factorial : ℝ) ^ (2 * H + 4) =
+        (n.factorial : ℝ) ^ (2 * H + 2) * (n.factorial : ℝ) ^ 2 := by
+      rw [show 2 * H + 4 = (2 * H + 2) + (2 : ℝ) by ring,
+        Real.rpow_add hfac, Real.rpow_two]
+    rw [hsplit] at hn'
+    calc
+      f n ≤ _ := mul_le_mul_of_nonneg_right hn' (Real.rpow_nonneg hfac.le (2 * H + 2))
+      _ = _ := by field_simp [hfac.ne', (Real.rpow_pos_of_pos hfac (2 * H + 2)).ne']
+  obtain ⟨C, hC, hnorm⟩ := kernel_envelope_of_brownian_moments hY hs hexp hD hA hcoef hrate
+  refine ⟨C, hC, fun n => ?_⟩
+  have hfac : 0 < (n.factorial : ℝ) ^ (2 * H + 2) := Real.rpow_pos_of_pos (by positivity) _
+  rw [div_mul_eq_mul_div]
+  exact (le_div_iff₀ hfac).2 (hnorm n)
+
 /-- WXZ `claim` deduced from `prop_exp` and the signed-moment comparison
 `brown_bd`. `raw n` represents the squared time-one symmetrized kernel norm.
 The construction of that kernel and its comparison with the actual Brownian
@@ -205,35 +246,10 @@ theorem coefficient_bound_of_brownian_comparison {Ω : Type*} [MeasurableSpace �
       brownian_rate_identity (by linarith) hG]
     rw [← VariationalConstant.sharpCoefficient_base hH hG]
     exact Real.rpow_lt_rpow hk.le (lt_add_of_pos_right _ hδ) hd
-  let f (n : ℕ) := raw n * (n.factorial : ℝ) ^ (2 * H + 2)
-  have hcoef (n : ℕ) (hn : 0 < n) : f n ≤ A * (n : ℝ) ^ 2 * D ^ n *
-      ((∫ ω, |Y ω| ^ n ∂μ) / (n.factorial : ℝ) ^ 2) := by
-    have hhalf : 0 < lamStar / 2 := by positivity
-    have habs := (absoluteMoment_bound_of_sqrt_exp hY hhalf
-      (hexp _ hhalf (by change lamStar / 2 < lamStar; linarith)) n).1
-    have hsigned : Integrable (fun ω => (Y ω) ^ n) μ :=
-      habs.mono' (hY.pow_const n).aestronglyMeasurable
-        (Filter.Eventually.of_forall fun ω => by simp [Real.norm_eq_abs])
-    have hcmp := integral_mono hsigned habs fun ω => by
-      simpa only [← abs_pow] using le_abs_self (Y ω ^ n)
-    have hfac : 0 < (n.factorial : ℝ) := by positivity
-    have hn' : raw n ≤ A * (n : ℝ) ^ 2 / (n.factorial : ℝ) ^ (2 * H + 4) *
-        D ^ n * ∫ ω, |Y ω| ^ n ∂μ :=
-      (hbrown n hn).trans (mul_le_mul_of_nonneg_left hcmp (by positivity))
-    have hsplit : (n.factorial : ℝ) ^ (2 * H + 4) =
-        (n.factorial : ℝ) ^ (2 * H + 2) * (n.factorial : ℝ) ^ 2 := by
-      rw [show 2 * H + 4 = (2 * H + 2) + (2 : ℝ) by ring,
-        Real.rpow_add hfac, Real.rpow_two]
-    rw [hsplit] at hn'
-    calc
-      f n ≤ _ := mul_le_mul_of_nonneg_right hn' (Real.rpow_nonneg hfac.le (2 * H + 2))
-      _ = _ := by field_simp [hfac.ne', (Real.rpow_pos_of_pos hfac (2 * H + 2)).ne']
-  obtain ⟨C, hC, hnorm⟩ := kernel_envelope_of_brownian_moments hY hs hexp hD hA hcoef hrate
-  refine ⟨C, hC, fun n => ?_⟩
-  have hfac : 0 < (n.factorial : ℝ) ^ (2 * H + 2) := Real.rpow_pos_of_pos (by positivity) _
-  have hbound := (le_div_iff₀ hfac).2 (hnorm n)
-  calc
-    raw n ≤ _ := hbound
-    _ = _ := by rw [Real.rpow_mul_natCast (add_pos hk hδ).le]; ring
+  obtain ⟨C,hC,hbound⟩ := coefficient_envelope_of_brownian_comparison hY hs hexp hD hA hbrown hrate
+  refine ⟨C,hC,fun n => ?_⟩
+  change raw n ≤ C / _ * (2*K/(1+2*H)+δ)^((1+2*H)*(n:ℝ))
+  rw [Real.rpow_mul_natCast (add_pos hk hδ).le]
+  exact hbound n
 
 end WXZ

@@ -2994,3 +2994,87 @@ claims:
   keywords: [spectrum, normalization]
   file: WXZ/SmoothSpectrum.lean
   status: internal
+- id: wxz-ham/frequency-integral-factorial-lower
+  decl: WXZ.BrownianModel.momentFrequencyIntegral_factorial_lower
+  kind: theorem
+  summary: The full unnormalized permutation integral is at least (1/200)^n times the squared factorial at every positive order.
+  keywords: [brownian-motion, moments]
+  file: WXZ/SignedFactorialMoments.lean
+  status: reusable
+- id: wxz-ham/stopped-signed-factorial-bounds
+  decl: WXZ.BrownianModel.stopped_signed_factorial_bounds
+  kind: theorem
+  summary: Two common positive constants bound all signed stopped-interaction moments between exponential multiples of the squared factorial.
+  keywords: [brownian-motion, moments]
+  file: WXZ/SignedFactorialMoments.lean
+  status: reusable
+- id: wxz-ham/parameter-kernel-envelope
+  decl: WXZ.coefficient_envelope_of_brownian_comparison
+  kind: theorem
+  summary: An arbitrary positive exponential threshold and the signed moment comparison imply a factorial coefficient envelope above the corresponding rate.
+  keywords: [brownian-motion, moments]
+  file: WXZ/BrownianMoments.lean
+  status: reusable
+- id: wxz-ham/solution-upper-at-coefficient-rate
+  decl: WXZ.physicalMoment_upper_of_coefficient_rate
+  kind: theorem
+  summary: Any positive coefficient rate yields a uniform solution upper bound with every positive exponential slack.
+  keywords: [brownian-motion, moments]
+  file: WXZ/SharpMomentUpper.lean
+  status: reusable
+- id: wxz-ham/stopped-absolute-moment-root
+  decl: WXZ.BrownianModel.stopped_absolute_moment_root_limsup
+  kind: theorem
+  summary: Integrability at a positive parameter bounds the limsup of the normalized absolute moment roots by four divided by the squared parameter.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/parameter-solution-upper
+  decl: WXZ.BrownianModel.solution_moment_upper_of_stopped_exponential
+  kind: theorem
+  summary: A finite stopped exponential moment gives the explicit parameter-dependent rate for all real orders and all global solutions on the prescribed noise.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/parameter-solution-order-two-limsup
+  decl: WXZ.BrownianModel.solution_order_two_limsup_of_stopped_exponential
+  kind: theorem
+  summary: The fixed second-order log norm at the origin has the stated parameter-dependent limsup upper bound.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/supercritical-rate-strict
+  decl: WXZ.BrownianModel.supercritical_solution_rate_lt
+  kind: theorem
+  summary: The solution rate from a strictly supercritical parameter is strictly below the variational leading constant.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/stopped-supercritical-nonintegrable
+  decl: WXZ.BrownianModel.stopped_supercritical_not_integrable
+  kind: theorem
+  summary: The stopped square-root exponential on the two-path Brownian law is nonintegrable at every strictly supercritical parameter.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/stopped-critical-supremum
+  decl: WXZ.BrownianModel.stopped_exponential_critical_supremum
+  kind: theorem
+  summary: The supremum of positive integrable parameters for the stopped square-root exponential is the critical constant from Remark 1.7.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/gamma-factorial-equivalent
+  decl: WXZ.gamma_factorial_asymptotic
+  kind: theorem
+  summary: The ratio in the first part of Lemma 2.5 tends to one for every positive real parameter, with the exact leading constant.
+  keywords: [gamma, factorial]
+  file: WXZ/GammaAsymptotic.lean
+  status: internal
+- id: wxz-ham/factorial-series-global
+  decl: WXZ.factorial_series_global_bound
+  kind: theorem
+  summary: A single positive constant gives the all-argument exponential bound for the original factorial-power series.
+  keywords: [gamma, factorial]
+  file: WXZ/GammaAsymptotic.lean
+  status: internal

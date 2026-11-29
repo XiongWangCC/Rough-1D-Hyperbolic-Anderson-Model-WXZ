@@ -6,7 +6,8 @@ ker_w	definition	wave	813-837	Time simplex and ordered product, full and partial
 four_ker	analysis	ker_w	1568-1577	Joint spatial Fourier formula with translation phase and cumulative frequencies.
 Lapa	analysis	wave	1578-1589	Complex Laplace transform on Re z>0, zero-frequency extension and absolute integrability.
 scalar_resolvent_bd	analysis	-	2487-2512	Bound with C depending only on α for 0≤α<3, uniformly in ω.
-lem_series	external-and-proof	-	1611-1647	Stirling comparison and Gerhold's precise factorial-series asymptotic. Keep the sharp coefficient for later use.
+real_stirling	analysis	-	1611-1624	Interpolate log Gamma between integers, then use integer Stirling to retain the leading constant.
+lem_series	external-and-proof	real_stirling	1611-1647	Stirling comparison and Gerhold's precise factorial-series asymptotic. Keep the sharp coefficient for later use.
 lem_wker	analysis	spectral four_ker Lapa scalar_resolvent_bd lem_series ker_scale	2446-2615	Time Plancherel, power expansion, dilation, Gamma estimate, then symmetrization. Bound unsymmetrized kernels first.
 second_div	analysis	four_ker spectral	2374-2439	Two-frequency strip lower bound for the symmetrized second kernel; infinite lintegral at every positive time for H≤−1/4.
 chaos_iso	external-and-proof	spectral	1440-1469	Symmetric multiple integrals, orthogonality with n!, completeness in the noise sigma-algebra (Nualart).
@@ -67,7 +68,8 @@ lem_band	probability	occupation_laplace_upper	1845-1865,2113-2253	Rate for the f
 single_clock_killing	probability	lem_band	2228-2253	The eventual fixed-time Laplace rate below one implies the single-path killed bound after integration against exp(-t).
 finite_band_exponential	probability	single_clock_killing	1789-1816,1879-1921	Cauchy-Schwarz on the band and independent path-clock pairs transfer the half-parameter one-path bound of Lemma 3.4 to the stopped double-path cutoff.
 prop_exp	probability	lem_tail_Y finite_band_exponential	1732-1747,1879-1921	Strictly subcritical exponential integrability of sqrt(abs(Y)); keep λ* exact.
-rmk_Y-moment	side-result	eq_Y-moment prop_exp	2289-2365	Factorial bounds for signed moments with nonsharp constants; independent side target.
+permutation_cube_lower	analysis	eq_Y-moment	2314-2361	Count alternating unit-band events for every permutation inside the common cube.
+rmk_Y-moment	side-result	permutation_cube_lower eq_Y-moment prop_exp	2289-2365	Factorial bounds for signed moments with nonsharp constants; independent side target.
 permutation_group_shift	analysis	eq_Y-moment	3203-3309	Group by the first coordinate and translate the distinguished coordinate to bound the spatial integral with polynomial loss.
 lem_tail	analysis	eq_Y-moment permutation_group_shift	3133-3142,3203-3309	Compare complex-frequency permutation sum with its zero-frequency value; retain the polynomial loss in n.
 symmetric_gamma_frequency	analysis	coeff_scale Lapa	3311-3326	Time Plancherel after permutation averaging and spatial Tonelli retain every Fourier and factorial constant.
@@ -86,7 +88,8 @@ spectral_threshold	analysis	spectral	957-979	Integrability at the origin and at 
 negative_covariance	analysis	spectral	957-1005	Dilation of a Gaussian gives a nonnegative Schwartz witness with negative covariance.
 remark_threshold	remark	thm_ham second_div spectral_threshold negative_covariance	957-979	Dalang integral and the nonnegative covariance restriction of CDST25.
 remark_rough	remark	thm_mom lower lem_tail negative_covariance	980-1005	Compare BCC22 spectral scaling and admissible signs.
-remark_critical	remark	prop_exp lem_brown lower upper	1006-1035	Contradiction for strictly supercritical exponential moments. No assertion at the endpoint.
+unit_potential_kernel_rate	analysis	common_C wave_grow wick_test coeff_scale	1006-1035	Test the time-dilated physical coefficients on unit Schwartz potentials and compare the wave growth with their variational supremum.
+remark_critical	remark	prop_exp lem_brown unit_potential_kernel_rate lower upper	1006-1035	Contradiction for strictly supercritical exponential moments. No assertion at the endpoint.
 rem_order	remark	def_sol wave rem_vel	1535-1565	Time convolution before divergence. For H≤0 the instantaneous wave kernel fails the spectral integrability test.
 rmk_loc-time	remark	brownian lem_tail_Y	1715-1728	Uniform cutoff bound and the reason for a two-path limit.
 rem_vel	remark	construct four_ker chaos_iso	2823-2845	Pointwise initial velocity vanishes when H>0, but the tested velocity is essential for −1/4<H≤0. Also labelled rem_init.
