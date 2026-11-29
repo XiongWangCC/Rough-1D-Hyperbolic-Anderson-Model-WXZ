@@ -2555,3 +2555,75 @@ claims:
   keywords: [occupation, topology, moments]
   file: WXZ/SeparatedOccupationGenerators.lean
   status: internal
+- id: wxz-ham/joined-anchor-moment
+  decl: WXZ.Occupation.joinedTest_integral
+  kind: theorem
+  summary: A joined relative coordinate is the mixed moment of two anchored tests with a compact separation cutoff.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoAnchorCoordinates.lean
+  status: internal
+- id: wxz-ham/family-polynomial-marginal
+  decl: WXZ.Occupation.marginal_family
+  kind: theorem
+  summary: Polynomial marginal coordinates decompose into the component sum and the contribution of escaped mass.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoAnchorFamily.lean
+  status: internal
+- id: wxz-ham/family-near-anchor-pairs
+  decl: WXZ.Occupation.near_family
+  kind: theorem
+  summary: A joined polynomial coordinate sums only same-component pairs with their squared mass weights.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoAnchorFamily.lean
+  status: internal
+- id: wxz-ham/distinct-anchor-pair-bound
+  decl: WXZ.Occupation.farTest_dominates_pair
+  kind: theorem
+  summary: Subtracting the near statistic leaves at least the selected distinct-index product, including repeated profiles.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SeparatedAnchorStatistic.lean
+  status: internal
+- id: wxz-ham/two-component-joint-anchors
+  decl: WXZ.Occupation.two_component_anchors
+  kind: theorem
+  summary: Two positive-mass indices force both strict anchor tests at arbitrarily separated centers throughout a single neighborhood.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoComponentSelection.lean
+  status: internal
+- id: wxz-ham/two-component-joint-generator
+  decl: WXZ.Occupation.two_component_localGenerator
+  kind: theorem
+  summary: Two individual generator witnesses transfer jointly below their mass-weighted sum.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoComponentGenerator.lean
+  status: internal
+- id: wxz-ham/two-smooth-dirichlet-costs
+  decl: WXZ.Occupation.two_smooth_component_costs
+  kind: theorem
+  summary: Two smooth square components yield local tests below the sum of the weighted half-Dirichlet energies.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoComponentGenerator.lean
+  status: internal
+- id: wxz-ham/countable-energy-from-finite
+  decl: WXZ.Occupation.countable_cost_of_finite
+  kind: theorem
+  summary: Witnesses below every finite sum of nonnegative costs give all tests below a summable total or arbitrarily high tests for divergent costs.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteDirichletRecovery.lean
+  status: internal
+- id: wxz-ham/joint-recovery-from-finite
+  decl: WXZ.Occupation.joint_recovery_of_finite
+  hypotheses: [WXZ.Occupation.SingleOrbitDirichletRecovery, WXZ.Occupation.FiniteComponentTransfer]
+  kind: theorem
+  summary: General single-orbit recovery and finite component transfer suffice for countable family recovery, including zero masses.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteDirichletRecovery.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-finite-recovery
+  decl: WXZ.BrownianModel.momentTheoremFor_of_finite_recovery
+  hypotheses: [WXZ.Occupation.HasOrbitDecompositions, WXZ.Occupation.SingleOrbitDirichletRecovery, WXZ.Occupation.FiniteComponentTransfer]
+  kind: theorem
+  summary: The prescribed-noise moment theorem follows from orbit decompositions, single-orbit recovery and finite transfer.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteDirichletRecovery.lean
+  status: reusable

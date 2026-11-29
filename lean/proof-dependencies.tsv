@@ -50,7 +50,10 @@ occupation_single_orbit	analysis	occupation_anchor_moments	2113-2176	Smooth squa
 occupation_family_component	analysis	occupation_single_orbit occupation_coordinates	2113-2176	Exact mass powers, escaped mass, component neighborhood witnesses and the band value for represented families.
 occupation_orbit_decomposition	external-and-proof	occupation_coordinates	2113-2176	Open representation of every coordinate-closure point by a countable family of total mass at most one.
 occupation_disjoint_generators	analysis	occupation_family_component	2113-2176	Finite disjoint generator tests add exactly; joint selection of suitable centers on a neighborhood is still needed.
-occupation_joint_recovery	external-and-proof	occupation_disjoint_generators	2113-2176	Open joint recovery at the summed finite Dirichlet cost or arbitrarily high tests at infinite cost.
+occupation_two_component	analysis	occupation_disjoint_generators occupation_family_component	2113-2176	Two distinct positive-mass indices give simultaneous separated centers and their mass-weighted sum of local costs, including repeated profiles.
+occupation_finite_transfer	external-and-proof	occupation_two_component	2113-2176	Open joint transfer on arbitrary finite positive-mass subfamilies.
+occupation_single_recovery	external-and-proof	occupation_single_orbit	2113-2176	Open single-orbit Sobolev and infinite-cost dichotomy for general probabilities.
+occupation_joint_recovery	analysis	occupation_finite_transfer occupation_single_recovery occupation_family_component	2113-2176	Nonnegative finite energy sums give tests up to the countable sum or all levels at infinite energy.
 occupation_dirichlet_separation	analysis	occupation_orbit_decomposition occupation_joint_recovery occupation_family_component	2113-2176	The two deterministic orbit inputs imply local Dirichlet separation for every band superlevel.
 occupation_LDP	probability	occupation_translation occupation_dirichlet_separation occupation_coordinates	2113-2176	Finite open subcovers prove Brownian closed-superlevel upper rates from deterministic local separation.
 occupation_laplace_upper	probability	occupation_LDP occupation_variational	2177-2226	The bounded finite-mesh Laplace upper bound uses only closed superlevels and is applied on the actual path law.

@@ -75,3 +75,5 @@ import WXZ.SmoothGeneratorRecovery
 import WXZ.SingleOrbitGenerator
 import WXZ.FamilyDirichletReduction
 import WXZ.SeparatedOccupationGenerators
+import WXZ.TwoComponentGenerator
+import WXZ.FiniteDirichletRecovery
