@@ -40,10 +40,9 @@ private theorem testVector_angular_ae {H : ℝ} (hH : H < 1/2) (φ : SchwartzMap
     ⇑(testVector hH φ).val =ᵐ[spectralMeasure H] angularSchwartz φ := by
   filter_upwards [testVector_ae hH φ] with x hx using hx.trans (angularSchwartz_apply φ x).symm
 
-private theorem hermitianPart_mem {H : ℝ} (hH : H < 1/2) (f : Lp ℂ 2 (spectralMeasure H)) :
+private theorem hermitianPart_mem_of_temperate {H : ℝ} [(spectralMeasure H).HasTemperateGrowth]
+    [IsFiniteMeasureOnCompacts (spectralMeasure H)] (f : Lp ℂ 2 (spectralMeasure H)) :
     hermitianPart H f ∈ spectralSpace H := by
-  let := spectralMeasure_temperate hH
-  let := spectralMeasure_locallyFinite hH
   refine (SchwartzMap.denseRange_toLpCLM (F := ℂ) (μ := spectralMeasure H)
     (by norm_num : (2 : ENNReal) ≠ ⊤)).induction_on
     (p := fun a => hermitianPart H a ∈ spectralSpace H) f ?_ ?_
@@ -58,15 +57,29 @@ private theorem hermitianPart_mem {H : ℝ} (hH : H < 1/2) (f : Lp ℂ 2 (spectr
   have hks (x : ℝ) : k (-x) = starRingEnd ℂ (k x) := by
     simp [hk, add_comm, map_ofNat]
   obtain ⟨φ, hφ⟩ := exists_angularSchwartz_of_hermitian k hks
-  have he : hermitianPart H (g.toLp 2 (spectralMeasure H)) = (testVector hH φ).val := by
+  apply Submodule.le_topologicalClosure _ (Submodule.subset_span ?_)
+  refine ⟨φ, ?_⟩
+  have hg := g.coeFn_toLp 2 (spectralMeasure H)
+  filter_upwards [hermitianPart_ae (g.toLp 2 (spectralMeasure H)), hg,
+    hg.comp_tendsto (spectral_neg_preserving H).quasiMeasurePreserving.tendsto_ae] with x hx h₁ h₂
+  change hermitianPart H (g.toLp 2 (spectralMeasure H)) x = _
+  rw [hx,h₁,show (g.toLp 2 (spectralMeasure H)) (-x) = g (-x) from h₂,
+    ← angularSchwartz_apply, hφ, hk]
+
+private theorem hermitianPart_mem {H : ℝ} (hH : H < 1/2) (f : Lp ℂ 2 (spectralMeasure H)) :
+    hermitianPart H f ∈ spectralSpace H := by
+  let := spectralMeasure_temperate hH
+  let := spectralMeasure_locallyFinite hH
+  exact hermitianPart_mem_of_temperate f
+
+theorem mem_spectralSpace_of_hermitian {H : ℝ} [(spectralMeasure H).HasTemperateGrowth]
+    [IsFiniteMeasureOnCompacts (spectralMeasure H)] (f : Lp ℂ 2 (spectralMeasure H))
+    (hf : ∀ᵐ x ∂spectralMeasure H, f (-x) = starRingEnd ℂ (f x)) : f ∈ spectralSpace H := by
+  have he : hermitianPart H f = f := by
     apply Lp.ext
-    have hg := g.coeFn_toLp 2 (spectralMeasure H)
-    filter_upwards [hermitianPart_ae (g.toLp 2 (spectralMeasure H)), hg,
-      hg.comp_tendsto (spectral_neg_preserving H).quasiMeasurePreserving.tendsto_ae,
-      testVector_angular_ae hH φ] with x hx h₁ h₂ h₃
-    rw [hx, h₁, show (g.toLp 2 (spectralMeasure H)) (-x) = g (-x) from h₂, h₃, hφ, hk]
-  change hermitianPart H (g.toLp 2 (spectralMeasure H)) ∈ _
-  exact he ▸ (testVector hH φ).property
+    filter_upwards [hermitianPart_ae f, hf] with x hx h
+    simpa [h, add_div] using hx
+  exact he ▸ hermitianPart_mem_of_temperate f
 
 /-- Membership in the completed real test space is equivalent to the
 almost-everywhere Hermitian symmetry of the L² representative. -/
@@ -92,12 +105,9 @@ theorem mem_spectralSpace_iff_hermitian {H : ℝ} (hH : H < 1/2) (f : Lp ℂ 2 (
     filter_upwards [spectralConjugateReflection_ae f] with x hx
     rw [he] at hx
     simpa using (congrArg (starRingEnd ℂ) hx).symm
-  · intro hf
-    have he : hermitianPart H f = f := by
-      apply Lp.ext
-      filter_upwards [hermitianPart_ae f, hf] with x hx h
-      simpa [h, add_div] using hx
-    exact he ▸ hermitianPart_mem hH f
+  · let := spectralMeasure_temperate hH
+    let := spectralMeasure_locallyFinite hH
+    exact mem_spectralSpace_of_hermitian f
 
 /-- Every complex weighted L² function splits into two real noise directions. -/
 theorem exists_spectralSpace_decomposition {H : ℝ} (hH : H < 1/2) (f : Lp ℂ 2 (spectralMeasure H)) :

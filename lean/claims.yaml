@@ -3070,11 +3070,109 @@ claims:
   summary: The ratio in the first part of Lemma 2.5 tends to one for every positive real parameter, with the exact leading constant.
   keywords: [gamma, factorial]
   file: WXZ/GammaAsymptotic.lean
-  status: internal
+  status: reusable
 - id: wxz-ham/factorial-series-global
   decl: WXZ.factorial_series_global_bound
   kind: theorem
   summary: A single positive constant gives the all-argument exponential bound for the original factorial-power series.
   keywords: [gamma, factorial]
   file: WXZ/GammaAsymptotic.lean
+  status: reusable
+- id: wxz-ham/log-factorial-stirling-limit
+  decl: WXZ.log_factorial_stirling_limit
+  kind: theorem
+  summary: Integer log Stirling has remainder tending to one half of log two pi.
+  keywords: [factorial]
+  file: WXZ/GammaAsymptotic.lean
+  status: reusable
+- id: wxz-ham/factorial-series-equivalent
+  decl: WXZ.FactorialSeries.factorial_series_asymptotic
+  kind: theorem
+  summary: The original factorial-power series has the precise equivalent of Lemma 2.5(ii) for every positive real exponent.
+  keywords: [factorial]
+  file: WXZ/FactorialSeriesAsymptotic.lean
+  status: reusable
+- id: wxz-ham/positive-spectral-dilation
+  decl: WXZ.spectralMeasure_map_mul_pos
+  kind: theorem
+  summary: Positive frequency dilation scales the spectral measure by the power two H minus two.
+  keywords: [spectral-measure]
+  file: WXZ/SpectralDilation.lean
+  status: internal
+- id: wxz-ham/hermitian-temperate-membership
+  decl: WXZ.mem_spectralSpace_of_hermitian
+  kind: theorem
+  summary: Every Hermitian square-integrable function lies in the real spectral space for a locally finite temperate spectrum.
+  keywords: [spectral-measure]
+  file: WXZ/HermitianSpectralSpace.lean
+  status: internal
+- id: wxz-ham/profile-energy-positive-dilation
+  decl: WXZ.RepresentsSquaredProfile.norm_eq_of_positive_dilate
+  kind: theorem
+  summary: The norm of the squared profile representative scales by the power one minus H under positive spatial dilation.
+  keywords: [variational-problem]
+  file: WXZ/SquaredProfileDilation.lean
+  status: internal
+- id: wxz-ham/locally-finite-smooth-spectrum
+  decl: WXZ.spectralMeasure_finiteOnCompacts_lt_one
+  kind: theorem
+  summary: Every compact set has finite spectral mass for H below one.
+  keywords: [spectral-measure]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/smooth-bounded-multiplier
+  decl: WXZ.smooth_bounded_multiplier_energy
+  kind: theorem
+  summary: A uniformly bounded unweighted square-integrable multiplier has controlled white or Riesz spectral energy.
+  keywords: [spectral-measure]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/smooth-unit-profile-energy
+  decl: WXZ.smooth_unit_profile_energy
+  kind: theorem
+  summary: Every weak unit H1 profile has a squared Fourier representative with a gradient-dependent norm bound in the white and Riesz range.
+  keywords: [variational-problem]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/smooth-half-gradient-normalization
+  decl: WXZ.smooth_half_gradient_normalization
+  kind: theorem
+  summary: Changing to one half of the gradient energy gives the claimed dilation factor for the spectral variational problem.
+  keywords: [variational-problem]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/white-profile-energy
+  decl: WXZ.white_profile_energy
+  kind: theorem
+  summary: The white spectral energy of the squared unit profile equals its physical fourth-power integral.
+  keywords: [variational-problem]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/white-half-gradient-normalization
+  decl: WXZ.white_half_gradient_normalization
+  kind: theorem
+  summary: The physical white half-gradient variational supremum equals two to the one-third power times the manuscript value.
+  keywords: [variational-problem]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/smooth-factorial-kernel
+  decl: WXZ.SmoothKernel.smooth_kernel_factorial_bound
+  kind: theorem
+  summary: Ordered and symmetrized wave-kernel energies have a common geometric over factorial-squared bound on bounded time intervals.
+  keywords: [wave-kernel]
+  file: WXZ/SmoothKernelSeries.lean
+  status: internal
+- id: wxz-ham/smooth-physical-chaos-series
+  decl: WXZ.SmoothKernel.smooth_physicalChaosCondition
+  kind: theorem
+  summary: The physical chaos-energy series is finite for every white and Riesz parameter on every horizon.
+  keywords: [wave-kernel]
+  file: WXZ/SmoothKernelSeries.lean
+  status: internal
+- id: wxz-ham/full-range-chaos-condition
+  decl: WXZ.SmoothKernel.physicalChaosCondition_iff_lt_one
+  kind: theorem
+  summary: For H below one on every positive horizon the deterministic chaos condition is equivalent to H above minus one quarter on the prescribed noise.
+  keywords: [wave-kernel]
+  file: WXZ/SmoothKernelSeries.lean
   status: internal

@@ -8,7 +8,7 @@
 | [coverage.yaml](coverage.yaml) | 论文级覆盖表，收录全部 26 个编号项。按纸面标签或编号与源码对照。 |
 | [claims.yaml](claims.yaml) | WXZ 已登记的 Lean 声明。含已编译的局部证明及显式前提。 |
 | [分阶段实施计划](PHASED_FORMALIZATION_PLAN.md) | 各阶段的前置依赖、可并行的证明和交付条件。 |
-| [源点分类与验收状态（V27）](WXZ_源点分类与验收状态_V27.md) | 67 个源点的分类汇总、逐项证据与剩余验收条件。 |
+| [源点分类与验收状态（V28）](WXZ_源点分类与验收状态_V28.md) | 67 个源点的分类汇总、逐项证据与剩余验收条件。 |
 | [SOURCE_AND_REUSE.md](SOURCE_AND_REUSE.md) | 两条证明路线的数学接口、外部文献，以及两个上游库中 7 组有证明体的声明及其适用条件。 |
 
 源码基准是仓库提交 `be8541d48f6555502a03b859b5cf7c2608a40805`，TeX 的 SHA-256 是 `2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64`。本文中的行号均可在该快照复核。[论文源码](https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ/blob/be8541d48f6555502a03b859b5cf7c2608a40805/WXZ26_HAM_main.tex)
@@ -56,7 +56,7 @@ flowchart TD
 | 上游已有证明 | 固定版本、导入具体声明、证明与 WXZ 定义的转换，然后对本地准确类型运行 consumer 和公理检查。 |
 | 依赖外部数学定理 | 例如 Nualart 的混沌与散度定理、Schrödinger 基态和占用测度大偏差。先记录书目、精确输入及消费者。可用显式形参先证明一个条件命题；后续为本模型提供实例，逐项消除形参。 |
 | WXZ 局部已证 | 将实际导出的 Lean 声明加入 `claims.yaml`，记录范围及余留输入，再更新对应覆盖行。局部引理的证据只归给该步骤。|
-| 原论文同假设结论 | V27 共 25 项。本轮新增备注 1.7 和引理 3.5。引理 2.5 尚缺阶乘幂级数的精确渐近。P03 的作者核对、外部声明比对与注册收据另行记录。[论文级覆盖表](coverage.yaml) |
+| 原论文同假设结论 | V28 的 26 个编号项均按原假设通过，引理 2.5 为本轮新增。未编号的光滑延拓见 R08、R09。P03 的作者核对、外部声明比对与注册收据另行记录。[论文级覆盖表](coverage.yaml) |
 
 例如可以早期证明“假定所给函数满足 `thm_mom` 的联合极限，则有 `cor_mom` 的两个极限”。此时应在声明里显式传入联合极限，记录已证明的蕴含和输入；当该函数被识别为真实解的对数矩、且联合极限已经证明时，再更新推论的覆盖状态。
 
@@ -108,7 +108,7 @@ flowchart TD
 | D10 | `cov`，519–529。`four_ker`、`lem_wker`，1568–1577、2454–2470 | D03、D09。谱空间的张量积实现 | 将有限能量的核构造成 $\mathcal H^{\otimes n}$ 元素。证明该元素的谱代表确为 D03 的物理 Fourier 核，且其平方范数等于 D09 的能量。为全对称化和保留积分变量的部分对称化给出一致的代表。 | **已验收 · V05**。`physicalOrderedTensor_ae`、`physicalSymmetricTensor_ae` 将同一物理核的有序及全对称 Fourier 代表送入实张量空间。两条 `_norm_sq` 等式给出 D09 的谱能量。`symmetrizeKernel_spectralPureTensor` 用交错子集和实现极化。`physicalPartialTensor_ae` 对前 $n$ 个坐标平均并固定末坐标，`physicalPartialTensor_norm_le` 给出收缩。[实际张量与范数](WXZ/PhysicalTensorPower.lean) · [极化](WXZ/SymmetricTensorAverage.lean) · [部分对称张量](WXZ/PhysicalPartialTensor.lean) |
 | D11 | `gam_low`，1611–1623。`gamma_id`，3311–3326 | Gamma 积分 | 对精确伸缩的标量质量 $m(t)=t^b m(1)$、$b>-1$，计算 $e^{-2t}$ 加权积分为 $2^{-(b+1)}\Gamma(b+1)m(1)$。另对任意 $a>0,n\ge1$ 给出 $\Gamma(an+1)\ge e^{-2n}(n!)^a$。 | **已验收**。前一式的伸缩前提是其接口。后一式为独立的不等式，不能代替锋利渐近式 `stir`。[Gamma 积分](WXZ/KernelTime.lean) |
 | D12 | `lem_wker`、`unsym_resolvent_bd`、`wker_bd`，2456–2470、2594–2615 | D07–D11 | 对 $-1/4<H<1/2$、所有 $t\ge0$、$x\in\mathbb R$、$n\ge1$，先证明未对称平方范数至多 $C_H^n t^{(2H+2)n}/\Gamma((2H+2)n+1)$，再推出阶乘分母及全对称核界。常数对 $n,t,x$ 一致。 | **已验收 · V05**。`physicalTensor_gamma_factorial_bounds` 对每个 $-1/4<H<1/2$ 给出同一 $K(H)>0$，对所有 $n\ge1,t\ge0,x\in\mathbb R$ 同时控制有序实张量平方范数和全对称平方范数，给出论文的 Gamma 和阶乘分母。本地按原假设登记引理 4.1，外部 comparator 尚待核对。[引理 4.1](WXZ/PhysicalTensorPower.lean) · [论文覆盖](coverage.yaml) |
-| D13 | 引理 2.5 `lem_series`（1611–1647） | D11、Stirling 公式、Ger12 定理 1 | 对每个实数 $a>0$，给出 `stir` 和 `series-asymp` 的完整渐近等价，包括幂前因子和首项常数。 | **部分完成 · V27**。`gamma_factorial_asymptotic` 已证明每个实 $a>0$ 的 `stir` 比值趋于 1，含 $(2\pi)^{(1-a)/2}\sqrt a$。`gamma_factorial_lower` 和 `factorial_series_global_bound` 给出两个全区间推论。尚需证明 `series-asymp` 对每个 $a>0$ 的级数比值趋于 1，首项常数为 $(2\pi)^{(1-a)/2}/\sqrt a$。[渐近式与级数上界](WXZ/GammaAsymptotic.lean) · [Gamma 下界](WXZ/KernelTime.lean) |
+| D13 | 引理 2.5 `lem_series`（1611–1647） | log Stirling 与格点高斯极限（原文引用 Ger12 定理 1） | 对每个实数 $a>0$，给出 `stir` 和 `series-asymp` 的完整渐近等价，包括幂前因子和首项常数。 | **已验收 · V28**。对每个实数 $a>0$，`factorial_series_asymptotic` 证明原级数与论文首项之比趋于 $1$，包括 $(2\pi)^{(1-a)/2}/\sqrt a$。结合 `gamma_factorial_asymptotic`、`gamma_factorial_lower`、`factorial_series_global_bound`，引理 2.5 的两个等价式与两个全区间推论均已验证。[级数渐近](WXZ/FactorialSeriesAsymptotic.lean) · [Gamma 渐近](WXZ/GammaAsymptotic.lean) |
 
 <a id="wxz-space"></a>
 
@@ -213,8 +213,8 @@ flowchart TD
 | R05 | 备注 3.1（1715–1728） | `brownian`、`lem_tail_Y` | 证明占用 Fourier 乘子的逐路径界、截断相互作用的矩，以及粗糙区双路径极限的解释。 | **已验收 · V15**。截断 Fourier 乘子满足逐路径时间界，双路径截断满足 $C_H R^{2-2H}st$ 界。在两只时钟处，每个有限非负实数阶绝对矩均存在。对 $-1/4<H\le0$，用双路径截断的 $L^2$ 极限定义全频配对，已验证随机时钟取值等式，所用假设中无需单条路径局部时属于噪声 Hilbert 空间。[逐路径界](WXZ/Occupation.lean) · [实数阶矩](WXZ/ClockMoments.lean) · [全频配对](WXZ/FixedInteractionLimit.lean) |
 | R06 | 引理 3.5 `rmk_Y-moment`（2289–2365） | `eq_Y-moment`、`prop_exp` | 对所有正整数 $n$，以仅依赖 $H$ 的正数 $c_H,C_H$ 从两侧控制有符号矩 $\mathbb E[Y^n]/(n!)^2$。 | **已验收 · V27**。`stopped_signed_factorial_bounds` 在实际双路径停时量上以一对正数统一控制所有 $n\ge1$ 的有符号矩。`momentFrequencyIntegral_factorial_lower` 在同一立方体计数排列，得 $F_n\ge (1/200)^n(n!)^2$。上界取 $\lambda_*/2$。独立核对 $n=1,3$ 和原文的 $15^{-n}n!$ 平方根下界。[引理 3.5](WXZ/SignedFactorialMoments.lean) |
 | R07 | 备注 4.3 `rem_init` / `rem_vel`（2823–2845） | `construct`、`four_ker`、`chaos_iso` | 在存在区间证明 $H>0$ 时点态初速度一致趋零。对 $-1/4<H\le0$ 给出一阶混沌正下界，分别处理 $H=0$、$H<0$。 | **已验收 · V08**。对给定噪声的任一全局解，若 $0<H<1/2$，则 $\lVert (u(t,x)-1)/t\rVert_2\le C_H t^H$，对所有空间点一致。若 $-1/4<H\le0$，平方范数至少为 $t^{2H}A_H$，其中 $A_H=(2\pi)^{-1}\int_{\mathbb R}(1-\cos\xi)^2\lvert\xi\rvert^{-3-2H}\,d\xi$ 严格为正且有限。已验证被积函数在零点附近和无穷远处的幂次界。$H=0$ 给出正的固定下界，$H<0$ 时范数在每个 $x$ 发散至正无穷。两种情况下均保留 S12 的空间弱初速度。[一阶谱积分](WXZ/FirstVelocityEnergy.lean) · [三个参数区间](WXZ/PointwiseInitialVelocity.lean) · [弱初速度](WXZ/PhysicalInitialVelocity.lean) |
-| R08 | `BCC22`（793–798） | 文献 BCC22 定理 1.6 | 在其适用区间重现或导入 BCC22 的结论，核对空间白噪声端点和谱常数换算。 | **部分完成 · V26**。`spectralMeasure_temperate_lt_one` 与 `fourierPositive_memLp_spectral_lt_one` 覆盖 $H<1$ 的 Schwartz 谱测试。`white_test_energy` 证明 $H=1/2$ 时的物理白噪声能量等式。仍缺 Riesz 常数、变分值换算及 BCC22 两个分支的解与矩定理在给定噪声上的导入或重证。[白噪声与宽区间谱测试](WXZ/SmoothSpectrum.lean) · [文献核对](SOURCE_AND_REUSE.md#bcc22-r08) |
-| R09 | `smooth_extension`（793–798） | R08、`thm_ham`、`thm_mom`、`cor_mom` | 在 $1/2\le H<1$ 接入 BCC22 的可解性及矩结论，与粗糙参数区间拼合，验证变换后的常数。 | **待证明**。[论文源码](../WXZ26_HAM_main.tex) |
+| R08 | `BCC22`（793–798） | 文献 BCC22 定理 1.6 | 在其适用区间重现或导入 BCC22 的结论，核对空间白噪声端点和谱常数换算。 | **部分完成 · V28**。`smooth_half_gradient_normalization` 在 $1/2\le H<1$ 上给出谱变分值 $2^{(1-H)/(1+H)}\mathsf G_H$。`white_half_gradient_normalization` 将白噪声的物理变分值识别为 $2^{1/3}\mathsf G_{1/2}$。仍需把 Riesz 物理双积分与谱能量按原常数对应，并将 BCC22 两支的解与矩结论接入给定噪声。[变分证明](WXZ/SmoothVariational.lean) · [文献核对](SOURCE_AND_REUSE.md#bcc22-r08) |
+| R09 | `smooth_extension`（793–798） | R08、`thm_ham`、`thm_mom`、`cor_mom` | 在 $1/2\le H<1$ 接入 BCC22 的可解性及矩结论，与粗糙参数区间拼合，验证变换后的常数。 | **部分完成 · V28**。`smooth_kernel_factorial_bound` 在各有限时间条带上一致控制所有阶物理对称核；`physicalChaosCondition_iff_lt_one` 在给定噪声、每个 $H<1$、每个正时限上证明确定性级数收敛当且仅当 $H>-1/4$。仍需在 $1/2\le H<1$ 构造并识别实际 Skorokhod 解，证明逐点唯一性、联合矩极限与两个特化。[全阶核及级数](WXZ/SmoothKernelSeries.lean) |
 
 <a id="wxz-log"></a>
 
@@ -254,8 +254,9 @@ flowchart TD
 | V25 · 2026-11-29 | 基线 4cac609。本轮 6 个 Lean 文件的路径与内容 SHA-256 前缀 be13c5e18571。 | M09 由部分完成升为已验收，M10、M13–M17 由条件通过升为已验收。轨道分解、全频停时指数矩和单位时间尖锐核界已接入给定噪声上的实际解。定理 1.2 的联合极限与论文常数均已证明，推论 1.3 的两个极限共用同一变分常数。 | 全包 3774 项通过。逐名回放 WXZ、MarkovSemigroups、ChenH1、BrownianMotion、KolmogorovExtension4 各 233、17、1、26、3 个模块。公理审计各覆盖 3470、825、58、742、84 个声明。395 条登记声明已核对类型与公理。独立复验了矩阶增大且时间趋零的路径及零时刻的非整数阶矩。 | 26 个编号项中 21 项同假设，5 项在覆盖外。离线模式跳过 5 项外部核对。[V25 源点表](WXZ_源点分类与验收状态_V25.md) |
 | V26 · 2026-11-29 | 基线 2603e58。 | R01、R02 由部分完成升为已验收，R08 由待证明升为部分完成。8 个声明证明谱积分判据、两个可解性例区间、协方差负测试、卷积平方的障碍、尺度及频率损失。另有 4 个声明验证宽区间的谱测试和白噪声端点。 | 全包 3777 项，逐名内核回放 WXZ 236 个模块和四个依赖包的 17、1、26、3 个模块。公理审计通过 3495 个项目声明及依赖声明。407 条公开声明已检查类型与公理。独立验证临界等号、两个 H 阈值处的负配对与可解性反例、H=3/4 的谱测试和积分。 | 23/26 个编号项按原假设验证。离线核对跳过 5 个外部检查。[V26 源点表](WXZ_源点分类与验收状态_V26.md) |
 | V27 · 2026-11-29 | 基线 `b87e7f7`。 | R06、R03 从待证明升为已验收。R06 证明全体正整数阶有符号矩的双侧阶乘界。R03 证明严格超临界发散、可积参数的上确界，以及两个保留参数的 limsup。D13 仍为部分完成，新增 `stir` 含首项常数的实参数渐近与全区间级数界，尚缺 `series-asymp`。 | 全包 3784 项通过。逐名内核回放 WXZ 239 个模块及四个依赖包的 17、1、26、3 个模块。审计 3552 个项目声明与四包声明，核对 419 条公开声明的类型和公理。七项独立检验覆盖一、三阶的共同常数、原文频率常数、临界两侧、严格速率差、Gamma 的整数与非整数参数和指数级数。 | 25/26 个编号项按原假设验证，离线模式跳过 5 项外部核对。[V27 源点表](WXZ_源点分类与验收状态_V27.md) |
+| V28 · 2026-11-29 | 基线 `047226d`。 | D13 已验收，引理 2.5 两个精确等价式和两个全区间推论均已验证。R08 仍部分完成，已证半梯度谱变分值和白噪声物理值。R09 从待证明升为部分完成，已证全范围确定性级数判据。Riesz 物理协方差、光滑分支实际解与矩极限、P03 作者签认仍待完成。 | 全包 3788 项通过。内核逐名回放 242 个 WXZ 模块及四个依赖包的 17、1、26、3 个模块。审计项目 3641 个声明和依赖包，检查 433 条公开声明及 7 个边界实例。 | 26/26 个编号项按原假设验证。离线模式跳过 5 项外部核对。[V28 源点表](WXZ_源点分类与验收状态_V28.md) |
 
-当前 V27 共 67 项，63 项已验收、0 项条件通过、2 项部分完成、1 项待证明、1 项待作者核对。[V27 源点表](WXZ_源点分类与验收状态_V27.md) · [V26 历史快照](WXZ_源点分类与验收状态_V26.md)
+当前 V28 共 67 项，64 项已验收、0 项条件通过、2 项部分完成、0 项待证明、1 项待作者核对。[V28 源点表](WXZ_源点分类与验收状态_V28.md) · [V27 历史快照](WXZ_源点分类与验收状态_V27.md)
 
 V01 的逐项快照如下。后续更新当前状态时保留此快照。
 

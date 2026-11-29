@@ -28,6 +28,13 @@ private theorem logRemainder_nat :
     log_div hn'.ne' (exp_pos _).ne', log_exp,log_mul (by norm_num : (2:ℝ) ≠ 0) hn'.ne']
   ring
 
+/-- Integer Stirling in logarithmic form, retaining the constant for the
+local Gaussian approximation to the factorial series. -/
+theorem log_factorial_stirling_limit :
+    Tendsto (fun n : ℕ => log (n.factorial : ℝ) - (((n:ℝ)+1/2)*log n-n))
+      atTop (𝓝 (log (2*π)/2)) := by
+  simpa only [logRemainder, Gamma_nat_eq_factorial] using logRemainder_nat
+
 /-- Logarithmic Stirling error changes by at most 2/m within the m-th unit interval. -/
 private theorem logRemainder_interpolate (m : ℕ) (hm : 0 < m) {x : ℝ}
     (hl : (m:ℝ) ≤ x) (hu : x ≤ (m:ℝ)+1) :

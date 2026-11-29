@@ -35,9 +35,9 @@ The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates pr
 
 ## Lean formalization
 
-The Lean companion proves both main theorems for the prescribed spatial Gaussian noise. Theorem 1.1 gives optimal solvability. For $-1/4<H<1/2$, Theorem 1.2 proves finiteness of all real moments of order $p\ge2$ and the joint limit for each fixed spatial point as $t_{p,H}$ diverges. The proof constructs the orbit decomposition needed for the Brownian estimate and identifies the leading constant with equation (tpHK). Proposition 5.1 gives the uniform two-sided bounds and Corollary 1.3 gives both fixed-parameter limits. [Theorem 1.2](lean/WXZ/ExactSolutionMoments.lean) · [Lean package](lean/README.md) · [Manuscript coverage](lean/coverage.yaml)
+The Lean companion proves both main theorems for the prescribed spatial Gaussian noise. Theorem 1.1 gives optimal solvability. For $-1/4<H<1/2$, Theorem 1.2 proves finiteness of all real moments of order $p\ge2$ and the joint limit for each fixed spatial point as $t_{p,H}$ diverges. The proof constructs the orbit decomposition needed for the Brownian estimate and identifies the leading constant with equation (tpHK). Proposition 5.1 gives the uniform two-sided bounds and Corollary 1.3 gives both fixed-parameter limits. The local ledger covers all 26 numbered manuscript items. The unnumbered smooth extension has a verified deterministic chaos criterion and spectral variational scaling. [Theorem 1.2](lean/WXZ/ExactSolutionMoments.lean) · [Lean package](lean/README.md) · [Manuscript coverage](lean/coverage.yaml)
 
-Lean 已在给定高斯噪声上证明两条主定理。对于 $-1/4<H<1/2$，定理 1.2 验证了实际解的有限实数阶矩和精确联合极限。证明覆盖矩阶增大、时间趋零而 $t_{p,H}$ 仍趋于无穷的情形。命题 5.1 和推论 1.3 分别给出双边界和两个固定参数的极限。[主定理证明](lean/WXZ/ExactSolutionMoments.lean) · [源点验收表](lean/WXZ_源点分类与验收状态_V27.md)
+Lean 已在给定高斯噪声上证明两条主定理。对于 $-1/4<H<1/2$，定理 1.2 验证了实际解的有限实数阶矩和精确联合极限。证明覆盖矩阶增大、时间趋零而 $t_{p,H}$ 仍趋于无穷的情形。命题 5.1 和推论 1.3 分别给出双边界和两个固定参数的极限。V28 覆盖全部 26 个编号项，未编号的光滑延拓仍在推进。[主定理证明](lean/WXZ/ExactSolutionMoments.lean) · [源点验收表](lean/WXZ_源点分类与验收状态_V28.md)
 
 ## Build the PDF
 

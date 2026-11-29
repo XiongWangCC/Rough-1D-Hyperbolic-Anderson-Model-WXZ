@@ -96,7 +96,7 @@ theorem integrable_fourierPositive_sq {f : ℝ → ℂ} (hf : Integrable f) (hf�
     rfl
   simp [hz] at h
 
-private theorem fourierPositive_real_hermitian (f : ℝ → ℝ) (ξ : ℝ) :
+theorem fourierPositive_real_hermitian (f : ℝ → ℝ) (ξ : ℝ) :
     fourierPositive (fun x => (f x : ℂ)) (-ξ) = starRingEnd ℂ (fourierPositive (fun x => (f x : ℂ)) ξ) := by
   simp only [fourierPositive, ← integral_conj]
   apply integral_congr_ae

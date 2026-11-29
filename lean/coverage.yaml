@@ -7,8 +7,10 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V27 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V28 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
+nothing_excluded:
+  reason: All 26 numbered items in the pinned manuscript have same-assumption proofs. The unnumbered smooth extension and author sign-off are tracked separately.
 rows:
 - paper:
     number: Theorem 1.1
@@ -169,8 +171,14 @@ rows:
     number: Lemma 2.5
     title: Gamma and factorial-series asymptotics
     label: lem_series
-  class: outside
-  note: Part (i), including the real-parameter Gamma equivalent with its leading constant, and both global estimates are proved. The exact factorial-series equivalent in part (ii) remains open in Lean.
+  class: same-assumptions
+  claims:
+  - wxz-ham/log-factorial-stirling-limit
+  - wxz-ham/gamma-factorial
+  - wxz-ham/gamma-factorial-equivalent
+  - wxz-ham/factorial-series-equivalent
+  - wxz-ham/factorial-series-global
+  note: Both precise equivalents hold for every positive real parameter with their stated constants. The global Gamma lower bound and series upper bound follow on the full ranges in the lemma.
 - paper:
     number: Remark 3.1
     title: Truncated occupation and the rough two-path pairing

@@ -39,7 +39,7 @@ theorem UnitProfile.fourier_square_eq_of_dilate {a : ℝ} (ha : 0 < a) {g k : Un
   rw [hx, mul_pow, Real.sq_sqrt ha.le]
   simp only [Complex.ofReal_mul]
 
-private theorem RepresentsSquaredProfile.norm_sq_integral {H : ℝ} {g : UnitProfile}
+theorem RepresentsSquaredProfile.norm_sq_integral {H : ℝ} {g : UnitProfile}
     {f : spectralSpace H} (hf : RepresentsSquaredProfile H g f) :
     ‖f‖ ^ 2 = ∫ ξ, ‖fourierPositive (fun x => ((g.g x ^ 2 : ℝ) : ℂ)) ξ‖ ^ 2 ∂spectralMeasure H := by
   change ‖f.val‖ ^ 2 = _
@@ -49,7 +49,7 @@ private theorem RepresentsSquaredProfile.norm_sq_integral {H : ℝ} {g : UnitPro
   rw [h, real_inner_self_eq_norm_sq]
 
 /-- Dilation multiplies the spectral norm of a squared unit profile by a^(1−H). -/
-theorem RepresentsSquaredProfile.norm_eq_of_dilate {H a : ℝ} (hH : H < 1/2) (ha : 0 < a)
+theorem RepresentsSquaredProfile.norm_eq_of_positive_dilate {H a : ℝ} (ha : 0 < a)
     {g k : UnitProfile} (hkg : ⇑k.g =ᵐ[volume] fun x => Real.sqrt a * g.g (a*x))
     {f v : spectralSpace H} (hf : RepresentsSquaredProfile H g f)
     (hv : RepresentsSquaredProfile H k v) : ‖v‖ = a ^ (1-H) * ‖f‖ := by
@@ -57,7 +57,7 @@ theorem RepresentsSquaredProfile.norm_eq_of_dilate {H a : ℝ} (hH : H < 1/2) (h
   have emb : MeasurableEmbedding (fun ξ : ℝ => a⁻¹ * ξ) :=
     measurableEmbedding_const_smul₀ (inv_ne_zero ha.ne')
   have he := emb.integral_map (μ := spectralMeasure H) F
-  rw [spectralMeasure_map_dilate hH (inv_pos.mpr ha), integral_smul_measure,
+  rw [spectralMeasure_map_mul_pos (inv_pos.mpr ha), integral_smul_measure,
     ENNReal.toReal_ofReal (Real.rpow_nonneg (inv_nonneg.mpr ha.le) _), smul_eq_mul] at he
   have he' : ‖v‖ ^ 2 = (a ^ (1-H) * ‖f‖)^2 := by
     rw [hv.norm_sq_integral, mul_pow, hf.norm_sq_integral]
@@ -67,5 +67,11 @@ theorem RepresentsSquaredProfile.norm_eq_of_dilate {H a : ℝ} (hH : H < 1/2) (h
     congr 2
     ring
   exact (sq_eq_sq₀ (norm_nonneg v) (mul_nonneg (Real.rpow_nonneg ha.le _) (norm_nonneg f))).mp he'
+
+theorem RepresentsSquaredProfile.norm_eq_of_dilate {H a : ℝ} (hH : H < 1/2) (ha : 0 < a)
+    {g k : UnitProfile} (hkg : ⇑k.g =ᵐ[volume] fun x => Real.sqrt a * g.g (a*x))
+    {f v : spectralSpace H} (hf : RepresentsSquaredProfile H g f)
+    (hv : RepresentsSquaredProfile H k v) : ‖v‖ = a ^ (1-H) * ‖f‖ :=
+  hf.norm_eq_of_positive_dilate ha hkg hv
 
 end WXZ

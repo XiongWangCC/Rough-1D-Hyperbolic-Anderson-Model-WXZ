@@ -7,7 +7,8 @@ four_ker	analysis	ker_w	1568-1577	Joint spatial Fourier formula with translation
 Lapa	analysis	wave	1578-1589	Complex Laplace transform on Re z>0, zero-frequency extension and absolute integrability.
 scalar_resolvent_bd	analysis	-	2487-2512	Bound with C depending only on α for 0≤α<3, uniformly in ω.
 real_stirling	analysis	-	1611-1624	Interpolate log Gamma between integers, then use integer Stirling to retain the leading constant.
-lem_series	external-and-proof	real_stirling	1611-1647	Stirling comparison and Gerhold's precise factorial-series asymptotic. Keep the sharp coefficient for later use.
+factorial_series_cells	analysis	real_stirling	1625-1647	Centered Stirling expansion and exponential tilting dominate the rescaled lattice sum by an integrable function.
+lem_series	analysis	real_stirling factorial_series_cells	1611-1647	Exact real Gamma and factorial-series equivalents and their all-argument estimates.
 lem_wker	analysis	spectral four_ker Lapa scalar_resolvent_bd lem_series ker_scale	2446-2615	Time Plancherel, power expansion, dilation, Gamma estimate, then symmetrization. Bound unsymmetrized kernels first.
 second_div	analysis	four_ker spectral	2374-2439	Two-frequency strip lower bound for the symmetrized second kernel; infinite lintegral at every positive time for H≤−1/4.
 chaos_iso	external-and-proof	spectral	1440-1469	Symmetric multiple integrals, orthogonality with n!, completeness in the noise sigma-algebra (Nualart).
@@ -81,7 +82,9 @@ prop_mom	moment	lower upper	2873-2894,3066-3099	Two-sided inequalities for each 
 thm_mom	root	prop_ham_up prop_mom	738-765,2855-2894	Joint limit at fixed x along t_(p,H)→∞ with real p≥2 and t>0, and finite Lp at all t≥0.
 cor_mom	root	thm_mom	767-791	Specialize to each fixed real p≥2 and each fixed positive t, preserve exact constants.
 smooth_test_spectrum	analysis	spectral_threshold spectral	793-798,1052-1073	Temperate spectrum and Schwartz test integrability for H<1, physical white endpoint energy.
-smooth_extension	extension	thm_ham thm_mom cor_mom smooth_test_spectrum BCC22	793-798	Separate comparison with BCC22 Thm 1.6 and spatial normalization for 1/2≤H<1.
+smooth_profile_scaling	analysis	smooth_test_spectrum	793-798	Square-profile Fourier energy and half-gradient normalization including the physical white value.
+smooth_kernel_series	analysis	smooth_test_spectrum four_ker	793-798	Uniform shifted multiplier bound and ordered time simplex give factorial-squared energies on bounded time strips.
+smooth_extension	extension	thm_ham thm_mom cor_mom smooth_profile_scaling smooth_kernel_series BCC22	793-798	Separate comparison with BCC22 Thm 1.6 and spatial normalization for 1/2≤H<1.
 ker_scale	analysis	four_ker spectral	2599-2607	Exact dilation in time and frequency for ordered kernels.
 coeff_scale	analysis	ker_scale	3066-3075	Symmetrization commutes with dilation, giving exact coefficient scaling.
 spectral_threshold	analysis	spectral	957-979	Integrability at the origin and at infinity, with strict threshold.

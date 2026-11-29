@@ -88,3 +88,6 @@ import WXZ.GammaAsymptotic
 import WXZ.SpectralThreshold
 import WXZ.CovarianceSign
 import WXZ.SmoothSpectrum
+import WXZ.FactorialSeriesAsymptotic
+import WXZ.SmoothVariational
+import WXZ.SmoothKernelSeries

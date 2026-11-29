@@ -12,13 +12,13 @@ theorem spectralDensity_mul_pos (H : ℝ) {c : ℝ} (hc : 0 < c) (ξ : ℝ) :
   rw [spectralDensity, abs_mul, abs_of_pos hc, Real.mul_rpow hc.le (abs_nonneg _), spectralDensity]
   ring
 
-theorem spectralMeasure_map_dilate {H c : ℝ} (hH : H < 1/2) (hc : 0 < c) :
+/-- Dilation uses measurability of the spectral weight, including its locally singular range. -/
+theorem spectralMeasure_map_mul_pos {H c : ℝ} (hc : 0 < c) :
     (spectralMeasure H).map (fun x => c*x) = ENNReal.ofReal (c ^ (2*H-2)) • spectralMeasure H := by
   have hm : MeasurePreserving (fun x : ℝ => c*x) volume (ENNReal.ofReal c⁻¹ • volume) :=
     ⟨measurable_const.mul measurable_id, by simpa [abs_of_pos (inv_pos.mpr hc)] using Real.map_volume_mul_left hc.ne'⟩
   let w := fun y => ENNReal.ofReal (spectralDensity H (c⁻¹*y))
-  have hw : Measurable w :=
-    ENNReal.continuous_ofReal.measurable.comp ((continuous_spectralDensity hH).measurable.comp (measurable_const.mul measurable_id))
+  have hw : Measurable w := by unfold w spectralDensity; fun_prop
   ext s hs
   rw [Measure.map_apply hm.measurable hs, Measure.smul_apply, spectralMeasure,
     withDensity_apply _ (hm.measurable hs), withDensity_apply _ hs]
@@ -31,6 +31,10 @@ theorem spectralMeasure_map_dilate {H c : ℝ} (hH : H < 1/2) (hc : 0 < c) :
   rw [← mul_assoc, ← ENNReal.ofReal_mul (inv_nonneg.mpr hc.le), Real.inv_rpow hc.le,
     ← Real.rpow_neg hc.le, ← Real.rpow_neg_one, ← Real.rpow_add hc]
   rw [show -1 + -(1 - 2 * H) = 2 * H - 2 by ring]
+
+theorem spectralMeasure_map_dilate {H c : ℝ} (hH : H < 1/2) (hc : 0 < c) :
+    (spectralMeasure H).map (fun x => c*x) = ENNReal.ofReal (c ^ (2*H-2)) • spectralMeasure H :=
+  spectralMeasure_map_mul_pos hc
 
 theorem spectralMeasure_pi_map_dilate {H c : ℝ} (hH : H < 1/2) (hc : 0 < c) (n : ℕ) :
     (Measure.pi (fun _ : Fin n => spectralMeasure H)).map (fun ξ i => c * ξ i) =
