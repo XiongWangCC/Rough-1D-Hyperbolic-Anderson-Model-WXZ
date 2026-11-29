@@ -2063,3 +2063,110 @@ claims:
   keywords: [brownian, frequency, moments]
   file: WXZ/FrequencyMomentComparison.lean
   status: reusable
+- id: wxz-ham/symmetric-kernel-time-plancherel
+  decl: WXZ.symmetricSpectralKernel_time_plancherel
+  kind: theorem
+  summary: The time Plancherel identity of the symmetrized kernel retains the cross terms and the reciprocal squared factorial.
+  keywords: [brownian, moments, wave]
+  file: WXZ/SymmetricTimePlancherel.lean
+  status: internal
+- id: wxz-ham/symmetric-damped-frequency-energy
+  decl: WXZ.physicalSymmetricEnergy_damped_frequency
+  kind: theorem
+  summary: The physical damped symmetric spectral energy equals the full time frequency integral with every Fourier normalization.
+  keywords: [brownian, moments, wave]
+  file: WXZ/SymmetricFrequencyEnergy.lean
+  status: internal
+- id: wxz-ham/symmetric-tensor-gamma-frequency
+  decl: WXZ.symmetricTensor_gamma_frequency
+  kind: theorem
+  summary: The Gamma-weighted squared norm of the time-one symmetric tensor is exactly the normalized temporal frequency integral.
+  keywords: [brownian, moments, wave]
+  file: WXZ/SymmetricFrequencyEnergy.lean
+  status: internal
+- id: wxz-ham/sharp-real-gamma-factorial-comparison
+  decl: WXZ.sharp_gamma_factorial_comparison
+  kind: theorem
+  summary: For each positive real b the reciprocal Gamma function at bn+1 has the sharp one-sided factorial comparison uniform in positive integers n.
+  keywords: [brownian, moments, wave]
+  file: WXZ/SharpGammaComparison.lean
+  status: internal
+- id: wxz-ham/physical-symmetric-brownian-comparison
+  decl: WXZ.physicalSymmetricTensor_brownian_comparison
+  kind: theorem
+  summary: Lemma 5.6 bounds the squared norm of the actual symmetric wave tensor by the signed moment of the full stopped interaction with the sharp exponential base.
+  keywords: [brownian, moments, wave]
+  file: WXZ/PhysicalBrownianComparison.lean
+  status: reusable
+- id: wxz-ham/physical-unit-kernel-from-stopped-integrability
+  decl: WXZ.sharpUnitKernelBound_of_stopped_integrability
+  hypotheses: [WXZ.StoppedSubcriticalIntegrability]
+  kind: theorem
+  summary: Strictly subcritical exponential integrability of the stopped interaction implies the unit-time kernel estimate.
+  keywords: [brownian, moments, wave]
+  file: WXZ/StoppedMomentReduction.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-stopped-integrability
+  decl: WXZ.momentTheoremFor_of_stopped_integrability
+  hypotheses: [WXZ.StoppedSubcriticalIntegrability]
+  kind: theorem
+  summary: Theorem 1.2 for every global solution on the given noise follows from Proposition 3.2 on the constructed Brownian model.
+  keywords: [brownian, moments, wave]
+  file: WXZ/StoppedMomentReduction.lean
+  status: reusable
+- id: wxz-ham/stopped-subcritical-cutoff-removal
+  decl: WXZ.stoppedSubcriticalIntegrability_of_cutoffs
+  kind: theorem
+  summary: Exponential integrability at strictly subcritical parameters for the finite-band stopped two-path variables implies the same integrability for their full-frequency limit.
+  keywords: [brownian, moments, wave]
+  file: WXZ/SubcriticalCutoffRemoval.lean
+  status: reusable
+- id: wxz-ham/sqrt-occupation-self-comparison
+  decl: WXZ.BrownianModel.cutoff_sqrt_le_self
+  kind: theorem
+  summary: At all nonnegative deterministic times the square root of the absolute finite-band two-path interaction is at most half the sum of the square roots of the one-path energies.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/StoppedSelfEnergy.lean
+  status: internal
+- id: wxz-ham/stopped-subcritical-from-self-energies
+  decl: WXZ.BrownianModel.stoppedSubcriticalIntegrability_of_self
+  kind: theorem
+  summary: The stopped one-path estimate at half the critical parameter implies Proposition 3.2 for the full two-path variable on the physical auxiliary law.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/StoppedSelfEnergy.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-band-kill
+  decl: WXZ.BrownianModel.momentTheoremFor_of_stopped_self_energy
+  kind: theorem
+  summary: The stopped one-path conclusion of Lemma 3.4 alone implies Theorem 1.2 for the prescribed noise throughout the rough interval.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/StoppedSelfEnergy.lean
+  status: reusable
+- id: wxz-ham/stopped-path-observable-mass
+  decl: WXZ.BrownianModel.stopped_path_observable_mass
+  kind: theorem
+  summary: Integrating a nonnegative one-path observable at the independent unit clock gives its deterministic-time mass integrated against exp(-t) on the positive half line.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/FixedBandClock.lean
+  status: internal
+- id: wxz-ham/stopped-self-from-fixed-time-rate
+  decl: WXZ.BrownianModel.stopped_self_integrable_of_fixed_rate
+  kind: theorem
+  summary: An eventual exponential rate strictly below one for the fixed-time single-path moment implies finiteness after stopping.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/FixedBandClock.lean
+  status: internal
+- id: wxz-ham/fixed-band-laplace-implies-killed
+  decl: WXZ.BrownianModel.stopped_self_integrable_of_band_laplace
+  kind: theorem
+  summary: The exact rate upper estimate in band_lap yields band_kill throughout the stated strict half-critical interval.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/FixedBandClock.lean
+  status: internal
+- id: wxz-ham/solution-joint-limit-from-fixed-band-laplace
+  decl: WXZ.BrownianModel.momentTheoremFor_of_fixed_band_laplace
+  kind: theorem
+  summary: The fixed-time single-path Laplace upper estimate in Lemma 3.4 yields the joint moment theorem for every global solution on the prescribed noise.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/FixedBandClock.lean
+  status: reusable

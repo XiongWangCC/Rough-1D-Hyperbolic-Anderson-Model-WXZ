@@ -18,7 +18,7 @@ private theorem resolventDenominator_one_le (ω η : ℝ) :
   exact one_le_mul_of_one_le_of_one_le (by nlinarith [sq_nonneg (η-ω)])
     (by nlinarith [sq_nonneg (η+ω)])
 
-private theorem resolvent_map_real (l : List ℝ) (ω : ℝ) :
+theorem resolvent_map_real (l : List ℝ) (ω : ℝ) :
     l.map (fun a => 1/((1-I*ω)^2 + (a:ℂ)^2)) =
       l.map (fun a : ℝ => 1/((1-I*ω)^2 + (a:ℂ)^2)) := by
   simp only [bind_pure_comp, List.map_eq_map, List.map_map, Function.comp_def]

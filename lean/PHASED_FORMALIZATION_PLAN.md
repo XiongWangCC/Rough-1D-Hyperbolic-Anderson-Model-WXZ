@@ -1,8 +1,8 @@
 # WXZ 分阶段 Lean 形式化计划
 
-截至 V16，M01–M08 及 M11 已验收。命题 5.1 的下界按论文原假设成立。Lean 已从引理 5.4 的单位时间全对称物理核估计推出命题 5.1 的上界、定理 1.2 和推论 1.3。[下界](WXZ/PotentialMomentLower.lean) · [条件定理](WXZ/SharpMomentAsymptotics.lean)
+截至 V17，M01–M08、M11、M12 已验收。命题 5.1 的下界按论文原假设成立。Lean 已从引理 5.4 的单位时间全对称物理核估计推出命题 5.1 的上界、定理 1.2 和推论 1.3。[下界](WXZ/PotentialMomentLower.lean) · [条件定理](WXZ/SharpMomentAsymptotics.lean)
 
-67 个源点中，51 项已验收、5 项条件通过、4 项部分完成、6 项待证明、1 项待作者核对。下一主里程碑是消去 M16 的单位时间核界前提。
+67 个源点中，52 项已验收、6 项条件通过、4 项部分完成、4 项待证明、1 项待作者核对。下一主里程碑是消去 M16 的单位时间核界前提。
 
 ## 里程碑与执行顺序
 
@@ -13,45 +13,61 @@
 | 2　给定噪声上的混沌 | S01–S08 | 标量与向量 Wiener–Itô 展开、闭散度判据、实谱对偶 | S06 已由维数一致的有限维 Mehler 收缩、同阶本征式与闭包延拓验收。S08 已验证任意局部场的 Bochner Fourier 表述与样本代表表述等价。 |
 | 3　可解性及粗矩界 | S09–S16 | 定理 1.1、命题 1.4 的时间窗判据、实际解的展开及二阶矩 | S09–S16 均已验收。S10 的条带一致收敛与 S14 的粗矩界已在同一实际解上证明。 |
 | 4　变分问题与下界 | M01–M05 | S07 的谱对偶、Wick 指数的矩、标量优化及实际随机解 | M01–M05 全部已验收。引理 2.2 给出确定性波增长，引理 5.2 将它转移到实际解，M04 的精确优化给出命题 5.1 的下界。 |
-| 5　Brownian 表示与上界 | M06–M14 | 截断估计、核伸缩、给定数学输入时的系数界及级数速率上界 | M06、M07 已构造实际全频相互作用，并证明停时截断误差界。M08 与 M11 接通全频有符号矩和排列积分。下一步处理严格次临界指数可积性与对称物理核比较。汇入 M13 再推出 M14，保持精确指数。 |
+| 5　Brownian 表示与上界 | M06–M14 | 截断估计、核伸缩、给定数学输入时的系数界及级数速率上界 | M06、M07 已构造实际全频相互作用，并证明停时截断误差界。M08 与 M11 接通全频有符号矩和排列积分。M12 已证明引理 5.6。下一步处理有限频带的指数可积性。汇入 M13 再推出 M14，保持精确指数。 |
 | 6　矩渐近 | M15–M17 | 从双边界到联合极限，以及联合极限的两个特化 | M05 的实际下界已验收，后续用同一解、同一组常数接上 M14 的尖锐上界，依次验收命题 5.1、定理 1.2 和推论 1.3。 |
 | 7　备注与光滑区 | R01–R09 | 负向阈值、弱初速度、离零谱测试及已有截断估计 | 随前置证据分别验收备注。R08 核对 BCC22，R09 最后拼接到 $1/2\le H<1$。 |
 
-### 剩余 16 个源点的执行与验收
+### 剩余 15 个源点的执行与验收
 
-**基线**　计划更新于 2026-11-29，证明状态以 V16 验收记录为准。下面每个 ID 占一行，列明可以先做的子证明和最终验收条件。粗糙区矩估计统一取 $-1/4<H<1/2$。记 $Y_R(s,t)$ 为双路径在频带 $[-R,R]$ 的相互作用，$X_R(t)$ 为单路径对应的非负量，$\mathbf Y$ 为两个独立时钟处的全频极限，$\lambda_*=(2/\mathsf G_H)^{(1+H)/2}$。定义及归一化使用论文的 $1/(2\pi)$。[原文第三节](../WXZ26_HAM_main.tex#L1650) · [V16 的 67 项状态](WXZ_源点分类与验收状态_V16.md)
+**基线**　计划更新于 2026-11-29，证明状态以 V17 验收记录为准。下面每个 ID 占一行，列明可以先做的子证明和最终验收条件。粗糙区矩估计统一取 $-1/4<H<1/2$。记 $Y_R(s,t)$ 为双路径在频带 $[-R,R]$ 的相互作用，$X_R(t)$ 为单路径对应的非负量，$\mathbf Y$ 为两个独立时钟处的全频极限，$\lambda_*=(2/\mathsf G_H)^{(1+H)/2}$。定义及归一化使用论文的 $1/(2\pi)$。[原文第三节](../WXZ26_HAM_main.tex#L1650) · [V17 的 67 项状态](WXZ_源点分类与验收状态_V17.md)
 
 #### 分批次序
 
 | 批次 | 可以同时做的工作 | 本批交付给谁 |
 |---|---|---|
-| 第一批　概率模型与确定性准备 | 主线复用已验收的 M08、M11，在 M12 上识别阻尼对称波核的 Fourier 变换。另一路完成 D13 的实参数 Gamma 比较。P03 的作者核对、R01 的标量积分、R02 的协方差测试和 R08 的文献核对可独立开始。 | M06 给 M07、M08、M09、R05 提供同一概率空间。D13 的 Gamma 比较供应 M12，D13 的级数渐近可继续独立完成。 |
-| 第二批　Brownian 与频率估计 | M07 已完成确定时间极限与停时识别。M09 处理固定频带估计。M08 的全频有符号矩公式已接入 M11 的时间频率积分比较。 | M07、M09 汇入 M10。M08、M11 与 Gamma 比较汇入 M12。R05 已验收，R06 的上界还需 M10，下界还需 M08 排列积分的正下界。 |
+| 第一批　概率模型与确定性准备 | 主线为 M09 的单路径有限频带估计。M10 的单路径到双路径比较已证。D13 的完整渐近等价式可独立推进。P03 的作者核对、R01 的标量积分、R02 的协方差测试和 R08 的文献核对可独立开始。 | M06 给 M07、M08、M09、R05 提供同一概率空间。M12 已使用引理 5.6 所需的单侧 Gamma 比较。 |
+| 第二批　Brownian 与频率估计 | M07 已完成确定时间极限与停时识别。M09 处理固定频带估计。M08 的全频有符号矩公式已接入 M11 的时间频率积分比较。 | M07、M09 汇入 M10。M08、M11 与 Gamma 比较已在 M12 汇合。R05 已验收，R06 的上界还需 M10，下界还需 M08 排列积分的正下界。 |
 | 第三批　核系数与实际解 | 把 M10 和 M12 交给 M13，得到实际单位时间对称核的系数界。M14 的伸缩、超压缩和求和已以该界为输入编译。 | M14 给出与 M05 常数相配的上界。M12 的比较及保留参数的求和论证也供应 R03。 |
 | 第四批　论文主结果 | 依次完成 M15 命题 5.1、M16 定理 1.2、M17 推论 1.3。用 M11 和 M16 补完 R02 的尺度比较。 | 每个给定噪声上的同一解满足双边界、联合极限及两个特化，常数均取自同一个变分值。 |
 | 第五批　平滑区间与全文核验 | 用 R08 分支接入 $H=1/2$ 及 $1/2<H<1$ 的结论，完成 R09。汇总独立进行的 P03、D13 及备注验收。 | 逐项清点 67 个源点与 26 个论文编号项，注明文献适用范围、外部检查和原文保留的开放端点。 |
 
 #### 首批工作的具体入口
 
-1. **M12 的时间 Plancherel 等式。** 对固定空间频率，将阻尼后的有序信号按排列取平均，再做时间 Fourier 变换。证明振幅的平方积分等于含全部交叉项的频率积分。对空间谱测度积分后，核对分母中的 $(2\pi)^{n+1}(n!)^2$。[物理对称核](WXZ/PhysicalSymmetricFourier.lean) · [频率比较](WXZ/FrequencyMomentComparison.lean)
-2. **独立推进 D13。** D13 的 Gamma 部分可令 $m=\lfloor an\rfloor$、$r=an-m$，由 $\log\Gamma$ 的凸性和递推夹得 $m^r m!\le\Gamma(m+r+1)\le(m+1)^r m!$（$m\ge1$）。用整数 Stirling 控制 $0\le r<1$ 的误差。M11 已在每个正阶给出时间频率比较。M12 需要该 Gamma 比较与 M11 的频率估计，M14 的求和可以直接使用已有单侧级数界。[整数 Stirling](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Stirling.lean#L218) · [复预解式比较](../WXZ26_HAM_main.tex#L3203)
-3. **提前核对外部输入。** M09 首先对照 MV16 推论 3.3、定理 4.1 及 DZ10 定理 4.3.1，列出所需的空间、速率函数与有界连续泛函。若暂无可直接使用的 Lean 证明，先用明确前提开发下游。可在带重数、允许空配置的轨道族空间证明闭集的大偏差上界，再用紧性和有限覆盖得到本题所需的 Laplace 上界，逐一消去前提。R08 同样先核对 BCC22 的两个噪声分支与矩公式。[外部依赖清单](SOURCE_AND_REUSE.md) · [BCC22 原文](https://arxiv.org/abs/2007.10203)
+1. **M09 的确定时间上界。** 停时积分及从单路径到定理 1.2 的蕴含均已验证。下一步在平移轨道紧化上证明有限频带占用泛函有界连续，对有限速率配置应用 M01 的变分上界，再以占用测度的大偏差上界控制确定时间 Laplace 矩。[已验时钟步骤](WXZ/FixedBandClock.lean) · [论文引理 3.4](../WXZ26_HAM_main.tex#L1845)
+2. **独立推进 D13。** D13 的 Gamma 部分可令 $m=\lfloor an\rfloor$、$r=an-m$，由 $\log\Gamma$ 的凸性和递推夹得 $m^r m!\le\Gamma(m+r+1)\le(m+1)^r m!$（$m\ge1$）。用整数 Stirling 控制 $0\le r<1$ 的误差。M11 已在每个正阶给出时间频率比较。M12 的单侧 Gamma 比较已证，M14 的求和可以直接使用已有单侧级数界。[整数 Stirling](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Stirling.lean#L218) · [复预解式比较](../WXZ26_HAM_main.tex#L3203)
+3. **提前核对外部输入。** M09 首先对照 MV17 推论 3.3、定理 4.1 及 DZ10 定理 4.3.1，列出所需的空间、速率函数与有界连续泛函。若暂无可直接使用的 Lean 证明，先用明确前提开发下游。可在带重数、允许空配置的轨道族空间证明闭集的大偏差上界，再用紧性和有限覆盖得到本题所需的 Laplace 上界，逐一消去前提。R08 同样先核对 BCC22 的两个噪声分支与矩公式。[外部依赖清单](SOURCE_AND_REUSE.md) · [BCC22 原文](https://arxiv.org/abs/2007.10203)
 
-**下游条件定理已编译。** SharpUnitKernelBound 由 M10 和 M12 在同一随机变量上的估计推出。该核界一经证明，即可将 M14–M17 升为按论文原假设验收。[单位时间核与矩上界](WXZ/SharpMomentUpper.lean) · [双边界和两个极限](WXZ/SharpMomentAsymptotics.lean)
+**下游条件定理已编译。** M12 在同一随机变量上的估计已验收，SharpUnitKernelBound 现由 M10 单独推出。该核界一经证明，即可将 M14–M17 升为按论文原假设验收。[单位时间核与矩上界](WXZ/SharpMomentUpper.lean) · [双边界和两个极限](WXZ/SharpMomentAsymptotics.lean)
+
+#### 定理 1.2 剩余的 M09 证明
+
+对每个固定的 $R>0$、$a>0$，记 $X_R(t)$ 为实际 Brownian 路径到时间 $t$ 的单路径截断能量。公开声明所需的上界是：对每个 $\varepsilon>0$，所有充分大的 $t$ 满足
+$$
+\frac1t\log\mathbb E\exp\!\big(a\sqrt{X_R(t)}\big)
+\le 2^{(1-H)/(1+H)}a^{2/(1+H)}\mathsf G_H+\varepsilon.
+$$
+下表拆开这个上界的数学依赖。各行共用 M09 编号。[论文引理 3.4](../WXZ26_HAM_main.tex#L1845) · [接收此上界的 Lean 定理](WXZ/FixedBandClock.lean)
+
+| 子步骤 | 完成验收的条件 | V17 证据 |
+|---|---|---|
+| 有限频带核与占用泛函 | 从截断谱密度证明空间核连续、在无穷远趋零，在单个平移轨道上识别泛函值为 $t^{-1}\sqrt{X_R(t)}$，并给出一致上界。 | 已有占用乘子的 Fourier 表述及逐路径界。[占用测度](WXZ/Occupation.lean) |
+| 平移轨道紧化 | 建立允许空配置与重数、总质量至多 $1$ 的轨道族空间。证明所需紧性，并用上一步的核证明平方根泛函连续。 | 待证明，对应 MV16 第 3 节。 |
+| 实际占用测度的大偏差上界 | 对该空间的闭集证明速度 $t$ 的上界，核对有限速率为 $\frac12\sum_j\lVert g'_j\rVert_2^2$。把随机变量识别为本项目的实际 Brownian 占用测度。 | 待证明，对应 MV16 定理 4.1。 |
+| 变分估计与 Laplace 上界 | 对每个有限速率配置，以总质量约束和 M01 的变分伸缩控制有限带泛函减去速率。结合有界连续泛函的大偏差积分上界，导出上式的常数。 | M01 的单剖面变分伸缩已验收。配置求和与大偏差积分上界待证明。[变分常数](WXZ/VariationalProfileTheorem.lean) |
+| 从确定时间到定理 1.2 | 对严格次临界参数证明上式的速率小于 $1$，积分掉时钟，再利用两对路径与时钟的独立性、全频尾差和引理 5.6 得到联合极限。 | 整条蕴含已通过 Lean，唯一额外数学输入是上式。[时钟与主定理](WXZ/FixedBandClock.lean) · [独立性比较](WXZ/StoppedSelfEnergy.lean) |
 
 #### 逐源点验收清单
 
-| 源点 | V16 状态 | 前置与要做的证明 | 升为“已验收”的判据 |
+| 源点 | V17 状态 | 前置与要做的证明 | 升为“已验收”的判据 |
 |---|---|---|---|
 | P03 | 待核对 | 作者对照 `def_sol`、`thm_ham`、`thm_mom` 与当前公开声明，核对给定噪声、局部时间窗 $[0,T)$、逐点 $L^2$ 相等、弱初速度、$p,t,x$ 及变分常数的量词。 | 记录作者核对的 TeX 和 Lean 版本及结论。如有调整，修订声明，复核受影响的依赖和下游证明。数学各线可同时进行。[解定义](WXZ/RandomField.lean) · [主声明](WXZ/Manuscript.lean) |
-| D13 | 部分完成 | 先把整数阶乘 Stirling 延至 $\Gamma(an+1)$ 的实参数比较，用于 M12。再证明 Gerhold 定理在正实轴、系数 $1/(n!)^a$ 的特例，或用主项及两侧尾和估计直接推出。 | 对每个实 $a>0$，论文的 `stir` 和 `series-asymp` 两个比值各自趋于 1，含幂前因子、首项常数及全区间推论。以 $a=1$ 检查归一化。[引理 2.5 原式](../WXZ26_HAM_main.tex#L1611) · [已有级数上界](WXZ/FactorialRate.lean) |
-| M09 | 待证明 | M06、M01。在平移轨道的紧化空间实现 MV16 所需的紧性和占用测度大偏差上界。证明有限带核实、正定、连续且在无穷远消失。验证相应泛函有界连续，用 Varadhan 上界和变分伸缩控制其增长率。 | 每个 $R,\lambda>0$ 均满足 `band_lap` 的确切速率上界 $2^{(1-H)/(1+H)}\lambda^{2/(1+H)}\mathsf G_H$。再积分掉 Exp(1) 时钟，得到每个 $0<\lambda<\lambda_*/2$ 的 `band_kill`。所有外部前提均有可回放的证明或经核对的 Lean 定理。[引理 3.4](../WXZ26_HAM_main.tex#L1845) |
-| M10 | 待证明 | M07、M09。固定 $0<\lambda<\lambda_*$，选 $q>1$ 使 $q\lambda<\lambda_*$。用截断上的 Cauchy–Schwarz 及两条路径和时钟的独立性拆分单路径项，再取 $R$ 足够大吸收 Hölder 共轭指数乘出的尾项。 | 对 M07 构造的同一个 $\mathbf Y$，证明每个严格次临界参数下 $\mathbb E\exp(\lambda\sqrt{\lvert\mathbf Y\rvert})<\infty$，可直接填入 M13 的 `hexp`。[命题 3.2](../WXZ26_HAM_main.tex#L1732) |
-| M12 | 部分完成 | M08、M11 已给出全部有符号矩与时间频率比较。余下需对阻尼后的物理对称核证明时间 Plancherel 等式，保留排列间的交叉项，再积分并以实参数 Gamma 比较导出引理 5.6 的阶乘界。[全对称物理核](WXZ/PhysicalSymmetricFourier.lean) · [已证频率界](WXZ/FrequencyMomentComparison.lean) | 导出论文 brown_bd，保留 $n^2$、阶乘和指数底数。 |
-| M13 | 条件通过 | `sharpUnitKernelBound_of_brownian_comparison` 已固定实际核和实际变分常数。须对同一个可测全频相互作用提供 M10 的严格次临界指数可积性及 M12 的有符号矩比较。[引理 5.4 的输入](WXZ/SharpMomentUpper.lean) | 引理 5.4 的公开声明只需论文假设。对每个 $\delta>0$ 一个 $C_{H,\delta}$ 同时控制 $n\ge0$，阶乘幂为 $2H+2$，余下因子为 $(2\mathsf K_H/(1+2H)+\delta)^{(1+2H)n}$。核对 $n=0$ 的单位项。[现有条件定理](WXZ/BrownianMoments.lean) |
+| D13 | 部分完成 | 已按正实参数证明引理 5.6 所需的单侧 Gamma 比较，保留精确的指数底数与 $n$ 的幂。引理 2.5 自身还需两个含首项常数的完整渐近等价式。[单侧 Gamma 比较](WXZ/SharpGammaComparison.lean) | 对每个实 $a>0$，论文的 `stir` 和 `series-asymp` 两个比值各自趋于 1，含幂前因子、首项常数及全区间推论。以 $a=1$ 检查归一化。[引理 2.5 原式](../WXZ26_HAM_main.tex#L1611) · [已有级数上界](WXZ/FactorialRate.lean) |
+| M09 | 部分完成 | 已证明确定时间的上速率推出单路径停时指数矩。具体做法是按单位时钟的密度积分，在有界时间段用逐路径占用界，在大时间用严格小于 1 的指数速率。剩余是从占用测度的大偏差原理与变分估计推出论文的确定时间上界。[时钟与精确阈值](WXZ/FixedBandClock.lean) | 每个 $R,\lambda>0$ 均满足 `band_lap` 的确切速率上界 $2^{(1-H)/(1+H)}\lambda^{2/(1+H)}\mathsf G_H$。再积分掉 Exp(1) 时钟，得到每个 $0<\lambda<\lambda_*/2$ 的 `band_kill`。所有外部前提均有可回放的证明或经核对的 Lean 定理。[引理 3.4](../WXZ26_HAM_main.tex#L1845) |
+| M10 | 条件通过 | 由频带上的 Cauchy–Schwarz 不等式与两对路径、时钟的独立性，把参数平分到两条路径。M07 的尾界随后完成去截断。余下的输入是引理 3.4 对每个半径 $R\ge1$ 及 $0<b<\lambda_*/2$ 的单路径停时指数矩。[有限频带比较](WXZ/StoppedSelfEnergy.lean) · [去截断](WXZ/SubcriticalCutoffRemoval.lean) | 对 M07 构造的同一个 $\mathbf Y$，证明每个严格次临界参数下 $\mathbb E\exp(\lambda\sqrt{\lvert\mathbf Y\rvert})<\infty$，可直接填入 M13 的 `hexp`。[命题 3.2](../WXZ26_HAM_main.tex#L1732) |
+| M13 | 条件通过 | 已验收的 M12 消去了有符号矩比较前提。对构造的停时相互作用证明命题 3.2 的严格次临界指数矩，即可得到单位时间核界。[引理 5.4 的剩余输入](WXZ/StoppedMomentReduction.lean) | 引理 5.4 的公开声明只需论文假设。对每个 $\delta>0$ 一个 $C_{H,\delta}$ 同时控制 $n\ge0$，阶乘幂为 $2H+2$，余下因子为 $(2\mathsf K_H/(1+2H)+\delta)^{(1+2H)n}$。核对 $n=0$ 的单位项。[现有条件定理](WXZ/BrownianMoments.lean) |
 | M14 | 条件通过 | `physicalMoment_sharp_upper` 从单位时间核界给出 $K_H+\varepsilon$ 的上界，常数对所有 $p,t,x$ 一致。还需按论文原假设验收 M13。[实际矩上界](WXZ/SharpMomentUpper.lean) | 对每个 $\varepsilon>0$，一个 $C_{H,\varepsilon}\ge1$ 对所有有限实 $p\ge2,t\ge0,x\in\mathbb R$ 给出 $\lVert u(t,x)\rVert_p\le C_{H,\varepsilon}\exp((\mathsf K_H+\varepsilon)t_{p,H})$。检查 $t=0$、不同 $x$ 及实际解代表。[实际解的矩](WXZ/GlobalMomentBounds.lean) · [级数余量](WXZ/FactorialRate.lean) |
 | M15 | 条件通过 | `sharpMomentBounds_of_unitKernel` 在任意全局解上合并已验收下界与尖锐上界，唯一额外输入为 M13 的单位时间核界。[命题 5.1](WXZ/SharpMomentAsymptotics.lean) | 命题 5.1 同时给出两侧界。下界保留 $1/2$，上下界共享变分见证，先取上界常数再量化 $p,t,x$。并接入逐点联合极限的推论。[下界](WXZ/PotentialMomentLower.lean) · [命题 5.1 原文](../WXZ26_HAM_main.tex#L2873) |
-| M16 | 条件通过 | `momentTheoremFor_of_unitKernel` 从 M13 得到给定噪声上任意全局解的全部实阶 $p\ge2$ 有限矩及定理 1.2 的联合极限。正变分常数已构造，仍须证明论文模型满足 M13。[定理 1.2](WXZ/SharpMomentAsymptotics.lean) | 公开定理给出 `MomentTheoremFor W`。对每个固定 $x$ 检查 $p\ge2,t>0,t_{p,H}\to\infty$ 的联合极限，包含 $p\to\infty,t\downarrow0$ 且尺度发散的路径。另覆盖 $t=0$ 的有限矩。[联合滤子](WXZ/MomentLimits.lean) · [定理 1.2 的类型](WXZ/Manuscript.lean) |
+| M16 | 条件通过 | 已从引理 3.4 的确定时间单路径 Laplace 上速率推出给定噪声上任意全局解的定理 1.2。该上速率仍待按论文假设证明。[定理 1.2 的确定时间前提](WXZ/FixedBandClock.lean) | 公开定理给出 `MomentTheoremFor W`。对每个固定 $x$ 检查 $p\ge2,t>0,t_{p,H}\to\infty$ 的联合极限，包含 $p\to\infty,t\downarrow0$ 且尺度发散的路径。另覆盖 $t=0$ 的有限矩。[联合滤子](WXZ/MomentLimits.lean) · [定理 1.2 的类型](WXZ/Manuscript.lean) |
 | M17 | 条件通过 | `momentCorollary_of_unitKernel` 由同一单位时间核界推出固定矩阶和固定时间的两个极限，两者共用实际变分常数。验收缺口同 M16。[推论 1.3](WXZ/SharpMomentAsymptotics.lean) | 固定 $p\ge2$ 令 $t\to\infty$，以及固定 $t>0$ 令 $p\to\infty$，分别得到原文的归一化和系数。公开推论可直接对论文的解使用。[推论 1.3](../WXZ26_HAM_main.tex#L767) · [已证的条件推论](WXZ/Manuscript.lean) |
 | R01 | 部分完成 | 对 $H<1,s>0$ 在零附近及无穷远分别比较幂积分，包含临界处的对数发散。代入 $s=1$ 与 $s=3/2$，引用定理 1.1，并与 R02 共享负协方差测试，核对 CDST25 的非负条件。 | 证明谱积分有限当且仅当 $H>1-s$。给出 $-1/4<H\le0$ 有解而 $s=1$ 的积分发散，以及 $-1/2<H\le-1/4$ 的 $s=3/2$ 积分有限而无解两个例区间。[备注 1.5](../WXZ26_HAM_main.tex#L957) |
 | R02 | 部分完成 | 复用已证的实势零均值、变号、谱伸缩和 M05。对非负测试给出负的协方差配对。用 $\alpha=2-2H$ 识别 BCC22 尺度。接入 M11 的多项式损失及 M16 的极限。 | 写出粗糙区协方差与非负卷积平方根的矛盾，以及频率比较中的 $n^{3/2-H}$ 取 $n$ 次根后趋于 1。连同 V11 的势变号结论完整覆盖备注。[符号结果](WXZ/PotentialSign.lean) · [备注 1.6](../WXZ26_HAM_main.tex#L980) |
@@ -125,16 +141,16 @@ M02、M03 由“部分完成”升为“已验收”，M05 由“待证明”升
 | M06 · 已验收 | 四因子乘积概率空间 | 两条连续标准 Brownian 路径与两个单位指数时钟已在同一概率空间构造，四者联合独立。双路径截断实值，单路径截断非负，两者对路径样本、带宽和终止时间联合可测。`clock_survival` 给出非负时间的生存概率。[概率模型](WXZ/BrownianModel.lean) · [时钟](WXZ/BrownianTimeGaps.lean) |
 | M07 · 已验收 | 同一概率空间上的确定时间极限与停时极限 | 对每个确定的 $s,t\ge0$，二阶截断误差至多为停时误差的 $e^{s+t}$ 倍。实半径截断在 $L^2$ 中收敛。同一列半径给出联合可测的 $Y(s,t)$，并且 $Y(\tau,\tau')=\mathbf Y$ 几乎必然。结合 V14 的所有正偶数阶的尾差矩界与平方根指数界，引理 3.3 已验收。[二阶比较](WXZ/FixedInteractionMoments.lean) · [联合可测版本](WXZ/FixedInteractionLimit.lean) · [指数界](WXZ/BrownianStoppedExponential.lean) |
 | M08 · 已验收 | 对每个整数 $n\ge1$，停时截断量的有符号矩沿实半径收敛，频率侧的非负积分有限。换元 $\xi=\sqrt2\,\eta$ 给出 $\mathbb E[\mathbf Y^n]=(2^{-H}/\pi)^n F_n(0)$，含奇数阶。[有符号矩收敛](WXZ/StoppedMomentConvergence.lean) · [全频矩及常数](WXZ/FullBrownianMoments.lean) | 下游 M12 可直接调用。 |
-| M09 | 在 MV16 的平移轨道紧化上建立占用测度大偏差原理，核对总质量至多 $1$、速率 $\tfrac12\sum_j\|g_j'\|_2^2$；证明固定频带泛函有界连续，使 DZ10 的 Varadhan 引理可用。 | 固定时间速率上界为 $2^{(1-H)/(1+H)}\lambda^{2/(1+H)}\mathsf G_H$。积分掉单个时钟后，对每个 $\lambda<\lambda_*/2$、$\lambda>0$ 得指数可积。引用的定理若仍是 Lean 参数，逐项登记于覆盖表。 |
+| M09 | 在 MV17 的平移轨道紧化上建立占用测度大偏差原理，核对总质量至多 $1$、速率 $\tfrac12\sum_j\|g_j'\|_2^2$；证明固定频带泛函有界连续，使 DZ10 的 Varadhan 引理可用。 | 固定时间速率上界为 $2^{(1-H)/(1+H)}\lambda^{2/(1+H)}\mathsf G_H$。积分掉单个时钟后，对每个 $\lambda<\lambda_*/2$、$\lambda>0$ 得指数可积。引用的定理若仍是 Lean 参数，逐项登记于覆盖表。 |
 | M10 | 将有限带的双路径上界与 M07 高频尾合并，选 Hölder 指数留出与临界值之间的余量。 | 在实际 $\mathbf Y$ 上，对每个 $0<\lambda<\lambda_*$ 验证 $\mathbb E\exp(\lambda\sqrt{\lvert\mathbf Y\rvert})<\infty$。 |
 | M11 · 已验收 | 对 $-1/4<H<1/2$，按首坐标分组控制复排列和的交叉项。时间频率积分有限，且至多为 $C_H n^{3/2-H}(2^H\pi)^n\mathbb E[\mathbf Y^n]$，同一正数 $C_H$ 适用于所有 $n\ge1$。引理 5.5 按原假设成立。[空间频率比较](WXZ/WeightedFrequencyGroups.lean) · [引理 5.5](WXZ/FrequencyMomentComparison.lean) | 下游 M12 可直接调用。 |
-| M12 | 先平均各排列的复 Laplace 振幅，再平方做 Plancherel。接入 M11、D07 及 Gamma 比较，保留排列间的交叉项。 | 单位时间物理对称核的平方范数上界含 $n^2/(n!)^{2H+4}$、$[2^{H-1}/(1+H)^{2+2H}]^n$ 和 $\mathbb E[\mathbf Y^n]$。 |
-| M13 | 实际核序列及 M01 的变分值已固定，仍需为同一全频相互作用提供 M10 的指数矩和 M12 的比较式。 | 对每个 $\delta>0$，一常数 $C_{H,\delta}$ 控制全部 $n\ge0$ 的实际系数。检查 $n=0$ 的归一化及 `VariationalConstant.sharpCoefficient_base`。 |
+| M12 · 已验收 | 对 $-1/4<H<1/2$ 和所有整数 $n\ge1$，引理 5.6 已在实际单位时间对称张量与同一个停时相互作用上证明。平方前取排列平均，做时间 Plancherel 并对谱测度积分，再用单侧 Gamma 比较，保留论文的 $n^2$、$(n!)^{2H+4}$ 与指数底数。[Gamma 恒等式](WXZ/SymmetricFrequencyEnergy.lean) · [引理 5.6](WXZ/PhysicalBrownianComparison.lean) | M13 可直接调用引理 5.6。 |
+| M13 | M12 已提供比较式，余下是 M10 的严格次临界指数矩。 | 对每个 $\delta>0$，一常数 $C_{H,\delta}$ 控制全部 $n\ge0$ 的实际系数。检查 $n=0$ 的归一化及 `VariationalConstant.sharpCoefficient_base`。 |
 | M14 | 已用 S06、S10、D07 和单侧阶乘级数引理证明以 M13 为前提的实际解上界。设 $a=H+1/2$，先选 $\delta$，再选级数估计的余量。 | 接上已消去前提的 M13，得到 $\|u(t,x)\|_p\le C_{H,\varepsilon}e^{(\mathsf K_H+\varepsilon)t_{p,H}}$。每个 $\varepsilon>0$ 的同一常数适用于所有 $p,t,x$。各阶能量与 $x$ 无关的已证等式可直接用于这一侧。 |
 
-**两条独立证明线如何会合。** M07 已用停时二阶矩控制确定时间二阶矩，并以同一列截断的逐样本上极限构造联合可测代表。其停时取值与全频相互作用几乎必然一致。M09 对有限速率的轨道族 $\{g_j^2\}$ 要核对 $\sum_j\|g_j\|_2^2\le1$ 与速率 $\tfrac12\sum_j\|g_j'\|_2^2$。平方根泛函须在该紧化空间上有界连续。M10 中 $\sqrt{\lvert Y_R\rvert}\le(\sqrt{X_R}+\sqrt{X'_R})/2$ 的比较在有限频带使用，高频余项交给 M07。M11 的确定性部分以 $q(z)=(1+z^2)^{-1}$ 及 $1/n$ 平移控制首坐标分组，已证 $F_n(\omega)\le 2e^4n(1+n\lvert\omega\rvert)^{1/2-H}F_n(0)$。这项多项式损失与 D13 的 Gamma 因子合并时必须恰给 M12 的 $n^2$。[尾差与固定时间极限](../WXZ26_HAM_main.tex#L2069) · [有限带大偏差估计](../WXZ26_HAM_main.tex#L2113)
+**两条独立证明线如何会合。** M07 已用停时二阶矩控制确定时间二阶矩，并以同一列截断的逐样本上极限构造联合可测代表。其停时取值与全频相互作用几乎必然一致。M09 对有限速率的轨道族 $\{g_j^2\}$ 要核对 $\sum_j\|g_j\|_2^2\le1$ 与速率 $\tfrac12\sum_j\|g_j'\|_2^2$。平方根泛函须在该紧化空间上有界连续。M10 中 $\sqrt{\lvert Y_R\rvert}\le(\sqrt{X_R}+\sqrt{X'_R})/2$ 的比较在有限频带使用，高频余项交给 M07。M11 的确定性部分以 $q(z)=(1+z^2)^{-1}$ 及 $1/n$ 平移控制首坐标分组，已证 $F_n(\omega)\le 2e^4n(1+n\lvert\omega\rvert)^{1/2-H}F_n(0)$。这项多项式损失与 Gamma 因子合并后已得到 M12 的 $n^2$。[尾差与固定时间极限](../WXZ26_HAM_main.tex#L2069) · [有限带大偏差估计](../WXZ26_HAM_main.tex#L2113)
 
-这条路线中，M10 和 M12 分别提供指数可积性与核比较，缺少任何一项时 M13 都保留“条件通过”。[路径截断量](WXZ/Occupation.lean) · [条件系数定理](WXZ/BrownianMoments.lean) · [时间伸缩](WXZ/PhysicalSymmetricFourier.lean) · [阶乘级数](WXZ/FactorialRate.lean)
+这条路线中，M12 已验收，M13 现只依赖 M10 的指数可积性。[路径截断量](WXZ/Occupation.lean) · [条件系数定理](WXZ/BrownianMoments.lean) · [时间伸缩](WXZ/PhysicalSymmetricFourier.lean) · [阶乘级数](WXZ/FactorialRate.lean)
 
 ### 阶段 6　联合极限及两个特化
 
@@ -186,7 +202,7 @@ lean-pkg coverage check --file coverage.yaml --claims claims.yaml
 
 **每轮记录格式**　记录「源点 ID｜本轮证明的声明与源码版本｜旧状态 → 新状态｜仍缺的数学前提｜构建、内核及台账检查结果」。例如 M01 在 V09 为部分完成，当时一般弱剖面的 Fourier 导数关系尚缺。V10 证明该关系、乘积界、变分上确界及伸缩后，M01 升为已验收。
 
-**论文编号的回填次序。** V16 的 26 个编号项中，14 项已按原假设证明，4 项仍带输入，8 项尚在覆盖外。预期的后续对应如下，每次以实际声明及其假设判定覆盖类别。
+**论文编号的回填次序。** V17 的 26 个编号项中，15 项已按原假设证明，5 项仍带输入，6 项尚在覆盖外。预期的后续对应如下，每次以实际声明及其假设判定覆盖类别。
 
 | 章 | 本计划需回填的编号项 |
 |---|---|
@@ -196,6 +212,6 @@ lean-pkg coverage check --file coverage.yaml --claims claims.yaml
 | 第 4 章 | 本章已登记的引理 4.1、命题 4.2、备注 4.3 在全包回放中复核。 |
 | 第 5 章 | M15（含 M05、M14）→ 命题 5.1；M13、M11、M12 → 引理 5.4、5.5、5.6。 |
 
-M06、M08 的声明登记到使用它们的论文结果。R08、R09 对应未编号的光滑区间延拓。P03 单列作者签认。每次从公共入口核对所用定理的完整类型与公理依赖，并在回放清单中匹配本次冻结的源码模块。离线覆盖检查跳过的外部比较、注册或收据检查另列结果。[V16 验收记录](FORMALIZATION_PLAN.md#wxz-log) · [编号覆盖](coverage.yaml)
+M06、M08 的声明登记到使用它们的论文结果。R08、R09 对应未编号的光滑区间延拓。P03 单列作者签认。每次从公共入口核对所用定理的完整类型与公理依赖，并在回放清单中匹配本次冻结的源码模块。离线覆盖检查跳过的外部比较、注册或收据检查另列结果。[V17 验收记录](FORMALIZATION_PLAN.md#wxz-log) · [编号覆盖](coverage.yaml)
 
 **全文验收**　逐项核对 67 个源点，再核对 26 个论文编号项。对定理 1.1、1.2 及推论 1.3 从公共入口检查完整类型和原假设；复核每个外部定理的模型、常数及剩余参数。P03 记录作者核对的 TeX 和 Lean 版本、签认的量词及正式依赖图。论文保留开放的临界指数矩端点和高维问题，随文记录在对应位置。

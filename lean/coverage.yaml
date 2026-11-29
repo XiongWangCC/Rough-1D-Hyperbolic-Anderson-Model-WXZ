@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V16 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V17 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -28,14 +28,15 @@ rows:
     label: thm_mom
   class: inputs-supplied
   claims:
+  - wxz-ham/solution-joint-limit-from-stopped-integrability
+  - wxz-ham/solution-joint-limit-from-band-kill
+  - wxz-ham/solution-joint-limit-from-fixed-band-laplace
   - wxz-ham/solution-joint-moment-limit-from-unit-kernel
   - wxz-ham/physical-real-moments
   inputs:
-  - hypothesis: WXZ.SharpUnitKernelBound
-    text: The physical symmetrized spectral tensors at (t,x) = (1,0) satisfy the factorial bound of Lemma 5.4 for every n and every positive rate slack, with the manuscript’s variational constant.
-  note: Every global solution on the prescribed noise has all finite moments of real order p ≥ 2.
-    The unit-time tensor estimate yields the joint logarithmic limit at each x as t_{p,H} tends to infinity,
-    with the same variational G_H and K_H as in Lemmas 2.1 and 5.3.
+  - hypothesis: WXZ.StoppedSubcriticalIntegrability
+    text: The strictly subcritical exponential moment of Proposition 3.2 for the two-path interaction.
+  note: Proposition 3.2 yields the unit-time estimate and the joint limit for every global solution. The fixed-time upper rate of Lemma 3.4 implies its one-path stopped bound and suffices for the full theorem.
 - paper:
     number: Corollary 1.3
     title: Fixed-order and fixed-time limits
@@ -142,8 +143,7 @@ rows:
     title: Gamma and factorial-series asymptotics
     label: lem_series
   class: outside
-  note: The Gamma lower bound and an exponential bound with arbitrary rate slack are proved. The sharp factorial-series
-    asymptotic, including its prefactor, remains open.
+  note: The sharp one-sided real-parameter Gamma comparison needed for Lemma 5.6 and the factorial-series rate bound are proved. The two full equivalents with their leading constants remain open.
 - paper:
     number: Remark 3.1
     title: Truncated occupation and the rough two-path pairing
@@ -160,9 +160,17 @@ rows:
     number: Proposition 3.2
     title: Subcritical exponential integrability
     label: prop_exp
-  class: outside
-  note: Requires the high-frequency remainder estimate and the fixed-band bound, combined for two independent Brownian
-    paths and clocks.
+  class: inputs-supplied
+  claims:
+  - wxz-ham/stopped-subcritical-cutoff-removal
+  - wxz-ham/sqrt-occupation-self-comparison
+  - wxz-ham/stopped-subcritical-from-self-energies
+  - wxz-ham/stopped-path-observable-mass
+  - wxz-ham/stopped-self-from-fixed-time-rate
+  - wxz-ham/fixed-band-laplace-implies-killed
+  inputs:
+  - For each radius at least one, the one-path stopped self energies satisfy band_kill from Lemma 3.4 for parameters below half the critical value.
+  note: The proved high-frequency estimate absorbs the truncation error without changing the limiting critical parameter. The finite-band comparison follows by Cauchy–Schwarz and independence. The one-path stopped estimate follows from the fixed-time Laplace upper rate, which remains open.
 - paper:
     number: Lemma 3.3
     title: Existence and high-frequency tail of the two-path limit
@@ -181,8 +189,7 @@ rows:
     title: Fixed-band Laplace bound and exponential killing
     label: lem_band
   class: outside
-  note: Requires continuity on the compactified occupation-measure space, the MV16 large-deviation principle and
-    the Varadhan bound.
+  note: The fixed-time upper rate band_lap still requires the occupation-measure estimate. Its stopped-clock consequence band_kill has been derived for the actual process with the stated threshold.
 - paper:
     number: Lemma 3.5
     title: Two-sided factorial growth of Brownian moments
@@ -281,13 +288,14 @@ rows:
     label: claim
   class: inputs-supplied
   claims:
+  - wxz-ham/physical-unit-kernel-from-stopped-integrability
+  - wxz-ham/physical-symmetric-brownian-comparison
   - wxz-ham/physical-unit-kernel-from-brownian-moments
   - wxz-ham/brownian-coefficient-bound
   inputs:
-  - Subcritical integrability of exp(λ√|Y|) for the two-path Brownian interaction in Proposition 3.2.
-  - The signed-moment comparison of Lemma 5.6 for Y and the physical symmetric tensors at (t,x) = (1,0).
-  note: The conclusion bounds the squared norm of the actual unit-time symmetric tensor at every order,
-    including zero, with arbitrary positive rate slack and the specified variational G_H and K_H.
+  - hypothesis: WXZ.StoppedSubcriticalIntegrability
+    text: Proposition 3.2 on the actual two Brownian paths and independent exponential clocks.
+  note: Lemma 5.6 now supplies the signed-moment comparison at every positive order. Proposition 3.2 alone suffices to derive Lemma 5.4.
 - paper:
     number: Lemma 5.5
     title: Frequency-integrated comparison with Brownian moments
@@ -303,6 +311,11 @@ rows:
     number: Lemma 5.6
     title: Symmetrized kernel controlled by Brownian moments
     label: lem_brown
-  class: outside
-  note: The fully symmetrized physical kernel has exact time scaling and finite product-spectral energy.
-    Lemma 5.5 supplies the integrated frequency bound. The time Plancherel identity for the full permutation sum and the sharp Gamma and factorial factors are still required.
+  class: same-assumptions
+  claims:
+  - wxz-ham/symmetric-kernel-time-plancherel
+  - wxz-ham/symmetric-damped-frequency-energy
+  - wxz-ham/symmetric-tensor-gamma-frequency
+  - wxz-ham/sharp-real-gamma-factorial-comparison
+  - wxz-ham/physical-symmetric-brownian-comparison
+  note: The same physical symmetric tensor and stopped two-path interaction satisfy brown_bd for every positive order throughout the rough interval, with the stated factorial power, n squared and exact exponential base.

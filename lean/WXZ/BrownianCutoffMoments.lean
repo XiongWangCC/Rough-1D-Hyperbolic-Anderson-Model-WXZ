@@ -12,9 +12,9 @@ namespace WXZ.BrownianModel
 def permutationResolvent {n : ℕ} (ξ : Fin n → ℝ) : ℝ :=
   ∑ σ : Equiv.Perm (Fin n), ∏ j, 2 / (2 + (cumulativeFrequency (ξ ∘ σ) j)^2)
 
-private abbrev Raw := (ℝ≥0 → ℝ) × ℝ
-private def pair (i : Fin 2) (ω : Sample) : Raw := (ω (.inl i), clock i ω)
-private def observed (x : Raw) (ξ : ℝ) :=
+abbrev PathClock := (ℝ≥0 → ℝ) × ℝ
+def pathClock (i : Fin 2) (ω : Sample) : PathClock := (ω (.inl i), clock i ω)
+private def observed (x : PathClock) (ξ : ℝ) :=
   Occupation.multiplier (fun s => brownian s.toNNReal x.1) x.2 ξ
 
 private theorem measurable_observed : Measurable (Function.uncurry observed) :=
@@ -24,33 +24,33 @@ private theorem measurable_observed : Measurable (Function.uncurry observed) :=
         (measurable_fst.comp (measurable_fst.comp measurable_fst))))
     (measurable_snd.comp measurable_fst) measurable_snd
 
-private theorem measurable_pair (i : Fin 2) : Measurable (pair i) :=
+private theorem measurable_pair (i : Fin 2) : Measurable (pathClock i) :=
   (measurable_pi_apply _).prodMk (measurable_pi_apply _)
 
-private theorem independent_pairs : IndepFun (pair 0) (pair 1) law := by
+theorem independent_pathClock_pairs : IndepFun (pathClock 0) (pathClock 1) law := by
   have h : iIndepFun (fun j (ω : Sample) => ω j) law :=
     iIndepFun_pi (X := fun _ => id) (fun _ => measurable_id.aemeasurable)
   exact h.indepFun_prodMk_prodMk (fun _ => measurable_pi_apply _) (.inl 0) (.inr 0) (.inl 1) (.inr 1)
     (by simp) (by simp) (by simp) (by simp)
 
 private def crossFactor (ω : Sample) (ξ : ℝ) : ℂ :=
-  observed (pair 0 ω) ξ * conj (observed (pair 1 ω) ξ)
+  observed (pathClock 0 ω) ξ * conj (observed (pathClock 1 ω) ξ)
 
 /-- Integrating first in the two paths leaves the square of the real one-path sum. -/
 theorem product_crossFactor_mean {n : ℕ} [NeZero n] (ξ : Fin n → ℝ) :
     (∫ ω, ∏ j, (Occupation.multiplier (realPath 0 ω) (clock 0 ω) (ξ j) *
       conj (Occupation.multiplier (realPath 1 ω) (clock 1 ω) (ξ j))) ∂law) =
       ((permutationResolvent ξ ^ 2 : ℝ) : ℂ) := by
-  let f := fun x : Raw => ∏ j, observed x (ξ j)
+  let f := fun x : PathClock => ∏ j, observed x (ξ j)
   have hm : Measurable f := Finset.measurable_prod _ fun j _ =>
-    measurable_observed.comp (f := fun x : Raw => (x,ξ j)) (measurable_id.prodMk measurable_const)
-  have hmean (i : Fin 2) : (∫ ω, f (pair i ω) ∂law) = (permutationResolvent ξ : ℂ) :=
+    measurable_observed.comp (f := fun x : PathClock => (x,ξ j)) (measurable_id.prodMk measurable_const)
+  have hmean (i : Fin 2) : (∫ ω, f (pathClock i ω) ∂law) = (permutationResolvent ξ : ℂ) :=
     stopped_multiplier_prefix i i ξ
   simp_rw [Finset.prod_mul_distrib, ← map_prod]
-  have he := independent_pairs.integral_fun_comp_mul_comp (measurable_pair 0).aemeasurable
+  have he := independent_pathClock_pairs.integral_fun_comp_mul_comp (measurable_pair 0).aemeasurable
     (measurable_pair 1).aemeasurable hm.aestronglyMeasurable
     (Complex.continuous_conj.measurable.comp hm).aestronglyMeasurable
-  change (∫ ω, f (pair 0 ω) * conj (f (pair 1 ω)) ∂law) = _
+  change (∫ ω, f (pathClock 0 ω) * conj (f (pathClock 1 ω)) ∂law) = _
   dsimp only [Function.comp_apply] at he
   rw [he, hmean, integral_conj, hmean]
   simp [pow_two]
@@ -63,8 +63,8 @@ private theorem finiteMeasure_moment (ν : Measure ℝ) [IsFiniteMeasure ν] {n 
   let μ : Measure (Fin n → ℝ) := Measure.pi fun _ => ν
   let F := fun (ω : Sample) (ξ : Fin n → ℝ) => ∏ j, crossFactor ω (ξ j)
   have hm (i : Fin 2) (j : Fin n) : Measurable (fun z : Sample × (Fin n → ℝ) =>
-      observed (pair i z.1) (z.2 j)) :=
-    measurable_observed.comp (f := fun z : Sample × (Fin n → ℝ) => (pair i z.1,z.2 j))
+      observed (pathClock i z.1) (z.2 j)) :=
+    measurable_observed.comp (f := fun z : Sample × (Fin n → ℝ) => (pathClock i z.1,z.2 j))
       (((measurable_pair i).comp measurable_fst).prodMk ((measurable_pi_apply _).comp measurable_snd))
   have hmF : Measurable (Function.uncurry F) :=
     Finset.measurable_prod _ fun j _ => (hm 0 j).mul (Complex.continuous_conj.measurable.comp (hm 1 j))
@@ -105,13 +105,14 @@ theorem finite_spectral_restriction {H R : ℝ} (hH : H < 1/2) {B : Set ℝ}
   exact ((hasFiniteIntegral_iff_ofReal (.of_forall fun x => spectralDensity_nonneg H x)).1
     ((continuous_spectralDensity hH).integrableOn_Icc.mono_set hb).hasFiniteIntegral).ne
 
-theorem cutoff_eq_band_at {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (s t : ℝ) (ω : Sample) :
-    (cutoff H R s t ω : ℂ) = ∫ ξ in Ioc (-R) R, Occupation.multiplier (realPath 0 ω) s ξ *
-      conj (Occupation.multiplier (realPath 1 ω) t ξ) ∂spectralMeasure H := by
-  rw [ofReal_cutoff, Occupation.interaction, intervalIntegral.integral_of_le (by linarith),
-    spectralMeasure, restrict_withDensity measurableSet_Ioc,
-    integral_withDensity_eq_integral_toReal_smul (continuous_spectralDensity hH).measurable.ennreal_ofReal
-      (.of_forall fun _ => ENNReal.ofReal_lt_top), Complex.real_smul, ← integral_const_mul]
+theorem band_interaction {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R)
+    (p q : ℝ → ℝ) (s t : ℝ) :
+    Occupation.interaction H R p q s t = ∫ ξ in Ioc (-R) R,
+      Occupation.multiplier p s ξ * conj (Occupation.multiplier q t ξ) ∂spectralMeasure H := by
+  rw [Occupation.interaction, intervalIntegral.integral_of_le (by linarith), spectralMeasure,
+    restrict_withDensity measurableSet_Ioc,integral_withDensity_eq_integral_toReal_smul
+      (continuous_spectralDensity hH).measurable.ennreal_ofReal (.of_forall fun _ => ENNReal.ofReal_lt_top),
+    Complex.real_smul, ← integral_const_mul]
   apply integral_congr_ae
   exact .of_forall fun ξ => by
     dsimp only
@@ -119,6 +120,11 @@ theorem cutoff_eq_band_at {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (s t : ℝ) 
     unfold spectralDensity
     push_cast
     ring
+
+theorem cutoff_eq_band_at {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (s t : ℝ) (ω : Sample) :
+    (cutoff H R s t ω : ℂ) = ∫ ξ in Ioc (-R) R, Occupation.multiplier (realPath 0 ω) s ξ *
+      conj (Occupation.multiplier (realPath 1 ω) t ξ) ∂spectralMeasure H := by
+  rw [ofReal_cutoff, band_interaction hH hR]
 
 private theorem cutoff_eq_band {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (ω : Sample) :
     (killedCutoff H R ω : ℂ) = ∫ ξ in Ioc (-R) R, crossFactor ω ξ ∂spectralMeasure H :=
@@ -144,8 +150,8 @@ theorem killedCutoff_sub_moment {H R S : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (hRS
   have := finite_spectral_restriction hH (R := S) measurableSet_Ioc Ioc_subset_Icc_self
   have := finite_spectral_restriction hH (R := S) (B := Ioc (-S) S \ Ioc (-R) R) (measurableSet_Ioc.diff measurableSet_Ioc)
     (sdiff_subset.trans Ioc_subset_Icc_self)
-  have hm (i : Fin 2) (ω : Sample) : Measurable (fun x => observed (pair i ω) x) :=
-    measurable_observed.comp (f := fun x => (pair i ω,x)) (measurable_const.prodMk measurable_id)
+  have hm (i : Fin 2) (ω : Sample) : Measurable (fun x => observed (pathClock i ω) x) :=
+    measurable_observed.comp (f := fun x => (pathClock i ω,x)) (measurable_const.prodMk measurable_id)
   have he : ∀ᵐ ω ∂law, ((killedCutoff H S ω - killedCutoff H R ω : ℝ) : ℂ) =
       ∫ ξ in Ioc (-S) S \ Ioc (-R) R, crossFactor ω ξ ∂spectralMeasure H := by
     filter_upwards [clock_pos_ae 0, clock_pos_ae 1] with ω h0 h1

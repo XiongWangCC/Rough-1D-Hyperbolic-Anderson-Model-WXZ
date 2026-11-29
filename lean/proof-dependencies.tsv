@@ -40,11 +40,15 @@ lem_tail_Y	probability	fixed_joint_limit stopped_full_tail stopped_exp_tail	1820
 eq_Y-moment	probability	lem_tail_Y finite_band_signed_moments	2254-2287	Signed moments of Y at exponential clocks via permutations, including the frequency normalization.
 occupation_LDP	external-and-proof	brownian	1866-1876,2113-2207	Mukherjee–Varadhan compactified occupation-measure LDP plus Varadhan integral lemma for the cutoff functional.
 lem_band	probability	occupation_LDP lem_prod	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.
-prop_exp	probability	lem_tail_Y lem_band	1732-1747,1879-1921	Strictly subcritical exponential integrability of sqrt(abs(Y)); keep λ* exact.
+single_clock_killing	probability	lem_band	2228-2253	The eventual fixed-time Laplace rate below one implies the single-path killed bound after integration against exp(-t).
+finite_band_exponential	probability	single_clock_killing	1789-1816,1879-1921	Cauchy-Schwarz on the band and independent path-clock pairs transfer the half-parameter one-path bound of Lemma 3.4 to the stopped double-path cutoff.
+prop_exp	probability	lem_tail_Y finite_band_exponential	1732-1747,1879-1921	Strictly subcritical exponential integrability of sqrt(abs(Y)); keep λ* exact.
 rmk_Y-moment	side-result	eq_Y-moment prop_exp	2289-2365	Factorial bounds for signed moments with nonsharp constants; independent side target.
 permutation_group_shift	analysis	eq_Y-moment	3203-3309	Group by the first coordinate and translate the distinguished coordinate to bound the spatial integral with polynomial loss.
 lem_tail	analysis	eq_Y-moment permutation_group_shift	3133-3142,3203-3309	Compare complex-frequency permutation sum with its zero-frequency value; retain the polynomial loss in n.
-lem_brown	moment	lem_tail coeff_scale Lapa lem_series	3144-3155,3102-3130,3311-3347	Time Plancherel and scaling of the symmetrized kernel, Gamma/Stirling and Brownian moment identity.
+symmetric_gamma_frequency	analysis	coeff_scale Lapa	3311-3326	Time Plancherel after permutation averaging and spatial Tonelli retain every Fourier and factorial constant.
+sharp_reciprocal_gamma	analysis	-	3327-3347	Restrict Euler integration to a square-root interval and use the integer Stirling bound.
+lem_brown	moment	lem_tail symmetric_gamma_frequency sharp_reciprocal_gamma	3144-3155,3102-3130,3311-3347	Time Plancherel and scaling of the symmetrized kernel, Gamma/Stirling and Brownian moment identity.
 claim	moment	lem_brown prop_exp lem_series	3056-3064,3157-3195	Use exponential integrability and nth roots to recover the sharp exponential coefficient.
 upper	moment	construct chaos_hyp claim lem_series coeff_scale	3066-3099	Use exact coefficient scaling and factorial series, choose δ depending on ε, uniformly in real p,t,x.
 prop_mom	moment	lower upper	2873-2894,3066-3099	Two-sided inequalities for each ε, uniform multiplicative constant independent of t,x,p.

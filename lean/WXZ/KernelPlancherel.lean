@@ -10,14 +10,14 @@ open MeasureTheory Complex Set
 
 namespace WXZ
 
-private def dampedSignal (freqs : List ℝ) : ℝ → ℂ :=
+def dampedSignal (freqs : List ℝ) : ℝ → ℂ :=
   (Ioi (0:ℝ)).indicator (fun t : ℝ => exp (-(t : ℂ)) * orderedWave freqs t)
 
-private theorem dampedSignal_integrable (freqs : List ℝ) : Integrable (dampedSignal freqs) := by
+theorem dampedSignal_integrable (freqs : List ℝ) : Integrable (dampedSignal freqs) := by
   apply (integrable_indicator_iff measurableSet_Ioi).2
   simpa using orderedWave_damped_integrableOn (z := 1) (by simp) freqs
 
-private theorem dampedSignal_memLp (freqs : List ℝ) : MemLp (dampedSignal freqs) 2 := by
+theorem dampedSignal_memLp (freqs : List ℝ) : MemLp (dampedSignal freqs) 2 := by
   have hmeas := (dampedSignal_integrable freqs).aestronglyMeasurable
   apply (memLp_two_iff_integrable_sq_norm hmeas).2
   let d := 2 * freqs.length
@@ -39,7 +39,7 @@ private theorem dampedSignal_memLp (freqs : List ℝ) : MemLp (dampedSignal freq
     exact mul_le_mul he hg (sq_nonneg _) (Real.exp_pos _).le
   · simp [dampedSignal, indicator_of_notMem (show t ∉ Ioi 0 from ht)]
 
-private theorem dampedSignal_fourier (freqs : List ℝ) (ω : ℝ) :
+theorem dampedSignal_fourier (freqs : List ℝ) (ω : ℝ) :
     fourierPositive (dampedSignal freqs) ω =
       (1/(1-I*ω)) * (freqs.map (fun ξ => 1/((1-I*ω)^2 + (ξ:ℂ)^2))).prod := by
   have hz : 0 < (1-I*(ω:ℂ)).re := by simp
