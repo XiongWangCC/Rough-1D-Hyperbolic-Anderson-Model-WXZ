@@ -63,4 +63,5 @@ import WXZ.PotentialGrowth
 import WXZ.PotentialMomentLower
 import WXZ.PotentialSign
 import WXZ.BrownianCutoffMoments
+import WXZ.BrownianStoppedExponential
 import WXZ.SharpMomentAsymptotics

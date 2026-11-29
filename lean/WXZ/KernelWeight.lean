@@ -13,7 +13,7 @@ namespace WXZ
 def kernelWeight {n : ℕ} (a : ℝ) (η : Fin n → ℝ) : ℝ :=
   ∏ j, |η j - previousFrequency η j| ^ a
 
-private def sheetPower {n : ℕ} (a : ℝ) (s : Finset (Fin n)) (k : Fin n) : ℝ :=
+def sheetPower {n : ℕ} (a : ℝ) (s : Finset (Fin n)) (k : Fin n) : ℝ :=
   a * FrequencySheets.multiplicity s k
 
 private theorem power_difference_bound (a x y : ℝ) (ha : 0 ≤ a) :
@@ -31,7 +31,7 @@ private theorem power_difference_bound (a x y : ℝ) (ha : 0 ≤ a) :
   · rw [max_eq_left hyx]
     exact le_add_of_nonneg_right (Real.rpow_nonneg (abs_nonneg _) _)
 
-private theorem kernelWeight_le (a : ℝ) (ha : 0 < a) {n : ℕ} (η : Fin n → ℝ) :
+theorem kernelWeight_le (a : ℝ) (ha : 0 < a) {n : ℕ} (η : Fin n → ℝ) :
     kernelWeight a η ≤ ((2 : ℝ) ^ a) ^ n *
       ∑ s : Finset (Fin n), ∏ k, |η k| ^ sheetPower a s k := by
   have h (j : Fin n) :

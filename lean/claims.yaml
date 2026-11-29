@@ -1909,3 +1909,45 @@ claims:
   keywords: [brownian, moments]
   file: WXZ/BrownianCutoffMoments.lean
   status: internal
+- id: wxz-ham/scalar-resolvent-power-tail
+  decl: WXZ.BrownianTail.q_tail
+  kind: theorem
+  summary: The scalar Brownian resolvent has an explicit two-sided power tail for exponents from zero up to three.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianResolventTail.lean
+  status: internal
+- id: wxz-ham/ordered-annular-radius-bound
+  decl: WXZ.BrownianTail.ordered_annular_bound
+  kind: theorem
+  summary: The ordered integral over a product annulus has the sharp decay in the inner radius at every order.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianAnnulusEstimate.lean
+  status: internal
+- id: wxz-ham/stopped-cutoff-radius-bound
+  decl: WXZ.BrownianTail.killedCutoff_even_tail_bound
+  kind: theorem
+  summary: The difference of two physical stopped cutoffs obeys the squared-factorial moment bound with sharp radius decay for every positive even order and inner radius at least one.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianAnnulusEstimate.lean
+  status: internal
+- id: wxz-ham/stopped-cutoff-full-limit
+  decl: WXZ.BrownianModel.tendsto_stoppedInteraction
+  kind: theorem
+  summary: As the real cutoff radius tends to infinity the stopped physical interaction converges in L2 of the product law.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianStoppedLimit.lean
+  status: internal
+- id: wxz-ham/stopped-full-tail-moments
+  decl: WXZ.BrownianModel.stoppedInteraction_even_tail
+  kind: theorem
+  summary: The actual full stopped interaction has integrable positive even error moments bounded uniformly with the squared factorial and the manuscript radius exponent.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianStoppedLimit.lean
+  status: internal
+- id: wxz-ham/stopped-full-tail-exponential
+  decl: WXZ.BrownianModel.stoppedInteraction_exponential_tail
+  kind: theorem
+  summary: For all radii at least one the exponential of the rescaled square root of the stopped cutoff error is integrable with expectation at most four for a positive parameter depending only on H.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianStoppedExponential.lean
+  status: internal

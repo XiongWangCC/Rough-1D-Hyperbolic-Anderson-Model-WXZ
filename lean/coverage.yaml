@@ -149,7 +149,7 @@ rows:
     title: Truncated occupation and the rough two-path pairing
     label: rmk_loc-time
   class: outside
-  note: The cutoff occupation Fourier formula, pathwise bound and all absolute integer moments at the actual exponential clocks are proved. Identification with the jointly measurable full-frequency pairing remains open.
+  note: The stopped full-frequency two-path limit now exists in L2, with all even error moments controlled. Identification with a jointly measurable fixed-time full-frequency pairing remains open.
 - paper:
     number: Proposition 3.2
     title: Subcritical exponential integrability
@@ -162,7 +162,7 @@ rows:
     title: Existence and high-frequency tail of the two-path limit
     label: lem_tail_Y
   class: outside
-  note: The complete stopped-occupation permutation identity, the signed moment formula for finite annuli and the squared-factorial comparison with one ordered integral are proved. Its sharp decay with the inner radius, the jointly measurable limit and its random-time identification remain open.
+  note: The full L2 limit at independent exponential clocks and the uniform bounds ieq_tail_Y and exp33 are proved on the actual product law. The limit at every deterministic time pair, its jointly measurable version, and evaluation of that version at the clocks remain open.
 - paper:
     number: Lemma 3.4
     title: Fixed-band Laplace bound and exponential killing
@@ -175,7 +175,7 @@ rows:
     title: Two-sided factorial growth of Brownian moments
     label: rmk_Y-moment
   class: outside
-  note: The finite-band signed-moment identity is proved for odd and even orders. Cutoff removal, the frequency rescaling and the lower and upper factorial estimates for the full-frequency interaction remain open.
+  note: The finite-band signed-moment identity is proved for odd and even orders. All even moments of the full stopped cutoff error now satisfy the quantitative tail bound. Signed-moment cutoff removal, the frequency rescaling and the lower and upper factorial estimates for the full-frequency interaction remain open.
 - paper:
     number: Lemma 4.1
     title: Unsymmetrized wave kernel and factorial bounds
