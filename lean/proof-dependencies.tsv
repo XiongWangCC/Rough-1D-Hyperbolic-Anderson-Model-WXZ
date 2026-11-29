@@ -42,7 +42,11 @@ occupation_band_kernel	analysis	spectral brownian	2140-2183	Physical kernel, spe
 occupation_variational	analysis	occupation_band_kernel lem_prod	2191-2226	Sum weighted normalized profile payoffs and preserve the exact half-Dirichlet coefficient.
 occupation_coordinates	analysis	occupation_band_kernel	2113-2183	Compact closure of all relative-position test coordinates, continuous band extension and closed-superlevel preimages for the actual path.
 occupation_heat_mesh	probability	brownian	2113-2139	On the actual path law, normalized heat-step multiplicative weights have mean one and the discrete occupation weight has a uniform expectation bound.
-occupation_LDP	external-and-proof	occupation_heat_mesh occupation_coordinates	2113-2176	Open Brownian closed-superlevel probability upper estimate via the MV16 compactification and Dirichlet rate.
+occupation_generator	probability	occupation_heat_mesh	2113-2139	Heat generator approximation, pathwise regular sums and Fatou give continuous-time exponential bounds.
+occupation_translation	probability	occupation_generator brownian	2113-2139	Doob maximal bound plus polynomial center nets give the full scan upper rate.
+occupation_pair_witness	analysis	occupation_coordinates occupation_generator	2113-2176	An open pair-coordinate test supplies local witnesses, of arbitrary height at a Dirac orbit.
+occupation_dirichlet_separation	external-and-proof	occupation_pair_witness occupation_variational	2113-2176	Open for general compactified configurations. Positive smooth square densities recover their half-Dirichlet cost with explicit error.
+occupation_LDP	probability	occupation_translation occupation_dirichlet_separation occupation_coordinates	2113-2176	Finite open subcovers prove Brownian closed-superlevel upper rates from deterministic local separation.
 occupation_laplace_upper	probability	occupation_LDP occupation_variational	2177-2226	The bounded finite-mesh Laplace upper bound uses only closed superlevels and is applied on the actual path law.
 lem_band	probability	occupation_laplace_upper	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.
 single_clock_killing	probability	lem_band	2228-2253	The eventual fixed-time Laplace rate below one implies the single-path killed bound after integration against exp(-t).

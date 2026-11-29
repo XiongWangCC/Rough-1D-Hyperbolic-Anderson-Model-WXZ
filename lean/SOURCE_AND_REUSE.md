@@ -65,3 +65,7 @@ The `lean-malliavin` project proves polynomial density in Gaussian spaces and a 
 ## Continuous Brownian paths on the pinned Mathlib
 
 The auxiliary probability space uses the continuous modification of the canonical Gaussian process from Rémy Degenne's Brownian motion project, with the Kolmogorov extension theorem for its projective limit. The WXZ construction transports the finite-dimensional laws to a product containing two independent paths and two rate-one exponential clocks. The original revisions, authors, license and two compatibility edits are recorded with the sources. [Vendor notes](third-party/wiener/NOTICE.md) · [Four-factor model](WXZ/BrownianModel.lean)
+
+## Local occupation tests for Lemma 3.4
+
+The one-dimensional proof uses the generator tests and localization argument in Section 4 of Mukherjee and Varadhan. On the project’s continuous Brownian paths, Taylor approximation and Gaussian moments give the exponential bound for a fixed test. Doob’s maximal inequality and polynomial covers give the probability bound for unrestricted real centers. The finite-cover argument reduces the closed-superlevel bound to deterministic local separation. The local lower estimate and Dirichlet cost identification of Lemmas 4.6–4.7 still require a proof for general configurations. [MV16, Section 4](https://arxiv.org/pdf/1404.5259) · [Translated tests](WXZ/TranslatedOccupationUpper.lean) · [Local separation](WXZ/OccupationLocalWitness.lean)

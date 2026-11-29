@@ -70,3 +70,5 @@ import WXZ.FrequencyMomentComparison
 import WXZ.FixedBandClock
 import WXZ.OccupationCoordinates
 import WXZ.BrownianHeatTilt
+import WXZ.OccupationPairWitness
+import WXZ.SmoothGeneratorRecovery

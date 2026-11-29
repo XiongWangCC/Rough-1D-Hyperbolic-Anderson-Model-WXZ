@@ -2327,3 +2327,103 @@ claims:
   keywords: [brownian, occupation, probability]
   file: WXZ/BrownianHeatTilt.lean
   status: internal
+- id: wxz-ham/heat-generator-taylor
+  decl: WXZ.BrownianModel.realHeat_generator_upper
+  kind: theorem
+  summary: The Gaussian heat step has the half second derivative as its first-order term with a uniform one-sided cubic-moment error.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/HeatGenerator.lean
+  status: internal
+- id: wxz-ham/continuous-occupation-sums
+  decl: WXZ.Occupation.regular_occupation_sum
+  kind: theorem
+  summary: Left regular-mesh sums converge to the continuous-time occupation integral.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationRiemann.lean
+  status: internal
+- id: wxz-ham/continuous-generator-exponential
+  decl: WXZ.BrownianModel.smooth_occupation_exponential
+  kind: theorem
+  summary: The Brownian exponential generator test for every compact nonnegative C3 perturbation of one is uniformly bounded at all times.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/ContinuousOccupationTilt.lean
+  status: internal
+- id: wxz-ham/finite-generator-crossing
+  decl: WXZ.BrownianModel.finite_occupation_generator_superlevel
+  kind: theorem
+  summary: The occupation superlevel probability for a finite collection of smooth generators is controlled by its cardinality and an exponential rate.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationTestProbability.lean
+  status: internal
+- id: wxz-ham/brownian-quadratic-window
+  decl: WXZ.BrownianModel.path_range_quadratic
+  kind: theorem
+  summary: The actual continuous Brownian path exits the radius T squared before time T with probability at most twice exp of minus T cubed over two.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/BrownianRange.lean
+  status: internal
+- id: wxz-ham/translated-generator-net
+  decl: WXZ.BrownianModel.translated_generator_cover
+  kind: theorem
+  summary: Uniform approximation of arbitrary real centers on a bounded window uses polynomially many choices for a finite list of profiles.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/TranslatedTestCover.lean
+  status: internal
+- id: wxz-ham/all-centers-occupation-tail
+  decl: WXZ.BrownianModel.translated_occupation_superlevel
+  kind: theorem
+  summary: An unrestricted scan over all real centers obeys the finite-time bound with a polynomial factor and a superexponential escape term.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/TranslatedOccupationUpper.lean
+  status: internal
+- id: wxz-ham/all-centers-occupation-rate
+  decl: WXZ.BrownianModel.translated_occupation_rate
+  kind: theorem
+  summary: At real times tending to infinity the unrestricted scan retains the generator threshold as its exponential rate.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/TranslatedOccupationUpper.lean
+  status: internal
+- id: wxz-ham/compact-generator-upper
+  decl: WXZ.Occupation.compact_generator_upper
+  kind: theorem
+  summary: A compact subset with local deterministic generator witnesses satisfies the Brownian occupation upper rate.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationLocalWitness.lean
+  status: internal
+- id: wxz-ham/superlevel-from-local-separation
+  decl: WXZ.Occupation.occupation_superlevel_of_local_separation
+  hypotheses: [WXZ.Occupation.LocalDirichletSeparation]
+  kind: theorem
+  summary: Deterministic separation of limit points at the Dirichlet cost implies the actual Brownian closed-superlevel upper bound.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationLocalWitness.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-local-separation
+  decl: WXZ.BrownianModel.momentTheoremFor_of_local_separation
+  hypotheses: [WXZ.Occupation.LocalDirichletSeparation]
+  kind: theorem
+  summary: Deterministic local separation at every positive cutoff implies Theorem 1.2 for the prescribed noise.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationLocalWitness.lean
+  status: reusable
+- id: wxz-ham/pair-coordinate-generator
+  decl: WXZ.Occupation.localGenerator_of_pair
+  kind: theorem
+  summary: A strict relative two-point generator coordinate supplies real centers throughout an open neighborhood.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationPairWitness.lean
+  status: internal
+- id: wxz-ham/local-generator-dirac
+  decl: WXZ.Occupation.localGenerator_dirac
+  kind: theorem
+  summary: The orbit of a Dirac probability admits local generator witnesses at every finite threshold.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationPairWitness.lean
+  status: internal
+- id: wxz-ham/smooth-dirichlet-recovery
+  decl: WXZ.Occupation.smooth_generator_recovery
+  kind: theorem
+  summary: The test one plus n times a compact nonnegative C3 square root recovers the half-Dirichlet energy of its square density with an explicit inverse-n error.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/SmoothGeneratorRecovery.lean
+  status: internal

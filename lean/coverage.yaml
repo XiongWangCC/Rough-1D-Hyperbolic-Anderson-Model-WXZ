@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V18 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V19 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -30,16 +30,19 @@ rows:
   claims:
   - wxz-ham/solution-joint-limit-from-stopped-integrability
   - wxz-ham/solution-joint-limit-from-band-kill
+  - wxz-ham/solution-joint-limit-from-local-separation
   - wxz-ham/solution-joint-limit-from-superlevels
   - wxz-ham/solution-joint-limit-from-fixed-band-laplace
   - wxz-ham/solution-joint-moment-limit-from-unit-kernel
   - wxz-ham/physical-real-moments
   inputs:
+  - hypothesis: WXZ.Occupation.LocalDirichletSeparation
+    text: At each relevant compactified band superlevel point, neighborhoods of probability measures admit translated generators approaching the Dirichlet cost lower bound.
   - hypothesis: WXZ.BrownianModel.OccupationSuperlevelUpper
     text: One sufficient upstream input is the Brownian occupation upper bound on closed superlevels for each positive cutoff.
   - hypothesis: WXZ.StoppedSubcriticalIntegrability
     text: The strictly subcritical exponential moment of Proposition 3.2 for the two-path interaction.
-  note: Proposition 3.2 yields the unit-time estimate and the joint limit for every global solution. The superlevel estimate is a separately sufficient upstream input through both conclusions of Lemma 3.4.
+  note: Proposition 3.2 yields the unit-time estimate and the joint limit for every global solution. The Brownian superlevel bound follows from deterministic local separation by a finite compact cover and the unrestricted center scan.
 - paper:
     number: Corollary 1.3
     title: Fixed-order and fixed-time limits
@@ -204,6 +207,19 @@ rows:
   - wxz-ham/brownian-heat-tilt-step
   - wxz-ham/brownian-heat-tilt-mesh
   - wxz-ham/brownian-heat-occupation-mesh
+  - wxz-ham/heat-generator-taylor
+  - wxz-ham/continuous-occupation-sums
+  - wxz-ham/continuous-generator-exponential
+  - wxz-ham/finite-generator-crossing
+  - wxz-ham/brownian-quadratic-window
+  - wxz-ham/translated-generator-net
+  - wxz-ham/all-centers-occupation-tail
+  - wxz-ham/all-centers-occupation-rate
+  - wxz-ham/compact-generator-upper
+  - wxz-ham/superlevel-from-local-separation
+  - wxz-ham/pair-coordinate-generator
+  - wxz-ham/local-generator-dirac
+  - wxz-ham/smooth-dirichlet-recovery
   - wxz-ham/band-energy-translate
   - wxz-ham/physical-band-energy
   - wxz-ham/empirical-occupation-probability
@@ -215,9 +231,11 @@ rows:
   - wxz-ham/band-laplace-from-superlevels
   - wxz-ham/band-kill-from-superlevels
   inputs:
+  - hypothesis: WXZ.Occupation.LocalDirichletSeparation
+    text: At each relevant compactified band superlevel point, neighborhoods of probability measures admit translated generators approaching the Dirichlet cost lower bound.
   - hypothesis: WXZ.BrownianModel.OccupationSuperlevelUpper
     text: The actual Brownian occupation probabilities satisfy the closed-superlevel upper estimate against the mass-weighted Dirichlet cost.
-  note: Both band_lap and band_kill follow with the stated constants. The band functional extends continuously to the compact closure of probability coordinates. Identification of limiting configurations and the Brownian closed-set upper bound of MV16 remain open.
+  note: Both band_lap and band_kill follow with the stated constants. The band functional extends continuously to the compact closure of probability coordinates. The generator upper rate for all translated centers and its finite compact cover are verified. General local Dirichlet separation remains open; the ledger includes single smooth-density recovery and local witnesses at a Dirac probability.
 - paper:
     number: Lemma 3.5
     title: Two-sided factorial growth of Brownian moments
