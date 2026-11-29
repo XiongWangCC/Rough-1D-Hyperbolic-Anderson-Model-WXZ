@@ -180,6 +180,17 @@ theorem stopped_multiplier_product (i k : Fin 2) {n : ℕ} [NeZero n] (ξ : Fin 
   filter_upwards [hpos] with t ht
   exact timeKernel_eq i k ξ t ht
 
+/-- Absolute integrability of the deterministic time integrand after averaging the clock. -/
+theorem integrable_weighted_position_characters (i k : Fin 2) {n : ℕ} [NeZero n] (ξ : Fin n → ℝ) :
+    Integrable (fun t : Fin n → ℝ => (Real.exp (-(Finset.univ.sup' Finset.univ_nonempty t)) : ℂ) *
+      (∫ ω, ∏ j, Complex.exp (((ξ j * realPath i ω (t j) : ℝ) : ℂ) * Complex.I) ∂law))
+      (Measure.pi fun _ => volume.restrict (Ioi 0)) := by
+  apply (stopped_prod_fubini i k ξ).2.1.congr
+  have hp : ∀ᵐ t ∂(Measure.pi fun _ : Fin n => volume.restrict (Ioi (0:ℝ))), ∀ j, 0 < t j :=
+    Filter.eventually_all.2 fun j => Measure.tendsto_eval_ae_ae.eventually
+      (ae_restrict_mem measurableSet_Ioi)
+  exact hp.mono fun t ht => timeKernel_eq i k ξ t ht
+
 private theorem permuted_gap_kernel (i k : Fin 2) {n : ℕ} [NeZero n]
     (ξ u : Fin n → ℝ) (hu : u ∈ OrderedTime.positive n) (σ : Equiv.Perm (Fin n)) :
     timeKernel i k ξ (cumulativeFrequency u ∘ σ.symm) =

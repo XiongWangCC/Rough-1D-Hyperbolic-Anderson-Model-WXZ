@@ -37,4 +37,12 @@ theorem integrable_killedCutoff_abs_pow {H R : ℝ} (hH : H < 1/2) (hR : 0 < R) 
   simpa [Pi.mul_apply, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (abs_nonneg (killedCutoff H R ω)) n),
     mul_pow, mul_assoc, Function.comp_def] using hh
 
+/-- At finite positive cutoff the stopped interaction has absolute moments of all
+finite nonnegative real orders, including noninteger orders below one. -/
+theorem integrable_killedCutoff_abs_rpow {H R p : ℝ} (hH : H < 1/2) (hR : 0 < R)
+    (hp : 0 ≤ p) : Integrable (fun ω => |killedCutoff H R ω|^p) law := by
+  apply integrable_norm_rpow_of_le (measurable_killedCutoff H R).aestronglyMeasurable hp
+    (Nat.cast_nonneg ⌈p⌉₊) (Nat.le_ceil p)
+  simpa using integrable_killedCutoff_abs_pow hH hR ⌈p⌉₊
+
 end WXZ.BrownianModel

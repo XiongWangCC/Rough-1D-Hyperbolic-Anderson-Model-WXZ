@@ -97,7 +97,7 @@ private theorem finiteMeasure_moment (ν : Measure ℝ) [IsFiniteMeasure ν] {n 
       rw [← integral_complex_ofReal]
       exact integral_congr_ae (.of_forall fun ξ => product_crossFactor_mean ξ)
 
-private theorem finite_restriction {H R : ℝ} (hH : H < 1/2) {B : Set ℝ}
+theorem finite_spectral_restriction {H R : ℝ} (hH : H < 1/2) {B : Set ℝ}
     (hm : MeasurableSet B) (hb : B ⊆ Icc (-R) R) :
     IsFiniteMeasure ((spectralMeasure H).restrict B) := by
   apply isFiniteMeasure_restrict.2
@@ -105,9 +105,10 @@ private theorem finite_restriction {H R : ℝ} (hH : H < 1/2) {B : Set ℝ}
   exact ((hasFiniteIntegral_iff_ofReal (.of_forall fun x => spectralDensity_nonneg H x)).1
     ((continuous_spectralDensity hH).integrableOn_Icc.mono_set hb).hasFiniteIntegral).ne
 
-private theorem cutoff_eq_band {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (ω : Sample) :
-    (killedCutoff H R ω : ℂ) = ∫ ξ in Ioc (-R) R, crossFactor ω ξ ∂spectralMeasure H := by
-  rw [killedCutoff, ofReal_cutoff, Occupation.interaction, intervalIntegral.integral_of_le (by linarith),
+theorem cutoff_eq_band_at {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (s t : ℝ) (ω : Sample) :
+    (cutoff H R s t ω : ℂ) = ∫ ξ in Ioc (-R) R, Occupation.multiplier (realPath 0 ω) s ξ *
+      conj (Occupation.multiplier (realPath 1 ω) t ξ) ∂spectralMeasure H := by
+  rw [ofReal_cutoff, Occupation.interaction, intervalIntegral.integral_of_le (by linarith),
     spectralMeasure, restrict_withDensity measurableSet_Ioc,
     integral_withDensity_eq_integral_toReal_smul (continuous_spectralDensity hH).measurable.ennreal_ofReal
       (.of_forall fun _ => ENNReal.ofReal_lt_top), Complex.real_smul, ← integral_const_mul]
@@ -115,16 +116,20 @@ private theorem cutoff_eq_band {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (ω : S
   exact .of_forall fun ξ => by
     dsimp only
     rw [ENNReal.toReal_ofReal (spectralDensity_nonneg _ _), Complex.real_smul]
-    unfold spectralDensity crossFactor observed pair realPath path clock
+    unfold spectralDensity
     push_cast
     ring
+
+private theorem cutoff_eq_band {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (ω : Sample) :
+    (killedCutoff H R ω : ℂ) = ∫ ξ in Ioc (-R) R, crossFactor ω ξ ∂spectralMeasure H :=
+  cutoff_eq_band_at hH hR _ _ _
 
 /-- Signed moments at one finite symmetric cutoff for all positive integer orders. -/
 theorem killedCutoff_moment {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (n : ℕ) [NeZero n] :
     (∫ ω, (killedCutoff H R ω)^n ∂law) =
       ∫ ξ : Fin n → ℝ, permutationResolvent ξ ^ 2
         ∂Measure.pi (fun _ => (spectralMeasure H).restrict (Ioc (-R) R)) := by
-  have := finite_restriction hH measurableSet_Ioc (R := R) Ioc_subset_Icc_self
+  have := finite_spectral_restriction hH measurableSet_Ioc (R := R) Ioc_subset_Icc_self
   apply Complex.ofReal_injective
   rw [← integral_complex_ofReal]
   simp_rw [Complex.ofReal_pow, cutoff_eq_band hH hR]
@@ -136,8 +141,8 @@ theorem killedCutoff_sub_moment {H R S : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (hRS
     (n : ℕ) [NeZero n] : (∫ ω, (killedCutoff H S ω - killedCutoff H R ω)^n ∂law) =
       ∫ ξ : Fin n → ℝ, permutationResolvent ξ ^ 2
         ∂Measure.pi (fun _ => (spectralMeasure H).restrict (Ioc (-S) S \ Ioc (-R) R)) := by
-  have := finite_restriction hH (R := S) measurableSet_Ioc Ioc_subset_Icc_self
-  have := finite_restriction hH (R := S) (B := Ioc (-S) S \ Ioc (-R) R) (measurableSet_Ioc.diff measurableSet_Ioc)
+  have := finite_spectral_restriction hH (R := S) measurableSet_Ioc Ioc_subset_Icc_self
+  have := finite_spectral_restriction hH (R := S) (B := Ioc (-S) S \ Ioc (-R) R) (measurableSet_Ioc.diff measurableSet_Ioc)
     (sdiff_subset.trans Ioc_subset_Icc_self)
   have hm (i : Fin 2) (ω : Sample) : Measurable (fun x => observed (pair i ω) x) :=
     measurable_observed.comp (f := fun x => (pair i ω,x)) (measurable_const.prodMk measurable_id)
@@ -168,7 +173,7 @@ theorem killedCutoff_sub_abs_moment_le {H R S : ℝ} (hH : H < 1/2)
       (n.factorial : ℝ)^2 * ∫ ξ : Fin n → ℝ, (∏ j, (2:ℝ) / (2 + (cumulativeFrequency ξ j)^2))^2
         ∂Measure.pi (fun _ => (spectralMeasure H).restrict (Ioc (-S) S \ Ioc (-R) R)) := by
   let ν := (spectralMeasure H).restrict (Ioc (-S) S \ Ioc (-R) R)
-  have : IsFiniteMeasure ν := finite_restriction hH (R := S)
+  have : IsFiniteMeasure ν := finite_spectral_restriction hH (R := S)
     (measurableSet_Ioc.diff measurableSet_Ioc) (sdiff_subset.trans Ioc_subset_Icc_self)
   let μ := Measure.pi (fun _ : Fin n => ν)
   let f := fun ξ : Fin n → ℝ => ∏ j, (2:ℝ) / (2 + (cumulativeFrequency ξ j)^2)

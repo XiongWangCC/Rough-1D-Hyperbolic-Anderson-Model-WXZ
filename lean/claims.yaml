@@ -1951,3 +1951,59 @@ claims:
   keywords: [brownian, moments]
   file: WXZ/BrownianStoppedExponential.lean
   status: internal
+- id: wxz-ham/pathwise-occupation-bound
+  decl: WXZ.Occupation.multiplier_norm_le
+  kind: theorem
+  summary: The modulus of the Fourier occupation multiplier at any nonnegative time is at most that time.
+  keywords: [brownian, occupation]
+  file: WXZ/Occupation.lean
+  status: reusable
+- id: wxz-ham/finite-band-real-absolute-moments
+  decl: WXZ.BrownianModel.integrable_killedCutoff_abs_rpow
+  kind: theorem
+  summary: At every finite positive cutoff the physical stopped interaction has finite absolute moments of all nonnegative real orders.
+  keywords: [brownian, occupation]
+  file: WXZ/ClockMoments.lean
+  status: reusable
+- id: wxz-ham/fixed-occupation-positive
+  decl: WXZ.BrownianModel.fixed_multiplier_positive
+  kind: theorem
+  summary: At nonnegative time the expected product of any finite number of single-path occupation multipliers is real and nonnegative.
+  keywords: [brownian, occupation]
+  file: WXZ/FixedOccupationMoments.lean
+  status: internal
+- id: wxz-ham/fixed-occupation-stopped-comparison
+  decl: WXZ.BrownianModel.fixed_multiplier_le_stopped
+  kind: theorem
+  summary: The fixed-time single-path Fourier moment at positive order is bounded by the stopped permutation resolvent times the exponential of the time.
+  keywords: [brownian, occupation]
+  file: WXZ/FixedOccupationMoments.lean
+  status: internal
+- id: wxz-ham/fixed-annular-stopped-comparison
+  decl: WXZ.BrownianModel.cutoff_sub_moment_le_stopped
+  kind: theorem
+  summary: At every positive integer order the signed moment of an annular difference at two deterministic times is bounded by its stopped counterpart times exp(s+t).
+  keywords: [brownian, occupation]
+  file: WXZ/FixedInteractionMoments.lean
+  status: internal
+- id: wxz-ham/fixed-time-annular-decay
+  decl: WXZ.BrownianModel.cutoff_sub_second_bound
+  kind: theorem
+  summary: The two-time cutoff differences have second moment at most a constant depending only on H times exp(s+t) times the inner radius to the power minus (4H+1).
+  keywords: [brownian, occupation]
+  file: WXZ/FixedInteractionMoments.lean
+  status: internal
+- id: wxz-ham/fixed-time-full-limit
+  decl: WXZ.BrownianModel.exists_fixedCutoffL2_limit
+  kind: theorem
+  summary: At every pair of nonnegative deterministic times the physical Fourier cutoffs converge in L2 as their real radius tends to infinity.
+  keywords: [brownian, occupation]
+  file: WXZ/FixedInteractionLimit.lean
+  status: internal
+- id: wxz-ham/joint-two-time-interaction
+  decl: WXZ.BrownianModel.exists_measurable_interaction
+  kind: theorem
+  summary: One jointly measurable function represents the L2 limits for all nonnegative time pairs and its evaluation at the two independent exponential clocks equals the stopped full-frequency interaction almost surely.
+  keywords: [brownian, occupation]
+  file: WXZ/FixedInteractionLimit.lean
+  status: reusable

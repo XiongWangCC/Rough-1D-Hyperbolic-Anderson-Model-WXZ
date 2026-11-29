@@ -34,7 +34,9 @@ annular_ordered_comparison	analysis	finite_band_signed_moments	1952-2008	Apply C
 annular_radius_decay	analysis	annular_ordered_comparison	1970-2045	The large cumulative frequencies carry enough scalar resolvent decay to give the sharp radius exponent uniformly at positive even orders.
 stopped_full_tail	probability	annular_radius_decay	2046-2053	Complete the real-radius cutoff in L2 and pass all positive even moments to the same stopped limit by Fatou.
 stopped_exp_tail	probability	stopped_full_tail	2090-2111	Sum the even Taylor coefficients using the squared factorial bounds to control the square-root exponential uniformly.
-lem_tail_Y	probability	stopped_full_tail stopped_exp_tail	1820-1844,1923-2111	Ordered times, even moments, cutoff removal, jointly measurable two-time limit and evaluation at random clocks.
+fixed_annular_comparison	probability	finite_band_signed_moments stopped_occupation_moments	2054-2075	Positive deterministic-time character integrals and path independence bound each signed annular moment by exp(s+t) times the stopped one.
+fixed_joint_limit	probability	fixed_annular_comparison stopped_full_tail	2075-2089	Choose a common subsequence with summable stopped L2 increments and take its samplewise limsup at all time pairs and at the random clocks.
+lem_tail_Y	probability	fixed_joint_limit stopped_full_tail stopped_exp_tail	1820-1844,1923-2111	Ordered times, even moments, cutoff removal, jointly measurable two-time limit and evaluation at random clocks.
 eq_Y-moment	probability	lem_tail_Y finite_band_signed_moments	2254-2287	Signed moments of Y at exponential clocks via permutations, including the frequency normalization.
 occupation_LDP	external-and-proof	brownian	1866-1876,2113-2207	Mukherjee–Varadhan compactified occupation-measure LDP plus Varadhan integral lemma for the cutoff functional.
 lem_band	probability	occupation_LDP lem_prod	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.

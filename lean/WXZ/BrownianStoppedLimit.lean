@@ -23,7 +23,7 @@ theorem cutoffL2_ae {H : ℝ} (hH : H < 1/2) (R : ℝ) :
     ⇑(cutoffL2 hH R) =ᵐ[law] killedCutoff H (max 1 R) :=
   (cutoff_memLp_two hH R).coeFn_toLp
 
-private theorem cutoffL2_dist_sq {H R S : ℝ} (hH : H < 1/2) (hR : 1 ≤ R) (hS : 1 ≤ S) :
+theorem cutoffL2_dist_sq {H R S : ℝ} (hH : H < 1/2) (hR : 1 ≤ R) (hS : 1 ≤ S) :
     dist (cutoffL2 hH S) (cutoffL2 hH R) ^ 2 =
       ∫ ω, |killedCutoff H S ω - killedCutoff H R ω|^2 ∂law := by
   rw [dist_eq_norm, ← real_inner_self_eq_norm_sq, L2.inner_def]

@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V11 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V15 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -148,8 +148,14 @@ rows:
     number: Remark 3.1
     title: Truncated occupation and the rough two-path pairing
     label: rmk_loc-time
-  class: outside
-  note: The stopped full-frequency two-path limit now exists in L2, with all even error moments controlled. Identification with a jointly measurable fixed-time full-frequency pairing remains open.
+  class: same-assumptions
+  claims:
+  - wxz-ham/occupation-multiplier
+  - wxz-ham/pathwise-occupation-bound
+  - wxz-ham/truncated-interaction-bound
+  - wxz-ham/finite-band-real-absolute-moments
+  - wxz-ham/joint-two-time-interaction
+  note: The occupation transform and pathwise bounds give the finite cutoff. All finite nonnegative real absolute moments exist at the clocks. On the rough interval the full interaction is represented by the two-path cutoff limit without assuming individual Hilbert-space local times.
 - paper:
     number: Proposition 3.2
     title: Subcritical exponential integrability
@@ -161,8 +167,15 @@ rows:
     number: Lemma 3.3
     title: Existence and high-frequency tail of the two-path limit
     label: lem_tail_Y
-  class: outside
-  note: The full L2 limit at independent exponential clocks and the uniform bounds ieq_tail_Y and exp33 are proved on the actual product law. The limit at every deterministic time pair, its jointly measurable version, and evaluation of that version at the clocks remain open.
+  class: same-assumptions
+  claims:
+  - wxz-ham/fixed-time-annular-decay
+  - wxz-ham/fixed-time-full-limit
+  - wxz-ham/joint-two-time-interaction
+  - wxz-ham/stopped-cutoff-full-limit
+  - wxz-ham/stopped-full-tail-moments
+  - wxz-ham/stopped-full-tail-exponential
+  note: For −1/4 < H < 1/2 the actual cutoffs have L2 limits at each nonnegative deterministic time pair and at the independent exponential clocks. One jointly measurable version recovers the stopped limit there almost surely. The even error moments and the rescaled square-root exponential satisfy ieq_tail_Y and exp33 uniformly for every radius at least one.
 - paper:
     number: Lemma 3.4
     title: Fixed-band Laplace bound and exponential killing
