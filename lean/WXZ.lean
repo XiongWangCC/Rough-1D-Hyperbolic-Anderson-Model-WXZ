@@ -81,3 +81,7 @@ import WXZ.FiniteComponentGenerator
 import WXZ.SingleOrbitRecovery
 import WXZ.OccupationSequences
 import WXZ.ExactSolutionMoments
+
+import WXZ.SpectralThreshold
+import WXZ.CovarianceSign
+import WXZ.SmoothSpectrum

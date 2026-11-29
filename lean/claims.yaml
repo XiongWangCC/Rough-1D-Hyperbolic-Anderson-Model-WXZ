@@ -2910,3 +2910,87 @@ claims:
   keywords: [occupation, moments]
   file: WXZ/ExactSolutionMoments.lean
   status: reusable
+- id: wxz-ham/spectral-integral-threshold
+  decl: WXZ.spectralThreshold_iff
+  kind: theorem
+  summary: For H < 1 and positive s the spectral weight is integrable exactly when H > 1-s.
+  keywords: [spectrum, covariance]
+  file: WXZ/SpectralThreshold.lean
+  status: reusable
+- id: wxz-ham/solvable-without-dalang
+  decl: WXZ.solvable_without_dalang
+  kind: theorem
+  summary: For -1/4 < H ≤ 0 the given noise supports a global solution although the Dalang integral diverges.
+  keywords: [spectrum, covariance]
+  file: WXZ/SpectralThreshold.lean
+  status: reusable
+- id: wxz-ham/three-halves-without-solution
+  decl: WXZ.three_halves_finite_without_local_solution
+  kind: theorem
+  summary: For -1/2 < H ≤ -1/4 the integral at exponent 3/2 is finite and every positive solution horizon is excluded.
+  keywords: [spectrum, covariance]
+  file: WXZ/SpectralThreshold.lean
+  status: reusable
+- id: wxz-ham/negative-covariance-test
+  decl: WXZ.exists_negative_covariance_test
+  kind: theorem
+  summary: One nonnegative real Schwartz test has strictly negative covariance distribution pairing for every H < 1/2.
+  keywords: [spectrum, covariance]
+  file: WXZ/CovarianceSign.lean
+  status: reusable
+- id: wxz-ham/nonnegative-covariance-requires-half
+  decl: WXZ.nonnegative_covariance_requires_half
+  kind: theorem
+  summary: Nonnegative covariance on all nonnegative Schwartz tests implies H ≥ 1/2.
+  keywords: [spectrum, covariance]
+  file: WXZ/CovarianceSign.lean
+  status: reusable
+- id: wxz-ham/no-positive-convolution-square
+  decl: WXZ.no_nonnegative_covariance_square
+  kind: theorem
+  summary: No nonnegative kernel has convolution square equal to the rough spatial covariance on all Schwartz tests.
+  keywords: [spectrum, covariance]
+  file: WXZ/CovarianceSign.lean
+  status: reusable
+- id: wxz-ham/homogeneous-moment-scale
+  decl: WXZ.homogeneous_moment_scale
+  kind: theorem
+  summary: The homogeneous moment scale at alpha = 2-2H equals the paper scale.
+  keywords: [spectrum, covariance]
+  file: WXZ/CovarianceSign.lean
+  status: reusable
+- id: wxz-ham/frequency-loss-root
+  decl: WXZ.frequency_loss_root
+  kind: theorem
+  summary: The nth root of the polynomial frequency loss including its positive prefactor tends to one.
+  keywords: [spectrum, covariance]
+  file: WXZ/CovarianceSign.lean
+  status: reusable
+- id: wxz-ham/spectralmeasure-white
+  decl: WXZ.spectralMeasure_white
+  kind: theorem
+  summary: The half-Hurst endpoint is the normalized Lebesgue spectral measure.
+  keywords: [spectrum, normalization]
+  file: WXZ/SmoothSpectrum.lean
+  status: internal
+- id: wxz-ham/white-test-energy
+  decl: WXZ.white_test_energy
+  kind: theorem
+  summary: At the white endpoint the Fourier energy of each real Schwartz test equals its physical L2 energy.
+  keywords: [spectrum, normalization]
+  file: WXZ/SmoothSpectrum.lean
+  status: internal
+- id: wxz-ham/spectralmeasure-temperate-lt-one
+  decl: WXZ.spectralMeasure_temperate_lt_one
+  kind: theorem
+  summary: The spectral measure has temperate growth for every H below one.
+  keywords: [spectrum, normalization]
+  file: WXZ/SmoothSpectrum.lean
+  status: internal
+- id: wxz-ham/fourierpositive-memlp-spectral-lt-one
+  decl: WXZ.fourierPositive_memLp_spectral_lt_one
+  kind: theorem
+  summary: Real Schwartz tests have a square-integrable angular Fourier transform for every H below one.
+  keywords: [spectrum, normalization]
+  file: WXZ/SmoothSpectrum.lean
+  status: internal

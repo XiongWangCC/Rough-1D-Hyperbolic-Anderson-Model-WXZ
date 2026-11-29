@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V25 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V26 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -70,22 +70,35 @@ rows:
 - paper:
     number: Remark 1.5
     title: The solvability threshold
-  class: outside
-  note: The physical second-chaos energy at every positive time is finite exactly for H > −1/4 in the stated
-    range H < 1/2. The separate scalar integral criterion and comparison with the covariance assumption of CDST25 remain open.
+  class: same-assumptions
+  claims:
+  - wxz-ham/spectral-integral-threshold
+  - wxz-ham/solvable-without-dalang
+  - wxz-ham/three-halves-without-solution
+  - wxz-ham/negative-covariance-test
+  - wxz-ham/nonnegative-covariance-requires-half
+  note: The strict spectral threshold, both counterexample windows on the prescribed noise, and the obstruction to nonnegative covariance are proved.
 - paper:
     number: Remark 1.6
     title: Exact moment asymptotics for rough noise
-  class: outside
-  note: For H ≤ 0 every admissible real Schwartz potential has zero spatial integral and each nonzero one
-    takes both signs. The covariance comparison and the external comparison with BCC22 remain open.
+  class: same-assumptions
+  claims:
+  - wxz-ham/negative-covariance-test
+  - wxz-ham/nonnegative-covariance-requires-half
+  - wxz-ham/no-positive-convolution-square
+  - wxz-ham/homogeneous-moment-scale
+  - wxz-ham/frequency-loss-root
+  - wxz-ham/product-spectral-dilation
+  - wxz-ham/rough-potential-both-signs
+  - wxz-ham/fixed-potential-log-moment-lower
+  - wxz-ham/integrated-frequency-moment-comparison
+  - wxz-ham/exact-solution-moments
+  note: A difference of two Gaussians detects negative covariance on a nonnegative Schwartz test. The root of the frequency loss tends to one, and the scaled exponents agree. The sign and moment estimates apply to the prescribed noise.
 - paper:
     number: Remark 1.7
     title: Critical Brownian exponential moment
   class: outside
-  note: The sharp wave lower bound is available. Subcritical exponential integrability and the argument
-    excluding supercritical finiteness for the two-path Brownian interaction remain open. The statement concerns
-    the supremum of admissible parameters.
+  note: The sharp wave lower bound and strictly subcritical exponential integrability are proved. Exclusion of strictly supercritical parameters remains open in Lean.
 - paper:
     number: Lemma 2.1
     title: Squared Sobolev functions and variational scaling
