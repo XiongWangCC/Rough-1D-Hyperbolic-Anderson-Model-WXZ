@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V20 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V21 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -30,19 +30,24 @@ rows:
   claims:
   - wxz-ham/solution-joint-limit-from-stopped-integrability
   - wxz-ham/solution-joint-limit-from-band-kill
+  - wxz-ham/solution-joint-limit-from-family-recovery
   - wxz-ham/solution-joint-limit-from-local-separation
   - wxz-ham/solution-joint-limit-from-superlevels
   - wxz-ham/solution-joint-limit-from-fixed-band-laplace
   - wxz-ham/solution-joint-moment-limit-from-unit-kernel
   - wxz-ham/physical-real-moments
   inputs:
+  - hypothesis: WXZ.Occupation.HasOrbitDecompositions
+    text: Every point of the relative-coordinate closure admits a countable orbit decomposition with total mass at most one.
+  - hypothesis: WXZ.Occupation.JointFamilyDirichletRecovery
+    text: Every represented family has arbitrarily high local witnesses or admits Sobolev densities and witnesses below their summed Dirichlet cost.
   - hypothesis: WXZ.Occupation.LocalDirichletSeparation
     text: At each relevant compactified band superlevel point, neighborhoods of probability measures admit translated generators approaching the Dirichlet cost lower bound.
   - hypothesis: WXZ.BrownianModel.OccupationSuperlevelUpper
     text: One sufficient upstream input is the Brownian occupation upper bound on closed superlevels for each positive cutoff.
   - hypothesis: WXZ.StoppedSubcriticalIntegrability
     text: The strictly subcritical exponential moment of Proposition 3.2 for the two-path interaction.
-  note: Proposition 3.2 yields the unit-time estimate and the joint limit for every global solution. The Brownian superlevel bound follows from deterministic local separation by a finite compact cover and the unrestricted center scan.
+  note: The joint limit follows either from the listed probabilistic estimates or from the pair of deterministic inputs on orbit representation and joint recovery. The latter apply uniformly in the Hurst parameter and the band radius.
 - paper:
     number: Corollary 1.3
     title: Fixed-order and fixed-time limits
@@ -227,6 +232,16 @@ rows:
   - wxz-ham/smooth-square-neighborhood
   - wxz-ham/shrinking-test-at-atom
   - wxz-ham/atom-infinite-local-cost
+  - wxz-ham/orbit-test-mass-scaling
+  - wxz-ham/family-shifted-anchor-moments
+  - wxz-ham/family-component-neighborhood
+  - wxz-ham/family-transfer-local-generator
+  - wxz-ham/family-atomic-component
+  - wxz-ham/family-smooth-component
+  - wxz-ham/disjoint-generator-additivity
+  - wxz-ham/joint-centers-local-generator
+  - wxz-ham/represented-family-band
+  - wxz-ham/separation-from-orbit-recovery
   - wxz-ham/band-energy-translate
   - wxz-ham/physical-band-energy
   - wxz-ham/empirical-occupation-probability
@@ -238,11 +253,15 @@ rows:
   - wxz-ham/band-laplace-from-superlevels
   - wxz-ham/band-kill-from-superlevels
   inputs:
+  - hypothesis: WXZ.Occupation.HasOrbitDecompositions
+    text: Every point of the relative-coordinate closure admits a countable orbit decomposition with total mass at most one.
+  - hypothesis: WXZ.Occupation.JointFamilyDirichletRecovery
+    text: Every represented family has arbitrarily high local witnesses or admits Sobolev densities and witnesses below their summed Dirichlet cost.
   - hypothesis: WXZ.Occupation.LocalDirichletSeparation
     text: At each relevant compactified band superlevel point, neighborhoods of probability measures admit translated generators approaching the Dirichlet cost lower bound.
   - hypothesis: WXZ.BrownianModel.OccupationSuperlevelUpper
     text: The actual Brownian occupation probabilities satisfy the closed-superlevel upper estimate against the mass-weighted Dirichlet cost.
-  note: Both band_lap and band_kill follow from deterministic local Dirichlet separation. The unrestricted center scan and compact cover are proved. On full probability orbits strict generator tests give neighborhoods, including sharp lower tests for smooth square densities and infinite-cost tests at atoms. General compactified configurations remain open.
+  note: Both formulas follow from orbit representation and joint recovery. The band value equals the represented family functional; escape of mass is included in the anchor moments. A positive-mass atomic component forces infinite local cost. Individual smooth-component costs are detected. General decomposition and additive recovery remain open.
 - paper:
     number: Lemma 3.5
     title: Two-sided factorial growth of Brownian moments

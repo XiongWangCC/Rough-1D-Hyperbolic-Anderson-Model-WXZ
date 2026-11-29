@@ -73,3 +73,5 @@ import WXZ.BrownianHeatTilt
 import WXZ.OccupationPairWitness
 import WXZ.SmoothGeneratorRecovery
 import WXZ.SingleOrbitGenerator
+import WXZ.FamilyDirichletReduction
+import WXZ.SeparatedOccupationGenerators

@@ -47,7 +47,11 @@ occupation_translation	probability	occupation_generator brownian	2113-2139	Doob 
 occupation_pair_witness	analysis	occupation_coordinates occupation_generator	2113-2176	An open pair-coordinate test supplies local witnesses, of arbitrary height at a Dirac orbit.
 occupation_anchor_moments	analysis	occupation_coordinates occupation_pair_witness	2113-2176	All positive powers of anchored tests extend to continuous coordinates, yielding neighborhoods for every strict integral on a full probability orbit.
 occupation_single_orbit	analysis	occupation_anchor_moments	2113-2176	Smooth square probability densities and arbitrary probabilities with positive atoms admit the local witnesses at their rates.
-occupation_dirichlet_separation	external-and-proof	occupation_single_orbit occupation_variational	2113-2176	Open for general compactified configurations, including mixtures of escaping subprobability orbits and general Sobolev or singular profiles.
+occupation_family_component	analysis	occupation_single_orbit occupation_coordinates	2113-2176	Exact mass powers, escaped mass, component neighborhood witnesses and the band value for represented families.
+occupation_orbit_decomposition	external-and-proof	occupation_coordinates	2113-2176	Open representation of every coordinate-closure point by a countable family of total mass at most one.
+occupation_disjoint_generators	analysis	occupation_family_component	2113-2176	Finite disjoint generator tests add exactly; joint selection of suitable centers on a neighborhood is still needed.
+occupation_joint_recovery	external-and-proof	occupation_disjoint_generators	2113-2176	Open joint recovery at the summed finite Dirichlet cost or arbitrarily high tests at infinite cost.
+occupation_dirichlet_separation	analysis	occupation_orbit_decomposition occupation_joint_recovery occupation_family_component	2113-2176	The two deterministic orbit inputs imply local Dirichlet separation for every band superlevel.
 occupation_LDP	probability	occupation_translation occupation_dirichlet_separation occupation_coordinates	2113-2176	Finite open subcovers prove Brownian closed-superlevel upper rates from deterministic local separation.
 occupation_laplace_upper	probability	occupation_LDP occupation_variational	2177-2226	The bounded finite-mesh Laplace upper bound uses only closed superlevels and is applied on the actual path law.
 lem_band	probability	occupation_laplace_upper	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.

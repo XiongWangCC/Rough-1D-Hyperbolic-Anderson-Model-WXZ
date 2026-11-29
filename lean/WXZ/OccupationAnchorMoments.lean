@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Measure.Support
 Positive powers are full relative-position coordinates. -/
 noncomputable section
 open MeasureTheory Set Filter
-open scoped Topology ZeroAtInfty
+open scoped NNReal Topology ZeroAtInfty
 namespace WXZ.Occupation
 
 private theorem product_test_compact {f : ℝ → ℝ} (hs : HasCompactSupport f) (n : ℕ) :
@@ -103,16 +103,72 @@ theorem shiftedPowerCoordinate_eq {f : ℝ → ℝ} (hf : Continuous f) (hs : Ha
   unfold shiftedPowerCoordinate
   simp only [integral_mul_const,powerCoordinate_eq hf hs]
 
-private theorem anchored_shifted_integrable {f : ℝ → ℝ} (hf : Continuous f) (hs : HasCompactSupport f)
-    {M : ℝ} (hM : ∀ x, ‖f x‖ ≤ M) {L : ℝ} (hL : M ≤ L) (n : ℕ) (μ : ProbabilityMeasure ℝ) :
-    Integrable (fun y => (anchorValue f μ y + L)^n) (μ : Measure ℝ) := by
-  apply (integrable_const ((M+L)^n)).mono' (((anchorValue_continuous hf hs μ).add continuous_const).pow n).aestronglyMeasurable
-  apply ae_of_all
-  intro y
-  change |(anchorValue f μ y + L)^n| ≤ _
-  have hh := abs_le.mp (anchorValue_bound hM μ y)
-  rw [abs_of_nonneg (pow_nonneg (by linarith : 0 ≤ anchorValue f μ y + L) _)]
+theorem weighted_anchor_bound {f : ℝ → ℝ} {M : ℝ} (hM : ∀ x, ‖f x‖ ≤ M)
+    (μ : ProbabilityMeasure ℝ) {m : ℝ≥0} (hm : m ≤ 1) (a : ℝ) :
+    |(m:ℝ)*anchorValue f μ a| ≤ M := by
+  rw [abs_mul,abs_of_nonneg m.coe_nonneg]
+  exact (mul_le_mul_of_nonneg_right (show (m:ℝ) ≤ 1 from hm) (abs_nonneg _)).trans
+    (by simpa using anchorValue_bound hM μ a)
+
+theorem weighted_anchor_integrable {f : ℝ → ℝ} (hf : Continuous f) (hs : HasCompactSupport f)
+    (μ : ProbabilityMeasure ℝ) {m : ℝ≥0} (hm : m ≤ 1) {M L : ℝ}
+    (hM : ∀ x, ‖f x‖ ≤ M) (hL : M ≤ L) (n : ℕ) :
+    Integrable (fun a => ((m:ℝ)*anchorValue f μ a + L)^n) (μ : Measure ℝ) := by
+  have hc : Continuous (fun a => ((m:ℝ)*anchorValue f μ a + L)^n) :=
+    (((anchorValue_continuous hf hs μ).const_mul _).add continuous_const).pow _
+  apply (integrable_const ((M+L)^n)).mono' hc.aestronglyMeasurable
+  refine .of_forall fun a => ?_
+  have hh := abs_le.mp (weighted_anchor_bound hM μ hm a)
+  rw [Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (by linarith : 0 ≤ (m:ℝ)*anchorValue f μ a+L) _)]
   exact pow_le_pow_left₀ (by linarith) (by linarith) _
+
+/-- A component with positive mass supplies a local test when its weighted
+moments are dominated by those of the compactified point. -/
+theorem anchor_neighborhood_of_moment_bound {f : ℝ → ℝ} (hf : Continuous f) (hs : HasCompactSupport f)
+    (p : CoordinateClosure) (μ : ProbabilityMeasure ℝ) {m : ℝ≥0} (hj : 0 < m) (hm1 : m ≤ 1)
+    (hdom : ∀ {M L : ℝ}, (∀ x, ‖f x‖ ≤ M) → M ≤ L → ∀ n : ℕ,
+      (m:ℝ)*∫ a, ((m:ℝ)*anchorValue f μ a+L)^n ∂(μ : Measure ℝ) ≤ shiftedPowerCoordinate hf hs L n p)
+    {y z : ℝ} (hy : y ∈ (μ : Measure ℝ).support) (hz : z < (m:ℝ)*anchorValue f μ y) :
+    ∃ U : Set CoordinateClosure, IsOpen U ∧ p ∈ U ∧
+      ∀ ν : ProbabilityMeasure ℝ, occupationPoint ν ∈ U → ∃ a, z < anchorValue f ν a := by
+  obtain ⟨M,hM⟩ := hs.exists_bound_of_continuous hf
+  have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0)
+  let L := M+|z|+1
+  have hL : M ≤ L := by dsimp [L]; linarith [abs_nonneg z]
+  have hpos : 0 < z+L := by dsimp [L]; linarith [neg_abs_le z]
+  obtain ⟨b,hzb,hby⟩ := exists_between hz
+  let S := {a | b < (m:ℝ)*anchorValue f μ a}
+  have hopen : IsOpen S := isOpen_lt continuous_const ((anchorValue_continuous hf hs μ).const_mul _)
+  have hmass : 0 < (μ : Measure ℝ).real S := ENNReal.toReal_pos
+    (ne_of_gt ((Measure.mem_support_iff_forall _).mp hy S (hopen.mem_nhds hby))) (measure_ne_top _ _)
+  have hb : 0 < b+L := by linarith
+  have hlim := tendsto_pow_atTop_nhds_zero_of_lt_one (div_nonneg hpos.le hb.le)
+    ((div_lt_one hb).mpr (by linarith : z+L < b+L))
+  obtain ⟨n,hn⟩ := (hlim.eventually_lt_const (mul_pos (NNReal.coe_pos.mpr hj) hmass)).exists
+  rw [div_pow,div_lt_iff₀ (pow_pos hb _),mul_assoc] at hn
+  let U := {q | (z+L)^n < shiftedPowerCoordinate hf hs L n q}
+  refine ⟨U,isOpen_lt continuous_const (continuous_shiftedPowerCoordinate hf hs L n),?_,?_⟩
+  · apply hn.trans_le
+    apply le_trans _ (hdom hM hL n)
+    apply mul_le_mul_of_nonneg_left _ m.coe_nonneg
+    have h := integral_mono ((integrable_const ((b+L)^n)).indicator hopen.measurableSet)
+      (weighted_anchor_integrable hf hs μ hm1 hM hL n) (fun a => by
+        by_cases ha : a ∈ S
+        · rw [indicator_of_mem ha]
+          exact pow_le_pow_left₀ hb.le (add_le_add_left (show b ≤ (m:ℝ)*anchorValue f μ a from le_of_lt ha) L) n
+        · rw [indicator_of_notMem ha]
+          exact pow_nonneg (by linarith [(abs_le.mp (weighted_anchor_bound hM μ hm1 a)).1]) _)
+    simpa only [integral_indicator_const _ hopen.measurableSet,smul_eq_mul] using h
+  · intro ν hν
+    change _ < shiftedPowerCoordinate hf hs L n _ at hν
+    rw [shiftedPowerCoordinate_eq] at hν
+    by_contra! h
+    apply (not_lt_of_ge _ hν)
+    have hint : Integrable (fun a => (anchorValue f ν a+L)^n) (ν : Measure ℝ) := by
+      simpa using weighted_anchor_integrable hf hs ν (m := 1) le_rfl hM hL n
+    have hle := integral_mono hint (integrable_const ((z+L)^n)) (fun a => pow_le_pow_left₀
+      (by linarith [(abs_le.mp (anchorValue_bound hM ν a)).1]) (add_le_add_left (h a) L) n)
+    simpa using hle
 
 /-- A test detected at an anchor in the support of a probability is detected
 somewhere for every probability in an open neighborhood of its full orbit. -/
@@ -121,50 +177,20 @@ theorem anchor_neighborhood {f : ℝ → ℝ} (hf : Continuous f) (hs : HasCompa
     (hz : z < anchorValue f μ y) :
     ∃ U : Set CoordinateClosure, IsOpen U ∧ occupationPoint μ ∈ U ∧
       ∀ ν : ProbabilityMeasure ℝ, occupationPoint ν ∈ U → ∃ a, z < anchorValue f ν a := by
-  obtain ⟨M,hM⟩ := hs.exists_bound_of_continuous hf
-  have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0)
-  let L := M+|z|+1
-  have hL : M ≤ L := by dsimp [L]; linarith [abs_nonneg z]
-  have hpos : 0 < z+L := by dsimp [L]; linarith [neg_abs_le z]
-  obtain ⟨b,hzb,hby⟩ := exists_between hz
-  let S := {a | b < anchorValue f μ a}
-  have hopen : IsOpen S := isOpen_lt continuous_const (anchorValue_continuous hf hs μ)
-  have hmass : 0 < (μ : Measure ℝ).real S := ENNReal.toReal_pos
-    (ne_of_gt ((Measure.mem_support_iff_forall _).mp hy S (hopen.mem_nhds hby))) (measure_ne_top _ _)
-  have hb : 0 < b+L := by linarith
-  have hlim := tendsto_pow_atTop_nhds_zero_of_lt_one (div_nonneg hpos.le hb.le)
-    ((div_lt_one hb).mpr (by linarith : z+L < b+L))
-  obtain ⟨n,hn⟩ := (hlim.eventually_lt_const hmass).exists
-  rw [div_pow,div_lt_iff₀ (pow_pos hb _)] at hn
-  let U := {p | (z+L)^n < shiftedPowerCoordinate hf hs L n p}
-  refine ⟨U,isOpen_lt continuous_const (continuous_shiftedPowerCoordinate hf hs L n),?_,?_⟩
-  · change _ < shiftedPowerCoordinate hf hs L n _
-    rw [shiftedPowerCoordinate_eq]
-    apply hn.trans_le
-    have h := integral_mono ((integrable_const ((b+L)^n)).indicator hopen.measurableSet)
-      (anchored_shifted_integrable hf hs hM hL n μ) (fun a => by
-        by_cases ha : a ∈ S
-        · rw [indicator_of_mem ha]
-          exact pow_le_pow_left₀ hb.le (add_le_add_left (show b ≤ anchorValue f μ a from le_of_lt ha) L) n
-        · rw [indicator_of_notMem ha]
-          exact pow_nonneg (by linarith [(abs_le.mp (anchorValue_bound hM μ a)).1]) _)
-    simpa only [integral_indicator_const _ hopen.measurableSet,smul_eq_mul] using h
-  · intro ν hν
-    change _ < shiftedPowerCoordinate hf hs L n _ at hν
-    rw [shiftedPowerCoordinate_eq] at hν
-    by_contra! h
-    apply (not_lt_of_ge _ hν)
-    have hle := integral_mono (anchored_shifted_integrable hf hs hM hL n ν)
-      (integrable_const ((z+L)^n)) (fun a => pow_le_pow_left₀
-        (by linarith [(abs_le.mp (anchorValue_bound hM ν a)).1]) (add_le_add_left (h a) L) n)
-    simpa using hle
+  exact anchor_neighborhood_of_moment_bound hf hs (occupationPoint μ) μ (m := 1) zero_lt_one le_rfl
+    (fun _ _ n => by simp [shiftedPowerCoordinate_eq]) hy (by simpa using hz)
 
-/-- On the orbit of a full probability measure every strict fixed-generator
-test is stable on a neighborhood after permitting the center to move. -/
-theorem localGenerator_of_strict_integral {v : ℝ → ℝ} (hv : ContDiff ℝ 3 v)
-    (hs : HasCompactSupport v) (hp : ∀ x, 0 ≤ v x) (μ : ProbabilityMeasure ℝ) {z : ℝ}
-    (hz : z < ∫ x, BrownianModel.generatorPotential (fun t => 1+v t) x ∂(μ : Measure ℝ)) :
-    HasLocalGenerator (occupationPoint μ) z := by
+/-- Turn the neighborhood detection of a positive-mass component into a
+generator witness. The support anchor is translated to align the fixed test. -/
+theorem localGenerator_of_component_integral {v : ℝ → ℝ} (hv : ContDiff ℝ 3 v)
+    (hs : HasCompactSupport v) (hp : ∀ x, 0 ≤ v x) (p : CoordinateClosure)
+    (μ : ProbabilityMeasure ℝ) (m : ℝ≥0) {z : ℝ}
+    (hlocal : ∀ (f : ℝ → ℝ), Continuous f → HasCompactSupport f → ∀ y ∈ (μ : Measure ℝ).support,
+      z < (m:ℝ)*anchorValue f μ y →
+      ∃ U : Set CoordinateClosure, IsOpen U ∧ p ∈ U ∧
+        ∀ ν : ProbabilityMeasure ℝ, occupationPoint ν ∈ U → ∃ a, z < anchorValue f ν a)
+    (hz : z < (m:ℝ)*∫ x, BrownianModel.generatorPotential (fun t => 1+v t) x ∂(μ : Measure ℝ)) :
+    HasLocalGenerator p z := by
   let V := BrownianModel.generatorPotential (fun t => 1+v t)
   have hVc : Continuous V := (generatorPairFunction hv hs hp).continuous
   have hVs : HasCompactSupport V := generator_compact hs
@@ -178,12 +204,21 @@ theorem localGenerator_of_strict_integral {v : ℝ → ℝ} (hv : ContDiff ℝ 3
     filter_upwards with x
     change V (e (a-x)) = _
     rw [he]; congr 1; ring
-  have ha : z < anchorValue f μ y := by simpa only [heq,sub_self,sub_zero] using hz
-  obtain ⟨U,ho,hu,hall⟩ := anchor_neighborhood (hVc.comp e.continuous) (hVs.comp_homeomorph e) μ hy ha
+  have ha : z < (m:ℝ)*anchorValue f μ y := by simpa only [heq,sub_self,sub_zero] using hz
+  obtain ⟨U,ho,hu,hall⟩ := hlocal f (hVc.comp e.continuous) (hVs.comp_homeomorph e) y hy ha
   refine ⟨U,ho,hu,1,fun _ => v,fun _ => hv,fun _ => hs,fun _ => hp,fun ν hν => ?_⟩
   obtain ⟨a,ha⟩ := hall ν hν
   refine ⟨fun _ => a-y,(ha.le.trans_eq ((heq ν a).trans (integral_congr_ae (.of_forall fun x => ?_))))⟩
   simp only [V,BrownianModel.translatedProfile,Fin.sum_univ_one,BrownianModel.generatorPotential,
     iteratedDeriv_const_add (by decide : 0 < 2),iteratedDeriv_comp_sub_const]
+
+/-- On the orbit of a full probability measure every strict fixed-generator
+test is stable on a neighborhood after permitting the center to move. -/
+theorem localGenerator_of_strict_integral {v : ℝ → ℝ} (hv : ContDiff ℝ 3 v)
+    (hs : HasCompactSupport v) (hp : ∀ x, 0 ≤ v x) (μ : ProbabilityMeasure ℝ) {z : ℝ}
+    (hz : z < ∫ x, BrownianModel.generatorPotential (fun t => 1+v t) x ∂(μ : Measure ℝ)) :
+    HasLocalGenerator (occupationPoint μ) z := by
+  exact localGenerator_of_component_integral hv hs hp (occupationPoint μ) μ 1
+    (fun _ hf hc _ hy h => anchor_neighborhood hf hc μ hy (by simpa using h)) (by simpa using hz)
 
 end WXZ.Occupation

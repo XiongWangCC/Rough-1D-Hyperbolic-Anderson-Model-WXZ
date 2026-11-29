@@ -2476,3 +2476,82 @@ claims:
   keywords: [occupation, topology, moments]
   file: WXZ/SingleOrbitGenerator.lean
   status: internal
+- id: wxz-ham/orbit-test-mass-scaling
+  decl: WXZ.Occupation.testIntegral_smul
+  kind: theorem
+  summary: Scaling a measure by m multiplies an order-k relative coordinate by m to the kth power.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/family-shifted-anchor-moments
+  decl: WXZ.Occupation.shiftedPower_family
+  kind: theorem
+  summary: On a represented family the shifted anchor moment is a sum of mass-weighted component moments plus the exact missing-mass term.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/family-component-neighborhood
+  decl: WXZ.Occupation.component_anchor_neighborhood
+  kind: theorem
+  summary: For a represented family any strict anchored test of an individual positive-mass component is detected on an open neighborhood.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/family-transfer-local-generator
+  decl: WXZ.Occupation.component_localGenerator
+  kind: theorem
+  summary: A normalized component witness transfers to the full family below its mass times the original threshold.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/family-atomic-component
+  decl: WXZ.Occupation.family_localGenerator_of_atom
+  kind: theorem
+  summary: An atom in a positive-mass component of a represented family gives arbitrarily high neighborhood witnesses.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/family-smooth-component
+  decl: WXZ.Occupation.family_localGenerator_smooth_component
+  kind: theorem
+  summary: A represented family detects any individual smooth square component below its mass-weighted half-Dirichlet cost.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/represented-family-band
+  decl: WXZ.Occupation.band_of_represented_family
+  kind: theorem
+  summary: The continuous extension of the band functional equals the countable configuration functional whenever all relative coordinates are represented.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FamilyDirichletReduction.lean
+  status: internal
+- id: wxz-ham/separation-from-orbit-recovery
+  decl: WXZ.Occupation.local_separation_of_orbit_decompositions
+  hypotheses: [WXZ.Occupation.HasOrbitDecompositions, WXZ.Occupation.JointFamilyDirichletRecovery]
+  kind: theorem
+  summary: Existence of orbit decompositions and joint recovery of their Dirichlet cost imply deterministic local separation for all band superlevels.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FamilyDirichletReduction.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-family-recovery
+  decl: WXZ.BrownianModel.momentTheoremFor_of_family_recovery
+  hypotheses: [WXZ.Occupation.HasOrbitDecompositions, WXZ.Occupation.JointFamilyDirichletRecovery]
+  kind: theorem
+  summary: Representation and joint Dirichlet recovery imply Theorem 1.2 on the prescribed noise for all its global solutions.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FamilyDirichletReduction.lean
+  status: reusable
+- id: wxz-ham/disjoint-generator-additivity
+  decl: WXZ.Occupation.generator_sum_of_disjoint
+  kind: theorem
+  summary: For finitely many perturbations with pairwise disjoint closed supports the generator of their positive sum equals the sum of their generators.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SeparatedOccupationGenerators.lean
+  status: internal
+- id: wxz-ham/joint-centers-local-generator
+  decl: WXZ.Occupation.localGenerator_of_joint_centers
+  kind: theorem
+  summary: Simultaneous disjoint translated tests detecting given individual levels throughout a neighborhood produce a local witness at the sum of the levels.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SeparatedOccupationGenerators.lean
+  status: internal

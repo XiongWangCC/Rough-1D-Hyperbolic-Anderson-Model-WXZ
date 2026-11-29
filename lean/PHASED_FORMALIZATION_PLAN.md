@@ -1,6 +1,6 @@
 # WXZ 分阶段 Lean 形式化计划
 
-截至 V20，M01–M08、M11、M12 已验收。命题 5.1 的下界按论文原假设成立。Lean 已从引理 5.4 的单位时间全对称物理核估计推出命题 5.1 的上界、定理 1.2 和推论 1.3。[下界](WXZ/PotentialMomentLower.lean) · [条件定理](WXZ/SharpMomentAsymptotics.lean)
+截至 V21，M01–M08、M11、M12 已验收。命题 5.1 的下界按论文原假设成立。Lean 已从引理 5.4 的单位时间全对称物理核估计推出命题 5.1 的上界、定理 1.2 和推论 1.3。[下界](WXZ/PotentialMomentLower.lean) · [条件定理](WXZ/SharpMomentAsymptotics.lean)
 
 67 个源点中，52 项已验收、6 项条件通过、4 项部分完成、4 项待证明、1 项待作者核对。下一主里程碑是证明紧化占用测度的局部 Dirichlet 分离，从而按论文原假设验收 M16。
 
@@ -19,7 +19,7 @@
 
 ### 剩余 15 个源点的执行与验收
 
-**基线**　计划更新于 2026-11-29，证明状态以 V20 验收记录为准。下面每个 ID 占一行，列明可以先做的子证明和最终验收条件。粗糙区矩估计统一取 $-1/4<H<1/2$。记 $Y_R(s,t)$ 为双路径在频带 $[-R,R]$ 的相互作用，$X_R(t)$ 为单路径对应的非负量，$\mathbf Y$ 为两个独立时钟处的全频极限，$\lambda_*=(2/\mathsf G_H)^{(1+H)/2}$。定义及归一化使用论文的 $1/(2\pi)$。[原文第三节](../WXZ26_HAM_main.tex#L1650) · [V20 的 67 项状态](WXZ_源点分类与验收状态_V20.md)
+**基线**　计划更新于 2026-11-29，证明状态以 V21 验收记录为准。下面每个 ID 占一行，列明可以先做的子证明和最终验收条件。粗糙区矩估计统一取 $-1/4<H<1/2$。记 $Y_R(s,t)$ 为双路径在频带 $[-R,R]$ 的相互作用，$X_R(t)$ 为单路径对应的非负量，$\mathbf Y$ 为两个独立时钟处的全频极限，$\lambda_*=(2/\mathsf G_H)^{(1+H)/2}$。定义及归一化使用论文的 $1/(2\pi)$。[原文第三节](../WXZ26_HAM_main.tex#L1650) · [V21 的 67 项状态](WXZ_源点分类与验收状态_V21.md)
 
 #### 分批次序
 
@@ -48,7 +48,7 @@ $$
 $$
 下表拆开这个上界的数学依赖。各行共用 M09 编号。[论文引理 3.4](../WXZ26_HAM_main.tex#L1845) · [接收此上界的 Lean 定理](WXZ/FixedBandClock.lean)
 
-| 子步骤 | 完成验收的条件 | V20 证据 |
+| 子步骤 | 完成验收的条件 | V21 证据 |
 |---|---|---|
 | 有限频带核与占用泛函 | 从截断谱密度证明空间核连续、在无穷远趋零，在单个平移轨道上识别泛函值为 $t^{-1}\sqrt{X_R(t)}$，并给出一致上界。 | 已验证实核的连续性、无穷远衰减、实际路径逐点等式与可数族统一质量界。[空间核](WXZ/CutoffSpatialKernel.lean) · [配置界](WXZ/BandConfiguration.lean) |
 | 平移轨道紧化 | 建立允许空配置与重数、总质量至多 $1$ 的轨道族空间。证明所需紧性，并用上一步的核证明平方根泛函连续。 | 已证配置泛函在分量独立平移和重排下不变，允许空族和重数。全部测试坐标的闭包已证紧，有限带泛函在其上连续。尚须证明闭包点与 MV16 轨道族的对应及其速率识别。[坐标紧闭包](WXZ/OccupationCoordinates.lean) |
@@ -58,31 +58,34 @@ $$
 
 **M09 的分项验收与余项**
 
-| 分项 | V20 验收状态 | 可复验结果或完成判据 |
+| 分项 | V21 验收状态 | 可复验结果或完成判据 |
 |---|---|---|
 | 热半群到连续时间 | 已验收 | 对非负紧支撑 $C^3$ 函数 $v$，Taylor 余项的单侧一致界与路径 Riemann 和、Fatou 引理给出 $f=1+v$ 的指数矩上界，势为 $-f''/(2f)$。[热生成元](WXZ/HeatGenerator.lean) · [连续时间指数矩](WXZ/ContinuousOccupationTilt.lean) |
-| 所有平移位置的同时估计 | 已验收 | 对任意固定有限组测试，任意选取中心的事件在阈值 $z$ 具有至多 $-z$ 的指数上速率。证明保留了有限时间的多项式因子和路径越界误差。[多项式覆盖](WXZ/TranslatedTestCover.lean) · [路径越界](WXZ/BrownianRange.lean) · [概率界](WXZ/TranslatedOccupationUpper.lean) |
+| 所有平移位置的同时估计 | 已验收 | 对任意固定有限组测试，任意选取中心的事件在阈值 $z$ 具有至多 $-z$ 的指数上速率。证明以可测有限并控制全体中心所给集合的外测度，保留了有限时间的多项式因子和路径越界误差。最终应用的频带超水平事件可测。[多项式覆盖](WXZ/TranslatedTestCover.lean) · [路径越界](WXZ/BrownianRange.lean) · [概率界](WXZ/TranslatedOccupationUpper.lean) |
 | 紧集的有限覆盖 | 已验收 | 从每一点的确定性局部测试推出紧集的实际路径概率界，并接到引理 3.4 和定理 1.2。[有限覆盖及其下游](WXZ/OccupationLocalWitness.lean) |
 | 单个概率轨道的邻域测试 | 已验收 | 任意严格生成元积分界都给出包含该点的开邻域，邻域内每个概率都允许选择自己的平移中心。证明使用各阶相对位置坐标表示锚点积分的幂矩。[邻域定理](WXZ/OccupationAnchorMoments.lean) |
 | 光滑平方密度与含原子概率的代价测试 | 已验收 | 总质量为 1、具有非负紧支撑 $C^3$ 平方根的密度，在任意严格低于半 Dirichlet 能量的阈值有邻域测试。概率只要在一点有正质量，在任意有限阈值均有邻域测试。[两类单轨道](WXZ/SingleOrbitGenerator.lean) |
 | 一般单分量的 Dirichlet 代价 | 部分完成 | 对一般 $H^1$ 平方密度证明生成元积分上确界至少为半 Dirichlet 能量；对无原子奇异概率或无限能量的平方密度证明该上确界无穷。接入已证的单轨道邻域定理。[现有光滑恢复界](WXZ/SmoothGeneratorRecovery.lean) |
-| 极限配置的识别与分离 | 待证明 | 对所有闭包点给出允许空族、重数及逸散质量的分解，在相对位置测试中验证分量公式。对分离的有限子族拼合测试，再逼近代价级数，包含无穷代价情形。[闭包坐标](WXZ/OccupationCoordinates.lean) · [局部分离命题](WXZ/OccupationLocalWitness.lean) |
-| 定理 1.2 在论文原假设下的公开声明 | 条件通过 | 对每个正半径证明 `LocalDirichletSeparation`，代入 `momentTheoremFor_of_local_separation`，核对给定噪声、任意全局解、联合滤子和原常数，更新 M09 与 M16 的台账及覆盖类别。 |
+| 已给定轨道分解时检测一个分量 | 已验收 | 对所有质量和至多 1 的表示，已证锚点幂矩分解和逸散项，单个分量的局部测试以质量加权后传给整族。若该分量含原子，整族具有任意高的局部测试。光滑分量可取任意严格低于其加权代价的阈值。[轨道族测试](WXZ/OccupationFamilyWitness.lean) |
+| 给定共同中心后的阈值相加 | 已验收 | 对任意有限族，正测试函数的生成元在闭支撑两两不交时逐点相加。对邻域内每个概率，若同一组中心达到各自阈值，积分后得到代价之和。[有限和与局部测试](WXZ/SeparatedOccupationGenerators.lean) |
+| 有限子族联合选点及可数极限 | 待证明 | 在开邻域中同时选取多个相距足够远的中心，允许重轨道，证明局部阈值接近有限个分量的代价之和。再用非负代价的部分和处理可数族，包含发散情形。[联合恢复类型](WXZ/FamilyDirichletReduction.lean) |
+| 所有闭包点的轨道分解 | 待证明 | 由相对位置坐标收敛提取质量总和至多 1 的可数轨道族，允许空族与重数，在全部阶数证明坐标等于分量积分之和。给定表示后的带泛函恒等式已验证。[表示目标](WXZ/FamilyDirichletReduction.lean) |
+| 定理 1.2 在论文原假设下的公开声明 | 条件通过 | 证明 `HasOrbitDecompositions` 与 `JointFamilyDirichletRecovery` 后调用 `momentTheoremFor_of_family_recovery`。核对给定噪声、任意全局解、联合滤子和原常数，更新 M09 与 M16 的台账及覆盖类别。[最终入口](WXZ/FamilyDirichletReduction.lean) |
 
-下一轮先验证一个质量 $0<m<1$ 的分量：各阶坐标必须带上对应的质量幂，锚点本身也占一个积分变量。然后在已给定分解的配置上选择有限多个远离的中心，使各分量测试代价相加。单分量邻域定理、可数族的坐标上界和紧闭包的有限覆盖是这一步的已证输入。最后还须证明每个相关闭包点都具有所用的分解。[单轨道坐标](WXZ/OccupationAnchorMoments.lean) · [可数族坐标界](WXZ/OccupationCoordinates.lean) · [最终验收类型](WXZ/OccupationLocalWitness.lean)
+两条可独立推进的证明分别是从任意闭包点提取轨道族，以及对已表示族证明联合恢复。后一条先处理两个相距远的分量，验收时同时测试不同剖面和同一剖面的两个副本，并检查同一组中心给出代价之和。一般单分量的 Sobolev 代价识别与无原子无限代价分支仍须补全。[两项确定性输入](WXZ/FamilyDirichletReduction.lean) · [当前单分量上游](WXZ/OccupationFamilyWitness.lean)
 
 #### 逐源点验收清单
 
-| 源点 | V20 状态 | 前置与要做的证明 | 升为“已验收”的判据 |
+| 源点 | V21 状态 | 前置与要做的证明 | 升为“已验收”的判据 |
 |---|---|---|---|
 | P03 | 待核对 | 作者对照 `def_sol`、`thm_ham`、`thm_mom` 与当前公开声明，核对给定噪声、局部时间窗 $[0,T)$、逐点 $L^2$ 相等、弱初速度、$p,t,x$ 及变分常数的量词。 | 记录作者核对的 TeX 和 Lean 版本及结论。如有调整，修订声明，复核受影响的依赖和下游证明。数学各线可同时进行。[解定义](WXZ/RandomField.lean) · [主声明](WXZ/Manuscript.lean) |
 | D13 | 部分完成 | 已按正实参数证明引理 5.6 所需的单侧 Gamma 比较，保留精确的指数底数与 $n$ 的幂。引理 2.5 自身还需两个含首项常数的完整渐近等价式。[单侧 Gamma 比较](WXZ/SharpGammaComparison.lean) | 对每个实 $a>0$，论文的 `stir` 和 `series-asymp` 两个比值各自趋于 1，含幂前因子、首项常数及全区间推论。以 $a=1$ 检查归一化。[引理 2.5 原式](../WXZ26_HAM_main.tex#L1611) · [已有级数上界](WXZ/FactorialRate.lean) |
-| M09 | 部分完成 | 已证任意平移生成元的实际路径概率界和紧集有限覆盖。对单个总质量为 1 的概率轨道，任意严格生成元积分界已提升为开邻域测试。非负紧支撑 $C^3$ 平方根给出低于半 Dirichlet 能量的所有阈值；含任意正质量原子的概率给出所有有限阈值。一般弱 $H^1$ 剖面、无原子的无限代价和分裂为多个次概率分量的极限点仍待证明。[邻域定理](WXZ/OccupationAnchorMoments.lean) · [两类测度](WXZ/SingleOrbitGenerator.lean) | 每个 $R,\lambda>0$ 均满足 `band_lap` 的确切速率上界 $2^{(1-H)/(1+H)}\lambda^{2/(1+H)}\mathsf G_H$。再积分掉 Exp(1) 时钟，得到每个 $0<\lambda<\lambda_*/2$ 的 `band_kill`。所有外部前提均有可回放的证明或经核对的 Lean 定理。[引理 3.4](../WXZ26_HAM_main.tex#L1845) |
+| M09 | 部分完成 | 若闭包点有轨道族表示，已验证逸散质量项、有限频带泛函值及对任一正质量分量的局部测试。含原子的分量给出任意高的阈值；单个光滑平方密度分量给出其质量加权的半 Dirichlet 代价。已证在同一组中心的闭支撑两两不交时，各测试阈值可以相加。尚须证明所有闭包点有表示，在邻域内同时选出所需中心，并识别一般分量的代价。[有限和公式](WXZ/SeparatedOccupationGenerators.lean) · [分量测试](WXZ/OccupationFamilyWitness.lean) · [闭包表示与联合恢复](WXZ/FamilyDirichletReduction.lean) | 每个 $R,\lambda>0$ 均满足 `band_lap` 的确切速率上界 $2^{(1-H)/(1+H)}\lambda^{2/(1+H)}\mathsf G_H$。再积分掉 Exp(1) 时钟，得到每个 $0<\lambda<\lambda_*/2$ 的 `band_kill`。所有外部前提均有可回放的证明或经核对的 Lean 定理。[引理 3.4](../WXZ26_HAM_main.tex#L1845) |
 | M10 | 条件通过 | 由频带上的 Cauchy–Schwarz 不等式与两对路径、时钟的独立性，把参数平分到两条路径。M07 的尾界随后完成去截断。余下的输入是引理 3.4 对每个半径 $R\ge1$ 及 $0<b<\lambda_*/2$ 的单路径停时指数矩。[有限频带比较](WXZ/StoppedSelfEnergy.lean) · [去截断](WXZ/SubcriticalCutoffRemoval.lean) | 对 M07 构造的同一个 $\mathbf Y$，证明每个严格次临界参数下 $\mathbb E\exp(\lambda\sqrt{\lvert\mathbf Y\rvert})<\infty$，可直接填入 M13 的 `hexp`。[命题 3.2](../WXZ26_HAM_main.tex#L1732) |
 | M13 | 条件通过 | 已验收的 M12 消去了有符号矩比较前提。对构造的停时相互作用证明命题 3.2 的严格次临界指数矩，即可得到单位时间核界。[引理 5.4 的剩余输入](WXZ/StoppedMomentReduction.lean) | 引理 5.4 的公开声明只需论文假设。对每个 $\delta>0$ 一个 $C_{H,\delta}$ 同时控制 $n\ge0$，阶乘幂为 $2H+2$，余下因子为 $(2\mathsf K_H/(1+2H)+\delta)^{(1+2H)n}$。核对 $n=0$ 的单位项。[现有条件定理](WXZ/BrownianMoments.lean) |
 | M14 | 条件通过 | `physicalMoment_sharp_upper` 从单位时间核界给出 $K_H+\varepsilon$ 的上界，常数对所有 $p,t,x$ 一致。还需按论文原假设验收 M13。[实际矩上界](WXZ/SharpMomentUpper.lean) | 对每个 $\varepsilon>0$，一个 $C_{H,\varepsilon}\ge1$ 对所有有限实 $p\ge2,t\ge0,x\in\mathbb R$ 给出 $\lVert u(t,x)\rVert_p\le C_{H,\varepsilon}\exp((\mathsf K_H+\varepsilon)t_{p,H})$。检查 $t=0$、不同 $x$ 及实际解代表。[实际解的矩](WXZ/GlobalMomentBounds.lean) · [级数余量](WXZ/FactorialRate.lean) |
 | M15 | 条件通过 | `sharpMomentBounds_of_unitKernel` 在任意全局解上合并已验收下界与尖锐上界，唯一额外输入为 M13 的单位时间核界。[命题 5.1](WXZ/SharpMomentAsymptotics.lean) | 命题 5.1 同时给出两侧界。下界保留 $1/2$，上下界共享变分见证，先取上界常数再量化 $p,t,x$。并接入逐点联合极限的推论。[下界](WXZ/PotentialMomentLower.lean) · [命题 5.1 原文](../WXZ26_HAM_main.tex#L2873) |
-| M16 | 条件通过 | 给定噪声上任意全局解的联合矩定理仍需 `Occupation.LocalDirichletSeparation` 对每个正截断半径成立。V20 验证了这一输入所需的两类单轨道局部测试。须覆盖一般极限配置，再关闭 M16。[主定理入口](WXZ/OccupationLocalWitness.lean) | 公开定理给出 `MomentTheoremFor W`。对每个固定 $x$ 检查 $p\ge2,t>0,t_{p,H}\to\infty$ 的联合极限，包含 $p\to\infty,t\downarrow0$ 且尺度发散的路径。另覆盖 $t=0$ 的有限矩。[联合滤子](WXZ/MomentLimits.lean) · [定理 1.2 的类型](WXZ/Manuscript.lean) |
+| M16 | 条件通过 | 给定噪声上任意全局解的定理 1.2 已由 `HasOrbitDecompositions` 与 `JointFamilyDirichletRecovery` 联合推出。两者均为待证的确定性命题。全部频带、布朗路径和时钟的下游归约已接通。[主定理入口](WXZ/FamilyDirichletReduction.lean) | 公开定理给出 `MomentTheoremFor W`。对每个固定 $x$ 检查 $p\ge2,t>0,t_{p,H}\to\infty$ 的联合极限，包含 $p\to\infty,t\downarrow0$ 且尺度发散的路径。另覆盖 $t=0$ 的有限矩。[联合滤子](WXZ/MomentLimits.lean) · [定理 1.2 的类型](WXZ/Manuscript.lean) |
 | M17 | 条件通过 | `momentCorollary_of_unitKernel` 由同一单位时间核界推出固定矩阶和固定时间的两个极限，两者共用实际变分常数。验收缺口同 M16。[推论 1.3](WXZ/SharpMomentAsymptotics.lean) | 固定 $p\ge2$ 令 $t\to\infty$，以及固定 $t>0$ 令 $p\to\infty$，分别得到原文的归一化和系数。公开推论可直接对论文的解使用。[推论 1.3](../WXZ26_HAM_main.tex#L767) · [已证的条件推论](WXZ/Manuscript.lean) |
 | R01 | 部分完成 | 对 $H<1,s>0$ 在零附近及无穷远分别比较幂积分，包含临界处的对数发散。代入 $s=1$ 与 $s=3/2$，引用定理 1.1，并与 R02 共享负协方差测试，核对 CDST25 的非负条件。 | 证明谱积分有限当且仅当 $H>1-s$。给出 $-1/4<H\le0$ 有解而 $s=1$ 的积分发散，以及 $-1/2<H\le-1/4$ 的 $s=3/2$ 积分有限而无解两个例区间。[备注 1.5](../WXZ26_HAM_main.tex#L957) |
 | R02 | 部分完成 | 复用已证的实势零均值、变号、谱伸缩和 M05。对非负测试给出负的协方差配对。用 $\alpha=2-2H$ 识别 BCC22 尺度。接入 M11 的多项式损失及 M16 的极限。 | 写出粗糙区协方差与非负卷积平方根的矛盾，以及频率比较中的 $n^{3/2-H}$ 取 $n$ 次根后趋于 1。连同 V11 的势变号结论完整覆盖备注。[符号结果](WXZ/PotentialSign.lean) · [备注 1.6](../WXZ26_HAM_main.tex#L980) |
@@ -217,7 +220,7 @@ lean-pkg coverage check --file coverage.yaml --claims claims.yaml
 
 **每轮记录格式**　记录「源点 ID｜本轮证明的声明与源码版本｜旧状态 → 新状态｜仍缺的数学前提｜构建、内核及台账检查结果」。例如 M01 在 V09 为部分完成，当时一般弱剖面的 Fourier 导数关系尚缺。V10 证明该关系、乘积界、变分上确界及伸缩后，M01 升为已验收。
 
-**论文编号的回填次序。** V20 的 26 个编号项中，15 项已按原假设证明，6 项仍带输入，5 项尚在覆盖外。预期的后续对应如下，每次以实际声明及其假设判定覆盖类别。
+**论文编号的回填次序。** V21 的 26 个编号项中，15 项已按原假设证明，6 项仍带输入，5 项尚在覆盖外。预期的后续对应如下，每次以实际声明及其假设判定覆盖类别。
 
 | 章 | 本计划需回填的编号项 |
 |---|---|
@@ -227,6 +230,6 @@ lean-pkg coverage check --file coverage.yaml --claims claims.yaml
 | 第 4 章 | 本章已登记的引理 4.1、命题 4.2、备注 4.3 在全包回放中复核。 |
 | 第 5 章 | M15（含 M05、M14）→ 命题 5.1；M13、M11、M12 → 引理 5.4、5.5、5.6。 |
 
-M06、M08 的声明登记到使用它们的论文结果。R08、R09 对应未编号的光滑区间延拓。P03 单列作者签认。每次从公共入口核对所用定理的完整类型与公理依赖，并在回放清单中匹配本次冻结的源码模块。离线覆盖检查跳过的外部比较、注册或收据检查另列结果。[V20 验收记录](FORMALIZATION_PLAN.md#wxz-log) · [编号覆盖](coverage.yaml)
+M06、M08 的声明登记到使用它们的论文结果。R08、R09 对应未编号的光滑区间延拓。P03 单列作者签认。每次从公共入口核对所用定理的完整类型与公理依赖，并在回放清单中匹配本次冻结的源码模块。离线覆盖检查跳过的外部比较、注册或收据检查另列结果。[V21 验收记录](FORMALIZATION_PLAN.md#wxz-log) · [编号覆盖](coverage.yaml)
 
 **全文验收**　逐项核对 67 个源点，再核对 26 个论文编号项。对定理 1.1、1.2 及推论 1.3 从公共入口检查完整类型和原假设；复核每个外部定理的模型、常数及剩余参数。P03 记录作者核对的 TeX 和 Lean 版本、签认的量词及正式依赖图。论文保留开放的临界指数矩端点和高维问题，随文记录在对应位置。
