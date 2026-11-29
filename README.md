@@ -17,7 +17,7 @@ We study the one-dimensional hyperbolic Anderson model driven by a time-independ
 
 - **Optimal solvability.** A unique global square-integrable random-field solution exists exactly when $H>-\tfrac14$ in the rough regime. For $H\le-\tfrac14$, the second Wiener–Itô chaos diverges, ruling out a square-integrable random-field solution even locally in time.
 - **Sharp moment asymptotics.** Throughout $-\tfrac14<H<\tfrac12$, the manuscript identifies the exact leading variational constant in the joint large-time and high-moment asymptotics, uniformly over all real moment orders $p\ge2$.
-- **Full spectral range.** Combined with known results for $\tfrac12\le H<1$, these conclusions give optimal solvability and the same sharp moment formula throughout $-\tfrac14<H<1$.
+- **Extension to the full spectral range.** The unnumbered paragraph after Corollary 1.3 invokes Theorem 1.6 of Balan, Chen and Chen (BCC22) for $\tfrac12\le H<1$. Together the results give the solvability criterion for $H<1$ and sharp moment asymptotics for $-\tfrac14<H<1$, with the leading constants matched by spatial scaling. [Manuscript](WXZ26_HAM_main.tex#L793-L798) · [BCC22, Theorem 1.6](https://arxiv.org/pdf/2007.10203#page=5)
 
 The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates preserving wave-kernel cancellation, Gaussian exponential duality and ground-state testing, complex-resolvent comparison, and two-path Brownian occupation estimates.
 
@@ -27,7 +27,7 @@ The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates pr
 
 - **可解的充要条件。** 当且仅当 $H>-1/4$ 时，模型存在唯一的全局平方可积随机场解。当 $H\le -1/4$ 时，二阶 Wiener–Itô 混沌项的平方范数发散，因此即使在任意短的正时间区间内也不存在平方可积随机场解。
 - **矩的精确渐近。** 在 $-1/4<H<1/2$ 内，论文用变分公式给出 $\log\|u(t,x)\|_p$ 在长时间与高阶矩联合极限下的精确首项系数。该结果适用于所有实数阶 $p\ge 2$，也涵盖固定矩阶而时间趋于无穷、或固定正时间而矩阶趋于无穷的情形。
-- **完整的谱参数范围。** 结合 $1/2\le H<1$ 时的已有结果，上述可解性结论和矩渐近公式覆盖整个区间 $-1/4<H<1$。
+- **完整谱参数范围的延拓。** 推论 1.3 后的未编号段落对 $1/2\le H<1$ 引用 BCC22 定理 1.6，并通过空间伸缩核对首项常数。由此，可解性判据延拓至 $H<1$，精确矩渐近延拓至 $-1/4<H<1$。[论文原文](WXZ26_HAM_main.tex#L793-L798)
 
 证明通过 Wiener–Itô 混沌展开和保留波核抵消效应的 Fourier–Plancherel 估计确定可解性阈值，并借助高斯对偶、基态检验、预解算子比较和两条布朗路径的占用时间估计求得矩的渐近常数。
 
@@ -35,9 +35,11 @@ The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates pr
 
 ## Lean formalization
 
-The Lean companion proves both main theorems for the prescribed spatial Gaussian noise. Theorem 1.1 gives optimal solvability. For $-1/4<H<1/2$, Theorem 1.2 proves finiteness of all real moments of order $p\ge2$ and the joint limit for each fixed spatial point as $t_{p,H}$ diverges. The proof constructs the orbit decomposition needed for the Brownian estimate and identifies the leading constant with equation (tpHK). Proposition 5.1 gives the uniform two-sided bounds and Corollary 1.3 gives both fixed-parameter limits. The local ledger covers all 26 numbered manuscript items. For every $H<1$, the unnumbered extension gives the same solvability threshold and proves exact joint and fixed-parameter moment asymptotics throughout $-1/4<H<1$. It also identifies the leading constant in the one-dimensional white and Riesz cases of BCC22. [Theorem 1.2](lean/WXZ/ExactSolutionMoments.lean) · [Full-range proof](lean/WXZ/SmoothExtension.lean) · [Lean package](lean/README.md) · [Manuscript coverage](lean/coverage.yaml)
+The Lean proofs of Theorems 1.1 and 1.2 and Corollary 1.3 require only the rough regime. Theorem 1.1 assumes $H<1/2$ and gives optimal solvability for the prescribed noise. For $-1/4<H<1/2$, Theorem 1.2 proves finiteness of all real moments of order $p\ge2$ and the joint limit for each fixed spatial point as $t_{p,H}$ diverges. The proof constructs the orbit decomposition needed for the Brownian estimate and identifies the leading constant with equation (tpHK). Proposition 5.1 gives the uniform two-sided bounds and Corollary 1.3 gives both fixed-parameter limits on the same interval. The local ledger covers all 26 numbered manuscript items. [Theorem 1.2](lean/WXZ/ExactSolutionMoments.lean) · [Lean package](lean/README.md) · [Manuscript coverage](lean/coverage.yaml)
 
-Lean 已在给定高斯噪声上证明两条主定理。对于 $-1/4<H<1/2$，定理 1.2 验证了实际解的有限实数阶矩和精确联合极限。证明覆盖矩阶增大、时间趋零而 $t_{p,H}$ 仍趋于无穷的情形。命题 5.1 和推论 1.3 分别给出双边界和两个固定参数的极限。全部 26 个编号项均已验收。V29 将实际解的可解性阈值、精确联合矩极限及两个特化延拓到 $H<1$ 的相应区间，并验证 BCC22 的一维首项常数。[主定理证明](lean/WXZ/ExactSolutionMoments.lean) · [源点验收表](lean/WXZ_源点分类与验收状态_V30.md)
+The companion proves the unnumbered extension directly as additional coverage. R08 recovers the BCC22 normalization and moment limits for one-dimensional spatial white noise ($H=1/2$) and Riesz covariance ($1/2<H<1$) at unit noise intensity. R09 extends solvability and moment asymptotics to the full parameter ranges stated above. [Full-range proof](lean/WXZ/SmoothExtension.lean) · [Verification table](lean/WXZ_源点分类与验收状态_V30.md)
+
+验证定理 1.1、定理 1.2 与推论 1.3 只需覆盖各自的粗糙区间。定理 1.1 假设 $H<1/2$，定理 1.2 与推论 1.3 假设 $-1/4<H<1/2$。联合极限包括矩阶增大、时间趋零而 $t_{p,H}$ 仍趋于无穷的情形。全部 26 个编号项均已验收。V29 的 R08 和 R09 是对未编号延拓的附加验证。R08 在一维白噪声和 Riesz 协方差两种情形下核对 BCC22 的归一化与矩极限，R09 给出完整区间的可解性和矩渐近。[主定理证明](lean/WXZ/ExactSolutionMoments.lean) · [源点验收表](lean/WXZ_源点分类与验收状态_V30.md)
 
 ## Build the PDF
 
