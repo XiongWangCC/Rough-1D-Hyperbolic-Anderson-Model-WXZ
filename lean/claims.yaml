@@ -2692,3 +2692,95 @@ claims:
   keywords: [occupation, topology, moments]
   file: WXZ/FiniteComponentGenerator.lean
   status: reusable
+- id: wxz-ham/occupation-score-bound
+  decl: WXZ.Occupation.score_bound_of_no_local
+  kind: theorem
+  summary: Failure of a local generator threshold b bounds the squared test derivative integral by eight times b times the squared test norm.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/LogarithmicGeneratorBound.lean
+  status: internal
+- id: wxz-ham/occupation-probability-score
+  decl: WXZ.Occupation.probability_score_exists
+  kind: theorem
+  summary: A bounded test derivative is represented by a real square-integrable score with the sharp norm bound.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/ProbabilityScore.lean
+  status: internal
+- id: wxz-ham/occupation-score-density-test
+  decl: WXZ.Occupation.scoreDensity_test
+  kind: theorem
+  summary: Integration of every compact smooth test against the measure equals its Lebesgue pairing with the score tail.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/ScoreDensityTest.lean
+  status: internal
+- id: wxz-ham/occupation-score-density
+  decl: WXZ.Occupation.scoreDensity_represents
+  kind: theorem
+  summary: For an atomless probability with score the continuous score tail is a nonnegative Lebesgue density.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/ScoreDensity.lean
+  status: internal
+- id: wxz-ham/singular-orbit-infinite-cost
+  decl: WXZ.Occupation.localGenerator_of_not_absolutelyContinuous
+  kind: theorem
+  summary: Every probability with a singular part admits local generators at every finite threshold.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/ScoreDensity.lean
+  status: internal
+- id: wxz-ham/square-root-score-primitive
+  decl: WXZ.Occupation.squareRoot_primitive
+  kind: theorem
+  summary: A nonnegative density with score derivative has the square-root primitive formula including its zero set.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/SquareRootPrimitive.lean
+  status: internal
+- id: wxz-ham/occupation-score-profile
+  decl: WXZ.Occupation.profile_of_probability_score
+  kind: theorem
+  summary: The square root of the probability density is a normalized weak Sobolev profile whose squared derivative norm is one quarter of the squared score norm.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/SingleOrbitRecovery.lean
+  status: internal
+- id: wxz-ham/single-orbit-dirichlet-recovery
+  decl: WXZ.Occupation.single_orbit_dirichlet_recovery
+  kind: theorem
+  summary: Each probability orbit has arbitrarily high local thresholds or a unit Sobolev profile with tests below half its Dirichlet energy.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/SingleOrbitRecovery.lean
+  status: reusable
+- id: wxz-ham/joint-family-dirichlet-recovery
+  decl: WXZ.Occupation.joint_family_dirichlet_recovery
+  kind: theorem
+  summary: Every represented countable family satisfies the local Dirichlet recovery dichotomy with its full mass-weighted energy.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/SingleOrbitRecovery.lean
+  status: reusable
+- id: wxz-ham/solution-limit-from-orbit-decompositions
+  decl: WXZ.BrownianModel.momentTheoremFor_of_orbit_decompositions
+  hypotheses: [WXZ.Occupation.HasOrbitDecompositions]
+  kind: theorem
+  summary: Existence of orbit decompositions implies Theorem 1.2 for every global solution on the prescribed noise.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/SingleOrbitRecovery.lean
+  status: reusable
+- id: wxz-ham/countable-occupation-topology
+  decl: WXZ.Occupation.secondCountable_coordinateClosure
+  kind: theorem
+  summary: The relative-coordinate closure has a countable base, using norm separability of the tests at every order.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationSequences.lean
+  status: internal
+- id: wxz-ham/occupation-probability-sequence
+  decl: WXZ.Occupation.exists_probability_sequence
+  kind: theorem
+  summary: Every coordinate-closure point is the simultaneous limit of the occupation coordinates of one sequence of probabilities.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationSequences.lean
+  status: internal
+- id: wxz-ham/orbit-decompositions-from-extraction
+  decl: WXZ.Occupation.orbit_decompositions_of_subsequence_extraction
+  kind: theorem
+  summary: Represented subsequential limits for arbitrary probability sequences suffice to construct orbit decompositions.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationSequences.lean
+  status: internal

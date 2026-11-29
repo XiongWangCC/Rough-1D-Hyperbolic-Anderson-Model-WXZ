@@ -78,3 +78,5 @@ import WXZ.SeparatedOccupationGenerators
 import WXZ.TwoComponentGenerator
 import WXZ.FiniteDirichletRecovery
 import WXZ.FiniteComponentGenerator
+import WXZ.SingleOrbitRecovery
+import WXZ.OccupationSequences
