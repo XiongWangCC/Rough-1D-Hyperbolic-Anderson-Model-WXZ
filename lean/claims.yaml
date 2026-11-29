@@ -2784,3 +2784,129 @@ claims:
   keywords: [occupation, topology]
   file: WXZ/OccupationSequences.lean
   status: internal
+- id: wxz-ham/occupation-quantile-law
+  decl: WXZ.Occupation.measurePreserving_quantile
+  kind: theorem
+  summary: The monotone quantile pushes uniform open-interval ranks to the prescribed real probability law.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationQuantiles.lean
+  status: internal
+- id: wxz-ham/occupation-quantile-coordinates
+  decl: WXZ.Occupation.testIntegral_quantile
+  kind: theorem
+  summary: Every relative coordinate is the integral of the same test against independent uniform ranks passed through the quantile.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationQuantiles.lean
+  status: internal
+- id: wxz-ham/occupation-rank-helly
+  decl: WXZ.Occupation.exists_rankLimits
+  kind: theorem
+  summary: One subsequence of monotone rank maps converges almost everywhere in all countably many translated extended-real charts.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationRankLimits.lean
+  status: internal
+- id: wxz-ham/escape-outside-rank-components
+  decl: WXZ.Occupation.RankLimits.escape_of_no_common_component
+  kind: theorem
+  summary: A regular rank tuple with distinct first two ranks outside a common component escapes every compact set of relative coordinates.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationRankComponents.lean
+  status: internal
+- id: wxz-ham/rank-profile-masses
+  decl: WXZ.Occupation.RankLimits.profile_masses
+  kind: theorem
+  summary: The mass sequence of the extracted components is summable with total mass at most one.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationOrbitExtraction.lean
+  status: internal
+- id: wxz-ham/rank-profile-coordinate-limit
+  decl: WXZ.Occupation.RankLimits.tendsto_test_sum
+  kind: theorem
+  summary: At every order the integrals along the selected sequence converge to the sum of the extracted orbit integrals.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationOrbitExtraction.lean
+  status: internal
+- id: wxz-ham/occupation-orbit-decompositions
+  decl: WXZ.Occupation.has_orbit_decompositions
+  kind: theorem
+  summary: Every coordinate-closure point admits a countable orbit representation of total mass at most one.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationOrbitExtraction.lean
+  status: reusable
+- id: wxz-ham/occupation-superlevel-upper
+  decl: WXZ.BrownianModel.occupation_superlevel
+  kind: theorem
+  summary: The actual Brownian occupation probabilities satisfy the closed-superlevel estimate used for the fixed-band functional.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/fixed-band-exp-integrable
+  decl: WXZ.BrownianModel.fixed_band_exp_integrable
+  kind: theorem
+  summary: The deterministic-time fixed-band exponential is integrable for every nonnegative time and parameter.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/fixed-band-laplace-limsup
+  decl: WXZ.BrownianModel.fixed_band_laplace_limsup
+  kind: theorem
+  summary: At each positive cutoff and positive parameter the extended-real log-Laplace limsup satisfies the sharp variational upper bound.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/fixed-band-killed-integrable
+  decl: WXZ.BrownianModel.fixed_band_killed_integrable
+  kind: theorem
+  summary: The one-path exponential at the independent unit clock is integrable strictly below half the critical parameter.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/actual-stopped-subcritical-integrability
+  decl: WXZ.BrownianModel.stopped_subcritical_integrability
+  kind: theorem
+  summary: The square-root exponential of the full stopped two-path interaction is integrable for every strictly subcritical positive parameter.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/sharp-unit-kernel-bound
+  decl: WXZ.sharp_unit_kernel_bound
+  kind: theorem
+  summary: The physical symmetric tensor at time one has the sharp factorial bound for every order with arbitrary positive rate slack.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/sharp-solution-moment-bounds
+  decl: WXZ.sharp_solution_moment_bounds
+  kind: theorem
+  summary: The sharp lower and upper bounds hold on every actual global solution with a simultaneous constant for all real orders, times and positions.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/moment-constant-paper-form
+  decl: WXZ.leadingConstant_eq_paper
+  kind: theorem
+  summary: The optimizer formula for the leading constant equals the explicit expression in equation tpHK.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/exact-solution-moments
+  decl: WXZ.momentTheoremFor
+  kind: theorem
+  summary: On the prescribed spatial noise all global solutions in the rough solvability range have finite real moments and the exact joint logarithmic limit.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/constructed-solution-exact-moments
+  decl: WXZ.physical_solution_exact_moments
+  kind: theorem
+  summary: The physical chaos field on the given noise attains the exact moment asymptotics.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/solution-moment-corollary
+  decl: WXZ.solution_moment_corollary
+  kind: theorem
+  summary: Every actual global solution satisfies both fixed-order and fixed-time limits with the same variational witness.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable

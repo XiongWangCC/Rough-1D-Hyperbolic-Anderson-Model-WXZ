@@ -80,3 +80,4 @@ import WXZ.FiniteDirichletRecovery
 import WXZ.FiniteComponentGenerator
 import WXZ.SingleOrbitRecovery
 import WXZ.OccupationSequences
+import WXZ.ExactSolutionMoments

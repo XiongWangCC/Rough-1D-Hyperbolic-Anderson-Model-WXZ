@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V24 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V25 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -26,8 +26,11 @@ rows:
     number: Theorem 1.2
     title: Exact joint moment asymptotics
     label: thm_mom
-  class: inputs-supplied
+  class: same-assumptions
   claims:
+  - wxz-ham/exact-solution-moments
+  - wxz-ham/constructed-solution-exact-moments
+  - wxz-ham/moment-constant-paper-form
   - wxz-ham/solution-joint-limit-from-stopped-integrability
   - wxz-ham/solution-joint-limit-from-band-kill
   - wxz-ham/solution-joint-limit-from-family-recovery
@@ -39,31 +42,19 @@ rows:
   - wxz-ham/solution-joint-limit-from-fixed-band-laplace
   - wxz-ham/solution-joint-moment-limit-from-unit-kernel
   - wxz-ham/physical-real-moments
-  inputs:
-  - hypothesis: WXZ.Occupation.HasOrbitDecompositions
-    text: Every point of the relative-coordinate closure admits a countable orbit decomposition with total mass at most one.
-  - hypothesis: WXZ.Occupation.LocalDirichletSeparation
-    text: At each relevant compactified band superlevel point, neighborhoods of probability measures admit translated generators approaching the Dirichlet cost lower bound.
-  - hypothesis: WXZ.BrownianModel.OccupationSuperlevelUpper
-    text: One sufficient upstream input is the Brownian occupation upper bound on closed superlevels for each positive cutoff.
-  - hypothesis: WXZ.StoppedSubcriticalIntegrability
-    text: The strictly subcritical exponential moment of Proposition 3.2 for the two-path interaction.
-  note: The remaining deterministic input for the actual solution on the prescribed noise is existence of orbit decompositions for all closure points. Single-orbit and joint family Dirichlet recovery are proved.
+  note: On the prescribed Gaussian noise the constructed solution and every global solution in the strict Hurst interval have all finite real moments p ≥ 2 for t ≥ 0. The logarithmic limit at each x is joint over p ≥ 2 and t > 0 with diverging paper scale and has the constant in tpHK. The orbit representation and Dirichlet estimates have local proofs.
 - paper:
     number: Corollary 1.3
     title: Fixed-order and fixed-time limits
     label: cor_mom
-  class: inputs-supplied
+  class: same-assumptions
   claims:
+  - wxz-ham/solution-moment-corollary
   - wxz-ham/solution-fixed-limits-from-unit-kernel
   - wxz-ham/fixed-order-limit
   - wxz-ham/fixed-time-limit
   - wxz-ham/solution-joint-limit-corollary
-  inputs:
-  - hypothesis: WXZ.SharpUnitKernelBound
-    text: The physical symmetrized spectral tensors at (t,x) = (1,0) satisfy the factorial bound of Lemma 5.4 for every n and every positive rate slack, with the manuscript’s variational constant.
-  note: For the same global solution and the same variational constant, fixing p ≥ 2 gives the large-time
-    limit and fixing t > 0 gives the large-order limit. The unit-time kernel estimate suffices for both.
+  note: Both limits hold for the same global solution and positive variational witness, for fixed real p ≥ 2 or for fixed t > 0 respectively.
 - paper:
     number: Proposition 1.4
     title: Chaos criterion on a finite or infinite time interval
@@ -172,17 +163,16 @@ rows:
     number: Proposition 3.2
     title: Subcritical exponential integrability
     label: prop_exp
-  class: inputs-supplied
+  class: same-assumptions
   claims:
+  - wxz-ham/actual-stopped-subcritical-integrability
   - wxz-ham/stopped-subcritical-cutoff-removal
   - wxz-ham/sqrt-occupation-self-comparison
   - wxz-ham/stopped-subcritical-from-self-energies
   - wxz-ham/stopped-path-observable-mass
   - wxz-ham/stopped-self-from-fixed-time-rate
   - wxz-ham/fixed-band-laplace-implies-killed
-  inputs:
-  - For each radius at least one, the one-path stopped self energies satisfy band_kill from Lemma 3.4 for parameters below half the critical value.
-  note: The proved high-frequency estimate absorbs the truncation error without changing the limiting critical parameter. The finite-band comparison follows by Cauchy–Schwarz and independence. The one-path stopped estimate follows from the fixed-time Laplace upper rate, which remains open.
+  note: At every positive parameter strictly below the critical value, the actual two-path interaction at the independent unit exponential clocks has an integrable square-root exponential. The high-frequency cutoff error is absorbed with a parameter slack.
 - paper:
     number: Lemma 3.3
     title: Existence and high-frequency tail of the two-path limit
@@ -200,8 +190,19 @@ rows:
     number: Lemma 3.4
     title: Fixed-band Laplace bound and exponential killing
     label: lem_band
-  class: inputs-supplied
+  class: same-assumptions
   claims:
+  - wxz-ham/occupation-quantile-law
+  - wxz-ham/occupation-quantile-coordinates
+  - wxz-ham/occupation-rank-helly
+  - wxz-ham/escape-outside-rank-components
+  - wxz-ham/rank-profile-masses
+  - wxz-ham/rank-profile-coordinate-limit
+  - wxz-ham/occupation-orbit-decompositions
+  - wxz-ham/occupation-superlevel-upper
+  - wxz-ham/fixed-band-exp-integrable
+  - wxz-ham/fixed-band-laplace-limsup
+  - wxz-ham/fixed-band-killed-integrable
   - wxz-ham/finite-band-kernel-continuity
   - wxz-ham/finite-band-kernel-decay
   - wxz-ham/finite-band-kernel-real
@@ -282,14 +283,7 @@ rows:
   - wxz-ham/bounded-laplace-upper
   - wxz-ham/band-laplace-from-superlevels
   - wxz-ham/band-kill-from-superlevels
-  inputs:
-  - hypothesis: WXZ.Occupation.HasOrbitDecompositions
-    text: Every point of the relative-coordinate closure admits a countable orbit decomposition with total mass at most one.
-  - hypothesis: WXZ.Occupation.LocalDirichletSeparation
-    text: At each relevant compactified band superlevel point, neighborhoods of probability measures admit translated generators approaching the Dirichlet cost lower bound.
-  - hypothesis: WXZ.BrownianModel.OccupationSuperlevelUpper
-    text: The actual Brownian occupation probabilities satisfy the closed-superlevel upper estimate against the mass-weighted Dirichlet cost.
-  note: The sharp local recovery dichotomy holds for every probability and every represented countable family. Every closure point is the limit of one probability sequence. Extraction of the representing orbit family from such a sequence remains open.
+  note: Quantile extraction represents every coordinate-closure point by a countable family of mass at most one. Local Dirichlet recovery gives the Brownian superlevel upper bound, the fixed-time log-Laplace limsup and the killed one-path estimate below half the critical parameter.
 - paper:
     number: Lemma 3.5
     title: Two-sided factorial growth of Brownian moments
@@ -344,18 +338,15 @@ rows:
     number: Proposition 5.1
     title: Sharp two-sided moment bounds
     label: prop_mom
-  class: inputs-supplied
+  class: same-assumptions
   claims:
+  - wxz-ham/sharp-solution-moment-bounds
+  - wxz-ham/exact-solution-moments
   - wxz-ham/solution-sharp-bounds-from-unit-kernel
   - wxz-ham/solution-joint-moment-limit-from-unit-kernel
   - wxz-ham/physical-sharp-moment-lower
   - wxz-ham/physical-sharp-upper-from-unit-kernel
-  inputs:
-  - hypothesis: WXZ.SharpUnitKernelBound
-    text: The physical symmetrized spectral tensors at (t,x) = (1,0) satisfy the factorial bound of Lemma 5.4 for every n and every positive rate slack, with the manuscript’s variational constant.
-  note: The leading-constant lower bound holds without the unit-time tensor estimate. Using that estimate,
-    each positive slack gives a single upper-bound constant uniform over the noise, global solution, p ≥ 2,
-    t ≥ 0 and x. The two bounds give the joint limit.
+  note: The physical global solution and every global solution on the prescribed noise satisfy both exponential bounds. For each positive slack a single upper constant works for every real p ≥ 2, t ≥ 0 and x. They imply the joint limit.
 - paper:
     number: Lemma 5.2
     title: Lower bound for a fixed potential
@@ -386,16 +377,14 @@ rows:
     number: Lemma 5.4
     title: Sharp factorial bound for the unit-time chaos kernel
     label: claim
-  class: inputs-supplied
+  class: same-assumptions
   claims:
+  - wxz-ham/sharp-unit-kernel-bound
   - wxz-ham/physical-unit-kernel-from-stopped-integrability
   - wxz-ham/physical-symmetric-brownian-comparison
   - wxz-ham/physical-unit-kernel-from-brownian-moments
   - wxz-ham/brownian-coefficient-bound
-  inputs:
-  - hypothesis: WXZ.StoppedSubcriticalIntegrability
-    text: Proposition 3.2 on the actual two Brownian paths and independent exponential clocks.
-  note: Lemma 5.6 now supplies the signed-moment comparison at every positive order. Proposition 3.2 alone suffices to derive Lemma 5.4.
+  note: The physical symmetric tensor at time one satisfies the stated squared-norm estimate including n = 0, with the manuscript factorial power, exponential base and arbitrary positive rate slack.
 - paper:
     number: Lemma 5.5
     title: Frequency-integrated comparison with Brownian moments

@@ -49,7 +49,9 @@ occupation_anchor_moments	analysis	occupation_coordinates occupation_pair_witnes
 occupation_single_orbit	analysis	occupation_anchor_moments	2113-2176	Smooth square probability densities and arbitrary probabilities with positive atoms admit the local witnesses at their rates.
 occupation_family_component	analysis	occupation_single_orbit occupation_coordinates	2113-2176	Exact mass powers, escaped mass, component neighborhood witnesses and the band value for represented families.
 occupation_probability_sequence	analysis	occupation_coordinates	2113-2176	A countable set of tests separates the closure. Every closure point is a simultaneous limit of a single probability sequence.
-occupation_orbit_decomposition	external-and-proof	occupation_probability_sequence	2113-2176	Open representation of every coordinate-closure point by a countable family of total mass at most one.
+occupation_quantile_limits	analysis	occupation_probability_sequence	2113-2176	Quantile representation and simultaneous Helly selection on a common rank interval.
+occupation_rank_components	analysis	occupation_quantile_limits	2113-2176	Finite relative limits define countably many components. Tuples outside a common component escape compact subsets almost everywhere.
+occupation_orbit_decomposition	analysis	occupation_rank_components	2113-2176	All relative tests converge to the sum of the component integrals. Component masses sum to at most one.
 occupation_disjoint_generators	analysis	occupation_family_component	2113-2176	Finite disjoint generator tests add exactly; joint selection of suitable centers on a neighborhood is still needed.
 occupation_two_component	analysis	occupation_disjoint_generators occupation_family_component	2113-2176	Two distinct positive-mass indices give simultaneous separated centers and their mass-weighted sum of local costs, including repeated profiles.
 occupation_graph_coordinates	analysis	occupation_coordinates occupation_family_component	2113-2176	Connected edge products give relative coordinates. Cutting disconnected graphs gives all finite moments on the labelled orbit law.
