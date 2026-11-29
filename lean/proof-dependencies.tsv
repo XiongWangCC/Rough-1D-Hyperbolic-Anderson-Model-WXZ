@@ -42,7 +42,8 @@ occupation_LDP	external-and-proof	brownian	1866-1876,2113-2207	Mukherjee–Varad
 lem_band	probability	occupation_LDP lem_prod	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.
 prop_exp	probability	lem_tail_Y lem_band	1732-1747,1879-1921	Strictly subcritical exponential integrability of sqrt(abs(Y)); keep λ* exact.
 rmk_Y-moment	side-result	eq_Y-moment prop_exp	2289-2365	Factorial bounds for signed moments with nonsharp constants; independent side target.
-lem_tail	analysis	eq_Y-moment	3133-3142,3203-3309	Compare complex-frequency permutation sum with its zero-frequency value; retain the polynomial loss in n.
+permutation_group_shift	analysis	eq_Y-moment	3203-3309	Group by the first coordinate and translate the distinguished coordinate to bound the spatial integral with polynomial loss.
+lem_tail	analysis	eq_Y-moment permutation_group_shift	3133-3142,3203-3309	Compare complex-frequency permutation sum with its zero-frequency value; retain the polynomial loss in n.
 lem_brown	moment	lem_tail coeff_scale Lapa lem_series	3144-3155,3102-3130,3311-3347	Time Plancherel and scaling of the symmetrized kernel, Gamma/Stirling and Brownian moment identity.
 claim	moment	lem_brown prop_exp lem_series	3056-3064,3157-3195	Use exponential integrability and nth roots to recover the sharp exponential coefficient.
 upper	moment	construct chaos_hyp claim lem_series coeff_scale	3066-3099	Use exact coefficient scaling and factorial series, choose δ depending on ε, uniformly in real p,t,x.

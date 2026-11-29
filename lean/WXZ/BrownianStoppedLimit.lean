@@ -60,7 +60,7 @@ theorem tendsto_stoppedInteraction {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1
     Tendsto (cutoffL2 hhi) atTop (𝓝 (stoppedInteraction hlo hhi)) :=
   (cauchySeq_tendsto_of_complete (cutoffL2_cauchy hlo hhi)).choose_spec
 
-private theorem killedCutoff_memLp_nat {H R : ℝ} (hhi : H < 1/2) (hR : 0 < R)
+theorem killedCutoff_memLp_nat {H R : ℝ} (hhi : H < 1/2) (hR : 0 < R)
     (n : ℕ) [NeZero n] : MemLp (killedCutoff H R) n law := by
   apply (integrable_norm_rpow_iff (measurable_killedCutoff ..).aestronglyMeasurable
     (by exact_mod_cast NeZero.ne n) (by simp)).1

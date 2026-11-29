@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V15 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V16 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -188,7 +188,7 @@ rows:
     title: Two-sided factorial growth of Brownian moments
     label: rmk_Y-moment
   class: outside
-  note: The finite-band signed-moment identity is proved for odd and even orders. All even moments of the full stopped cutoff error now satisfy the quantitative tail bound. Signed-moment cutoff removal, the frequency rescaling and the lower and upper factorial estimates for the full-frequency interaction remain open.
+  note: The full signed-moment identity with its frequency normalization holds for all positive orders. The lower and upper factorial estimates remain open.
 - paper:
     number: Lemma 4.1
     title: Unsymmetrized wave kernel and factorial bounds
@@ -292,14 +292,17 @@ rows:
     number: Lemma 5.5
     title: Frequency-integrated comparison with Brownian moments
     label: lem_tail
-  class: outside
-  note: Requires the Brownian moment formula and polynomial loss when comparing all temporal frequencies with frequency
-    zero.
+  class: same-assumptions
+  claims:
+  - wxz-ham/normalized-brownian-moment
+  - wxz-ham/zero-frequency-brownian-moment
+  - wxz-ham/spatial-frequency-comparison
+  - wxz-ham/integrated-frequency-moment-comparison
+  note: The full stopped signed-moment formula and polynomial frequency comparison hold at every positive order. The temporal integral is finite and the comparison constant depends only on H.
 - paper:
     number: Lemma 5.6
     title: Symmetrized kernel controlled by Brownian moments
     label: lem_brown
   class: outside
   note: The fully symmetrized physical kernel has exact time scaling and finite product-spectral energy.
-    Its sharp comparison with signed Brownian moments still requires the cross-frequency permutation estimates
-    and the exact Gamma and factorial factors.
+    Lemma 5.5 supplies the integrated frequency bound. The time Plancherel identity for the full permutation sum and the sharp Gamma and factorial factors are still required.

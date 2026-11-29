@@ -66,3 +66,4 @@ import WXZ.BrownianCutoffMoments
 import WXZ.FixedInteractionLimit
 import WXZ.BrownianStoppedExponential
 import WXZ.SharpMomentAsymptotics
+import WXZ.FrequencyMomentComparison

@@ -75,14 +75,18 @@ private theorem crossAt_moment (ν : Measure ℝ) [IsFiniteMeasure ν] {s t : �
       rw [← integral_complex_ofReal]
       exact integral_congr_ae (.of_forall fun ξ => crossAt_mean hs ht ξ)
 
-private theorem integrable_permutation_square (ν : Measure ℝ) [IsFiniteMeasure ν] (n : ℕ) :
-    Integrable (fun ξ : Fin n → ℝ => permutationResolvent ξ ^ 2) (Measure.pi fun _ => ν) := by
+theorem measurable_permutationResolvent (n : ℕ) : Measurable (permutationResolvent (n := n)) := by
   let f := fun ξ : Fin n → ℝ => ∏ j, (2:ℝ)/(2+(cumulativeFrequency ξ j)^2)
   have hf : Continuous f := continuous_finsetProd _ fun j _ => continuous_const.div
     (continuous_const.add (((continuous_apply j).comp (cumulativeFrequency (n := n)).continuous_of_finiteDimensional).pow 2))
     (fun _ => by positivity)
-  have hm : Measurable (permutationResolvent (n := n)) := Finset.measurable_sum _ fun σ _ =>
+  exact Finset.measurable_sum _ fun σ _ =>
     hf.measurable.comp (Measurable.of_eval fun j => measurable_pi_apply (σ j))
+
+theorem integrable_permutation_square (ν : Measure ℝ) [IsFiniteMeasure ν] (n : ℕ) :
+    Integrable (fun ξ : Fin n → ℝ => permutationResolvent ξ ^ 2) (Measure.pi fun _ => ν) := by
+  let f := fun ξ : Fin n → ℝ => ∏ j, (2:ℝ)/(2+(cumulativeFrequency ξ j)^2)
+  have hm := measurable_permutationResolvent n
   refine (integrable_const ((n.factorial:ℝ)^2)).mono' (hm.pow_const 2).aestronglyMeasurable (.of_forall fun ξ => ?_)
   have h (σ : Equiv.Perm (Fin n)) : f (ξ ∘ σ) ≤ 1 := Finset.prod_le_one₀
     (fun _ _ => by positivity) (fun j _ => (div_le_one (by positivity)).2 (by linarith [sq_nonneg (cumulativeFrequency (ξ ∘ σ) j)]))

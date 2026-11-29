@@ -2007,3 +2007,59 @@ claims:
   keywords: [brownian, occupation]
   file: WXZ/FixedInteractionLimit.lean
   status: reusable
+- id: wxz-ham/stopped-signed-moment-limit
+  decl: WXZ.BrownianModel.tendsto_stopped_signed_moment
+  kind: theorem
+  summary: The signed moments of all positive integer orders converge along the full real cutoff radius to those of the stopped interaction.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/StoppedMomentConvergence.lean
+  status: internal
+- id: wxz-ham/full-spectral-permutation-moment
+  decl: WXZ.BrownianModel.full_permutation_moment
+  kind: theorem
+  summary: The full product-spectral integral of the squared permutation resolvent is finite and gives the signed Brownian moment.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/FullBrownianMoments.lean
+  status: internal
+- id: wxz-ham/normalized-brownian-moment
+  decl: WXZ.BrownianModel.stoppedInteraction_moment_eq
+  kind: theorem
+  summary: The signed moment of order n is the full unit-resolvent integral times (2^(-H)/pi)^n.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/FullBrownianMoments.lean
+  status: reusable
+- id: wxz-ham/zero-frequency-brownian-moment
+  decl: WXZ.BrownianModel.frequencyIntegral_zero_moment
+  kind: theorem
+  summary: The zero temporal frequency integral equals the signed Brownian moment times (2^H pi)^n.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/PermutationFrequencyGroups.lean
+  status: internal
+- id: wxz-ham/complex-permutation-group-shift
+  decl: WXZ.BrownianModel.complexGroup_sq_le
+  kind: theorem
+  summary: The squared norm of each complex permutation group is bounded by the product of the real groups translated by opposite frequencies.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/PermutationFrequencyGroups.lean
+  status: internal
+- id: wxz-ham/real-permutation-group-shift
+  decl: WXZ.BrownianModel.realGroup_unit_shift
+  kind: theorem
+  summary: Shifting the distinguished real frequency by a distance 1/n costs at most exp(2) in the real group.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/PermutationFrequencyGroups.lean
+  status: internal
+- id: wxz-ham/spatial-frequency-comparison
+  decl: WXZ.BrownianModel.spatial_frequency_comparison
+  kind: theorem
+  summary: Each spatial frequency integral is finite and controlled by its zero-frequency value with polynomial dependence on the order.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/WeightedFrequencyGroups.lean
+  status: internal
+- id: wxz-ham/integrated-frequency-moment-comparison
+  decl: WXZ.BrownianModel.frequency_moment_comparison
+  kind: theorem
+  summary: Lemma 5.5 bounds the temporal frequency integral by the signed moment with an order-independent constant and the exact exponential normalization.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/FrequencyMomentComparison.lean
+  status: reusable
