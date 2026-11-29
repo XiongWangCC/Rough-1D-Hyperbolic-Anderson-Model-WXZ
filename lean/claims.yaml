@@ -1825,3 +1825,87 @@ claims:
   keywords: [brownian, resolvent]
   file: WXZ/BrownianTimeGaps.lean
   status: internal
+- id: wxz-ham/clock-polynomial-integrability
+  decl: WXZ.BrownianModel.integrable_clock_pow
+  kind: theorem
+  summary: The powers of each actual unit exponential clock are integrable at every natural order.
+  keywords: [brownian, moments]
+  file: WXZ/ClockMoments.lean
+  status: internal
+- id: wxz-ham/finite-band-absolute-moments
+  decl: WXZ.BrownianModel.integrable_killedCutoff_abs_pow
+  kind: theorem
+  summary: On the four-factor model the stopped two-path interaction at positive finite radius has all absolute integer moments when H is less than one half.
+  keywords: [brownian, moments]
+  file: WXZ/ClockMoments.lean
+  status: internal
+- id: wxz-ham/positive-time-permutation-integral
+  decl: WXZ.OrderedTime.integral_by_permutation
+  kind: theorem
+  summary: Lebesgue integration of an integrable measurable complex function on the positive time cube decomposes into all chronological orderings with positive successive gaps and unit Jacobian.
+  keywords: [brownian, moments]
+  file: WXZ/OrderedTimeIntegration.lean
+  status: internal
+- id: wxz-ham/clock-independent-path-observation
+  decl: WXZ.BrownianModel.clock_weighted_observation
+  kind: theorem
+  summary: For either path and either clock the expectation of a measurable complex path observation on the survival event equals the survival probability times its expectation.
+  keywords: [brownian, moments]
+  file: WXZ/StoppedOccupation.lean
+  status: internal
+- id: wxz-ham/ordered-position-characters
+  decl: WXZ.BrownianModel.ordered_position_characters
+  kind: theorem
+  summary: The joint Fourier transform of one path at ordered positions factors over successive time gaps with the accumulated suffix frequencies.
+  keywords: [brownian, moments]
+  file: WXZ/StoppedOccupation.lean
+  status: internal
+- id: wxz-ham/stopped-occupation-time-integral
+  decl: WXZ.BrownianModel.stopped_multiplier_product
+  kind: theorem
+  summary: For every positive order the joint moment of stopped occupation Fourier multipliers is an integral over deterministic times with killing factor exp of minus their maximum.
+  keywords: [brownian, moments]
+  file: WXZ/StoppedOccupation.lean
+  status: internal
+- id: wxz-ham/stopped-occupation-prefix-sum
+  decl: WXZ.BrownianModel.stopped_multiplier_prefix
+  kind: theorem
+  summary: At every positive integer order the expectation of the product of occupation Fourier multipliers stopped at an independent unit exponential clock equals the sum of products of the manuscript’s prefix-frequency resolvents.
+  keywords: [brownian, moments]
+  file: WXZ/StoppedOccupation.lean
+  status: internal
+- id: wxz-ham/stopped-occupation-first-moment
+  decl: WXZ.BrownianModel.stopped_multiplier_mean
+  kind: theorem
+  summary: At any real frequency the expectation of the Fourier occupation multiplier stopped at the unit exponential clock is exactly 2/(2+ξ²).
+  keywords: [brownian, moments]
+  file: WXZ/StoppedOccupation.lean
+  status: internal
+- id: wxz-ham/two-path-fourier-product
+  decl: WXZ.BrownianModel.product_crossFactor_mean
+  kind: theorem
+  summary: At every positive order the two independent pairs of paths and clocks give the square of the real prefix-frequency permutation sum.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianCutoffMoments.lean
+  status: internal
+- id: wxz-ham/finite-band-signed-moment
+  decl: WXZ.BrownianModel.killedCutoff_moment
+  kind: theorem
+  summary: At any nonnegative finite radius and every positive integer order the signed stopped moment is the integral of the squared permutation sum against the actual restricted product spectral measure.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianCutoffMoments.lean
+  status: internal
+- id: wxz-ham/annular-signed-moment
+  decl: WXZ.BrownianModel.killedCutoff_sub_moment
+  kind: theorem
+  summary: For two nested frequency cutoffs the signed moment of their difference is given at every positive integer order by the squared permutation sum over the intervening band in each coordinate.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianCutoffMoments.lean
+  status: internal
+- id: wxz-ham/annular-even-moment-comparison
+  decl: WXZ.BrownianModel.killedCutoff_sub_abs_moment_le
+  kind: theorem
+  summary: At positive even orders the absolute moment of the difference between two finite cutoffs is bounded by the ordered frequency integral times the squared factorial.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianCutoffMoments.lean
+  status: internal

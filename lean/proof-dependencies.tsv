@@ -29,8 +29,10 @@ brownian	input-and-construction	-	1652-1730	Two independent Brownian motions and
 brownian_ordered_characters	probability	brownian	1937-1946	Factor the characters of finitely many ordered Brownian increments on the auxiliary space.
 brownian_gap_resolvents	analysis	-	1937-1946	Integrate the Gaussian and exponential survival factors on positive gaps to obtain the product of 2/(2+q²).
 stopped_occupation_moments	probability	brownian brownian_ordered_characters brownian_gap_resolvents	1937-1950	Identify the stopped Fourier occupation moment with the full permutation sum using Fubini, cumulative frequencies and ordered time domains.
-lem_tail_Y	probability	stopped_occupation_moments	1820-1844,1923-2111	Ordered times, even moments, cutoff removal, jointly measurable two-time limit and evaluation at random clocks.
-eq_Y-moment	probability	lem_tail_Y stopped_occupation_moments	2254-2287	Signed moments of Y at exponential clocks via permutations, including the frequency normalization.
+finite_band_signed_moments	probability	stopped_occupation_moments	1923-1977	At every positive order integrate the squared permutation resolvent on a finite band or the difference of two nested bands, with the physical product spectral measure.
+annular_ordered_comparison	analysis	finite_band_signed_moments	1952-2008	Apply Cauchy–Schwarz and permutation invariance to bound the absolute even moment by (n!)² times one ordered integral.
+lem_tail_Y	probability	annular_ordered_comparison	1820-1844,1923-2111	Ordered times, even moments, cutoff removal, jointly measurable two-time limit and evaluation at random clocks.
+eq_Y-moment	probability	lem_tail_Y finite_band_signed_moments	2254-2287	Signed moments of Y at exponential clocks via permutations, including the frequency normalization.
 occupation_LDP	external-and-proof	brownian	1866-1876,2113-2207	Mukherjee–Varadhan compactified occupation-measure LDP plus Varadhan integral lemma for the cutoff functional.
 lem_band	probability	occupation_LDP lem_prod	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.
 prop_exp	probability	lem_tail_Y lem_band	1732-1747,1879-1921	Strictly subcritical exponential integrability of sqrt(abs(Y)); keep λ* exact.
