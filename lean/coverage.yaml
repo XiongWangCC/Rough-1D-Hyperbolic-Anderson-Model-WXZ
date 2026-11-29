@@ -1,0 +1,447 @@
+schema: coverage/1
+kind: paper
+package: wxz-ham
+manuscript:
+  title: 'Hyperbolic Anderson model with time-independent rough noise: solvability and exact asymptotics'
+  version:
+    repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
+    commit: be8541d48f6555502a03b859b5cf7c2608a40805
+    sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
+summary: V29 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+  external statement comparison and registry verification receipts still outstanding.
+nothing_excluded:
+  reason: All 26 numbered items in the pinned manuscript have same-assumption proofs. The unnumbered one-dimensional extension is proved in SmoothExtension.lean. Source point P03 tracks author sign-off.
+rows:
+- paper:
+    number: Theorem 1.1
+    title: Optimal solvability
+    label: thm_ham
+  class: same-assumptions
+  claims:
+  - wxz-ham/optimal-solvability
+  - wxz-ham/global-physical-solution
+  - wxz-ham/bochner-chaos-mild-equivalence
+  note: For H < 1/2 on the prescribed noise, global existence and pointwise L² uniqueness hold exactly when H > −1/4.
+    For H ≤ −1/4 there is no solution on any positive time horizon. The Bochner Fourier and fully symmetrized
+    divergence formulations agree under the field conditions of Definition 2.3.
+- paper:
+    number: Theorem 1.2
+    title: Exact joint moment asymptotics
+    label: thm_mom
+  class: same-assumptions
+  claims:
+  - wxz-ham/exact-solution-moments
+  - wxz-ham/constructed-solution-exact-moments
+  - wxz-ham/moment-constant-paper-form
+  - wxz-ham/solution-joint-limit-from-stopped-integrability
+  - wxz-ham/solution-joint-limit-from-band-kill
+  - wxz-ham/solution-joint-limit-from-family-recovery
+  - wxz-ham/solution-joint-limit-from-finite-recovery
+  - wxz-ham/solution-limit-from-single-recovery
+  - wxz-ham/solution-limit-from-orbit-decompositions
+  - wxz-ham/solution-joint-limit-from-local-separation
+  - wxz-ham/solution-joint-limit-from-superlevels
+  - wxz-ham/solution-joint-limit-from-fixed-band-laplace
+  - wxz-ham/solution-joint-moment-limit-from-unit-kernel
+  - wxz-ham/physical-real-moments
+  note: On the prescribed Gaussian noise the constructed solution and every global solution in the strict Hurst interval have all finite real moments p ≥ 2 for t ≥ 0. The logarithmic limit at each x is joint over p ≥ 2 and t > 0 with diverging paper scale and has the constant in tpHK. The orbit representation and Dirichlet estimates have local proofs.
+- paper:
+    number: Corollary 1.3
+    title: Fixed-order and fixed-time limits
+    label: cor_mom
+  class: same-assumptions
+  claims:
+  - wxz-ham/solution-moment-corollary
+  - wxz-ham/solution-fixed-limits-from-unit-kernel
+  - wxz-ham/fixed-order-limit
+  - wxz-ham/fixed-time-limit
+  - wxz-ham/solution-joint-limit-corollary
+  note: Both limits hold for the same global solution and positive variational witness, for fixed real p ≥ 2 or for fixed t > 0 respectively.
+- paper:
+    number: Proposition 1.4
+    title: Chaos criterion on a finite or infinite time interval
+    label: prop_chaos
+  class: same-assumptions
+  claims:
+  - wxz-ham/physical-chaos-characterization
+  - wxz-ham/finite-horizon-chaos-criterion
+  - wxz-ham/bochner-chaos-mild-equivalence
+  note: For H < 1/2 and every positive finite or infinite horizon, existence is equivalent to finiteness of the
+    positive-order energy series at every point. The same theorem gives pointwise uniqueness, the convergent
+    physical expansion with uniquely determined symmetric kernels, and the second moment with constant term one.
+- paper:
+    number: Remark 1.5
+    title: The solvability threshold
+  class: same-assumptions
+  claims:
+  - wxz-ham/spectral-integral-threshold
+  - wxz-ham/solvable-without-dalang
+  - wxz-ham/three-halves-without-solution
+  - wxz-ham/negative-covariance-test
+  - wxz-ham/nonnegative-covariance-requires-half
+  note: The strict spectral threshold, both counterexample windows on the prescribed noise, and the obstruction to nonnegative covariance are proved.
+- paper:
+    number: Remark 1.6
+    title: Exact moment asymptotics for rough noise
+  class: same-assumptions
+  claims:
+  - wxz-ham/negative-covariance-test
+  - wxz-ham/nonnegative-covariance-requires-half
+  - wxz-ham/no-positive-convolution-square
+  - wxz-ham/homogeneous-moment-scale
+  - wxz-ham/frequency-loss-root
+  - wxz-ham/product-spectral-dilation
+  - wxz-ham/rough-potential-both-signs
+  - wxz-ham/fixed-potential-log-moment-lower
+  - wxz-ham/integrated-frequency-moment-comparison
+  - wxz-ham/exact-solution-moments
+  note: A difference of two Gaussians detects negative covariance on a nonnegative Schwartz test. The root of the frequency loss tends to one, and the scaled exponents agree. The sign and moment estimates apply to the prescribed noise.
+- paper:
+    number: Remark 1.7
+    title: Critical Brownian exponential moment
+  class: same-assumptions
+  claims:
+  - wxz-ham/parameter-kernel-envelope
+  - wxz-ham/solution-upper-at-coefficient-rate
+  - wxz-ham/stopped-absolute-moment-root
+  - wxz-ham/parameter-solution-upper
+  - wxz-ham/parameter-solution-order-two-limsup
+  - wxz-ham/supercritical-rate-strict
+  - wxz-ham/stopped-supercritical-nonintegrable
+  - wxz-ham/stopped-critical-supremum
+  - wxz-ham/actual-stopped-subcritical-integrability
+  - wxz-ham/physical-symmetric-brownian-comparison
+  note: Strict supercritical divergence follows by testing physical kernels against unit Schwartz potentials on the same Brownian model. Both limsup estimates retain the parameter. The critical endpoint is open.
+- paper:
+    number: Lemma 2.1
+    title: Squared Sobolev functions and variational scaling
+    label: lem_prod
+  class: same-assumptions
+  claims:
+  - wxz-ham/weak-profile-product-bound
+  - wxz-ham/variational-constant-positive-scaling
+  note: For −1/4 < H < 1/2, the square of every real weak Sobolev profile has a representative in the spectral
+    Hilbert space with norm at most 4 ‖g‖₂^(1+H) ‖g′‖₂^(1−H). The realized payoffs of all unit profiles
+    have a finite positive supremum. At noise coefficient κ > 0 the supremum equals κ^(2/(1+H)) times its value at one.
+- paper:
+    number: Lemma 2.2
+    title: Deterministic wave growth in a potential
+    label: wave_grow
+  class: same-assumptions
+  claims:
+  - wxz-ham/physical-wave-sharp-growth
+  - wxz-ham/classical-physical-picard-wave
+  - wxz-ham/positive-potential-eigenfunction
+  - wxz-ham/potential-variational-maximizer
+  note: For every real Schwartz potential with positive variational value Λ(V), the spatial supremum of the
+    physical Picard wave at each t ≥ 0 dominates cosh(t√Λ(V)). The variational maximizer yields a positive
+    classical eigenfunction, and direct differentiation supplies the required wave regularity.
+- paper:
+    number: Definition 2.3
+    title: Skorokhod random-field solution
+    label: def_sol
+  class: same-assumptions
+  claims:
+  - wxz-ham/skorokhod-solution
+  - wxz-ham/physical-bochner-fourier-equivalence
+  - wxz-ham/bochner-chaos-mild-equivalence
+  note: The field is jointly measurable and noise-measurable, with rectangle-local L² bounds, both initial traces
+    and an L² mild equation. Joint measurability, the local bound and time integrability suffice for equivalence of
+    the pathwise Fourier representative with the Bochner transform. The divergence agrees with the fully symmetrized raised series.
+- paper:
+    number: Remark 2.4
+    title: Weak initial velocity and order of integration
+    label: rem_order
+  class: same-assumptions
+  claims:
+  - wxz-ham/skorokhod-solution
+  - wxz-ham/full-weak-initial-velocity
+  - wxz-ham/pointwise-velocity-critical
+  - wxz-ham/pointwise-velocity-divergence
+  - wxz-ham/solution-mean
+  - wxz-ham/instantaneous-wave-energy
+  - wxz-ham/instantaneous-wave-divergence
+  - wxz-ham/instantaneous-wave-mean
+  - wxz-ham/instantaneous-wave-obstruction
+  note: For −1/4 < H ≤ 0 the spatially tested velocity vanishes and the pointwise L² velocity fails.
+    For every H ≤ 0 and r > 0 the normalized instantaneous wave energy is infinite. At every time s before
+    a solution’s horizon its mean is one, so the instantaneous product at lag r has no L²(Ω;ℋ) representative.
+    The mild equation takes the divergence of the time-integrated convolution.
+- paper:
+    number: Lemma 2.5
+    title: Gamma and factorial-series asymptotics
+    label: lem_series
+  class: same-assumptions
+  claims:
+  - wxz-ham/log-factorial-stirling-limit
+  - wxz-ham/gamma-factorial
+  - wxz-ham/gamma-factorial-equivalent
+  - wxz-ham/factorial-series-equivalent
+  - wxz-ham/factorial-series-global
+  note: Both precise equivalents hold for every positive real parameter with their stated constants. The global Gamma lower bound and series upper bound follow on the full ranges in the lemma.
+- paper:
+    number: Remark 3.1
+    title: Truncated occupation and the rough two-path pairing
+    label: rmk_loc-time
+  class: same-assumptions
+  claims:
+  - wxz-ham/occupation-multiplier
+  - wxz-ham/pathwise-occupation-bound
+  - wxz-ham/truncated-interaction-bound
+  - wxz-ham/finite-band-real-absolute-moments
+  - wxz-ham/joint-two-time-interaction
+  note: The occupation transform and pathwise bounds give the finite cutoff. All finite nonnegative real absolute moments exist at the clocks. On the rough interval the full interaction is represented by the two-path cutoff limit without assuming individual Hilbert-space local times.
+- paper:
+    number: Proposition 3.2
+    title: Subcritical exponential integrability
+    label: prop_exp
+  class: same-assumptions
+  claims:
+  - wxz-ham/actual-stopped-subcritical-integrability
+  - wxz-ham/stopped-subcritical-cutoff-removal
+  - wxz-ham/sqrt-occupation-self-comparison
+  - wxz-ham/stopped-subcritical-from-self-energies
+  - wxz-ham/stopped-path-observable-mass
+  - wxz-ham/stopped-self-from-fixed-time-rate
+  - wxz-ham/fixed-band-laplace-implies-killed
+  note: At every positive parameter strictly below the critical value, the actual two-path interaction at the independent unit exponential clocks has an integrable square-root exponential. The high-frequency cutoff error is absorbed with a parameter slack.
+- paper:
+    number: Lemma 3.3
+    title: Existence and high-frequency tail of the two-path limit
+    label: lem_tail_Y
+  class: same-assumptions
+  claims:
+  - wxz-ham/fixed-time-annular-decay
+  - wxz-ham/fixed-time-full-limit
+  - wxz-ham/joint-two-time-interaction
+  - wxz-ham/stopped-cutoff-full-limit
+  - wxz-ham/stopped-full-tail-moments
+  - wxz-ham/stopped-full-tail-exponential
+  note: For −1/4 < H < 1/2 the actual cutoffs have L2 limits at each nonnegative deterministic time pair and at the independent exponential clocks. One jointly measurable version recovers the stopped limit there almost surely. The even error moments and the rescaled square-root exponential satisfy ieq_tail_Y and exp33 uniformly for every radius at least one.
+- paper:
+    number: Lemma 3.4
+    title: Fixed-band Laplace bound and exponential killing
+    label: lem_band
+  class: same-assumptions
+  claims:
+  - wxz-ham/occupation-quantile-law
+  - wxz-ham/occupation-quantile-coordinates
+  - wxz-ham/occupation-rank-helly
+  - wxz-ham/escape-outside-rank-components
+  - wxz-ham/rank-profile-masses
+  - wxz-ham/rank-profile-coordinate-limit
+  - wxz-ham/occupation-orbit-decompositions
+  - wxz-ham/occupation-superlevel-upper
+  - wxz-ham/fixed-band-exp-integrable
+  - wxz-ham/fixed-band-laplace-limsup
+  - wxz-ham/fixed-band-killed-integrable
+  - wxz-ham/finite-band-kernel-continuity
+  - wxz-ham/finite-band-kernel-decay
+  - wxz-ham/finite-band-kernel-real
+  - wxz-ham/occupation-family-test-bound
+  - wxz-ham/occupation-band-coordinate
+  - wxz-ham/occupation-compact-band-continuity
+  - wxz-ham/occupation-band-extension-single
+  - wxz-ham/occupation-closed-superlevels
+  - wxz-ham/brownian-heat-tilt-step
+  - wxz-ham/brownian-heat-tilt-mesh
+  - wxz-ham/brownian-heat-occupation-mesh
+  - wxz-ham/heat-generator-taylor
+  - wxz-ham/continuous-occupation-sums
+  - wxz-ham/continuous-generator-exponential
+  - wxz-ham/finite-generator-crossing
+  - wxz-ham/brownian-quadratic-window
+  - wxz-ham/translated-generator-net
+  - wxz-ham/all-centers-occupation-tail
+  - wxz-ham/all-centers-occupation-rate
+  - wxz-ham/compact-generator-upper
+  - wxz-ham/superlevel-from-local-separation
+  - wxz-ham/pair-coordinate-generator
+  - wxz-ham/local-generator-dirac
+  - wxz-ham/smooth-dirichlet-recovery
+  - wxz-ham/anchor-power-coordinate
+  - wxz-ham/shifted-anchor-power
+  - wxz-ham/anchored-open-neighborhood
+  - wxz-ham/single-orbit-strict-generator
+  - wxz-ham/smooth-square-neighborhood
+  - wxz-ham/shrinking-test-at-atom
+  - wxz-ham/atom-infinite-local-cost
+  - wxz-ham/orbit-test-mass-scaling
+  - wxz-ham/family-shifted-anchor-moments
+  - wxz-ham/family-component-neighborhood
+  - wxz-ham/family-transfer-local-generator
+  - wxz-ham/family-atomic-component
+  - wxz-ham/family-smooth-component
+  - wxz-ham/disjoint-generator-additivity
+  - wxz-ham/joint-centers-local-generator
+  - wxz-ham/represented-family-band
+  - wxz-ham/separation-from-orbit-recovery
+  - wxz-ham/joined-anchor-moment
+  - wxz-ham/family-polynomial-marginal
+  - wxz-ham/family-near-anchor-pairs
+  - wxz-ham/distinct-anchor-pair-bound
+  - wxz-ham/two-component-joint-anchors
+  - wxz-ham/two-component-joint-generator
+  - wxz-ham/two-smooth-dirichlet-costs
+  - wxz-ham/countable-energy-from-finite
+  - wxz-ham/joint-recovery-from-finite
+  - wxz-ham/connected-graph-coordinate
+  - wxz-ham/graph-cut-factorization
+  - wxz-ham/represented-graph-moments
+  - wxz-ham/represented-marked-polynomials
+  - wxz-ham/distinct-label-rectangle
+  - wxz-ham/finite-joint-anchors
+  - wxz-ham/finite-component-transfer
+  - wxz-ham/joint-recovery-from-single
+  - wxz-ham/occupation-score-bound
+  - wxz-ham/occupation-probability-score
+  - wxz-ham/occupation-score-density-test
+  - wxz-ham/occupation-score-density
+  - wxz-ham/singular-orbit-infinite-cost
+  - wxz-ham/square-root-score-primitive
+  - wxz-ham/occupation-score-profile
+  - wxz-ham/single-orbit-dirichlet-recovery
+  - wxz-ham/joint-family-dirichlet-recovery
+  - wxz-ham/countable-occupation-topology
+  - wxz-ham/occupation-probability-sequence
+  - wxz-ham/orbit-decompositions-from-extraction
+  - wxz-ham/band-energy-translate
+  - wxz-ham/physical-band-energy
+  - wxz-ham/empirical-occupation-probability
+  - wxz-ham/brownian-orbit-energy
+  - wxz-ham/band-orbit-invariance
+  - wxz-ham/band-configuration-mass-bound
+  - wxz-ham/band-configuration-variational-bound
+  - wxz-ham/bounded-laplace-upper
+  - wxz-ham/band-laplace-from-superlevels
+  - wxz-ham/band-kill-from-superlevels
+  note: Quantile extraction represents every coordinate-closure point by a countable family of mass at most one. Local Dirichlet recovery gives the Brownian superlevel upper bound, the fixed-time log-Laplace limsup and the killed one-path estimate below half the critical parameter.
+- paper:
+    number: Lemma 3.5
+    title: Two-sided factorial growth of Brownian moments
+    label: rmk_Y-moment
+  class: same-assumptions
+  claims:
+  - wxz-ham/frequency-integral-factorial-lower
+  - wxz-ham/stopped-signed-factorial-bounds
+  - wxz-ham/actual-stopped-subcritical-integrability
+  - wxz-ham/stopped-signed-moment-limit
+  note: The signed moments at every positive integer order, including odd orders, satisfy the factorial-squared bounds with constants depending only on H.
+- paper:
+    number: Lemma 4.1
+    title: Unsymmetrized wave kernel and factorial bounds
+    label: lem_wker
+  class: same-assumptions
+  claims:
+  - wxz-ham/physical-tensor-gamma-factorial
+  note: For each −1/4 < H < 1/2 one constant works for all positive orders, nonnegative times and spatial
+    points for the actual real noise tensors. The physical Fourier representatives, including the ordered
+    time-simplex normalization, are identified in the project.
+- paper:
+    number: Proposition 4.2
+    title: Global solution and coarse moments
+    label: prop_ham_up
+  class: same-assumptions
+  claims:
+  - wxz-ham/physical-rough-moments
+  - wxz-ham/physical-real-moments
+  - wxz-ham/physical-chaos-lp-uniform
+  - wxz-ham/physical-chaos-lp-tail
+  - wxz-ham/wiener-ito-hypercontractivity
+  - wxz-ham/local-solution-rough-moments
+  note: For −1/4 < H < 1/2, the physical kernel energy series is finite at each point, and the global solution
+    is unique on the given noise. One C_H > 0 bounds its Lᵖ norm by C_H exp(C_H (p−1)^(1/(2H+1)) t^((2H+2)/(2H+1)))
+    for every finite real p ≥ 2, t ≥ 0 and x in ℝ. The chaos sums converge to this solution in Lᵖ uniformly
+    on every finite time strip.
+- paper:
+    number: Remark 4.3
+    title: Pointwise initial velocity
+    label: rem_init
+  class: same-assumptions
+  claims:
+  - wxz-ham/first-velocity-integrability
+  - wxz-ham/first-velocity-positivity
+  - wxz-ham/first-velocity-energy
+  - wxz-ham/pointwise-velocity-upper
+  - wxz-ham/pointwise-velocity-uniform-limit
+  - wxz-ham/pointwise-velocity-lower
+  - wxz-ham/pointwise-velocity-critical
+  - wxz-ham/pointwise-velocity-divergence
+  - wxz-ham/full-weak-initial-velocity
+  note: For every global solution in −1/4 < H < 1/2, the L² initial velocity tends to zero uniformly in x for
+    H > 0. The exact first-chaos lower bound has factor t^(2H)/(2π). At H = 0 it stays positive, and for H < 0
+    the norm diverges at each x. The spatially tested velocity is zero throughout. The paper also labels this remark rem_vel.
+- paper:
+    number: Proposition 5.1
+    title: Sharp two-sided moment bounds
+    label: prop_mom
+  class: same-assumptions
+  claims:
+  - wxz-ham/sharp-solution-moment-bounds
+  - wxz-ham/exact-solution-moments
+  - wxz-ham/solution-sharp-bounds-from-unit-kernel
+  - wxz-ham/solution-joint-moment-limit-from-unit-kernel
+  - wxz-ham/physical-sharp-moment-lower
+  - wxz-ham/physical-sharp-upper-from-unit-kernel
+  note: The physical global solution and every global solution on the prescribed noise satisfy both exponential bounds. For each positive slack a single upper constant works for every real p ≥ 2, t ≥ 0 and x. They imply the joint limit.
+- paper:
+    number: Lemma 5.2
+    title: Lower bound for a fixed potential
+    label: lem_prof
+  class: same-assumptions
+  claims:
+  - wxz-ham/fixed-potential-log-moment-lower
+  - wxz-ham/physical-picard-coefficient-pairing
+  - wxz-ham/physical-potential-s-transform
+  - wxz-ham/physical-picard-holder-cost
+  note: For each admissible real Schwartz potential of positive Λ(V), real p ≥ 2 and positive time before
+    a solution’s horizon, its log moment obeys the manuscript’s lower bound with cost ‖V‖²/2 and additive
+    term −log 2. The Wick pairing gives the physical Picard series. Translating the potential gives the
+    spatial supremum at the prescribed field point.
+- paper:
+    number: Lemma 5.3
+    title: Optimized profile equals the leading constant
+    label: common_C
+  class: same-assumptions
+  claims:
+  - wxz-ham/physical-dual-sphere-pairings
+  - wxz-ham/physical-dual-sphere-values
+  - wxz-ham/physical-potential-optimization
+  note: The fixed-radius optimization uses the physical pairings with admissible real Schwartz potentials and
+    the unit weak Sobolev profiles. Restricting to Λ(V) > 0 and optimizing over the squared dual radius gives
+    the manuscript's K_H for every −1/4 < H < 1/2.
+- paper:
+    number: Lemma 5.4
+    title: Sharp factorial bound for the unit-time chaos kernel
+    label: claim
+  class: same-assumptions
+  claims:
+  - wxz-ham/sharp-unit-kernel-bound
+  - wxz-ham/physical-unit-kernel-from-stopped-integrability
+  - wxz-ham/physical-symmetric-brownian-comparison
+  - wxz-ham/physical-unit-kernel-from-brownian-moments
+  - wxz-ham/brownian-coefficient-bound
+  note: The physical symmetric tensor at time one satisfies the stated squared-norm estimate including n = 0, with the manuscript factorial power, exponential base and arbitrary positive rate slack.
+- paper:
+    number: Lemma 5.5
+    title: Frequency-integrated comparison with Brownian moments
+    label: lem_tail
+  class: same-assumptions
+  claims:
+  - wxz-ham/normalized-brownian-moment
+  - wxz-ham/zero-frequency-brownian-moment
+  - wxz-ham/spatial-frequency-comparison
+  - wxz-ham/integrated-frequency-moment-comparison
+  note: The full stopped signed-moment formula and polynomial frequency comparison hold at every positive order. The temporal integral is finite and the comparison constant depends only on H.
+- paper:
+    number: Lemma 5.6
+    title: Symmetrized kernel controlled by Brownian moments
+    label: lem_brown
+  class: same-assumptions
+  claims:
+  - wxz-ham/symmetric-kernel-time-plancherel
+  - wxz-ham/symmetric-damped-frequency-energy
+  - wxz-ham/symmetric-tensor-gamma-frequency
+  - wxz-ham/sharp-real-gamma-factorial-comparison
+  - wxz-ham/physical-symmetric-brownian-comparison
+  note: The same physical symmetric tensor and stopped two-path interaction satisfy brown_bd for every positive order throughout the rough interval, with the stated factorial power, n squared and exact exponential base.

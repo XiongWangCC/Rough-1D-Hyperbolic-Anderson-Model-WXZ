@@ -1,0 +1,31 @@
+name = "wxz-ham"
+version = "0.1.0"
+defaultTargets = ["WXZ"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "WXZ"
+
+[[lean_lib]]
+name = "MarkovSemigroups"
+srcDir = "third-party/markov-semigroups"
+globs = ["MarkovSemigroups.+"]
+
+[[lean_lib]]
+name = "ChenH1"
+srcDir = "third-party/chen-h1"
+globs = ["ChenH1.+"]
+
+[[lean_lib]]
+name = "BrownianMotion"
+srcDir = "third-party/wiener"
+globs = ["BrownianMotion.+"]
+
+[[lean_lib]]
+name = "KolmogorovExtension4"
+srcDir = "third-party/wiener"
+globs = ["KolmogorovExtension4.+"]

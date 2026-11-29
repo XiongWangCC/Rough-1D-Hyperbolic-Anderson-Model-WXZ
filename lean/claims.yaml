@@ -1,0 +1,3374 @@
+schema: claims/1
+package: wxz-ham
+claims:
+- id: wxz-ham/frequency-sheet-expansion
+  decl: WXZ.FrequencySheets.expand
+  kind: theorem
+  summary: The finite product of adjacent sums expands over endpoint choices, with each coordinate raised to its
+    fiber multiplicity.
+  keywords:
+  - frequency
+  - expansion
+  file: WXZ/FrequencySheets.lean
+  status: internal
+- id: wxz-ham/frequency-sheet-multiplicities
+  decl: WXZ.FrequencySheets.multiplicity_le_two
+  kind: theorem
+  summary: At most two adjacent factors can contribute power to a given cumulative frequency.
+  keywords:
+  - frequency
+  - multiplicity
+  file: WXZ/FrequencySheets.lean
+  status: internal
+- id: wxz-ham/frequency-sheet-degree
+  decl: WXZ.FrequencySheets.multiplicity_sum
+  kind: theorem
+  summary: The sum of the endpoint multiplicities equals the number of factors.
+  keywords:
+  - frequency
+  - degree
+  file: WXZ/FrequencySheets.lean
+  status: internal
+- id: wxz-ham/factorial-series-rate
+  decl: WXZ.factorial_power_series_exp_slack
+  kind: theorem
+  summary: For each a and epsilon positive, the factorial power series at s is bounded by C exp((a+epsilon)s), uniformly
+    for s nonnegative.
+  keywords:
+  - factorial
+  - asymptotics
+  file: WXZ/FactorialRate.lean
+  status: internal
+- id: wxz-ham/chaos-factorial-summability
+  decl: WXZ.summable_factorial_mul_kernel_sq
+  kind: theorem
+  summary: A nonnegative sequence dominated by the factorial kernel estimate has summable chaos energies after multiplication
+    by n!.
+  keywords:
+  - chaos
+  - factorial
+  file: WXZ/ChaosSeries.lean
+  status: internal
+- id: wxz-ham/chaos-uniform-convergence
+  decl: WXZ.uniform_chaos_of_factorial_bound
+  kind: theorem
+  summary: A uniform factorial majorant on a set implies uniform convergence of the corresponding series there.
+  keywords:
+  - chaos
+  - convergence
+  file: WXZ/ChaosSeries.lean
+  status: internal
+- id: wxz-ham/orthogonal-chaos-energy
+  decl: WXZ.norm_sq_orthogonal_series
+  kind: theorem
+  summary: For a supplied orthogonal family of linear isometries the squared norm of a convergent Wiener-normalized
+    sum is the factorially weighted sum of squared inputs.
+  keywords:
+  - chaos
+  - hilbert
+  file: WXZ/ChaosSeries.lean
+  status: internal
+- id: wxz-ham/scalar-variational-maximum
+  decl: WXZ.VariationalConstant.isGreatest_profile
+  kind: theorem
+  summary: Given G positive and H above the threshold, the scalar variational objective attains its explicit maximum.
+  keywords:
+  - variational
+  - optimization
+  file: WXZ/VariationalConstant.lean
+  status: internal
+- id: wxz-ham/sharp-coefficient-identity
+  decl: WXZ.VariationalConstant.sharpCoefficient_base
+  kind: theorem
+  summary: The explicit positive scalar bases in the upper and lower sharp-constant calculations agree.
+  keywords:
+  - variational
+  - coefficients
+  file: WXZ/VariationalConstant.lean
+  status: internal
+- id: wxz-ham/test-potential-dilation
+  decl: WXZ.VariationalConstant.testPotential_scaling
+  kind: theorem
+  summary: The deterministic test-potential scale satisfies the two dilation identities for p at least two and positive
+    time.
+  keywords:
+  - variational
+  - scaling
+  file: WXZ/VariationalConstant.lean
+  status: internal
+- id: wxz-ham/moment-squeeze
+  decl: WXZ.MomentLimits.jointLimit_of_exp_bounds
+  kind: theorem
+  summary: Uniform upper exponential bounds with arbitrarily small slack and the lower bound imply the joint logarithmic
+    asymptotic for the supplied norm function.
+  keywords:
+  - moments
+  - limits
+  file: WXZ/MomentLimits.lean
+  status: internal
+- id: wxz-ham/fixed-order-limit
+  decl: WXZ.MomentLimits.fixedOrder
+  kind: theorem
+  summary: Specializing the joint limit of a given log-moment function at a fixed real p gives the large-time coefficient.
+  keywords:
+  - moments
+  - limits
+  file: WXZ/MomentLimits.lean
+  status: reusable
+  hypotheses:
+  - WXZ.MomentLimits.JointLimit
+- id: wxz-ham/fixed-time-limit
+  decl: WXZ.MomentLimits.fixedTime
+  kind: theorem
+  summary: Specializing the joint limit of a given log-moment function at a fixed positive time gives the large-order
+    coefficient.
+  keywords:
+  - moments
+  - limits
+  file: WXZ/MomentLimits.lean
+  status: reusable
+  hypotheses:
+  - WXZ.MomentLimits.JointLimit
+- id: wxz-ham/cumulative-frequency-jacobian
+  decl: WXZ.cumulativeFrequency_measurePreserving
+  kind: theorem
+  summary: The coordinate map from increments to cumulative frequencies preserves Lebesgue measure on every finite
+    real product.
+  keywords:
+  - frequency
+  - measure
+  file: WXZ/CumulativeFrequency.lean
+  status: internal
+- id: wxz-ham/cumulative-frequency-inverse
+  decl: WXZ.difference_cumulativeFrequency
+  kind: theorem
+  summary: The first difference of the cumulative frequency vector recovers every original increment, including
+    the first coordinate.
+  keywords:
+  - frequency
+  - coordinates
+  file: WXZ/CumulativeFrequency.lean
+  status: internal
+- id: wxz-ham/full-symmetrization
+  decl: WXZ.symmetrizeKernel_norm_le
+  kind: theorem
+  summary: Averaging all permutations of a spectral product kernel contracts its L2 norm for a sigma-finite factor
+    measure.
+  keywords:
+  - kernel
+  - symmetry
+  file: WXZ/Symmetrization.lean
+  status: internal
+- id: wxz-ham/partial-symmetrization
+  decl: WXZ.symmetrizeExceptLast_norm_le
+  kind: theorem
+  summary: Averaging permutations of the active variables while fixing the reserved coordinate contracts the product
+    L2 norm.
+  keywords:
+  - kernel
+  - symmetry
+  file: WXZ/Symmetrization.lean
+  status: internal
+- id: wxz-ham/brownian-coefficient-bound
+  decl: WXZ.coefficient_bound_of_brownian_comparison
+  kind: theorem
+  summary: Subcritical exponential integrability and the signed Brownian moment comparison yield the sharp factorial
+    coefficient bound for a supplied energy sequence.
+  keywords:
+  - brownian
+  - moments
+  - kernel
+  file: WXZ/BrownianMoments.lean
+  status: reusable
+- id: wxz-ham/wave-fourier
+  decl: WXZ.fourierPositive_waveKernel
+  kind: theorem
+  summary: The positive-sign angular Fourier transform of the physical interval wave kernel is t sinc(t xi) including
+    frequency zero.
+  keywords:
+  - fourier
+  - wave
+  file: WXZ/WaveFourier.lean
+  status: internal
+- id: wxz-ham/wave-laplace
+  decl: WXZ.fourierPositive_waveKernel_laplace
+  kind: theorem
+  summary: For every frequency and Re z positive the damped Fourier multiplier of the physical wave kernel is integrable
+    with Laplace transform 1/(z²+xi²).
+  keywords:
+  - laplace
+  - wave
+  file: WXZ/WaveLaplace.lean
+  status: internal
+- id: wxz-ham/scalar-resolvent
+  decl: WXZ.scalarResolvent_integral_bound
+  kind: theorem
+  summary: The scalar wave resolvent squared is integrable against the power alpha for 0 ≤ alpha < 3, with a uniform-in-frequency
+    bound.
+  keywords:
+  - resolvent
+  - integral
+  file: WXZ/ScalarResolvent.lean
+  status: internal
+- id: wxz-ham/spatial-resolvent
+  decl: WXZ.spatial_resolvent_bound
+  kind: theorem
+  summary: The genuine adjacent-difference numerator divided by the resolvent product on R^n is integrable, with
+    one constant C(H) for all n and omega.
+  keywords:
+  - resolvent
+  - kernel
+  file: WXZ/KernelWeight.lean
+  status: internal
+- id: wxz-ham/second-chaos-divergence
+  decl: WXZ.SecondChaos.symmetricCoefficient_energy_eq_top
+  kind: theorem
+  summary: The normalized spectral energy of the explicitly symmetrized second coefficient is infinite at each positive
+    time when H ≤ -1/4, including equality.
+  keywords:
+  - chaos
+  - divergence
+  file: WXZ/SecondChaos.lean
+  status: internal
+- id: wxz-ham/gamma-factorial
+  decl: WXZ.gamma_factorial_lower
+  kind: theorem
+  summary: For b > 0 and integer n at least one, Euler’s Gamma integral dominates exp(-2n) times (n!)^b.
+  keywords:
+  - gamma
+  - factorial
+  file: WXZ/KernelTime.lean
+  status: internal
+- id: wxz-ham/occupation-multiplier
+  decl: WXZ.Occupation.multiplier_eq_fourier
+  kind: theorem
+  summary: The pathwise time-integrated phase equals the Fourier integral of the occupation measure of a measurable
+    path.
+  keywords:
+  - occupation
+  - fourier
+  file: WXZ/Occupation.lean
+  status: internal
+- id: wxz-ham/truncated-interaction-bound
+  decl: WXZ.Occupation.interaction_norm_le
+  kind: theorem
+  summary: A pathwise bound for the band-limited two-path interaction has the cutoff power R^(2-2H) and is linear
+    in both times.
+  keywords:
+  - occupation
+  - truncation
+  file: WXZ/Occupation.lean
+  status: internal
+- id: wxz-ham/ordered-kernel-laplace
+  decl: WXZ.orderedWave_laplace
+  kind: theorem
+  summary: The positive-time Laplace transform of the recursively ordered wave kernel factors into the initial 1/z
+    and one resolvent for each cumulative frequency.
+  keywords:
+  - laplace
+  - kernel
+  file: WXZ/OrderedKernel.lean
+  status: internal
+- id: wxz-ham/ordered-kernel-dilation
+  decl: WXZ.orderedWave_dilate
+  kind: theorem
+  summary: Scaling time by c>0 multiplies the ordered kernel by c^(2n) and multiplies each frequency by c.
+  keywords:
+  - kernel
+  - scaling
+  file: WXZ/OrderedKernel.lean
+  status: internal
+- id: wxz-ham/angular-plancherel
+  decl: WXZ.fourierPositive_plancherel
+  kind: theorem
+  summary: For L1 and L2 functions, the literal positive-sign angular Fourier integral satisfies the Plancherel
+    identity with factor 1/(2π).
+  keywords:
+  - fourier
+  - integral
+  file: WXZ/Plancherel.lean
+  status: internal
+- id: wxz-ham/ordered-kernel-plancherel
+  decl: WXZ.orderedWave_plancherel
+  kind: theorem
+  summary: The squared norm of the damped ordered time kernel integrates to the squared modulus of the product of
+    complex wave resolvents, at each fixed frequency vector.
+  keywords:
+  - kernel
+  - fourier
+  - resolvent
+  file: WXZ/KernelPlancherel.lean
+  status: internal
+- id: wxz-ham/schwartz-spectral-test
+  decl: WXZ.fourierPositive_memLp_spectral
+  kind: theorem
+  summary: For H < 1/2 the Fourier transform of every real Schwartz test is square integrable against the WXZ spectral
+    measure.
+  keywords:
+  - spectral
+  - fourier
+  - noise
+  file: WXZ/RandomField.lean
+  status: internal
+- id: wxz-ham/gaussian-test-covariance
+  decl: WXZ.SpatialGaussianField.test_covariance
+  kind: theorem
+  summary: The covariance on real Schwartz tests is their real inner product in the prescribed weighted Fourier
+    realization.
+  keywords:
+  - noise
+  - covariance
+  file: WXZ/RandomField.lean
+  status: internal
+- id: wxz-ham/wick-exponential-norm
+  decl: WXZ.wickExponential_lpNorm
+  kind: theorem
+  summary: For a given isonormal Gaussian field, the Wick exponential has its exact Lq norm for every real q > 0.
+  keywords:
+  - gaussian
+  - moments
+  file: WXZ/WickExponential.lean
+  status: internal
+- id: wxz-ham/solution-mean
+  decl: WXZ.IsSkorokhodSolutionOn.expectation_eq_one
+  kind: theorem
+  summary: Every solution in the stated class has expectation one at each positive time in its horizon and each
+    spatial point.
+  keywords:
+  - solution
+  - expectation
+  file: WXZ/SolutionTests.lean
+  status: internal
+- id: wxz-ham/polynomial-test
+  decl: WXZ.IsSkorokhodSolutionOn.polynomial_test
+  kind: theorem
+  summary: Testing a solution against Gaussian monomials yields the adjoint relation for its represented physical
+    time convolution.
+  keywords:
+  - solution
+  - gaussian
+  file: WXZ/RandomField.lean
+  status: internal
+- id: wxz-ham/solution-joint-limit-corollary
+  decl: WXZ.corollary_of_exactMoments
+  kind: theorem
+  summary: The assumed exact joint asymptotic for the actual solution moment yields both one-parameter limits, with
+    the same variational constant.
+  keywords:
+  - moments
+  - limits
+  file: WXZ/Manuscript.lean
+  status: reusable
+  hypotheses:
+  - WXZ.ExactMomentAsymptotics
+- id: wxz-ham/skorokhod-solution
+  decl: WXZ.IsSkorokhodSolutionOn
+  kind: definition
+  summary: Definition 2.3 in a spectral realization with chosen measurable representatives, weak initial velocity
+    and a domain-bearing divergence acting on the time convolution.
+  keywords:
+  - solution
+  - definition
+  file: WXZ/RandomField.lean
+  status: reusable
+- id: wxz-ham/gaussian-polynomial-totality
+  decl: WXZ.SpatialGaussianField.polynomial_totality
+  kind: theorem
+  summary: A noise-observable L2 variable orthogonal to all Gaussian monomials is zero, for an arbitrary prescribed
+    spatial isonormal process on a probability space.
+  keywords:
+  - gaussian
+  - density
+  file: WXZ/GaussianTotality.lean
+  status: internal
+- id: wxz-ham/polynomial-divergence
+  decl: WXZ.SpatialGaussianField.divergence
+  kind: construction
+  summary: The polynomial adjoint graph determines a domain-bearing divergence for the prescribed isonormal noise
+    on its observable subspace.
+  keywords:
+  - gaussian
+  - divergence
+  file: WXZ/GaussianTotality.lean
+  status: internal
+- id: wxz-ham/closed-divergence
+  decl: WXZ.GaussianDivergence.isClosed
+  kind: theorem
+  summary: The observable Gaussian polynomial adjoint graph is closed in the product of the two L2 spaces.
+  keywords:
+  - gaussian
+  - divergence
+  file: WXZ/GaussianCore.lean
+  status: internal
+- id: wxz-ham/second-wick-test
+  decl: WXZ.IsSkorokhodSolutionOn.secondWick_test
+  kind: theorem
+  summary: Every local candidate solution satisfies the mixed second Wick testing identity with its represented physical time convolution.
+  keywords: [chaos, divergence, solution]
+  file: WXZ/SolutionTests.lean
+  status: internal
+- id: wxz-ham/second-coefficient-means
+  decl: WXZ.IsSkorokhodSolutionOn.second_coefficient_means
+  kind: theorem
+  summary: Both contractions of the second Wick test equal Hilbert pairings with the Bochner first moments of the spectral convolution representative.
+  keywords: [chaos, solution, convolution]
+  file: WXZ/ConvolutionTests.lean
+  status: internal
+- id: wxz-ham/physical-mean-convolution
+  decl: WXZ.IsSkorokhodSolutionOn.mean_time_convolution
+  kind: theorem
+  summary: The physical convolution paired with the unit random variable equals the deterministic time integral of the wave kernel.
+  keywords: [wave, convolution]
+  file: WXZ/ConvolutionTests.lean
+  status: internal
+- id: wxz-ham/weighted-fourier-fubini
+  decl: WXZ.IsSkorokhodSolutionOn.fourier_weighted_convolution
+  kind: theorem
+  summary: For each physical convolution representative and each square-integrable random weight, expectation commutes with its spatial Fourier integral at every frequency.
+  keywords: [fourier, convolution, solution]
+  file: WXZ/ConvolutionFubini.lean
+  status: internal
+- id: wxz-ham/mean-fourier-triangle
+  decl: WXZ.IsSkorokhodSolutionOn.mean_fourier_triangle
+  kind: theorem
+  summary: The expected physical Fourier transform equals the positive-sign Fourier transform of the deterministic triangular kernel at every frequency.
+  keywords: [fourier, wave]
+  file: WXZ/ConvolutionFubini.lean
+  status: internal
+- id: wxz-ham/weighted-spectral-pairing
+  decl: WXZ.IsSkorokhodSolutionOn.spectral_weighted_pair
+  kind: theorem
+  summary: Pairing the weighted mean of a spectral representative against any noise direction gives the physical weighted Fourier formula integrated against that direction.
+  keywords: [fourier, convolution, solution]
+  file: WXZ/SpectralPairing.lean
+  status: internal
+- id: wxz-ham/deterministic-second-wick-test
+  decl: WXZ.IsSkorokhodSolutionOn.secondWick_deterministic
+  kind: theorem
+  summary: Every local candidate's mixed Wick test equals the sum of two deterministic iterated integrals in the two test directions.
+  keywords: [chaos, convolution, solution]
+  file: WXZ/SpectralPairing.lean
+  status: internal
+- id: wxz-ham/finite-wick-test-energy
+  decl: WXZ.IsSkorokhodSolutionOn.secondTest_bessel
+  kind: theorem
+  summary: Finite sums of squared deterministic contractions for an orthonormal family of Wick pairs are bounded by the centered candidate's squared L2 norm.
+  keywords: [chaos, solution]
+  file: WXZ/SpectralPairing.lean
+  status: internal
+- id: wxz-ham/physical-second-wave-transform
+  decl: WXZ.physicalSecondTransform_symm
+  kind: theorem
+  summary: At the spatial origin the symmetrized two-frequency transform of the ordered physical wave factors equals the explicit second-chaos coefficient for all angular frequencies.
+  keywords: [wave, fourier, chaos]
+  file: WXZ/SecondWaveTransform.lean
+  status: internal
+- id: wxz-ham/first-spectral-multiplier
+  decl: WXZ.IsSkorokhodSolutionOn.first_spectral_multiplier
+  kind: theorem
+  summary: Every candidate's first Gaussian test is given by the translated time-integrated sinc multiplier on every spectral test direction.
+  keywords: [fourier, chaos, wave]
+  file: WXZ/SecondWaveTransform.lean
+  status: internal
+- id: wxz-ham/schwartz-second-wick-kernel
+  decl: WXZ.IsSkorokhodSolutionOn.secondWick_schwartz_kernel
+  kind: theorem
+  summary: At the spatial origin every local candidate's mixed Wick test on real Schwartz directions equals the double spectral integral of twice the explicit symmetric second coefficient against the real part of the product of the two Fourier tests.
+  keywords: [solution, chaos, fourier]
+  file: WXZ/WaveSpectralTests.lean
+  status: internal
+- id: wxz-ham/schwartz-test-closure
+  decl: WXZ.spectralSpace_eq_schwartz_test_closure
+  kind: theorem
+  summary: The embedded real Schwartz test directions in the mixed Wick identity have dense real linear span in the spectral noise Hilbert space when H is less than one half.
+  keywords: [solution, fourier]
+  file: WXZ/WaveSpectralTests.lean
+  status: internal
+- id: wxz-ham/mixed-gaussian-fourth-moment
+  decl: WXZ.SpatialGaussianField.mixedFourthMoment
+  kind: theorem
+  summary: The fourth mixed moment of four prescribed noise coordinates is the sum of the three covariance pairings.
+  keywords: [gaussian, moment]
+  file: WXZ/WickFourthMoment.lean
+  status: internal
+- id: wxz-ham/mixed-wick-inner
+  decl: WXZ.wickPair_inner
+  kind: theorem
+  summary: Centering each quadratic product leaves exactly the two cross contractions in its real L2 inner product.
+  keywords: [chaos, gaussian]
+  file: WXZ/WickFourthMoment.lean
+  status: internal
+- id: wxz-ham/second-wiener-ito-pair
+  decl: WXZ.secondWienerIto_pair
+  kind: theorem
+  summary: The continuous second integral on the completed symmetric square sends each averaged elementary tensor to its mixed Wick pair on the given noise.
+  keywords: [chaos, gaussian]
+  file: WXZ/SecondWickIsometry.lean
+  status: internal
+- id: wxz-ham/second-wiener-ito-norm
+  decl: WXZ.secondWienerIto_norm_sq
+  kind: theorem
+  summary: For every tensor in the completed symmetric square of the spectral noise space, the squared L2 norm of its second Wiener–Itô integral equals twice the squared Hilbert tensor norm.
+  keywords: [chaos, gaussian]
+  file: WXZ/SecondWickIsometry.lean
+  status: internal
+- id: wxz-ham/second-tensor-energy
+  decl: WXZ.secondTensorOf_energy
+  kind: theorem
+  summary: The half-adjoint of the second Wiener–Itô integral extracts a tensor with twice its squared norm bounded by the squared norm of the observable.
+  keywords: [chaos, gaussian]
+  file: WXZ/CandidateSecondTensor.lean
+  status: internal
+- id: wxz-ham/second-product-representative
+  decl: WXZ.IsSkorokhodSolutionOn.exists_second_spectral_rep
+  kind: theorem
+  summary: One finite-energy product-space representative of a local candidate gives every mixed Schwartz contraction at a fixed interior time and spatial origin.
+  keywords: [chaos, solution]
+  file: WXZ/SpectralTensorProduct.lean
+  status: internal
+- id: wxz-ham/hermitian-fourier-tests
+  decl: WXZ.exists_angularSchwartz_of_hermitian
+  kind: theorem
+  summary: Every Hermitian Schwartz spectral function is the positive-sign angular Fourier transform of a real Schwartz function.
+  keywords: [fourier, chaos]
+  file: WXZ/HermitianSchwartz.lean
+  status: internal
+- id: wxz-ham/local-product-test-separation
+  decl: WXZ.ae_zero_of_local_product_tests
+  kind: theorem
+  summary: A locally integrable real function on a product of two sigma-finite real-line measures vanishes almost everywhere if all its compactly supported smooth product tests vanish.
+  keywords: [fourier, integration]
+  file: WXZ/SpectralTestSeparation.lean
+  status: internal
+- id: wxz-ham/second-tensor-identification
+  decl: WXZ.IsSkorokhodSolutionOn.second_tensor_representative
+  kind: theorem
+  summary: At every positive interior time, a finite-energy real representative of the candidate tensor agrees almost everywhere with the explicit symmetric kernel and gives its contractions on all Schwartz tensor tests.
+  keywords: [chaos, solution]
+  file: WXZ/SecondSpectralIdentification.lean
+  status: internal
+- id: wxz-ham/necessary-second-kernel-energy
+  decl: WXZ.IsSkorokhodSolutionOn.second_kernel_energy
+  kind: theorem
+  summary: Twice the integral of the squared explicit kernel against the product spectral measure is bounded by the squared norm of the centered candidate at the spatial origin.
+  keywords: [chaos, solution]
+  file: WXZ/SecondSpectralIdentification.lean
+  status: internal
+- id: wxz-ham/product-spectral-divergence
+  decl: WXZ.SecondChaos.spectral_energy_eq_top
+  kind: theorem
+  summary: The squared second kernel has infinite integral against the product noise measure at every positive time for H at or below minus one quarter.
+  keywords: [chaos, integration]
+  file: WXZ/SecondEnergyObstruction.lean
+  status: internal
+- id: wxz-ham/no-local-solution
+  decl: WXZ.no_local_solution_of_le_neg_quarter
+  kind: theorem
+  summary: For every prescribed noise and divergence in the WXZ model, no square-integrable Skorokhod random-field solution exists on any positive horizon when H is at or below minus one quarter.
+  keywords: [solution, chaos]
+  file: WXZ/SecondSpectralIdentification.lean
+  status: internal
+- id: wxz-ham/physical-simplex
+  decl: WXZ.physicalOrderedKernel_eq_simplexIntegral
+  kind: theorem
+  summary: The ordered physical kernel equals the strict time-simplex integral of the product of wave kernels at every order and spatial point.
+  keywords: [wave, integration]
+  file: WXZ/PhysicalTimeSimplex.lean
+  status: internal
+- id: wxz-ham/physical-wave-mass
+  decl: WXZ.physicalOrderedKernel_mass
+  kind: theorem
+  summary: The spatial integral of the ordered physical kernel is t^(2n)/(2n)! at every nonnegative time.
+  keywords: [wave, integration]
+  file: WXZ/PhysicalOrderedKernel.lean
+  status: internal
+- id: wxz-ham/physical-ordered-transform
+  decl: WXZ.spatialFourier_physicalOrderedKernel
+  kind: theorem
+  summary: The full positive angular Fourier transform of the ordered physical wave kernel equals its translation phase times the ordered cumulative-frequency kernel.
+  keywords: [fourier, wave]
+  file: WXZ/PhysicalOrderedFourier.lean
+  status: internal
+- id: wxz-ham/kernel-zero-frequency
+  decl: WXZ.orderedSpectralKernel_zero_frequency
+  kind: theorem
+  summary: The all-order Fourier kernel at zero frequency equals the exact physical mass at every nonnegative time.
+  keywords: [fourier, wave]
+  file: WXZ/OrderedKernelSpecializations.lean
+  status: internal
+- id: wxz-ham/kernel-second-specialization
+  decl: WXZ.orderedSpectralKernel_two
+  kind: theorem
+  summary: The general frequency kernel at order two is the explicit two-frequency ordered kernel used in the negative solvability proof.
+  keywords: [fourier, chaos]
+  file: WXZ/OrderedKernelSpecializations.lean
+  status: internal
+- id: wxz-ham/physical-symmetric-transform
+  decl: WXZ.spatialFourier_physicalSymmetricKernel
+  kind: theorem
+  summary: The full positive Fourier transform of the spatially symmetrized physical kernel is the translation phase times the permutation-averaged spectral kernel.
+  keywords: [fourier, wave]
+  file: WXZ/PhysicalSymmetricFourier.lean
+  status: internal
+- id: wxz-ham/product-spectral-dilation
+  decl: WXZ.spectralMeasure_pi_map_dilate
+  kind: theorem
+  summary: The pushforward of the normalized product noise spectral measure under positive frequency dilation has the explicit dimensional power.
+  keywords: [fourier, integration]
+  file: WXZ/SpectralDilation.lean
+  status: internal
+- id: wxz-ham/physical-ordered-dilation
+  decl: WXZ.physicalOrderedEnergy_dilate
+  kind: theorem
+  summary: The extended spectral energy of the ordered physical kernel scales by c^((2H+2)n) under the time change t to c t.
+  keywords: [fourier, wave]
+  file: WXZ/PhysicalSymmetricFourier.lean
+  status: internal
+- id: wxz-ham/physical-symmetric-dilation
+  decl: WXZ.physicalSymmetricEnergy_dilate
+  kind: theorem
+  summary: The extended spectral energy of the fully symmetrized physical kernel obeys the same exact time dilation at every spatial point.
+  keywords: [fourier, wave]
+  file: WXZ/PhysicalSymmetricFourier.lean
+  status: internal
+- id: wxz-ham/ordered-joint-measurability
+  decl: WXZ.measurable_orderedSpectralKernel
+  kind: theorem
+  summary: The ordered complex Fourier kernel is jointly measurable in time and the frequency vector.
+  keywords: [fourier, integration]
+  file: WXZ/OrderedPlancherel.lean
+  status: internal
+- id: wxz-ham/physical-damped-resolvent
+  decl: WXZ.physicalOrderedEnergy_damped_eq
+  kind: theorem
+  summary: The damped physical Fourier energy equals the fully normalized time-frequency resolvent integral at every spatial point and order for H below one half.
+  keywords: [fourier, integration]
+  file: WXZ/PhysicalKernelEnergy.lean
+  status: internal
+- id: wxz-ham/physical-damped-bound
+  decl: WXZ.physicalOrderedEnergy_damped_bound
+  kind: theorem
+  summary: One geometric bound, uniform in the order and position, controls the damped physical spectral energy throughout the open solvability interval.
+  keywords: [fourier, wave]
+  file: WXZ/PhysicalKernelEnergy.lean
+  status: internal
+- id: wxz-ham/physical-ordered-kernel-bounds
+  decl: WXZ.physicalOrderedEnergy_gamma_factorial_bounds
+  kind: theorem
+  summary: At every positive order and nonnegative time the ordered physical Fourier energy is finite and satisfies the Gamma and factorial estimates uniformly in position.
+  keywords: [wave, integration]
+  file: WXZ/PhysicalKernelEnergy.lean
+  status: internal
+- id: wxz-ham/spectral-average-contraction
+  decl: WXZ.symmetrizedSpectralEnergy_le
+  kind: theorem
+  summary: The full permutation average contracts the extended squared spectral energy, including when the ordered energy is infinite.
+  keywords: [fourier, integration]
+  file: WXZ/PhysicalKernelEnergy.lean
+  status: internal
+- id: wxz-ham/physical-symmetric-kernel-bounds
+  decl: WXZ.physicalSymmetricEnergy_gamma_factorial_bounds
+  kind: theorem
+  summary: The Gamma and factorial estimates hold for the Fourier energy of the fully symmetrized physical kernel uniformly in the order, time and spatial position.
+  keywords: [wave, integration]
+  file: WXZ/PhysicalSymmetricFourier.lean
+  status: internal
+- id: wxz-ham/real-tensor-gram
+  decl: WXZ.spectralPureTensor_inner
+  kind: theorem
+  summary: The real inner product of two pure spectral tensors is the product of the single-factor inner products.
+  keywords: [chaos, fourier]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/diagonal-tensor-density
+  decl: WXZ.symmetricSpectralPower_dense
+  kind: theorem
+  summary: Pure diagonal powers have dense real span in the closed symmetric spectral power.
+  keywords: [chaos, fourier]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/wick-power-inner
+  decl: WXZ.inner_wickPowerLp
+  kind: theorem
+  summary: For the prescribed noise the Wick powers in any two directions have inner product zero at different orders and n! times the nth covariance power at equal orders.
+  keywords: [chaos, gaussian]
+  file: WXZ/FiniteChaos.lean
+  status: internal
+- id: wxz-ham/finite-hermite-inner
+  decl: WXZ.inner_wickCoordinateLp
+  kind: theorem
+  summary: Products of Hermite polynomials along a finite orthonormal family of Gaussian directions have the multi-index factorial inner product.
+  keywords: [chaos, gaussian]
+  file: WXZ/FiniteChaos.lean
+  status: internal
+- id: wxz-ham/spectral-wiener-ito-diagonal
+  decl: WXZ.spectralWienerIto_diagonal
+  kind: theorem
+  summary: At every order the multiple integral on a pure diagonal equals the corresponding Wick power of the prescribed noise.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/spectral-wiener-ito-inner
+  decl: WXZ.spectralWienerIto_inner
+  kind: theorem
+  summary: On the closed symmetric spectral tensor power the inner product of order n multiple integrals is n! times the tensor inner product.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/spectral-wiener-ito-norm
+  decl: WXZ.spectralWienerIto_norm_sq
+  kind: theorem
+  summary: The squared norm of the prescribed-noise multiple integral equals n! times the squared norm of its actual symmetric tensor input.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/hermitian-spectral-space
+  decl: WXZ.mem_spectralSpace_iff_hermitian
+  kind: theorem
+  summary: Membership in the one-dimensional real noise space is equivalent to the almost-everywhere Hermitian symmetry.
+  keywords: [spectral, density]
+  file: WXZ/HermitianSpectralSpace.lean
+  status: internal
+- id: wxz-ham/spectral-product-totality
+  decl: WXZ.spectralPureTensor_complex_dense
+  kind: theorem
+  summary: Elementary tensors from the real noise space have dense complex span at every order.
+  keywords: [spectral, density]
+  file: WXZ/SpectralProductDensity.lean
+  status: internal
+- id: wxz-ham/real-tensor-from-hermitian
+  decl: WXZ.mem_spectralTensorPower_of_hermitian
+  kind: theorem
+  summary: A complex square-integrable kernel with simultaneous Hermitian symmetry belongs to the ordered real tensor power.
+  keywords: [spectral, tensor]
+  file: WXZ/RealSpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/spectral-tensor-polarization
+  decl: WXZ.symmetrizeKernel_mem_symmetricSpectralPower
+  kind: theorem
+  summary: The full permutation average of an ordered real tensor belongs to the closed span of diagonal powers.
+  keywords: [tensor, polarization]
+  file: WXZ/SymmetricTensorAverage.lean
+  status: internal
+- id: wxz-ham/ordered-tensor-representative
+  decl: WXZ.physicalOrderedTensor_ae
+  kind: theorem
+  summary: The ordered real tensor has the Fourier transform of the physical ordered kernel as its representative.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalTensorPower.lean
+  status: internal
+- id: wxz-ham/symmetric-tensor-representative
+  decl: WXZ.physicalSymmetricTensor_ae
+  kind: theorem
+  summary: The fully symmetric real tensor represents the Fourier transform of the physical symmetric kernel.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalTensorPower.lean
+  status: internal
+- id: wxz-ham/ordered-tensor-energy
+  decl: WXZ.physicalOrderedTensor_norm_sq
+  kind: theorem
+  summary: The squared norm of the ordered physical tensor equals its product-spectral energy.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalTensorPower.lean
+  status: internal
+- id: wxz-ham/symmetric-tensor-energy
+  decl: WXZ.physicalSymmetricTensor_norm_sq
+  kind: theorem
+  summary: The squared norm of the symmetric physical tensor equals its product-spectral energy.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalTensorPower.lean
+  status: internal
+- id: wxz-ham/physical-tensor-gamma-factorial
+  decl: WXZ.physicalTensor_gamma_factorial_bounds
+  kind: theorem
+  summary: The real tensors of the paper satisfy the ordered Gamma and factorial bounds and full symmetrization contracts their norms, uniformly in order, time and space.
+  keywords: [wave, factorial]
+  file: WXZ/PhysicalTensorPower.lean
+  status: internal
+- id: wxz-ham/partial-tensor-representative
+  decl: WXZ.physicalPartialTensor_ae
+  kind: theorem
+  summary: Averaging the first n variables while reserving the final variable gives the stated physical Fourier representative.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalPartialTensor.lean
+  status: internal
+- id: wxz-ham/partial-tensor-contraction
+  decl: WXZ.physicalPartialTensor_norm_le
+  kind: theorem
+  summary: The real partially symmetrized tensor has norm at most that of the ordered tensor.
+  keywords: [wave, tensor]
+  file: WXZ/PhysicalPartialTensor.lean
+  status: internal
+- id: wxz-ham/chaos-cross-orthogonality
+  decl: WXZ.spectralWienerIto_cross_inner
+  kind: theorem
+  summary: Multiple integrals of different orders are orthogonal on the given noise.
+  keywords: [chaos, gaussian]
+  file: WXZ/WienerItoDecomposition.lean
+  status: internal
+- id: wxz-ham/scalar-wiener-ito-expansion
+  decl: WXZ.exists_spectralWienerIto_expansion
+  kind: theorem
+  summary: Every square-integrable noise-observable scalar admits a physical spectral tensor expansion with Parseval weights n!.
+  keywords: [chaos, gaussian]
+  file: WXZ/WienerItoDecomposition.lean
+  status: internal
+- id: wxz-ham/scalar-wiener-ito-uniqueness
+  decl: WXZ.spectralWienerIto_expansion_unique
+  kind: theorem
+  summary: Two spectral kernel expansions with the same scalar sum agree at every order.
+  keywords: [chaos, gaussian]
+  file: WXZ/WienerItoDecomposition.lean
+  status: internal
+- id: wxz-ham/spectral-order-zero
+  decl: WXZ.spectralWienerIto_zero_equiv
+  kind: theorem
+  summary: The order-zero integral agrees with the constant random variable under an onto isometry.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralWienerItoLowOrder.lean
+  status: internal
+- id: wxz-ham/spectral-order-one
+  decl: WXZ.spectralWienerIto_one_equiv
+  kind: theorem
+  summary: The order-one integral agrees with the isonormal field under an onto isometry.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralWienerItoLowOrder.lean
+  status: internal
+- id: wxz-ham/spectral-order-two
+  decl: WXZ.spectralWienerIto_two_compat
+  kind: theorem
+  summary: The order-two integral intertwines the spectral tensor realization and the completed symmetric square used for the nonexistence theorem.
+  keywords: [chaos, gaussian]
+  file: WXZ/SpectralWienerItoLowOrder.lean
+  status: internal
+- id: wxz-ham/physical-chaos-summable
+  decl: WXZ.physicalChaosTerm_hasSum
+  kind: theorem
+  summary: The multiple integrals of the physical symmetric kernels sum in L² at each nonnegative time and spatial point.
+  keywords: [chaos, wave]
+  file: WXZ/PhysicalChaosSeries.lean
+  status: internal
+- id: wxz-ham/physical-chaos-uniform
+  decl: WXZ.physicalChaosTerm_uniform
+  kind: theorem
+  summary: The actual chaos series converges uniformly in L² on every bounded nonnegative time interval and the entire spatial line.
+  keywords: [chaos, wave]
+  file: WXZ/PhysicalChaosSeries.lean
+  status: internal
+- id: wxz-ham/physical-chaos-noise-l2
+  decl: WXZ.physicalChaosCandidate_mem_noiseL2
+  kind: theorem
+  summary: Each value of the candidate lies in the closed L² subspace measurable with respect to the prescribed noise.
+  keywords: [chaos, gaussian]
+  file: WXZ/PhysicalChaosSeries.lean
+  status: internal
+- id: wxz-ham/candidate-second-moment
+  decl: WXZ.physicalChaosCandidate_norm_sq
+  kind: theorem
+  summary: The squared L² norm of the candidate is the sum of n! times the actual symmetric spectral energies, including order zero.
+  keywords: [chaos, energy]
+  file: WXZ/PhysicalChaosSeries.lean
+  status: internal
+- id: wxz-ham/continuous-physical-chaos
+  decl: WXZ.continuous_physicalChaosCandidate
+  kind: theorem
+  summary: The actual scalar chaos candidate is jointly continuous as an L²-valued function of nonnegative time and space.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalChaosContinuity.lean
+  status: internal
+- id: wxz-ham/measurable-physical-chaos
+  decl: WXZ.stronglyMeasurable_physicalChaosCandidate
+  kind: theorem
+  summary: The nonnegative-time candidate is jointly strongly measurable with values in the ambient probability L² space.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalTensorMeasurable.lean
+  status: internal
+- id: wxz-ham/joint-noise-representative
+  decl: WXZ.exists_joint_noise_representative
+  kind: theorem
+  summary: A strongly measurable family in noise-observable L² has a jointly measurable representative with noise-measurable sections at every parameter.
+  keywords: [chaos, solution]
+  file: WXZ/JointNoiseRepresentative.lean
+  status: internal
+- id: wxz-ham/candidate-joint-field
+  decl: WXZ.physicalCandidateField_joint
+  kind: theorem
+  summary: The chosen physical candidate has a jointly measurable random-field representative.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalCandidateField.lean
+  status: internal
+- id: wxz-ham/candidate-strip-bound
+  decl: WXZ.physicalCandidateField_strip_bound
+  kind: theorem
+  summary: The field representative has a uniform L² norm bound on finite time strips over the entire spatial line.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalCandidateField.lean
+  status: internal
+- id: wxz-ham/candidate-test-integrable
+  decl: WXZ.physicalCandidateField_test_integrable
+  kind: theorem
+  summary: The centered candidate can be integrated in L² against every real spatial Schwartz test.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalCandidateField.lean
+  status: internal
+- id: wxz-ham/candidate-time-integrable
+  decl: WXZ.physicalCandidateField_time_integrable
+  kind: theorem
+  summary: The time convolution of the wave kernel with the candidate field is Bochner integrable at each spatial pair.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalCandidateField.lean
+  status: internal
+- id: wxz-ham/directional-wick-recursion
+  decl: WXZ.IsSkorokhodSolutionOn.wickPower_time_recursion
+  kind: theorem
+  summary: For arbitrary solutions the pairing with a directional Wick power of order n+1 reduces to the order-n physical time-convolution test.
+  keywords: [chaos, solution]
+  file: WXZ/WickDirectionalDuality.lean
+  status: internal
+- id: wxz-ham/local-solution-uniqueness
+  decl: WXZ.IsSkorokhodSolutionOn.equalOnHorizon
+  kind: theorem
+  summary: Any two Skorokhod random-field solutions for the same noise on a common horizon agree in L² at each interior time and spatial point.
+  keywords: [chaos, solution]
+  file: WXZ/WickDirectionalDuality.lean
+  status: internal
+- id: wxz-ham/diagonal-wick-divergence
+  decl: WXZ.GaussianDivergence.graph_iff_wickDirectionalDuality
+  kind: theorem
+  summary: For the prescribed divergence the constant and all positive-degree directional Wick tests characterize the graph on noise-observable variables.
+  keywords: [chaos, solution]
+  file: WXZ/WickDualityCharacterization.lean
+  status: internal
+- id: wxz-ham/vector-chaos-parseval
+  decl: WXZ.vectorChaosComponents_parseval
+  kind: theorem
+  summary: Noise-observable variables taking values in a real Hilbert space satisfy Parseval for their homogeneous components.
+  keywords: [chaos, solution]
+  file: WXZ/HilbertChaos.lean
+  status: internal
+- id: wxz-ham/candidate-initial-position
+  decl: WXZ.physicalChaosCandidate_initial
+  kind: theorem
+  summary: At time zero the physical candidate equals the unit constant in L².
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalInitialTrace.lean
+  status: internal
+- id: wxz-ham/candidate-initial-limit
+  decl: WXZ.physicalChaosCandidate_initial_limit
+  kind: theorem
+  summary: The physical candidate converges to the unit constant in L² as time decreases to zero.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalInitialTrace.lean
+  status: internal
+- id: wxz-ham/initial-velocity-chaos-tail
+  decl: WXZ.physicalChaosTail_initial_velocity
+  kind: theorem
+  summary: The spatial Schwartz pairing of chaos orders at least two vanishes in L² after division by time at the initial boundary.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalInitialTrace.lean
+  status: internal
+- id: wxz-ham/threshold-from-global-existence
+  decl: WXZ.optimalSolvability_of_global_existence
+  kind: theorem
+  summary: Global existence on the positive parameter interval for the prescribed divergence implies the full threshold theorem, using proved uniqueness and nonexistence.
+  keywords: [chaos, solution]
+  file: WXZ/PositiveSolvability.lean
+  status: internal
+- id: wxz-ham/actual-partial-coefficient-raise
+  decl: WXZ.symmetrize_physicalPartialCoefficient
+  kind: theorem
+  summary: Full symmetrization of the actual partially symmetric convolution coefficient gives the next symmetric physical tensor.
+  keywords: [chaos, solution]
+  file: WXZ/PartialTensorPolarization.lean
+  status: internal
+- id: wxz-ham/spectral-symmetry-diagonal-pair
+  decl: WXZ.diagonal_inner_symmetrizeKernel
+  kind: theorem
+  summary: Pairing against a pure diagonal symmetric tensor commutes with the full coordinate permutation average.
+  keywords: [chaos, solution]
+  file: WXZ/DivergenceTensorTest.lean
+  status: internal
+- id: wxz-ham/candidate-solution-from-mild
+  decl: WXZ.physicalCandidateField_solution_of_mild
+  kind: theorem
+  summary: The physical candidate is a global solution given its divergence-domain mild equation, with both initial traces already established.
+  keywords: [chaos, solution]
+  file: WXZ/PositiveSolvability.lean
+  status: internal
+- id: wxz-ham/vector-wiener-ito-generator
+  decl: WXZ.vectorSpectralIntegral_generator
+  kind: theorem
+  summary: On a pure partially symmetric tensor the vector integral is the scalar Wick power multiplied by its free output direction.
+  keywords: [chaos, solution]
+  file: WXZ/VectorSpectralIntegral.lean
+  status: internal
+- id: wxz-ham/vector-spectral-parseval
+  decl: WXZ.vectorSpectralCoefficient_expansion
+  kind: theorem
+  summary: The actual partially symmetric coefficients reconstruct each noise-observable spectral-space-valued L² variable and satisfy Parseval with factorial weights.
+  keywords: [chaos, solution]
+  file: WXZ/VectorSpectralIntegral.lean
+  status: internal
+- id: wxz-ham/vector-spectral-inner
+  decl: WXZ.vectorSpectralIntegral_inner
+  kind: theorem
+  summary: The inner product of equal-order vector Wiener–Itô integrals is the partial-tensor inner product multiplied by n!.
+  keywords: [chaos, solution]
+  file: WXZ/VectorSpectralIntegral.lean
+  status: internal
+- id: wxz-ham/full-weak-initial-velocity
+  decl: WXZ.physicalCandidateField_initial_velocity
+  kind: theorem
+  summary: The chosen jointly measurable physical field has zero weak initial velocity against every real Schwartz test throughout the positive solvability range.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalInitialVelocity.lean
+  status: internal
+- id: wxz-ham/divergence-domain-chaos
+  decl: WXZ.GaussianDivergence.domain_iff_chaosSummable
+  kind: theorem
+  summary: A noise-observable spectral-space-valued L² variable belongs to the divergence domain exactly when its fully symmetrized raised series converges.
+  keywords: [chaos, solution]
+  file: WXZ/ChaosDivergenceCriterion.lean
+  status: internal
+- id: wxz-ham/divergence-value-chaos
+  decl: WXZ.GaussianDivergence.graph_iff_chaosSeries
+  kind: theorem
+  summary: The maximal divergence graph is identified on the prescribed noise with the sum of the fully symmetrized order-raised Wiener–Itô kernels.
+  keywords: [chaos, solution]
+  file: WXZ/ChaosDivergenceCriterion.lean
+  status: internal
+- id: wxz-ham/physical-vector-chaos-coefficient
+  decl: WXZ.physicalVectorChaosCandidate_coefficient
+  kind: theorem
+  summary: At each nonnegative time and spatial point the vector convolution candidate has exactly the partially symmetric physical kernels as coefficients.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalVectorChaos.lean
+  status: internal
+- id: wxz-ham/integrable-sample-convolution
+  decl: WXZ.physicalCandidateField_convolution_rep
+  kind: theorem
+  summary: The physical time convolution has a jointly measurable representative agreeing at every spatial section, with almost surely integrable spatial paths.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalConvolutionKernels.lean
+  status: internal
+- id: wxz-ham/physical-vector-divergence
+  decl: WXZ.physicalVectorChaosCandidate_divergence
+  kind: theorem
+  summary: The concrete vector chaos candidate is in the divergence domain and its divergence is the physical scalar candidate minus its unit initial term.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalChaosDivergence.lean
+  status: internal
+- id: wxz-ham/global-solution-from-fourier-identification
+  decl: WXZ.physicalCandidateField_solution_of_convolution_fourier
+  kind: theorem
+  summary: Almost sure equality of the spatial Fourier transform of the actual convolution with the vector chaos series implies the global mild solution statement.
+  keywords: [chaos, solution]
+  file: WXZ/PhysicalChaosDivergence.lean
+  status: internal
+- id: wxz-ham/spectral-dual-norm
+  decl: WXZ.dualSpectralSpace_norm_sq
+  kind: theorem
+  summary: The squared dual norm is the reciprocal-weighted Fourier energy with exponent 2H−1 and factor 1/(2π).
+  keywords: [spectral, duality]
+  file: WXZ/WeightedSpectralDuality.lean
+  status: internal
+- id: wxz-ham/spectral-dual-test-density
+  decl: WXZ.closure_dualAwayFourierTests
+  kind: theorem
+  summary: For H < 1/2 real Schwartz tests whose Fourier transforms have compact support away from zero give a dense test class in the reciprocal-weighted dual space.
+  keywords: [spectral, density]
+  file: WXZ/WeightedSpectralDuality.lean
+  status: internal
+- id: wxz-ham/spectral-dual-complex-pair
+  decl: WXZ.dualSpectralToFunctional_complex
+  kind: theorem
+  summary: On the real noise and dual spaces the Fourier integral against the conjugate noise vector gives the exact Riesz pairing with factor 1/(2π).
+  keywords: [spectral, duality]
+  file: WXZ/WeightedSpectralDuality.lean
+  status: internal
+- id: wxz-ham/spectral-dual-physical-pair
+  decl: WXZ.dualSpectralToFunctional_physical
+  kind: theorem
+  summary: For a real Schwartz potential and a noise vector represented by an ordinary real L² function, the dual functional equals the physical-space integral of their product.
+  keywords: [fourier, duality]
+  file: WXZ/WeightedSpectralDuality.lean
+  status: internal
+- id: wxz-ham/physical-second-energy-threshold
+  decl: WXZ.physicalSymmetricEnergy_two_lt_top_iff
+  kind: theorem
+  summary: For H < 1/2 and any positive time the physical symmetrized second-chaos energy is finite precisely when H > −1/4.
+  keywords: [chaos, energy]
+  file: WXZ/PhysicalSecondEnergyCriterion.lean
+  status: internal
+- id: wxz-ham/partial-coefficient-fourier-recursion
+  decl: WXZ.physicalPartialCoefficient_fourier_recursion
+  kind: theorem
+  summary: At each order, the partially symmetric physical coefficient is the output Fourier transform of the wave-time convolution of the preceding symmetric Fourier kernel.
+  keywords: [fourier, convolution]
+  file: WXZ/PhysicalConvolutionIdentification.lean
+  status: internal
+- id: wxz-ham/partial-coefficient-tested-convolution
+  decl: WXZ.physicalPartialCoefficient_contraction
+  kind: theorem
+  summary: Pairing the partial coefficient against a diagonal input tensor agrees almost everywhere in the free frequency with the Fourier transform of the tested scalar time convolution.
+  keywords: [fourier, convolution]
+  file: WXZ/PhysicalConvolutionContraction.lean
+  status: internal
+- id: wxz-ham/candidate-fourier-weighted-expectation
+  decl: WXZ.physicalCandidateField_weighted_fourier
+  kind: theorem
+  summary: Every L² scalar test commutes with the positive Fourier transform of the jointly represented wave convolution in weighted expectation.
+  keywords: [fourier, convolution]
+  file: WXZ/PhysicalConvolutionFourier.lean
+  status: internal
+- id: wxz-ham/vector-wick-moment-representative
+  decl: WXZ.physicalVectorWickMoment_ae
+  kind: theorem
+  summary: At almost every output frequency the Wick-weighted vector moment is n! times the contraction of the actual partial physical tensor with the conjugate diagonal input.
+  keywords: [chaos, convolution]
+  file: WXZ/PhysicalConvolutionPairing.lean
+  status: internal
+- id: wxz-ham/physical-wick-fourier-identification
+  decl: WXZ.physicalCandidateField_wick_fourier_eq_vectorMoment
+  kind: theorem
+  summary: For every Wick order and direction, the tested pathwise Fourier transform equals the value of the vector chaos moment almost everywhere in output frequency.
+  keywords: [fourier, chaos]
+  file: WXZ/PhysicalConvolutionContraction.lean
+  status: internal
+- id: wxz-ham/joint-spectral-wick-uniqueness
+  decl: WXZ.joint_spectral_wick_unique
+  kind: theorem
+  summary: Matching all Wick tests on noise-observable frequency slices identifies two jointly measurable representatives almost surely and then at almost every spectral frequency.
+  keywords: [chaos, measure]
+  file: WXZ/ConvolutionFourierUniqueness.lean
+  status: internal
+- id: wxz-ham/candidate-convolution-fourier
+  decl: WXZ.physicalCandidateField_convolution_fourier
+  kind: theorem
+  summary: The Fourier transform of the candidate field’s physical time convolution equals the partially symmetric vector chaos series almost surely at almost every frequency.
+  keywords: [fourier, solution]
+  file: WXZ/GlobalSolvability.lean
+  status: internal
+- id: wxz-ham/global-physical-solution
+  decl: WXZ.physicalCandidateField_global_solution
+  kind: theorem
+  summary: For −1/4 < H < 1/2 the specified jointly measurable physical chaos field is a global Skorokhod solution on the prescribed noise.
+  keywords: [solution, existence]
+  file: WXZ/GlobalSolvability.lean
+  status: internal
+- id: wxz-ham/optimal-solvability
+  decl: WXZ.optimalSolvability
+  kind: theorem
+  summary: On the prescribed spatial Gaussian field with H < 1/2 there is a unique global solution precisely above −1/4, while at or below the threshold every positive local horizon is impossible.
+  keywords: [solution, threshold]
+  file: WXZ/GlobalSolvability.lean
+  status: internal
+- id: wxz-ham/finite-horizon-chaos-criterion
+  decl: WXZ.chaosSolvabilityCriterion
+  kind: theorem
+  summary: For H < 1/2 on any positive finite or infinite horizon, a solution exists exactly when the factorially weighted positive-order physical energies are summable at every interior space-time point and at time zero.
+  keywords: [chaos, existence]
+  file: WXZ/ChaosSolvabilityCriterion.lean
+  status: internal
+- id: wxz-ham/physical-chaos-characterization
+  decl: WXZ.physicalChaosCharacterization
+  kind: theorem
+  summary: On each positive horizon the chaos criterion characterizes existence, and every solution is pointwise L² unique with the explicit convergent physical expansion, its unique symmetric kernels and the exact second moment.
+  keywords: [chaos, uniqueness]
+  file: WXZ/ChaosSolvabilityCriterion.lean
+  status: internal
+- id: wxz-ham/first-chaos-real-moment-bound
+  decl: WXZ.spectralWienerIto_one_lpNorm_le
+  kind: theorem
+  summary: For every finite real p ≥ 2, the Lᵖ norm of the first-order Wiener–Itô integral is at most √(p−1) times the kernel norm.
+  keywords: [chaos, moments]
+  file: WXZ/FirstChaosHypercontractivity.lean
+  status: internal
+- id: wxz-ham/homogeneous-wick-mehler-eigenvalue
+  decl: WXZ.cylindricalMehler_homogeneousWick
+  kind: theorem
+  summary: Every finite linear combination of degree-n diagonal Wick polynomials on the given noise is a Mehler eigenfunction with eigenvalue ρⁿ, including degenerate families of directions.
+  keywords: [chaos, mehler]
+  file: WXZ/WickMehler.lean
+  status: internal
+- id: wxz-ham/physical-bochner-fourier-equivalence
+  decl: WXZ.PhysicalConvolutionConditions.representsConvolution_iff_bochnerFourier
+  kind: theorem
+  summary: Under the joint measurability, time integrability and local bound furnished by Definition 2.3, the samplewise convolution represents a given spectral vector iff its L²-valued Bochner Fourier transform does.
+  keywords: [fourier, solution]
+  file: WXZ/BochnerPhysicalConvolution.lean
+  status: internal
+- id: wxz-ham/bochner-chaos-mild-equivalence
+  decl: WXZ.PhysicalConvolutionConditions.mild_iff_bochner_chaos
+  kind: theorem
+  summary: On the prescribed noise the mild equation in the pointwise Fourier representation is equivalent to the Bochner Fourier representation and convergence to the field minus one of the fully symmetrized order-raised chaos series.
+  keywords: [chaos, solution]
+  file: WXZ/BochnerPhysicalConvolution.lean
+  status: internal
+- id: wxz-ham/wiener-ito-bound-from-standard-mehler
+  decl: WXZ.spectralWienerIto_hypercontractivity_of_standardMehler
+  kind: theorem
+  summary: A dimension-uniform L²-to-Lᵖ contraction for the standard Gaussian Mehler operator at ρ = 1/√(p−1) gives Lᵖ membership and the factor (p−1)^(n/2)√(n!) for every actual order-n symmetric kernel and real p ≥ 2.
+  keywords: [chaos, hypercontractivity]
+  file: WXZ/MehlerChaosHypercontractivity.lean
+  status: internal
+- id: wxz-ham/critical-standard-mehler
+  decl: WXZ.standardMehlerL2Bound_critical
+  kind: theorem
+  summary: In every finite dimension the standard Gaussian Mehler operator with correlation 1/√(p−1) contracts L² to Lᵖ for every finite real p ≥ 2, including p = 2.
+  keywords: [gaussian, hypercontractivity]
+  file: WXZ/StandardMehlerBound.lean
+  status: internal
+- id: wxz-ham/wiener-ito-hypercontractivity
+  decl: WXZ.spectralWienerIto_hypercontractivity
+  kind: theorem
+  summary: For H < 1/2 on the prescribed noise, every symmetric kernel f of order n ≥ 0 has Iₙ(f) in Lᵖ, with norm at most (p−1)^(n/2) √(n!) ‖f‖ for each finite real p ≥ 2.
+  keywords: [chaos, hypercontractivity]
+  file: WXZ/StandardMehlerBound.lean
+  status: internal
+- id: wxz-ham/first-velocity-integrability
+  decl: WXZ.firstVelocityIntegrand_integrable
+  kind: theorem
+  summary: For −1/4 < H < 1/2 the Lebesgue integrand (1−cos ξ)² / |ξ|^(3+2H) in the first-chaos velocity is integrable over the whole line.
+  keywords: [fourier, velocity]
+  file: WXZ/FirstVelocityEnergy.lean
+  status: internal
+- id: wxz-ham/first-velocity-positivity
+  decl: WXZ.firstVelocityEnergy_pos
+  kind: theorem
+  summary: The normalized unit-time first-chaos velocity energy is strictly positive for every −1/4 < H < 1/2.
+  keywords: [fourier, velocity]
+  file: WXZ/FirstVelocityEnergy.lean
+  status: internal
+- id: wxz-ham/first-velocity-energy
+  decl: WXZ.physicalChaosTerm_one_norm_sq
+  kind: theorem
+  summary: At unit time and every x, the squared L² norm of the physical first chaos is exactly (2π)⁻¹ times the integral of (1−cos ξ)² / |ξ|^(3+2H).
+  keywords: [fourier, velocity]
+  file: WXZ/FirstVelocityEnergy.lean
+  status: internal
+- id: wxz-ham/pointwise-velocity-upper
+  decl: WXZ.pointwiseVelocityNorm_le
+  kind: theorem
+  summary: For each global solution and 0 < t ≤ 1, the L² norm of the difference quotient (u(t,x)−1)/t is at most t^H times a finite deterministic series depending only on H.
+  keywords: [solution, velocity]
+  file: WXZ/PointwiseInitialVelocity.lean
+  status: internal
+- id: wxz-ham/pointwise-velocity-uniform-limit
+  decl: WXZ.pointwiseVelocityNorm_uniform_zero
+  kind: theorem
+  summary: For 0 < H < 1/2, the supremum over all x of the L² norm of the global solution’s initial difference quotient tends to zero as t decreases to zero.
+  keywords: [solution, velocity]
+  file: WXZ/PointwiseInitialVelocity.lean
+  status: internal
+- id: wxz-ham/pointwise-velocity-lower
+  decl: WXZ.pointwiseVelocityNorm_sq_lower
+  kind: theorem
+  summary: For every global solution in the solvable range, every t > 0 and every x, the squared L² norm of (u(t,x)−1)/t is at least t^(2H) times the normalized first-chaos Fourier energy.
+  keywords: [chaos, velocity]
+  file: WXZ/PointwiseInitialVelocity.lean
+  status: internal
+- id: wxz-ham/pointwise-velocity-critical
+  decl: WXZ.pointwiseVelocityNorm_critical
+  kind: theorem
+  summary: At H = 0 the normalized first-chaos energy is strictly positive and is a lower bound for the squared L² norm of the initial difference quotient at every t > 0 and x.
+  keywords: [solution, velocity]
+  file: WXZ/PointwiseInitialVelocity.lean
+  status: internal
+- id: wxz-ham/pointwise-velocity-divergence
+  decl: WXZ.pointwiseVelocityNorm_tendsto_atTop_of_neg
+  kind: theorem
+  summary: For −1/4 < H < 0 and every x the L² norm of the global solution’s initial difference quotient tends to infinity as t decreases to zero.
+  keywords: [solution, velocity]
+  file: WXZ/PointwiseInitialVelocity.lean
+  status: internal
+- id: wxz-ham/physical-real-moments
+  decl: WXZ.physicalCandidateField_all_moments
+  kind: theorem
+  summary: The actual global Skorokhod solution belongs pointwise to Lᵖ for every finite real p ≥ 2, every nonnegative time and every spatial point.
+  keywords: [solution, moments]
+  file: WXZ/GlobalMomentBounds.lean
+  status: internal
+- id: wxz-ham/physical-chaos-lp-tail
+  decl: WXZ.physicalChaosLp_tail
+  kind: theorem
+  summary: For the physical chaos sums through N and M, the Lᵖ norm of their difference is bounded by the sum from N+1 to M of [B√(p−1)t^(H+1)]ⁿ/(n!)^(H+1/2), with one B depending only on H.
+  keywords: [chaos, moments]
+  file: WXZ/GlobalMomentBounds.lean
+  status: internal
+- id: wxz-ham/physical-chaos-lp-uniform
+  decl: WXZ.physicalChaos_uniform_Lp
+  kind: theorem
+  summary: For every finite real p ≥ 2 and finite T, the chaos sums converge in Lᵖ uniformly on [0,T] × ℝ to the sample of the same global solution.
+  keywords: [chaos, solution]
+  file: WXZ/GlobalMomentBounds.lean
+  status: internal
+- id: wxz-ham/physical-rough-moments
+  decl: WXZ.physicalRoughMomentProposition
+  kind: theorem
+  summary: Throughout −1/4 < H < 1/2, the pointwise kernel energy criterion, unique global solution and coarse exponential bound of Proposition 4.2 hold on each prescribed noise, with a single positive constant depending only on H.
+  keywords: [solution, moments]
+  file: WXZ/GlobalMomentBounds.lean
+  status: internal
+- id: wxz-ham/local-solution-rough-moments
+  decl: WXZ.physicalRoughMomentBound_all_solutions
+  kind: theorem
+  summary: The same H-dependent moment bound applies to the sample of every solution on its horizon, for all finite real p ≥ 2 and each point before the horizon.
+  keywords: [solution, moments]
+  file: WXZ/GlobalMomentBounds.lean
+  status: internal
+- id: wxz-ham/instantaneous-wave-energy
+  decl: WXZ.instantaneousWave_energy_eq
+  kind: theorem
+  summary: At each lag r > 0 and spatial point, the squared extended spectral norm of the translated wave kernel equals (2π)⁻¹ times the integral of sin²(rξ)/|ξ|^(1+2H).
+  keywords: [fourier, wave]
+  file: WXZ/InstantaneousWaveEnergy.lean
+  status: internal
+- id: wxz-ham/instantaneous-wave-divergence
+  decl: WXZ.instantaneousWave_energy_eq_top
+  kind: theorem
+  summary: The squared extended spectral norm of the translated instantaneous wave kernel is infinite for every H ≤ 0, positive lag and spatial point, including the critical case H = 0.
+  keywords: [fourier, wave]
+  file: WXZ/InstantaneousWaveEnergy.lean
+  status: internal
+- id: wxz-ham/instantaneous-wave-threshold
+  decl: WXZ.instantaneousWave_memLp_iff
+  kind: theorem
+  summary: For H < 1/2 the Fourier transform of the translated wave kernel at every positive lag belongs to spectral L² exactly when H > 0.
+  keywords: [fourier, wave]
+  file: WXZ/InstantaneousWaveEnergy.lean
+  status: internal
+- id: wxz-ham/instantaneous-wave-mean
+  decl: WXZ.IsSkorokhodSolutionOn.instantaneousWave_spectral_mean
+  kind: theorem
+  summary: For any solution, the spectral representative of the mean of a putative instantaneous integrand equals the Fourier transform of the deterministic translated wave kernel almost everywhere.
+  keywords: [fourier, solution]
+  file: WXZ/InstantaneousWaveObstruction.lean
+  status: internal
+- id: wxz-ham/instantaneous-wave-obstruction
+  decl: WXZ.IsSkorokhodSolutionOn.no_instantaneousWave_representative
+  kind: theorem
+  summary: For H ≤ 0, every time s in a solution’s horizon, later t and spatial point x, the instantaneous product G_(t−s)(x−·)u(s,·) has no L²(Ω;ℋ) representative.
+  keywords: [solution, wave]
+  file: WXZ/InstantaneousWaveObstruction.lean
+  status: internal
+- id: wxz-ham/compact-profile-sobolev-bound
+  decl: WXZ.sq_abs_le_two_mul_lpNorm_mul_lpNorm_deriv
+  kind: theorem
+  summary: Every compactly supported real C¹ function φ on ℝ satisfies |φ(x)|² ≤ 2 ‖φ‖₂ ‖φ′‖₂ at every x, the compactly supported case of the Sobolev estimate used in Lemma 2.1.
+  keywords: [sobolev, variational]
+  file: WXZ/SobolevProfileBound.lean
+  status: internal
+- id: wxz-ham/unit-profile-zero-frequency
+  decl: WXZ.UnitProfile.fourier_sq_zero
+  kind: theorem
+  summary: The Fourier transform of g² at frequency zero equals one for every real unit L² profile g in the variational problem.
+  keywords: [fourier, variational]
+  file: WXZ/VariationalWitness.lean
+  status: internal
+- id: wxz-ham/squared-profile-representative-unique
+  decl: WXZ.RepresentsSquaredProfile.unique
+  kind: theorem
+  summary: Any two spectral Hilbert vectors representing the Fourier transform of the same squared unit profile coincide.
+  keywords: [fourier, variational]
+  file: WXZ/VariationalWitness.lean
+  status: internal
+- id: wxz-ham/squared-profile-positive-norm
+  decl: WXZ.RepresentsSquaredProfile.norm_pos
+  kind: theorem
+  summary: Whenever the Fourier transform of a squared unit profile has a representative in the noise Hilbert space, the norm of that representative is strictly positive.
+  keywords: [fourier, variational]
+  file: WXZ/VariationalWitness.lean
+  status: internal
+- id: wxz-ham/variational-constant-unique
+  decl: WXZ.IsVariationalConstant.unique
+  kind: theorem
+  summary: Any two real numbers satisfying the manuscript’s variational-constant predicate for the same H are equal.
+  keywords: [sobolev, variational]
+  file: WXZ/VariationalWitness.lean
+  status: internal
+- id: wxz-ham/spectral-energy-interpolation
+  decl: WXZ.spectralDensity_interpolation
+  kind: theorem
+  summary: For −1/2 ≤ H ≤ 1/2 and a nonnegative density with finite zeroth and second frequency moments, its WXZ-weighted integral is bounded by the product of the two (2π)⁻¹-normalized moments to powers 1/2+H and 1/2−H.
+  keywords: [fourier, variational]
+  file: WXZ/ProfileFrequencyInterpolation.lean
+  status: internal
+- id: wxz-ham/spectral-profile-interpolation
+  decl: WXZ.exists_spectralProfile_interpolation
+  kind: theorem
+  summary: For −1/2 ≤ H < 1/2, real f and d in L¹ ∩ L² with Fourier transforms satisfying the derivative identity −iξ admit a spectral representative for f with squared norm at most (∫ |f|²)^(1/2+H) (∫ |d|²)^(1/2−H).
+  keywords: [fourier, variational]
+  file: WXZ/ProfileFrequencyInterpolation.lean
+  status: internal
+- id: wxz-ham/weak-sobolev-test-density
+  decl: WXZ.weakH1_testApprox_real
+  kind: theorem
+  summary: Every real L² function with an L² weak derivative on ℝ admits compact smooth approximants converging together with their derivatives in L².
+  keywords: [sobolev, approximation]
+  file: WXZ/WeakProfileDensity.lean
+  status: internal
+- id: wxz-ham/weak-sobolev-square-rule
+  decl: WXZ.weakDerivative_sq_of_profile_approx
+  kind: theorem
+  summary: Convergence of compact smooth tests to a profile and its derivative in L² gives the weak derivative 2gg′ of g² against every smooth compact test.
+  keywords: [sobolev, derivative]
+  file: WXZ/WeakProfileSquare.lean
+  status: internal
+- id: wxz-ham/weak-fourier-derivative
+  decl: WXZ.fourierPositive_weak_derivative
+  kind: theorem
+  summary: If a real integrable function has an integrable weak derivative, their positive-sign angular Fourier transforms satisfy the derivative formula with multiplier −iξ at every ξ.
+  keywords: [fourier, derivative]
+  file: WXZ/ProfileFourierDerivative.lean
+  status: internal
+- id: wxz-ham/compact-test-unit-profile
+  decl: WXZ.exists_unitProfile_of_compact_test
+  kind: theorem
+  summary: Each nonzero real smooth compactly supported function normalizes to a unit Sobolev profile whose L² weak derivative is its rescaled classical derivative.
+  keywords: [sobolev, variational]
+  file: WXZ/UnitTestProfile.lean
+  status: internal
+- id: wxz-ham/unit-profile-dilation-onto
+  decl: WXZ.UnitProfile.dilate_surjective
+  kind: theorem
+  summary: For each positive scale a, the dilation g ↦ √a g(a·) maps the full class of normalized weak Sobolev profiles onto itself.
+  keywords: [sobolev, dilation]
+  file: WXZ/VariationalDilation.lean
+  status: internal
+- id: wxz-ham/squared-profile-norm-dilation
+  decl: WXZ.RepresentsSquaredProfile.norm_eq_of_dilate
+  kind: theorem
+  summary: If normalized profiles are related by a positive dilation a, the norms of their squared-profile representatives in the spectral Hilbert space differ by a factor a^(1−H) for H < 1/2.
+  keywords: [fourier, dilation]
+  file: WXZ/SquaredProfileDilation.lean
+  status: internal
+- id: wxz-ham/weak-profile-product-bound
+  decl: WXZ.weakProfile_product_bound
+  kind: theorem
+  summary: For −1/4 < H < 1/2, every real L² function g with L² weak derivative d has a spectral representative v of its square satisfying ‖v‖ ≤ 4 ‖g‖₂^(1+H) ‖d‖₂^(1−H), including when g is zero.
+  keywords: [sobolev, fourier]
+  file: WXZ/VariationalProfileTheorem.lean
+  status: internal
+- id: wxz-ham/variational-constant-positive-scaling
+  decl: WXZ.variationalConstant_positive_scaling
+  kind: theorem
+  summary: For −1/4 < H < 1/2 the squared-profile payoff has a finite strictly positive supremum G_H over all unit profiles, and the supremum at each positive coefficient κ equals κ^(2/(1+H)) G_H.
+  keywords: [variational, dilation]
+  file: WXZ/VariationalProfileTheorem.lean
+  status: internal
+- id: wxz-ham/potential-picard-term-bound
+  decl: WXZ.potentialPicardTerm_norm_le
+  kind: theorem
+  summary: For each bounded measurable real potential with |V| ≤ M, the nth physical Picard integral is bounded in absolute value by Mⁿ t^(2n)/(2n)! at every x and t ≥ 0.
+  keywords: [wave, potential]
+  file: WXZ/PotentialPicard.lean
+  status: internal
+- id: wxz-ham/potential-picard-uniform-limit
+  decl: WXZ.potentialPicard_uniform
+  kind: theorem
+  summary: For every bounded measurable real potential, the partial sums of the physical Picard series converge uniformly to its sum on the whole strip [0,T] × ℝ for each finite T.
+  keywords: [wave, convergence]
+  file: WXZ/PotentialPicard.lean
+  status: internal
+- id: wxz-ham/potential-picard-cosh-bound
+  decl: WXZ.potentialPicard_sup_norm_le_cosh
+  kind: theorem
+  summary: For a bounded measurable real potential with |V| ≤ M and every t ≥ 0, the spatial supremum of the absolute physical Picard sum is at most cosh(t√M).
+  keywords: [wave, potential]
+  file: WXZ/PotentialPicard.lean
+  status: internal
+- id: wxz-ham/potential-wave-picard-mild
+  decl: WXZ.potentialPicard_mild
+  kind: theorem
+  summary: For every bounded measurable real potential and t ≥ 0, the physical Picard sum equals one plus the full-space Duhamel integral of the product of the wave kernel, the potential and the same Picard sum.
+  keywords: [wave, potential]
+  file: WXZ/PotentialWaveEquation.lean
+  status: internal
+- id: wxz-ham/potential-wave-mild-uniqueness
+  decl: WXZ.potentialPicard_unique_on_strip
+  kind: theorem
+  summary: With a bounded measurable real potential, every jointly measurable solution of the unit-displacement Duhamel equation bounded on a finite strip agrees there at every point with the physical Picard sum.
+  keywords: [wave, uniqueness]
+  file: WXZ/PotentialWaveEquation.lean
+  status: internal
+- id: wxz-ham/positive-spectral-value-compact-test
+  decl: WXZ.exists_compact_test_of_potentialSpectralValue_pos
+  kind: theorem
+  summary: If the variational spectral value of a bounded measurable real potential is positive, some compact smooth test normalized in L² has strictly positive Rayleigh payoff.
+  keywords: [wave, variational]
+  file: WXZ/PotentialSpectralValue.lean
+  status: internal
+- id: wxz-ham/potential-spectral-value-dilation
+  decl: WXZ.potentialSpectralValue_dilate
+  kind: theorem
+  summary: For a bounded measurable real potential and every positive scale a, the variational spectral value of a²V(a·) is a² times the original value.
+  keywords: [variational, dilation]
+  file: WXZ/PotentialSpectralValue.lean
+  status: internal
+- id: wxz-ham/physical-dual-sphere-pairings
+  decl: WXZ.potentialSpherePairings_isLUB
+  kind: theorem
+  summary: For each squared dual radius κ > 0 and squared unit-profile representative f, the least upper bound of the physical pairings with real admissible Schwartz potentials on the sphere is √κ ‖f‖.
+  keywords: [duality, variational]
+  file: WXZ/PotentialSphere.lean
+  status: internal
+- id: wxz-ham/physical-dual-sphere-values
+  decl: WXZ.potentialSphereValues_isLUB
+  kind: theorem
+  summary: For −1/4 < H < 1/2 and κ > 0, the supremum of Λ(V) over the admissible physical Schwartz potentials of squared dual norm κ equals κ^(1/(1+H)) G_H.
+  keywords: [duality, variational]
+  file: WXZ/PotentialOptimization.lean
+  status: internal
+- id: wxz-ham/physical-potential-optimization
+  decl: WXZ.common_C
+  kind: theorem
+  summary: For −1/4 < H < 1/2, the supremum of √Λ(V) − ‖V‖²/2 over real admissible Schwartz potentials of positive variational spectral value equals the manuscript's K_H with its defining G_H.
+  keywords: [potential, variational]
+  file: WXZ/PotentialOptimization.lean
+  status: internal
+- id: wxz-ham/physical-potential-dual-dilation
+  decl: WXZ.SchwartzPotentialRep.dilate
+  kind: theorem
+  summary: For H < 1/2 and a > 0, an admissible real Schwartz potential remains admissible after V(x) ↦ a²V(ax), and its squared dual norm is multiplied by a^(2H+2).
+  keywords: [duality, dilation]
+  file: WXZ/SchwartzPotentialDilation.lean
+  status: internal
+- id: wxz-ham/wick-exponential-chaos-expansion
+  decl: WXZ.wickExponential_spectral_hasSum
+  kind: theorem
+  summary: For H < 1/2, the Gaussian Wick exponential in each spectral direction h equals the L² sum of all Wiener–Itô integrals of h tensor powers divided by n!.
+  keywords: [gaussian, chaos]
+  file: WXZ/WickExponentialExpansion.lean
+  status: internal
+- id: wxz-ham/wick-exponential-cross-moment
+  decl: WXZ.integral_wickExponential_mul_wickPower
+  kind: theorem
+  summary: Testing the Wick exponential in spectral direction h against the nth Wick power in direction k gives the nth power of their real Hilbert inner product.
+  keywords: [gaussian, chaos]
+  file: WXZ/WickExponentialExpansion.lean
+  status: internal
+- id: wxz-ham/physical-solution-wick-exponential-pairing
+  decl: WXZ.physicalCandidateField_wickExponential_hasSum
+  kind: theorem
+  summary: For every nonnegative time and spatial point, testing the global physical solution against the Wick exponential gives the sum of its physical symmetric spectral kernels paired with the matching tensor powers of h.
+  keywords: [solution, chaos]
+  file: WXZ/WickExponentialExpansion.lean
+  status: internal
+- id: wxz-ham/physical-potential-dual-translation
+  decl: WXZ.SchwartzPotentialRep.translate
+  kind: theorem
+  summary: For H < 1/2, translating an admissible real Schwartz potential preserves admissibility and the norm of its dual spectral representative.
+  keywords: [duality, translation]
+  file: WXZ/PotentialTranslation.lean
+  status: internal
+- id: wxz-ham/physical-picard-translation
+  decl: WXZ.potentialPicard_translate
+  kind: theorem
+  summary: Translating a bounded measurable real potential by a translates its physical Picard sum by the same a at every nonnegative time and spatial point.
+  keywords: [wave, translation]
+  file: WXZ/PotentialTranslation.lean
+  status: internal
+- id: wxz-ham/positive-eigenfunction-exponential-decay
+  decl: WXZ.groundState_exponential_decay
+  kind: theorem
+  summary: For a real Schwartz potential and a positive C² square-integrable eigenfunction at eigenvalue −Λ, the function and its first two derivatives decay at every exponential rate 0 < b < √Λ.
+  keywords: [potential, decay]
+  file: WXZ/GroundStateDecay.lean
+  status: internal
+- id: wxz-ham/picard-pairing-initial-velocity
+  decl: WXZ.groundStateWavePairing_initialVelocity
+  kind: theorem
+  summary: For bounded measurable real potentials, the actual physical Picard sum paired with any integrable spatial weight has zero right derivative at its initial time.
+  keywords: [wave, potential]
+  file: WXZ/GroundStateWaveTest.lean
+  status: internal
+- id: wxz-ham/conditional-ground-state-wave-growth
+  decl: WXZ.potentialPicard_cosh_le_sup_of_classical_eigenfunction
+  kind: theorem
+  summary: A nonnegative eigenfunction of positive mass and integrable first two derivatives, together with classical wave regularity and stripwise bounds for the physical Picard field, implies its spatial supremum norm is at least cosh(t√Λ) when Λ > 0.
+  keywords: [potential, wave]
+  file: WXZ/GroundStateWaveTest.lean
+  status: internal
+- id: wxz-ham/deterministic-wave-growth-with-inputs
+  decl: WXZ.potentialWave_growth_of_inputs
+  kind: theorem
+  summary: For a real Schwartz potential of positive variational spectral value Λ(V), the spatial supremum of the actual Picard solution dominates cosh(t√Λ(V)) at each t ≥ 0, given a positive eigenfunction at −Λ(V) and classical regularity of that solution.
+  keywords: [wave, potential]
+  file: WXZ/PotentialGrowth.lean
+  status: internal
+  hypotheses:
+  - WXZ.HasPositivePotentialEigenfunction
+  - WXZ.HasClassicalPotentialWave
+- id: wxz-ham/weak-profile-potential-energy
+  decl: WXZ.potentialEnergy_tendsto_of_profile_weak_limit
+  kind: theorem
+  summary: For an integrable real potential, weak L² convergence of normalized profiles and of their uniformly bounded weak derivatives implies convergence of the potential energies.
+  keywords: [potential, compactness]
+  file: WXZ/PotentialMaximizerCompactness.lean
+  status: internal
+- id: wxz-ham/potential-variational-maximizer
+  decl: WXZ.exists_potentialProfile_maximizer
+  kind: theorem
+  summary: Every real Schwartz potential with positive variational value Λ(V) admits a unit weak Sobolev profile attaining that value.
+  keywords: [potential, variational]
+  file: WXZ/PotentialMaximizer.lean
+  status: internal
+- id: wxz-ham/potential-maximizer-classical
+  decl: WXZ.potentialMaximizer_classical
+  kind: theorem
+  summary: A unit Sobolev profile maximizing the Rayleigh payoff of a real Schwartz potential has a C² representative solving the eigenfunction equation pointwise at Λ(V).
+  keywords: [potential, regularity]
+  file: WXZ/PotentialEigenfunctionRegularity.lean
+  status: internal
+- id: wxz-ham/classical-physical-picard-wave
+  decl: WXZ.hasClassicalPotentialWave
+  kind: theorem
+  summary: For every real Schwartz potential the physical Picard wave satisfies the classical potential wave equation throughout t ≥ 0, with its first and second time and space derivatives bounded on every finite strip.
+  keywords: [wave, regularity]
+  file: WXZ/PotentialClassical.lean
+  status: internal
+- id: wxz-ham/physical-potential-character
+  decl: WXZ.SchwartzPotentialRep.integral_noiseFourier_phase
+  kind: theorem
+  summary: For an admissible real Schwartz potential and every point y, the character integral of its conjugated noise spectrum against the WXZ spectral measure equals V(y).
+  keywords: [duality, fourier]
+  file: WXZ/SchwartzPotentialPhase.lean
+  status: internal
+- id: wxz-ham/physical-picard-coefficient-pairing
+  decl: WXZ.SchwartzPotentialRep.inner_diagonal_eq_potentialPicardTerm
+  kind: theorem
+  summary: For every admissible real Schwartz potential, its diagonal noise tensor of any order pairs with the corresponding physical symmetric kernel to give the ordered spatial Picard coefficient at every nonnegative time and spatial position.
+  keywords: [potential, chaos]
+  file: WXZ/PhysicalPotentialPairing.lean
+  status: internal
+- id: wxz-ham/physical-potential-s-transform
+  decl: WXZ.SchwartzPotentialRep.expectation_wickExponential_eq_potentialPicard
+  kind: theorem
+  summary: For every admissible real Schwartz potential and every point in nonnegative time, the expectation of the physical solution sample times the Wick exponential of its dual noise vector equals the deterministic physical Picard sum.
+  keywords: [potential, solution]
+  file: WXZ/PhysicalPotentialPairing.lean
+  status: internal
+- id: wxz-ham/physical-picard-holder-cost
+  decl: WXZ.potentialPicard_sup_le_physicalMoment
+  kind: theorem
+  summary: The spatial supremum of the deterministic Picard wave at time t is bounded by the Lᵖ norm of the physical random field at any chosen spatial point times exp(‖v‖²/(2(p−1))), for every admissible potential and real p ≥ 2.
+  keywords: [potential, moments]
+  file: WXZ/PotentialMomentLower.lean
+  status: internal
+- id: wxz-ham/positive-potential-eigenfunction
+  decl: WXZ.hasPositivePotentialEigenfunction
+  kind: theorem
+  summary: Every real Schwartz potential with Λ(V) > 0 admits a strictly positive C² and square-integrable eigenfunction of the Schrödinger operator at −Λ(V).
+  keywords: [potential, variational]
+  file: WXZ/PotentialEigenfunction.lean
+  status: internal
+- id: wxz-ham/physical-wave-sharp-growth
+  decl: WXZ.potentialWaveGrowth
+  kind: theorem
+  summary: For every real Schwartz potential with Λ(V) > 0 and every nonnegative t, the spatial supremum of the absolute physical Picard solution is at least cosh(t√Λ(V)).
+  keywords: [wave, potential]
+  file: WXZ/PotentialMomentLower.lean
+  status: internal
+- id: wxz-ham/fixed-potential-log-moment-lower
+  decl: WXZ.IsSkorokhodSolutionOn.fixedPotential_log_lower
+  kind: theorem
+  summary: For every admissible real Schwartz potential of positive variational spectral value and each solution before its horizon, the actual log moment at p ≥ 2 and t > 0 is at least t_{p,H}(√Λ(V) − ‖V‖²/2) − log 2.
+  keywords: [potential, moments]
+  file: WXZ/PotentialMomentLower.lean
+  status: internal
+- id: wxz-ham/physical-sharp-moment-lower
+  decl: WXZ.IsSkorokhodSolutionOn.sharpMoment_lower
+  kind: theorem
+  summary: Every Skorokhod solution before its horizon satisfies the lower moment bound exp(K_H t_{p,H})/2 with the variational leading constant, for every real p ≥ 2, t ≥ 0 and spatial point.
+  keywords: [solution, moments]
+  file: WXZ/PotentialMomentLower.lean
+  status: internal
+- id: wxz-ham/rough-potential-zero-mean
+  decl: WXZ.SchwartzPotentialRep.integral_eq_zero_of_nonpos
+  kind: theorem
+  summary: For H ≤ 0 the reciprocal spectral weight forces the integral of every admissible real Schwartz potential to vanish.
+  keywords: [potential, fourier]
+  file: WXZ/PotentialSign.lean
+  status: internal
+- id: wxz-ham/rough-potential-both-signs
+  decl: WXZ.SchwartzPotentialRep.takes_both_signs
+  kind: theorem
+  summary: At every H ≤ 0 each nonzero admissible real Schwartz potential takes both a strictly positive and a strictly negative value.
+  keywords: [potential, rough-noise]
+  file: WXZ/PotentialSign.lean
+  status: internal
+- id: wxz-ham/physical-unit-kernel-from-brownian-moments
+  decl: WXZ.sharpUnitKernelBound_of_brownian_comparison
+  kind: theorem
+  summary: Given the subcritical exponential integrability of a supplied measurable Y and its signed-moment comparison with the physical unit-time symmetric tensors, the actual kernels satisfy the factorial estimate of Lemma 5.4 with the WXZ variational constant.
+  keywords: [kernel, brownian]
+  file: WXZ/SharpMomentUpper.lean
+  status: internal
+- id: wxz-ham/physical-sharp-upper-from-unit-kernel
+  decl: WXZ.physicalMoment_sharp_upper
+  kind: theorem
+  summary: The unit-time coefficient bound gives a sharp exponential upper bound with arbitrary positive rate slack for every p ≥ 2, t ≥ 0 and x, with a single constant uniform over the given noise models.
+  keywords: [moments, kernel]
+  file: WXZ/SharpMomentUpper.lean
+  status: internal
+  hypotheses:
+  - WXZ.SharpUnitKernelBound
+- id: wxz-ham/solution-sharp-bounds-from-unit-kernel
+  decl: WXZ.sharpMomentBounds_of_unitKernel
+  kind: theorem
+  summary: Given the physical unit-time tensor bound, every global solution obeys the two-sided moment bounds of Proposition 5.1 with the same variational leading constant and a uniform upper-bound constant for each positive rate slack.
+  keywords: [solution, moments]
+  file: WXZ/SharpMomentAsymptotics.lean
+  status: internal
+  hypotheses:
+  - WXZ.SharpUnitKernelBound
+- id: wxz-ham/solution-joint-moment-limit-from-unit-kernel
+  decl: WXZ.momentTheoremFor_of_unitKernel
+  kind: theorem
+  summary: The physical unit-time tensor estimate implies the joint logarithmic moment asymptotics in Theorem 1.2 for every global solution on the prescribed noise, with all real p ≥ 2 and a positive variational witness.
+  keywords: [solution, asymptotics]
+  file: WXZ/SharpMomentAsymptotics.lean
+  status: internal
+  hypotheses:
+  - WXZ.SharpUnitKernelBound
+- id: wxz-ham/solution-fixed-limits-from-unit-kernel
+  decl: WXZ.momentCorollary_of_unitKernel
+  kind: theorem
+  summary: For every global solution and spatial point the unit-time tensor estimate implies the fixed-order large-time limit and the fixed-time large-order limit with the same variational witness.
+  keywords: [solution, asymptotics]
+  file: WXZ/SharpMomentAsymptotics.lean
+  status: internal
+  hypotheses:
+  - WXZ.SharpUnitKernelBound
+- id: wxz-ham/brownian-paths
+  decl: WXZ.BrownianModel.path_isBrownian
+  kind: theorem
+  summary: Each observed process on the WXZ auxiliary space is a continuous standard real Brownian motion.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-clock-law
+  decl: WXZ.BrownianModel.clock_law
+  kind: theorem
+  summary: Each clock on the auxiliary space has the unit exponential law.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-clock-positive
+  decl: WXZ.BrownianModel.clock_pos_ae
+  kind: theorem
+  summary: Each exponential clock on the auxiliary space is almost surely strictly positive.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-clock-independence
+  decl: WXZ.BrownianModel.independent
+  kind: theorem
+  summary: The two entire observed Brownian paths and both exponential clocks are jointly independent.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-cutoff-real
+  decl: WXZ.BrownianModel.ofReal_cutoff
+  kind: theorem
+  summary: The real two-path cutoff coincides with the complex WXZ occupation interaction on the symmetric frequency band.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-cutoff-measurable
+  decl: WXZ.BrownianModel.measurable_cutoff
+  kind: theorem
+  summary: The two-path cutoff is measurable under measurable joint changes of sample, frequency cutoff and both terminal times.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-killed-cutoff
+  decl: WXZ.BrownianModel.measurable_killedCutoff
+  kind: theorem
+  summary: The interaction stopped at the two exponential clocks is measurable at every finite frequency cutoff.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-self-cutoff-measurable
+  decl: WXZ.BrownianModel.measurable_selfCutoff
+  kind: theorem
+  summary: Each single-path cutoff is measurable under measurable changes of sample, frequency cutoff and terminal time.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-self-cutoff-positive
+  decl: WXZ.BrownianModel.selfCutoff_nonneg
+  kind: theorem
+  summary: Every single-path occupation cutoff on a frequency band of nonnegative radius is nonnegative.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-ordered-increment-characters
+  decl: WXZ.BrownianModel.ordered_increment_characters
+  kind: theorem
+  summary: At any finite ordered list of times the expected product of Fourier characters of Brownian increments is the product of the real Gaussian factors with the corresponding time gaps.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-clock-survival
+  decl: WXZ.BrownianModel.clock_survival
+  kind: theorem
+  summary: For all nonnegative deterministic times the probability that either specified clock survives to that time equals exp of minus the time.
+  keywords: [brownian, clock]
+  file: WXZ/BrownianTimeGaps.lean
+  status: internal
+- id: wxz-ham/brownian-ordered-gap-resolvents
+  decl: WXZ.BrownianModel.integral_ordered_gaps
+  kind: theorem
+  summary: Integration over all positive time gaps of independent Gaussian factors weighted by exponential survival gives the finite product of the resolvents 2/(2 + ξ²).
+  keywords: [brownian, resolvent]
+  file: WXZ/BrownianTimeGaps.lean
+  status: internal
+- id: wxz-ham/clock-polynomial-integrability
+  decl: WXZ.BrownianModel.integrable_clock_pow
+  kind: theorem
+  summary: The powers of each actual unit exponential clock are integrable at every natural order.
+  keywords: [brownian, moments]
+  file: WXZ/ClockMoments.lean
+  status: internal
+- id: wxz-ham/finite-band-absolute-moments
+  decl: WXZ.BrownianModel.integrable_killedCutoff_abs_pow
+  kind: theorem
+  summary: On the four-factor model the stopped two-path interaction at positive finite radius has all absolute integer moments when H is less than one half.
+  keywords: [brownian, moments]
+  file: WXZ/ClockMoments.lean
+  status: internal
+- id: wxz-ham/positive-time-permutation-integral
+  decl: WXZ.OrderedTime.integral_by_permutation
+  kind: theorem
+  summary: Lebesgue integration of an integrable measurable complex function on the positive time cube decomposes into all chronological orderings with positive successive gaps and unit Jacobian.
+  keywords: [brownian, moments]
+  file: WXZ/OrderedTimeIntegration.lean
+  status: internal
+- id: wxz-ham/clock-independent-path-observation
+  decl: WXZ.BrownianModel.clock_weighted_observation
+  kind: theorem
+  summary: For either path and either clock the expectation of a measurable complex path observation on the survival event equals the survival probability times its expectation.
+  keywords: [brownian, moments]
+  file: WXZ/StoppedOccupation.lean
+  status: internal
+- id: wxz-ham/ordered-position-characters
+  decl: WXZ.BrownianModel.ordered_position_characters
+  kind: theorem
+  summary: The joint Fourier transform of one path at ordered positions factors over successive time gaps with the accumulated suffix frequencies.
+  keywords: [brownian, moments]
+  file: WXZ/StoppedOccupation.lean
+  status: internal
+- id: wxz-ham/stopped-occupation-time-integral
+  decl: WXZ.BrownianModel.stopped_multiplier_product
+  kind: theorem
+  summary: For every positive order the joint moment of stopped occupation Fourier multipliers is an integral over deterministic times with killing factor exp of minus their maximum.
+  keywords: [brownian, moments]
+  file: WXZ/StoppedOccupation.lean
+  status: internal
+- id: wxz-ham/stopped-occupation-prefix-sum
+  decl: WXZ.BrownianModel.stopped_multiplier_prefix
+  kind: theorem
+  summary: At every positive integer order the expectation of the product of occupation Fourier multipliers stopped at an independent unit exponential clock equals the sum of products of the manuscript’s prefix-frequency resolvents.
+  keywords: [brownian, moments]
+  file: WXZ/StoppedOccupation.lean
+  status: internal
+- id: wxz-ham/stopped-occupation-first-moment
+  decl: WXZ.BrownianModel.stopped_multiplier_mean
+  kind: theorem
+  summary: At any real frequency the expectation of the Fourier occupation multiplier stopped at the unit exponential clock is exactly 2/(2+ξ²).
+  keywords: [brownian, moments]
+  file: WXZ/StoppedOccupation.lean
+  status: internal
+- id: wxz-ham/two-path-fourier-product
+  decl: WXZ.BrownianModel.product_crossFactor_mean
+  kind: theorem
+  summary: At every positive order the two independent pairs of paths and clocks give the square of the real prefix-frequency permutation sum.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianCutoffMoments.lean
+  status: internal
+- id: wxz-ham/finite-band-signed-moment
+  decl: WXZ.BrownianModel.killedCutoff_moment
+  kind: theorem
+  summary: At any nonnegative finite radius and every positive integer order the signed stopped moment is the integral of the squared permutation sum against the actual restricted product spectral measure.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianCutoffMoments.lean
+  status: internal
+- id: wxz-ham/annular-signed-moment
+  decl: WXZ.BrownianModel.killedCutoff_sub_moment
+  kind: theorem
+  summary: For two nested frequency cutoffs the signed moment of their difference is given at every positive integer order by the squared permutation sum over the intervening band in each coordinate.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianCutoffMoments.lean
+  status: internal
+- id: wxz-ham/annular-even-moment-comparison
+  decl: WXZ.BrownianModel.killedCutoff_sub_abs_moment_le
+  kind: theorem
+  summary: At positive even orders the absolute moment of the difference between two finite cutoffs is bounded by the ordered frequency integral times the squared factorial.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianCutoffMoments.lean
+  status: internal
+- id: wxz-ham/scalar-resolvent-power-tail
+  decl: WXZ.BrownianTail.q_tail
+  kind: theorem
+  summary: The scalar Brownian resolvent has an explicit two-sided power tail for exponents from zero up to three.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianResolventTail.lean
+  status: internal
+- id: wxz-ham/ordered-annular-radius-bound
+  decl: WXZ.BrownianTail.ordered_annular_bound
+  kind: theorem
+  summary: The ordered integral over a product annulus has the sharp decay in the inner radius at every order.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianAnnulusEstimate.lean
+  status: internal
+- id: wxz-ham/stopped-cutoff-radius-bound
+  decl: WXZ.BrownianTail.killedCutoff_even_tail_bound
+  kind: theorem
+  summary: The difference of two physical stopped cutoffs obeys the squared-factorial moment bound with sharp radius decay for every positive even order and inner radius at least one.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianAnnulusEstimate.lean
+  status: internal
+- id: wxz-ham/stopped-cutoff-full-limit
+  decl: WXZ.BrownianModel.tendsto_stoppedInteraction
+  kind: theorem
+  summary: As the real cutoff radius tends to infinity the stopped physical interaction converges in L2 of the product law.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianStoppedLimit.lean
+  status: internal
+- id: wxz-ham/stopped-full-tail-moments
+  decl: WXZ.BrownianModel.stoppedInteraction_even_tail
+  kind: theorem
+  summary: The actual full stopped interaction has integrable positive even error moments bounded uniformly with the squared factorial and the manuscript radius exponent.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianStoppedLimit.lean
+  status: internal
+- id: wxz-ham/stopped-full-tail-exponential
+  decl: WXZ.BrownianModel.stoppedInteraction_exponential_tail
+  kind: theorem
+  summary: For all radii at least one the exponential of the rescaled square root of the stopped cutoff error is integrable with expectation at most four for a positive parameter depending only on H.
+  keywords: [brownian, moments]
+  file: WXZ/BrownianStoppedExponential.lean
+  status: internal
+- id: wxz-ham/pathwise-occupation-bound
+  decl: WXZ.Occupation.multiplier_norm_le
+  kind: theorem
+  summary: The modulus of the Fourier occupation multiplier at any nonnegative time is at most that time.
+  keywords: [brownian, occupation]
+  file: WXZ/Occupation.lean
+  status: reusable
+- id: wxz-ham/finite-band-real-absolute-moments
+  decl: WXZ.BrownianModel.integrable_killedCutoff_abs_rpow
+  kind: theorem
+  summary: At every finite positive cutoff the physical stopped interaction has finite absolute moments of all nonnegative real orders.
+  keywords: [brownian, occupation]
+  file: WXZ/ClockMoments.lean
+  status: reusable
+- id: wxz-ham/fixed-occupation-positive
+  decl: WXZ.BrownianModel.fixed_multiplier_positive
+  kind: theorem
+  summary: At nonnegative time the expected product of any finite number of single-path occupation multipliers is real and nonnegative.
+  keywords: [brownian, occupation]
+  file: WXZ/FixedOccupationMoments.lean
+  status: internal
+- id: wxz-ham/fixed-occupation-stopped-comparison
+  decl: WXZ.BrownianModel.fixed_multiplier_le_stopped
+  kind: theorem
+  summary: The fixed-time single-path Fourier moment at positive order is bounded by the stopped permutation resolvent times the exponential of the time.
+  keywords: [brownian, occupation]
+  file: WXZ/FixedOccupationMoments.lean
+  status: internal
+- id: wxz-ham/fixed-annular-stopped-comparison
+  decl: WXZ.BrownianModel.cutoff_sub_moment_le_stopped
+  kind: theorem
+  summary: At every positive integer order the signed moment of an annular difference at two deterministic times is bounded by its stopped counterpart times exp(s+t).
+  keywords: [brownian, occupation]
+  file: WXZ/FixedInteractionMoments.lean
+  status: internal
+- id: wxz-ham/fixed-time-annular-decay
+  decl: WXZ.BrownianModel.cutoff_sub_second_bound
+  kind: theorem
+  summary: The two-time cutoff differences have second moment at most a constant depending only on H times exp(s+t) times the inner radius to the power minus (4H+1).
+  keywords: [brownian, occupation]
+  file: WXZ/FixedInteractionMoments.lean
+  status: internal
+- id: wxz-ham/fixed-time-full-limit
+  decl: WXZ.BrownianModel.exists_fixedCutoffL2_limit
+  kind: theorem
+  summary: At every pair of nonnegative deterministic times the physical Fourier cutoffs converge in L2 as their real radius tends to infinity.
+  keywords: [brownian, occupation]
+  file: WXZ/FixedInteractionLimit.lean
+  status: internal
+- id: wxz-ham/joint-two-time-interaction
+  decl: WXZ.BrownianModel.exists_measurable_interaction
+  kind: theorem
+  summary: One jointly measurable function represents the L2 limits for all nonnegative time pairs and its evaluation at the two independent exponential clocks equals the stopped full-frequency interaction almost surely.
+  keywords: [brownian, occupation]
+  file: WXZ/FixedInteractionLimit.lean
+  status: reusable
+- id: wxz-ham/stopped-signed-moment-limit
+  decl: WXZ.BrownianModel.tendsto_stopped_signed_moment
+  kind: theorem
+  summary: The signed moments of all positive integer orders converge along the full real cutoff radius to those of the stopped interaction.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/StoppedMomentConvergence.lean
+  status: internal
+- id: wxz-ham/full-spectral-permutation-moment
+  decl: WXZ.BrownianModel.full_permutation_moment
+  kind: theorem
+  summary: The full product-spectral integral of the squared permutation resolvent is finite and gives the signed Brownian moment.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/FullBrownianMoments.lean
+  status: internal
+- id: wxz-ham/normalized-brownian-moment
+  decl: WXZ.BrownianModel.stoppedInteraction_moment_eq
+  kind: theorem
+  summary: The signed moment of order n is the full unit-resolvent integral times (2^(-H)/pi)^n.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/FullBrownianMoments.lean
+  status: reusable
+- id: wxz-ham/zero-frequency-brownian-moment
+  decl: WXZ.BrownianModel.frequencyIntegral_zero_moment
+  kind: theorem
+  summary: The zero temporal frequency integral equals the signed Brownian moment times (2^H pi)^n.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/PermutationFrequencyGroups.lean
+  status: internal
+- id: wxz-ham/complex-permutation-group-shift
+  decl: WXZ.BrownianModel.complexGroup_sq_le
+  kind: theorem
+  summary: The squared norm of each complex permutation group is bounded by the product of the real groups translated by opposite frequencies.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/PermutationFrequencyGroups.lean
+  status: internal
+- id: wxz-ham/real-permutation-group-shift
+  decl: WXZ.BrownianModel.realGroup_unit_shift
+  kind: theorem
+  summary: Shifting the distinguished real frequency by a distance 1/n costs at most exp(2) in the real group.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/PermutationFrequencyGroups.lean
+  status: internal
+- id: wxz-ham/spatial-frequency-comparison
+  decl: WXZ.BrownianModel.spatial_frequency_comparison
+  kind: theorem
+  summary: Each spatial frequency integral is finite and controlled by its zero-frequency value with polynomial dependence on the order.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/WeightedFrequencyGroups.lean
+  status: internal
+- id: wxz-ham/integrated-frequency-moment-comparison
+  decl: WXZ.BrownianModel.frequency_moment_comparison
+  kind: theorem
+  summary: Lemma 5.5 bounds the temporal frequency integral by the signed moment with an order-independent constant and the exact exponential normalization.
+  keywords: [brownian, frequency, moments]
+  file: WXZ/FrequencyMomentComparison.lean
+  status: reusable
+- id: wxz-ham/symmetric-kernel-time-plancherel
+  decl: WXZ.symmetricSpectralKernel_time_plancherel
+  kind: theorem
+  summary: The time Plancherel identity of the symmetrized kernel retains the cross terms and the reciprocal squared factorial.
+  keywords: [brownian, moments, wave]
+  file: WXZ/SymmetricTimePlancherel.lean
+  status: internal
+- id: wxz-ham/symmetric-damped-frequency-energy
+  decl: WXZ.physicalSymmetricEnergy_damped_frequency
+  kind: theorem
+  summary: The physical damped symmetric spectral energy equals the full time frequency integral with every Fourier normalization.
+  keywords: [brownian, moments, wave]
+  file: WXZ/SymmetricFrequencyEnergy.lean
+  status: internal
+- id: wxz-ham/symmetric-tensor-gamma-frequency
+  decl: WXZ.symmetricTensor_gamma_frequency
+  kind: theorem
+  summary: The Gamma-weighted squared norm of the time-one symmetric tensor is exactly the normalized temporal frequency integral.
+  keywords: [brownian, moments, wave]
+  file: WXZ/SymmetricFrequencyEnergy.lean
+  status: internal
+- id: wxz-ham/sharp-real-gamma-factorial-comparison
+  decl: WXZ.sharp_gamma_factorial_comparison
+  kind: theorem
+  summary: For each positive real b the reciprocal Gamma function at bn+1 has the sharp one-sided factorial comparison uniform in positive integers n.
+  keywords: [brownian, moments, wave]
+  file: WXZ/SharpGammaComparison.lean
+  status: internal
+- id: wxz-ham/physical-symmetric-brownian-comparison
+  decl: WXZ.physicalSymmetricTensor_brownian_comparison
+  kind: theorem
+  summary: Lemma 5.6 bounds the squared norm of the actual symmetric wave tensor by the signed moment of the full stopped interaction with the sharp exponential base.
+  keywords: [brownian, moments, wave]
+  file: WXZ/PhysicalBrownianComparison.lean
+  status: reusable
+- id: wxz-ham/physical-unit-kernel-from-stopped-integrability
+  decl: WXZ.sharpUnitKernelBound_of_stopped_integrability
+  hypotheses: [WXZ.StoppedSubcriticalIntegrability]
+  kind: theorem
+  summary: Strictly subcritical exponential integrability of the stopped interaction implies the unit-time kernel estimate.
+  keywords: [brownian, moments, wave]
+  file: WXZ/StoppedMomentReduction.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-stopped-integrability
+  decl: WXZ.momentTheoremFor_of_stopped_integrability
+  hypotheses: [WXZ.StoppedSubcriticalIntegrability]
+  kind: theorem
+  summary: Theorem 1.2 for every global solution on the given noise follows from Proposition 3.2 on the constructed Brownian model.
+  keywords: [brownian, moments, wave]
+  file: WXZ/StoppedMomentReduction.lean
+  status: reusable
+- id: wxz-ham/stopped-subcritical-cutoff-removal
+  decl: WXZ.stoppedSubcriticalIntegrability_of_cutoffs
+  kind: theorem
+  summary: Exponential integrability at strictly subcritical parameters for the finite-band stopped two-path variables implies the same integrability for their full-frequency limit.
+  keywords: [brownian, moments, wave]
+  file: WXZ/SubcriticalCutoffRemoval.lean
+  status: reusable
+- id: wxz-ham/sqrt-occupation-self-comparison
+  decl: WXZ.BrownianModel.cutoff_sqrt_le_self
+  kind: theorem
+  summary: At all nonnegative deterministic times the square root of the absolute finite-band two-path interaction is at most half the sum of the square roots of the one-path energies.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/StoppedSelfEnergy.lean
+  status: internal
+- id: wxz-ham/stopped-subcritical-from-self-energies
+  decl: WXZ.BrownianModel.stoppedSubcriticalIntegrability_of_self
+  kind: theorem
+  summary: The stopped one-path estimate at half the critical parameter implies Proposition 3.2 for the full two-path variable on the physical auxiliary law.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/StoppedSelfEnergy.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-band-kill
+  decl: WXZ.BrownianModel.momentTheoremFor_of_stopped_self_energy
+  kind: theorem
+  summary: The stopped one-path conclusion of Lemma 3.4 alone implies Theorem 1.2 for the prescribed noise throughout the rough interval.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/StoppedSelfEnergy.lean
+  status: reusable
+- id: wxz-ham/stopped-path-observable-mass
+  decl: WXZ.BrownianModel.stopped_path_observable_mass
+  kind: theorem
+  summary: Integrating a nonnegative one-path observable at the independent unit clock gives its deterministic-time mass integrated against exp(-t) on the positive half line.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/FixedBandClock.lean
+  status: internal
+- id: wxz-ham/stopped-self-from-fixed-time-rate
+  decl: WXZ.BrownianModel.stopped_self_integrable_of_fixed_rate
+  kind: theorem
+  summary: An eventual exponential rate strictly below one for the fixed-time single-path moment implies finiteness after stopping.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/FixedBandClock.lean
+  status: internal
+- id: wxz-ham/fixed-band-laplace-implies-killed
+  decl: WXZ.BrownianModel.stopped_self_integrable_of_band_laplace
+  kind: theorem
+  summary: The exact rate upper estimate in band_lap yields band_kill throughout the stated strict half-critical interval.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/FixedBandClock.lean
+  status: internal
+- id: wxz-ham/solution-joint-limit-from-fixed-band-laplace
+  decl: WXZ.BrownianModel.momentTheoremFor_of_fixed_band_laplace
+  kind: theorem
+  summary: The fixed-time single-path Laplace upper estimate in Lemma 3.4 yields the joint moment theorem for every global solution on the prescribed noise.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/FixedBandClock.lean
+  status: reusable
+- id: wxz-ham/finite-band-kernel-continuity
+  decl: WXZ.finiteBandKernel_continuous
+  kind: theorem
+  summary: The actual finite-band spatial kernel is continuous for H less than one half.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/finite-band-kernel-decay
+  decl: WXZ.finiteBandKernel_zero_at_infty
+  kind: theorem
+  summary: The Fourier transform of the truncated density vanishes at infinity.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/finite-band-kernel-real
+  decl: WXZ.finiteBandKernel_real
+  kind: theorem
+  summary: The even real spectral density yields a real spatial kernel.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/band-energy-translate
+  decl: WXZ.bandEnergy_translate
+  kind: theorem
+  summary: Translation preserves the single-measure finite-band energy.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/physical-band-energy
+  decl: WXZ.bandEnergy_eq_spatial
+  kind: theorem
+  summary: The finite-band squared Fourier energy equals the spatial kernel integral against the product of a finite measure with itself.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/empirical-occupation-probability
+  decl: WXZ.Occupation.normalizedMeasure_probability
+  kind: theorem
+  summary: A measurable path has a probability occupation measure after division by positive elapsed time.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/brownian-orbit-energy
+  decl: WXZ.BrownianModel.normalizedOccupation_sqrt_energy
+  kind: theorem
+  summary: The normalized occupation measure of each actual Brownian path has square-root energy equal to the square root of its cutoff self interaction divided by elapsed time.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/band-orbit-invariance
+  decl: WXZ.configurationFunctional_orbit_invariance
+  kind: theorem
+  summary: The square-root functional is invariant under independent translations and permutations of the family.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/BandConfiguration.lean
+  status: internal
+- id: wxz-ham/band-configuration-mass-bound
+  decl: WXZ.configuration_energy_bound
+  kind: theorem
+  summary: Summable component masses of total at most one give summability of the component energies and a uniform bound on the square-root functional.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/BandConfiguration.lean
+  status: internal
+- id: wxz-ham/band-configuration-variational-bound
+  decl: WXZ.configuration_variational_bound
+  kind: theorem
+  summary: The functional of a countable family of mass-weighted unit Sobolev profiles minus its Dirichlet cost has the exact upper coefficient from band_lap.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/BandConfiguration.lean
+  status: internal
+- id: wxz-ham/bounded-laplace-upper
+  decl: WXZ.bounded_laplace_upper
+  kind: theorem
+  summary: Eventual exponential upper bounds on superlevel probabilities of bounded nonnegative real observables imply the real-time Laplace upper bound.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/OccupationLaplaceUpper.lean
+  status: internal
+- id: wxz-ham/band-laplace-from-superlevels
+  decl: WXZ.BrownianModel.fixed_band_laplace_of_superlevel
+  hypotheses: [WXZ.BrownianModel.OccupationSuperlevelUpper]
+  kind: theorem
+  summary: The closed-superlevel occupation estimate on the actual path implies the exact deterministic-time upper rate band_lap.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/OccupationLaplaceUpper.lean
+  status: reusable
+- id: wxz-ham/band-kill-from-superlevels
+  decl: WXZ.BrownianModel.band_kill_of_superlevel
+  hypotheses: [WXZ.BrownianModel.OccupationSuperlevelUpper]
+  kind: theorem
+  summary: The same closed-superlevel estimate implies exponential integrability at the independent clock throughout the strict half-critical interval.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/OccupationLaplaceUpper.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-superlevels
+  decl: WXZ.BrownianModel.momentTheoremFor_of_occupation_superlevel
+  hypotheses: [WXZ.BrownianModel.OccupationSuperlevelUpper]
+  kind: theorem
+  summary: The closed-superlevel occupation upper bound implies the joint moment theorem on the prescribed noise.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/OccupationLaplaceUpper.lean
+  status: reusable
+- id: wxz-ham/occupation-family-test-bound
+  decl: WXZ.Occupation.family_test_bound
+  kind: theorem
+  summary: All orders of relative-position test integrals are absolutely summable on a family of mass at most one.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationCoordinates.lean
+  status: internal
+- id: wxz-ham/occupation-band-coordinate
+  decl: WXZ.Occupation.bandTest_integral
+  kind: theorem
+  summary: The finite-band physical energy equals a degree-two relative-position test coordinate of any finite measure.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationCoordinates.lean
+  status: internal
+- id: wxz-ham/occupation-compact-band-continuity
+  decl: WXZ.Occupation.continuous_extendedBandFunctional
+  kind: theorem
+  summary: The square-root band functional extends continuously to the compact closure of all probability test coordinates.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationCoordinates.lean
+  status: internal
+- id: wxz-ham/occupation-band-extension-single
+  decl: WXZ.Occupation.extendedBandFunctional_eq
+  kind: theorem
+  summary: On probability points the continuous extension recovers the original finite-band energy functional.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationCoordinates.lean
+  status: internal
+- id: wxz-ham/occupation-closed-superlevels
+  decl: WXZ.Occupation.brownian_superlevel_closed_preimage
+  kind: theorem
+  summary: At positive time the actual Brownian path superlevel event is the preimage of a closed set in the compact coordinate closure.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationCoordinates.lean
+  status: internal
+- id: wxz-ham/brownian-heat-tilt-step
+  decl: WXZ.BrownianModel.heat_tilt_step
+  kind: theorem
+  summary: One normalized heat step preserves the expectation of every nonnegative measurable functional of the full Brownian past.
+  keywords: [brownian, occupation, probability]
+  file: WXZ/BrownianHeatTilt.lean
+  status: internal
+- id: wxz-ham/brownian-heat-tilt-mesh
+  decl: WXZ.BrownianModel.heat_tilt_grid
+  kind: theorem
+  summary: The product of heat-normalized transition weights on every regular time mesh has expectation one under the actual Brownian law.
+  keywords: [brownian, occupation, probability]
+  file: WXZ/BrownianHeatTilt.lean
+  status: internal
+- id: wxz-ham/brownian-heat-occupation-mesh
+  decl: WXZ.BrownianModel.heat_occupation_grid_bound
+  kind: theorem
+  summary: For tests between one and a finite constant the expected product of discrete occupation weights is bounded by that constant at every step size and mesh length.
+  keywords: [brownian, occupation, probability]
+  file: WXZ/BrownianHeatTilt.lean
+  status: internal
+- id: wxz-ham/heat-generator-taylor
+  decl: WXZ.BrownianModel.realHeat_generator_upper
+  kind: theorem
+  summary: The Gaussian heat step has the half second derivative as its first-order term with a uniform one-sided cubic-moment error.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/HeatGenerator.lean
+  status: internal
+- id: wxz-ham/continuous-occupation-sums
+  decl: WXZ.Occupation.regular_occupation_sum
+  kind: theorem
+  summary: Left regular-mesh sums converge to the continuous-time occupation integral.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationRiemann.lean
+  status: internal
+- id: wxz-ham/continuous-generator-exponential
+  decl: WXZ.BrownianModel.smooth_occupation_exponential
+  kind: theorem
+  summary: The Brownian exponential generator test for every compact nonnegative C3 perturbation of one is uniformly bounded at all times.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/ContinuousOccupationTilt.lean
+  status: internal
+- id: wxz-ham/finite-generator-crossing
+  decl: WXZ.BrownianModel.finite_occupation_generator_superlevel
+  kind: theorem
+  summary: The occupation superlevel probability for a finite collection of smooth generators is controlled by its cardinality and an exponential rate.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationTestProbability.lean
+  status: internal
+- id: wxz-ham/brownian-quadratic-window
+  decl: WXZ.BrownianModel.path_range_quadratic
+  kind: theorem
+  summary: The actual continuous Brownian path exits the radius T squared before time T with probability at most twice exp of minus T cubed over two.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/BrownianRange.lean
+  status: internal
+- id: wxz-ham/translated-generator-net
+  decl: WXZ.BrownianModel.translated_generator_cover
+  kind: theorem
+  summary: Uniform approximation of arbitrary real centers on a bounded window uses polynomially many choices for a finite list of profiles.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/TranslatedTestCover.lean
+  status: internal
+- id: wxz-ham/all-centers-occupation-tail
+  decl: WXZ.BrownianModel.translated_occupation_superlevel
+  kind: theorem
+  summary: An unrestricted scan over all real centers obeys the finite-time bound with a polynomial factor and a superexponential escape term.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/TranslatedOccupationUpper.lean
+  status: internal
+- id: wxz-ham/all-centers-occupation-rate
+  decl: WXZ.BrownianModel.translated_occupation_rate
+  kind: theorem
+  summary: At real times tending to infinity the unrestricted scan retains the generator threshold as its exponential rate.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/TranslatedOccupationUpper.lean
+  status: internal
+- id: wxz-ham/compact-generator-upper
+  decl: WXZ.Occupation.compact_generator_upper
+  kind: theorem
+  summary: A compact subset with local deterministic generator witnesses satisfies the Brownian occupation upper rate.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationLocalWitness.lean
+  status: internal
+- id: wxz-ham/superlevel-from-local-separation
+  decl: WXZ.Occupation.occupation_superlevel_of_local_separation
+  hypotheses: [WXZ.Occupation.LocalDirichletSeparation]
+  kind: theorem
+  summary: Deterministic separation of limit points at the Dirichlet cost implies the actual Brownian closed-superlevel upper bound.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationLocalWitness.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-local-separation
+  decl: WXZ.BrownianModel.momentTheoremFor_of_local_separation
+  hypotheses: [WXZ.Occupation.LocalDirichletSeparation]
+  kind: theorem
+  summary: Deterministic local separation at every positive cutoff implies Theorem 1.2 for the prescribed noise.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationLocalWitness.lean
+  status: reusable
+- id: wxz-ham/pair-coordinate-generator
+  decl: WXZ.Occupation.localGenerator_of_pair
+  kind: theorem
+  summary: A strict relative two-point generator coordinate supplies real centers throughout an open neighborhood.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationPairWitness.lean
+  status: internal
+- id: wxz-ham/local-generator-dirac
+  decl: WXZ.Occupation.localGenerator_dirac
+  kind: theorem
+  summary: The orbit of a Dirac probability admits local generator witnesses at every finite threshold.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/OccupationPairWitness.lean
+  status: internal
+- id: wxz-ham/smooth-dirichlet-recovery
+  decl: WXZ.Occupation.smooth_generator_recovery
+  kind: theorem
+  summary: The test one plus n times a compact nonnegative C3 square root recovers the half-Dirichlet energy of its square density with an explicit inverse-n error.
+  keywords: [occupation, brownian, moments]
+  file: WXZ/SmoothGeneratorRecovery.lean
+  status: internal
+- id: wxz-ham/anchor-power-coordinate
+  decl: WXZ.Occupation.anchoredPowerTest_integral
+  kind: theorem
+  summary: Relative coordinates of star-shaped products are moments of the translated test at a center sampled from the same probability.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationAnchorMoments.lean
+  status: internal
+- id: wxz-ham/shifted-anchor-power
+  decl: WXZ.Occupation.shiftedPowerCoordinate_eq
+  kind: theorem
+  summary: The shifted moments on actual probabilities agree with polynomial combinations of continuous coordinates of the compactification.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationAnchorMoments.lean
+  status: internal
+- id: wxz-ham/anchored-open-neighborhood
+  decl: WXZ.Occupation.anchor_neighborhood
+  kind: theorem
+  summary: A strict test at a support point of a full probability remains attainable by a moving center throughout an open coordinate neighborhood.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationAnchorMoments.lean
+  status: internal
+- id: wxz-ham/single-orbit-strict-generator
+  decl: WXZ.Occupation.localGenerator_of_strict_integral
+  kind: theorem
+  summary: Every strict fixed-generator inequality on a full probability orbit yields the local deterministic witness used by the Brownian upper bound.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationAnchorMoments.lean
+  status: internal
+- id: wxz-ham/smooth-square-neighborhood
+  decl: WXZ.Occupation.localGenerator_smooth_square
+  kind: theorem
+  summary: The orbit of a probability with nonnegative compact C3 square root has an open-neighborhood generator witness at every level strictly below its half-Dirichlet energy.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SingleOrbitGenerator.lean
+  status: internal
+- id: wxz-ham/shrinking-test-at-atom
+  decl: WXZ.Occupation.shrinking_test_at_atom
+  kind: theorem
+  summary: Shrinking a compact continuous test about a point recovers its value at zero multiplied by the mass at that point.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SingleOrbitGenerator.lean
+  status: internal
+- id: wxz-ham/atom-infinite-local-cost
+  decl: WXZ.Occupation.localGenerator_of_atom
+  kind: theorem
+  summary: Any probability with a positive atom, including one with a diffuse remainder, has local witnesses at all finite thresholds.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SingleOrbitGenerator.lean
+  status: internal
+- id: wxz-ham/orbit-test-mass-scaling
+  decl: WXZ.Occupation.testIntegral_smul
+  kind: theorem
+  summary: Scaling a measure by m multiplies an order-k relative coordinate by m to the kth power.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/family-shifted-anchor-moments
+  decl: WXZ.Occupation.shiftedPower_family
+  kind: theorem
+  summary: On a represented family the shifted anchor moment is a sum of mass-weighted component moments plus the exact missing-mass term.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/family-component-neighborhood
+  decl: WXZ.Occupation.component_anchor_neighborhood
+  kind: theorem
+  summary: For a represented family any strict anchored test of an individual positive-mass component is detected on an open neighborhood.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/family-transfer-local-generator
+  decl: WXZ.Occupation.component_localGenerator
+  kind: theorem
+  summary: A normalized component witness transfers to the full family below its mass times the original threshold.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/family-atomic-component
+  decl: WXZ.Occupation.family_localGenerator_of_atom
+  kind: theorem
+  summary: An atom in a positive-mass component of a represented family gives arbitrarily high neighborhood witnesses.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/family-smooth-component
+  decl: WXZ.Occupation.family_localGenerator_smooth_component
+  kind: theorem
+  summary: A represented family detects any individual smooth square component below its mass-weighted half-Dirichlet cost.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationFamilyWitness.lean
+  status: internal
+- id: wxz-ham/represented-family-band
+  decl: WXZ.Occupation.band_of_represented_family
+  kind: theorem
+  summary: The continuous extension of the band functional equals the countable configuration functional whenever all relative coordinates are represented.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FamilyDirichletReduction.lean
+  status: internal
+- id: wxz-ham/separation-from-orbit-recovery
+  decl: WXZ.Occupation.local_separation_of_orbit_decompositions
+  hypotheses: [WXZ.Occupation.HasOrbitDecompositions, WXZ.Occupation.JointFamilyDirichletRecovery]
+  kind: theorem
+  summary: Existence of orbit decompositions and joint recovery of their Dirichlet cost imply deterministic local separation for all band superlevels.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FamilyDirichletReduction.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-family-recovery
+  decl: WXZ.BrownianModel.momentTheoremFor_of_family_recovery
+  hypotheses: [WXZ.Occupation.HasOrbitDecompositions, WXZ.Occupation.JointFamilyDirichletRecovery]
+  kind: theorem
+  summary: Representation and joint Dirichlet recovery imply Theorem 1.2 on the prescribed noise for all its global solutions.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FamilyDirichletReduction.lean
+  status: reusable
+- id: wxz-ham/disjoint-generator-additivity
+  decl: WXZ.Occupation.generator_sum_of_disjoint
+  kind: theorem
+  summary: For finitely many perturbations with pairwise disjoint closed supports the generator of their positive sum equals the sum of their generators.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SeparatedOccupationGenerators.lean
+  status: internal
+- id: wxz-ham/joint-centers-local-generator
+  decl: WXZ.Occupation.localGenerator_of_joint_centers
+  kind: theorem
+  summary: Simultaneous disjoint translated tests detecting given individual levels throughout a neighborhood produce a local witness at the sum of the levels.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SeparatedOccupationGenerators.lean
+  status: internal
+- id: wxz-ham/joined-anchor-moment
+  decl: WXZ.Occupation.joinedTest_integral
+  kind: theorem
+  summary: A joined relative coordinate is the mixed moment of two anchored tests with a compact separation cutoff.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoAnchorCoordinates.lean
+  status: internal
+- id: wxz-ham/family-polynomial-marginal
+  decl: WXZ.Occupation.marginal_family
+  kind: theorem
+  summary: Polynomial marginal coordinates decompose into the component sum and the contribution of escaped mass.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoAnchorFamily.lean
+  status: internal
+- id: wxz-ham/family-near-anchor-pairs
+  decl: WXZ.Occupation.near_family
+  kind: theorem
+  summary: A joined polynomial coordinate sums only same-component pairs with their squared mass weights.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoAnchorFamily.lean
+  status: internal
+- id: wxz-ham/distinct-anchor-pair-bound
+  decl: WXZ.Occupation.farTest_dominates_pair
+  kind: theorem
+  summary: Subtracting the near statistic leaves at least the selected distinct-index product, including repeated profiles.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SeparatedAnchorStatistic.lean
+  status: internal
+- id: wxz-ham/two-component-joint-anchors
+  decl: WXZ.Occupation.two_component_anchors
+  kind: theorem
+  summary: Two positive-mass indices force both strict anchor tests at arbitrarily separated centers throughout a single neighborhood.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoComponentSelection.lean
+  status: internal
+- id: wxz-ham/two-component-joint-generator
+  decl: WXZ.Occupation.two_component_localGenerator
+  kind: theorem
+  summary: Two individual generator witnesses transfer jointly below their mass-weighted sum.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoComponentGenerator.lean
+  status: internal
+- id: wxz-ham/two-smooth-dirichlet-costs
+  decl: WXZ.Occupation.two_smooth_component_costs
+  kind: theorem
+  summary: Two smooth square components yield local tests below the sum of the weighted half-Dirichlet energies.
+  keywords: [occupation, topology, moments]
+  file: WXZ/TwoComponentGenerator.lean
+  status: internal
+- id: wxz-ham/countable-energy-from-finite
+  decl: WXZ.Occupation.countable_cost_of_finite
+  kind: theorem
+  summary: Witnesses below every finite sum of nonnegative costs give all tests below a summable total or arbitrarily high tests for divergent costs.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteDirichletRecovery.lean
+  status: internal
+- id: wxz-ham/joint-recovery-from-finite
+  decl: WXZ.Occupation.joint_recovery_of_finite
+  hypotheses: [WXZ.Occupation.SingleOrbitDirichletRecovery, WXZ.Occupation.FiniteComponentTransfer]
+  kind: theorem
+  summary: General single-orbit recovery and finite component transfer suffice for countable family recovery, including zero masses.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteDirichletRecovery.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-finite-recovery
+  decl: WXZ.BrownianModel.momentTheoremFor_of_finite_recovery
+  hypotheses: [WXZ.Occupation.HasOrbitDecompositions, WXZ.Occupation.SingleOrbitDirichletRecovery, WXZ.Occupation.FiniteComponentTransfer]
+  kind: theorem
+  summary: The prescribed-noise moment theorem follows from orbit decompositions, single-orbit recovery and finite transfer.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteDirichletRecovery.lean
+  status: reusable
+- id: wxz-ham/connected-graph-coordinate
+  decl: WXZ.Occupation.TestGraph.coordinate_integral
+  kind: theorem
+  summary: Every connected finite graph on at least two vertices gives a compact relative-coordinate test with its exact edge product integral.
+  keywords: [occupation, topology, moments]
+  file: WXZ/ConnectedGraphCoordinate.lean
+  status: internal
+- id: wxz-ham/graph-cut-factorization
+  decl: WXZ.Occupation.TestGraph.moment_split
+  kind: theorem
+  summary: Cutting a graph without crossing edges factors its moment for independent samples.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteGraphMoments.lean
+  status: internal
+- id: wxz-ham/represented-graph-moments
+  decl: WXZ.Occupation.TestGraph.represented_graph_moment
+  kind: theorem
+  summary: All finite loopless graph moments extend continuously and agree with the sample law retaining the orbit labels and escaped mass.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OrbitGraphIdentification.lean
+  status: internal
+- id: wxz-ham/represented-marked-polynomials
+  decl: WXZ.Occupation.TestGraph.represented_marked_polynomials
+  kind: theorem
+  summary: Products of polynomial tests of all anchors and pair observables have simultaneous real and labelled moment coordinates.
+  keywords: [occupation, topology, moments]
+  file: WXZ/MarkedPolynomialCoordinates.lean
+  status: internal
+- id: wxz-ham/distinct-label-rectangle
+  decl: WXZ.Occupation.finite_separation_lower
+  kind: theorem
+  summary: Restricting to injective component labels gives a product lower bound for the finite separation statistic.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteSeparationStatistic.lean
+  status: internal
+- id: wxz-ham/finite-joint-anchors
+  decl: WXZ.Occupation.finite_component_anchors
+  kind: theorem
+  summary: One open neighborhood admits simultaneous detection at arbitrarily separated centers for every finite injective assignment of positive-mass components.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteComponentSelection.lean
+  status: internal
+- id: wxz-ham/finite-component-transfer
+  decl: WXZ.Occupation.finite_component_transfer
+  kind: theorem
+  summary: Every finite subfamily transfers its mass-weighted local generator witnesses simultaneously, including repeated normalized profiles.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteComponentGenerator.lean
+  status: reusable
+- id: wxz-ham/joint-recovery-from-single
+  decl: WXZ.Occupation.joint_recovery_of_single
+  hypotheses: [WXZ.Occupation.SingleOrbitDirichletRecovery]
+  kind: theorem
+  summary: Single-orbit Dirichlet recovery suffices for joint recovery over every represented countable family.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteComponentGenerator.lean
+  status: reusable
+- id: wxz-ham/solution-limit-from-single-recovery
+  decl: WXZ.BrownianModel.momentTheoremFor_of_single_recovery
+  hypotheses: [WXZ.Occupation.HasOrbitDecompositions, WXZ.Occupation.SingleOrbitDirichletRecovery]
+  kind: theorem
+  summary: Existence of orbit decompositions and recovery for single probability orbits imply Theorem 1.2 for every global solution on the prescribed noise.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteComponentGenerator.lean
+  status: reusable
+- id: wxz-ham/occupation-score-bound
+  decl: WXZ.Occupation.score_bound_of_no_local
+  kind: theorem
+  summary: Failure of a local generator threshold b bounds the squared test derivative integral by eight times b times the squared test norm.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/LogarithmicGeneratorBound.lean
+  status: internal
+- id: wxz-ham/occupation-probability-score
+  decl: WXZ.Occupation.probability_score_exists
+  kind: theorem
+  summary: A bounded test derivative is represented by a real square-integrable score with the sharp norm bound.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/ProbabilityScore.lean
+  status: internal
+- id: wxz-ham/occupation-score-density-test
+  decl: WXZ.Occupation.scoreDensity_test
+  kind: theorem
+  summary: Integration of every compact smooth test against the measure equals its Lebesgue pairing with the score tail.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/ScoreDensityTest.lean
+  status: internal
+- id: wxz-ham/occupation-score-density
+  decl: WXZ.Occupation.scoreDensity_represents
+  kind: theorem
+  summary: For an atomless probability with score the continuous score tail is a nonnegative Lebesgue density.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/ScoreDensity.lean
+  status: internal
+- id: wxz-ham/singular-orbit-infinite-cost
+  decl: WXZ.Occupation.localGenerator_of_not_absolutelyContinuous
+  kind: theorem
+  summary: Every probability with a singular part admits local generators at every finite threshold.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/ScoreDensity.lean
+  status: internal
+- id: wxz-ham/square-root-score-primitive
+  decl: WXZ.Occupation.squareRoot_primitive
+  kind: theorem
+  summary: A nonnegative density with score derivative has the square-root primitive formula including its zero set.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/SquareRootPrimitive.lean
+  status: internal
+- id: wxz-ham/occupation-score-profile
+  decl: WXZ.Occupation.profile_of_probability_score
+  kind: theorem
+  summary: The square root of the probability density is a normalized weak Sobolev profile whose squared derivative norm is one quarter of the squared score norm.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/SingleOrbitRecovery.lean
+  status: internal
+- id: wxz-ham/single-orbit-dirichlet-recovery
+  decl: WXZ.Occupation.single_orbit_dirichlet_recovery
+  kind: theorem
+  summary: Each probability orbit has arbitrarily high local thresholds or a unit Sobolev profile with tests below half its Dirichlet energy.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/SingleOrbitRecovery.lean
+  status: reusable
+- id: wxz-ham/joint-family-dirichlet-recovery
+  decl: WXZ.Occupation.joint_family_dirichlet_recovery
+  kind: theorem
+  summary: Every represented countable family satisfies the local Dirichlet recovery dichotomy with its full mass-weighted energy.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/SingleOrbitRecovery.lean
+  status: reusable
+- id: wxz-ham/solution-limit-from-orbit-decompositions
+  decl: WXZ.BrownianModel.momentTheoremFor_of_orbit_decompositions
+  hypotheses: [WXZ.Occupation.HasOrbitDecompositions]
+  kind: theorem
+  summary: Existence of orbit decompositions implies Theorem 1.2 for every global solution on the prescribed noise.
+  keywords: [occupation, dirichlet, moments]
+  file: WXZ/SingleOrbitRecovery.lean
+  status: reusable
+- id: wxz-ham/countable-occupation-topology
+  decl: WXZ.Occupation.secondCountable_coordinateClosure
+  kind: theorem
+  summary: The relative-coordinate closure has a countable base, using norm separability of the tests at every order.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationSequences.lean
+  status: internal
+- id: wxz-ham/occupation-probability-sequence
+  decl: WXZ.Occupation.exists_probability_sequence
+  kind: theorem
+  summary: Every coordinate-closure point is the simultaneous limit of the occupation coordinates of one sequence of probabilities.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationSequences.lean
+  status: internal
+- id: wxz-ham/orbit-decompositions-from-extraction
+  decl: WXZ.Occupation.orbit_decompositions_of_subsequence_extraction
+  kind: theorem
+  summary: Represented subsequential limits for arbitrary probability sequences suffice to construct orbit decompositions.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationSequences.lean
+  status: internal
+- id: wxz-ham/occupation-quantile-law
+  decl: WXZ.Occupation.measurePreserving_quantile
+  kind: theorem
+  summary: The monotone quantile pushes uniform open-interval ranks to the prescribed real probability law.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationQuantiles.lean
+  status: internal
+- id: wxz-ham/occupation-quantile-coordinates
+  decl: WXZ.Occupation.testIntegral_quantile
+  kind: theorem
+  summary: Every relative coordinate is the integral of the same test against independent uniform ranks passed through the quantile.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationQuantiles.lean
+  status: internal
+- id: wxz-ham/occupation-rank-helly
+  decl: WXZ.Occupation.exists_rankLimits
+  kind: theorem
+  summary: One subsequence of monotone rank maps converges almost everywhere in all countably many translated extended-real charts.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationRankLimits.lean
+  status: internal
+- id: wxz-ham/escape-outside-rank-components
+  decl: WXZ.Occupation.RankLimits.escape_of_no_common_component
+  kind: theorem
+  summary: A regular rank tuple with distinct first two ranks outside a common component escapes every compact set of relative coordinates.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationRankComponents.lean
+  status: internal
+- id: wxz-ham/rank-profile-masses
+  decl: WXZ.Occupation.RankLimits.profile_masses
+  kind: theorem
+  summary: The mass sequence of the extracted components is summable with total mass at most one.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationOrbitExtraction.lean
+  status: internal
+- id: wxz-ham/rank-profile-coordinate-limit
+  decl: WXZ.Occupation.RankLimits.tendsto_test_sum
+  kind: theorem
+  summary: At every order the integrals along the selected sequence converge to the sum of the extracted orbit integrals.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationOrbitExtraction.lean
+  status: internal
+- id: wxz-ham/occupation-orbit-decompositions
+  decl: WXZ.Occupation.has_orbit_decompositions
+  kind: theorem
+  summary: Every coordinate-closure point admits a countable orbit representation of total mass at most one.
+  keywords: [occupation, moments]
+  file: WXZ/OccupationOrbitExtraction.lean
+  status: reusable
+- id: wxz-ham/occupation-superlevel-upper
+  decl: WXZ.BrownianModel.occupation_superlevel
+  kind: theorem
+  summary: The actual Brownian occupation probabilities satisfy the closed-superlevel estimate used for the fixed-band functional.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/fixed-band-exp-integrable
+  decl: WXZ.BrownianModel.fixed_band_exp_integrable
+  kind: theorem
+  summary: The deterministic-time fixed-band exponential is integrable for every nonnegative time and parameter.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/fixed-band-laplace-limsup
+  decl: WXZ.BrownianModel.fixed_band_laplace_limsup
+  kind: theorem
+  summary: At each positive cutoff and positive parameter the extended-real log-Laplace limsup satisfies the sharp variational upper bound.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/fixed-band-killed-integrable
+  decl: WXZ.BrownianModel.fixed_band_killed_integrable
+  kind: theorem
+  summary: The one-path exponential at the independent unit clock is integrable strictly below half the critical parameter.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/actual-stopped-subcritical-integrability
+  decl: WXZ.BrownianModel.stopped_subcritical_integrability
+  kind: theorem
+  summary: The square-root exponential of the full stopped two-path interaction is integrable for every strictly subcritical positive parameter.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/sharp-unit-kernel-bound
+  decl: WXZ.sharp_unit_kernel_bound
+  kind: theorem
+  summary: The physical symmetric tensor at time one has the sharp factorial bound for every order with arbitrary positive rate slack.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/sharp-solution-moment-bounds
+  decl: WXZ.sharp_solution_moment_bounds
+  kind: theorem
+  summary: The sharp lower and upper bounds hold on every actual global solution with a simultaneous constant for all real orders, times and positions.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/moment-constant-paper-form
+  decl: WXZ.leadingConstant_eq_paper
+  kind: theorem
+  summary: The optimizer formula for the leading constant equals the explicit expression in equation tpHK.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/exact-solution-moments
+  decl: WXZ.momentTheoremFor
+  kind: theorem
+  summary: On the prescribed spatial noise all global solutions in the rough solvability range have finite real moments and the exact joint logarithmic limit.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/constructed-solution-exact-moments
+  decl: WXZ.physical_solution_exact_moments
+  kind: theorem
+  summary: The physical chaos field on the given noise attains the exact moment asymptotics.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/solution-moment-corollary
+  decl: WXZ.solution_moment_corollary
+  kind: theorem
+  summary: Every actual global solution satisfies both fixed-order and fixed-time limits with the same variational witness.
+  keywords: [occupation, moments]
+  file: WXZ/ExactSolutionMoments.lean
+  status: reusable
+- id: wxz-ham/spectral-integral-threshold
+  decl: WXZ.spectralThreshold_iff
+  kind: theorem
+  summary: For H < 1 and positive s the spectral weight is integrable exactly when H > 1-s.
+  keywords: [spectrum, covariance]
+  file: WXZ/SpectralIntegrability.lean
+  status: reusable
+- id: wxz-ham/solvable-without-dalang
+  decl: WXZ.solvable_without_dalang
+  kind: theorem
+  summary: For -1/4 < H ≤ 0 the given noise supports a global solution although the Dalang integral diverges.
+  keywords: [spectrum, covariance]
+  file: WXZ/SpectralThreshold.lean
+  status: reusable
+- id: wxz-ham/three-halves-without-solution
+  decl: WXZ.three_halves_finite_without_local_solution
+  kind: theorem
+  summary: For -1/2 < H ≤ -1/4 the integral at exponent 3/2 is finite and every positive solution horizon is excluded.
+  keywords: [spectrum, covariance]
+  file: WXZ/SpectralThreshold.lean
+  status: reusable
+- id: wxz-ham/negative-covariance-test
+  decl: WXZ.exists_negative_covariance_test
+  kind: theorem
+  summary: One nonnegative real Schwartz test has strictly negative covariance distribution pairing for every H < 1/2.
+  keywords: [spectrum, covariance]
+  file: WXZ/CovarianceSign.lean
+  status: reusable
+- id: wxz-ham/nonnegative-covariance-requires-half
+  decl: WXZ.nonnegative_covariance_requires_half
+  kind: theorem
+  summary: Nonnegative covariance on all nonnegative Schwartz tests implies H ≥ 1/2.
+  keywords: [spectrum, covariance]
+  file: WXZ/CovarianceSign.lean
+  status: reusable
+- id: wxz-ham/no-positive-convolution-square
+  decl: WXZ.no_nonnegative_covariance_square
+  kind: theorem
+  summary: No nonnegative kernel has convolution square equal to the rough spatial covariance on all Schwartz tests.
+  keywords: [spectrum, covariance]
+  file: WXZ/CovarianceSign.lean
+  status: reusable
+- id: wxz-ham/homogeneous-moment-scale
+  decl: WXZ.homogeneous_moment_scale
+  kind: theorem
+  summary: The homogeneous moment scale at alpha = 2-2H equals the paper scale.
+  keywords: [spectrum, covariance]
+  file: WXZ/CovarianceSign.lean
+  status: reusable
+- id: wxz-ham/frequency-loss-root
+  decl: WXZ.frequency_loss_root
+  kind: theorem
+  summary: The nth root of the polynomial frequency loss including its positive prefactor tends to one.
+  keywords: [spectrum, covariance]
+  file: WXZ/CovarianceSign.lean
+  status: reusable
+- id: wxz-ham/spectralmeasure-white
+  decl: WXZ.spectralMeasure_white
+  kind: theorem
+  summary: The half-Hurst endpoint is the normalized Lebesgue spectral measure.
+  keywords: [spectrum, normalization]
+  file: WXZ/SmoothSpectrum.lean
+  status: internal
+- id: wxz-ham/white-test-energy
+  decl: WXZ.white_test_energy
+  kind: theorem
+  summary: At the white endpoint the Fourier energy of each real Schwartz test equals its physical L2 energy.
+  keywords: [spectrum, normalization]
+  file: WXZ/SmoothSpectrum.lean
+  status: internal
+- id: wxz-ham/spectralmeasure-temperate-lt-one
+  decl: WXZ.spectralMeasure_temperate_lt_one
+  kind: theorem
+  summary: The spectral measure has temperate growth for every H below one.
+  keywords: [spectrum, normalization]
+  file: WXZ/SmoothSpectrum.lean
+  status: internal
+- id: wxz-ham/fourierpositive-memlp-spectral-lt-one
+  decl: WXZ.fourierPositive_memLp_spectral_lt_one
+  kind: theorem
+  summary: Real Schwartz tests have a square-integrable angular Fourier transform for every H below one.
+  keywords: [spectrum, normalization]
+  file: WXZ/SmoothSpectrum.lean
+  status: internal
+- id: wxz-ham/frequency-integral-factorial-lower
+  decl: WXZ.BrownianModel.momentFrequencyIntegral_factorial_lower
+  kind: theorem
+  summary: The full unnormalized permutation integral is at least (1/200)^n times the squared factorial at every positive order.
+  keywords: [brownian-motion, moments]
+  file: WXZ/SignedFactorialMoments.lean
+  status: reusable
+- id: wxz-ham/stopped-signed-factorial-bounds
+  decl: WXZ.BrownianModel.stopped_signed_factorial_bounds
+  kind: theorem
+  summary: Two common positive constants bound all signed stopped-interaction moments between exponential multiples of the squared factorial.
+  keywords: [brownian-motion, moments]
+  file: WXZ/SignedFactorialMoments.lean
+  status: reusable
+- id: wxz-ham/parameter-kernel-envelope
+  decl: WXZ.coefficient_envelope_of_brownian_comparison
+  kind: theorem
+  summary: An arbitrary positive exponential threshold and the signed moment comparison imply a factorial coefficient envelope above the corresponding rate.
+  keywords: [brownian-motion, moments]
+  file: WXZ/BrownianMoments.lean
+  status: reusable
+- id: wxz-ham/solution-upper-at-coefficient-rate
+  decl: WXZ.physicalMoment_upper_of_coefficient_rate
+  kind: theorem
+  summary: Any positive coefficient rate yields a uniform solution upper bound with every positive exponential slack.
+  keywords: [brownian-motion, moments]
+  file: WXZ/SharpMomentUpper.lean
+  status: reusable
+- id: wxz-ham/stopped-absolute-moment-root
+  decl: WXZ.BrownianModel.stopped_absolute_moment_root_limsup
+  kind: theorem
+  summary: Integrability at a positive parameter bounds the limsup of the normalized absolute moment roots by four divided by the squared parameter.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/parameter-solution-upper
+  decl: WXZ.BrownianModel.solution_moment_upper_of_stopped_exponential
+  kind: theorem
+  summary: A finite stopped exponential moment gives the explicit parameter-dependent rate for all real orders and all global solutions on the prescribed noise.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/parameter-solution-order-two-limsup
+  decl: WXZ.BrownianModel.solution_order_two_limsup_of_stopped_exponential
+  kind: theorem
+  summary: The fixed second-order log norm at the origin has the stated parameter-dependent limsup upper bound.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/supercritical-rate-strict
+  decl: WXZ.BrownianModel.supercritical_solution_rate_lt
+  kind: theorem
+  summary: The solution rate from a strictly supercritical parameter is strictly below the variational leading constant.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/stopped-supercritical-nonintegrable
+  decl: WXZ.BrownianModel.stopped_supercritical_not_integrable
+  kind: theorem
+  summary: The stopped square-root exponential on the two-path Brownian law is nonintegrable at every strictly supercritical parameter.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/stopped-critical-supremum
+  decl: WXZ.BrownianModel.stopped_exponential_critical_supremum
+  kind: theorem
+  summary: The supremum of positive integrable parameters for the stopped square-root exponential is the critical constant from Remark 1.7.
+  keywords: [brownian-motion, moments]
+  file: WXZ/CriticalBrownianMoment.lean
+  status: reusable
+- id: wxz-ham/gamma-factorial-equivalent
+  decl: WXZ.gamma_factorial_asymptotic
+  kind: theorem
+  summary: The ratio in the first part of Lemma 2.5 tends to one for every positive real parameter, with the exact leading constant.
+  keywords: [gamma, factorial]
+  file: WXZ/GammaAsymptotic.lean
+  status: reusable
+- id: wxz-ham/factorial-series-global
+  decl: WXZ.factorial_series_global_bound
+  kind: theorem
+  summary: A single positive constant gives the all-argument exponential bound for the original factorial-power series.
+  keywords: [gamma, factorial]
+  file: WXZ/GammaAsymptotic.lean
+  status: reusable
+- id: wxz-ham/log-factorial-stirling-limit
+  decl: WXZ.log_factorial_stirling_limit
+  kind: theorem
+  summary: Integer log Stirling has remainder tending to one half of log two pi.
+  keywords: [factorial]
+  file: WXZ/GammaAsymptotic.lean
+  status: reusable
+- id: wxz-ham/factorial-series-equivalent
+  decl: WXZ.FactorialSeries.factorial_series_asymptotic
+  kind: theorem
+  summary: The original factorial-power series has the precise equivalent of Lemma 2.5(ii) for every positive real exponent.
+  keywords: [factorial]
+  file: WXZ/FactorialSeriesAsymptotic.lean
+  status: reusable
+- id: wxz-ham/positive-spectral-dilation
+  decl: WXZ.spectralMeasure_map_mul_pos
+  kind: theorem
+  summary: Positive frequency dilation scales the spectral measure by the power two H minus two.
+  keywords: [spectral-measure]
+  file: WXZ/SpectralDilation.lean
+  status: internal
+- id: wxz-ham/hermitian-temperate-membership
+  decl: WXZ.mem_spectralSpace_of_hermitian
+  kind: theorem
+  summary: Every Hermitian square-integrable function lies in the real spectral space for a locally finite temperate spectrum.
+  keywords: [spectral-measure]
+  file: WXZ/HermitianSpectralSpace.lean
+  status: internal
+- id: wxz-ham/profile-energy-positive-dilation
+  decl: WXZ.RepresentsSquaredProfile.norm_eq_of_positive_dilate
+  kind: theorem
+  summary: The norm of the squared profile representative scales by the power one minus H under positive spatial dilation.
+  keywords: [variational-problem]
+  file: WXZ/SquaredProfileDilation.lean
+  status: internal
+- id: wxz-ham/locally-finite-smooth-spectrum
+  decl: WXZ.spectralMeasure_finiteOnCompacts_lt_one
+  kind: theorem
+  summary: Every compact set has finite spectral mass for H below one.
+  keywords: [spectral-measure]
+  file: WXZ/SmoothSpectrum.lean
+  status: internal
+- id: wxz-ham/smooth-bounded-multiplier
+  decl: WXZ.smooth_bounded_multiplier_energy
+  kind: theorem
+  summary: A uniformly bounded unweighted square-integrable multiplier has controlled white or Riesz spectral energy.
+  keywords: [spectral-measure]
+  file: WXZ/SmoothSpectrum.lean
+  status: internal
+- id: wxz-ham/smooth-unit-profile-energy
+  decl: WXZ.smooth_unit_profile_energy
+  kind: theorem
+  summary: Every weak unit H1 profile has a squared Fourier representative with a gradient-dependent norm bound in the white and Riesz range.
+  keywords: [variational-problem]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/smooth-half-gradient-normalization
+  decl: WXZ.smooth_half_gradient_normalization
+  kind: theorem
+  summary: Changing to one half of the gradient energy gives the claimed dilation factor for the spectral variational problem.
+  keywords: [variational-problem]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/white-profile-energy
+  decl: WXZ.white_profile_energy
+  kind: theorem
+  summary: The white spectral energy of the squared unit profile equals its physical fourth-power integral.
+  keywords: [variational-problem]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/white-half-gradient-normalization
+  decl: WXZ.white_half_gradient_normalization
+  kind: theorem
+  summary: The physical white half-gradient variational supremum equals two to the one-third power times the manuscript value.
+  keywords: [variational-problem]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/smooth-factorial-kernel
+  decl: WXZ.SmoothKernel.smooth_kernel_factorial_bound
+  kind: theorem
+  summary: Ordered and symmetrized wave-kernel energies have a common geometric over factorial-squared bound on bounded time intervals.
+  keywords: [wave-kernel]
+  file: WXZ/SmoothKernelBounds.lean
+  status: internal
+- id: wxz-ham/smooth-physical-chaos-series
+  decl: WXZ.SmoothKernel.smooth_physicalChaosCondition
+  kind: theorem
+  summary: The physical chaos-energy series is finite for every white and Riesz parameter on every horizon.
+  keywords: [wave-kernel]
+  file: WXZ/SmoothKernelSeries.lean
+  status: internal
+- id: wxz-ham/full-range-chaos-condition
+  decl: WXZ.SmoothKernel.physicalChaosCondition_iff_lt_one
+  kind: theorem
+  summary: For H below one on every positive horizon the deterministic chaos condition is equivalent to H above minus one quarter on the prescribed noise.
+  keywords: [wave-kernel]
+  file: WXZ/SmoothKernelSeries.lean
+  status: internal
+- id: wxz-ham/charfun-pair-energy
+  decl: WXZ.charFun_energy_eq_pair
+  kind: theorem
+  summary: The energy of a finite characteristic function against a finite spectral measure equals its physical pair integral.
+  keywords: [fourier]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/riesz-covariance-constant
+  decl: WXZ.Riesz.covarianceConstant_pos
+  kind: theorem
+  summary: The physical Riesz normalization is strictly positive when one half is less than H and H is less than one.
+  keywords: [riesz]
+  file: WXZ/RieszCovariance.lean
+  status: internal
+- id: wxz-ham/riesz-measure-energy
+  decl: WXZ.Riesz.measure_energy
+  kind: theorem
+  summary: The extended spectral and physical Riesz energies agree for every finite diffuse measure.
+  keywords: [riesz]
+  file: WXZ/RieszCovariance.lean
+  status: internal
+- id: wxz-ham/riesz-profile-energy
+  decl: WXZ.Riesz.profile_energy
+  kind: theorem
+  summary: The physical Riesz interaction of a squared unit Sobolev profile is integrable and equals its spectral energy with the exact coefficient.
+  keywords: [riesz]
+  file: WXZ/RieszCovariance.lean
+  status: internal
+- id: wxz-ham/riesz-half-gradient
+  decl: WXZ.Riesz.half_gradient_normalization
+  kind: theorem
+  summary: The physical Riesz half-gradient optimization has the exact power-of-two scaling.
+  keywords: [variational-constant]
+  file: WXZ/RieszCovariance.lean
+  status: internal
+- id: wxz-ham/full-range-variational-coupling
+  decl: WXZ.variationalConstant_positive_scaling_lt_one
+  kind: theorem
+  summary: The variational constant is positive, realized as a supremum over all unit profiles and has the exact coupling scaling throughout the solvable range.
+  keywords: [variational-constant]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/bcc-time-scale
+  decl: WXZ.BCC.scale_eq
+  kind: theorem
+  summary: The temporal power in BCC equation (1.9) equals the WXZ joint scale.
+  keywords: [moment]
+  file: WXZ/BCCNormalization.lean
+  status: internal
+- id: wxz-ham/bcc-joint-filter
+  decl: WXZ.BCC.jointFilter_eq
+  kind: theorem
+  summary: BCC and WXZ take the same joint limit at positive times and real orders at least two.
+  keywords: [moment]
+  file: WXZ/BCCNormalization.lean
+  status: internal
+- id: wxz-ham/bcc-leading-constant
+  decl: WXZ.BCC.rate_eq
+  kind: theorem
+  summary: The physical BCC leading constant equals the WXZ leading constant after the half-gradient change of normalization.
+  keywords: [variational-constant]
+  file: WXZ/BCCNormalization.lean
+  status: internal
+- id: wxz-ham/bcc-limit-equivalence
+  decl: WXZ.BCC.limit_iff
+  kind: theorem
+  summary: Both normalized joint-limit statements coincide for any log moment function.
+  keywords: [moment]
+  file: WXZ/BCCNormalization.lean
+  status: internal
+- id: wxz-ham/tensor-hermitian-full
+  decl: WXZ.mem_spectralTensorPower_of_temperate_hermitian
+  kind: theorem
+  summary: A Hermitian product-space kernel in weighted L2 is a real spectral tensor for a locally finite temperate spectrum.
+  keywords: [hilbert-space]
+  file: WXZ/RealSpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/wiener-ito-all-orders-inner
+  decl: WXZ.wienerItoIntegral_inner
+  kind: theorem
+  summary: The multiple Wiener-Ito integral on the given field satisfies its factorial inner-product identity in every order.
+  keywords: [chaos]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/full-range-kernel-factorial
+  decl: WXZ.physicalOrderedEnergy_bounds_lt_one
+  kind: theorem
+  summary: Damped estimates and homogeneity give Gamma and factorial bounds on all ordered physical kernel energies throughout the solvable range.
+  keywords: [wave-kernel]
+  file: WXZ/SmoothKernelBounds.lean
+  status: internal
+- id: wxz-ham/full-range-symmetric-kernel
+  decl: WXZ.physicalSymmetricEnergy_bounds_lt_one
+  kind: theorem
+  summary: The same Gamma and factorial control holds for the physical symmetric kernels.
+  keywords: [wave-kernel]
+  file: WXZ/SmoothKernelBounds.lean
+  status: internal
+- id: wxz-ham/full-range-physical-solution
+  decl: WXZ.physicalCandidateField_global_solution_of_spectral_bound
+  kind: theorem
+  summary: The constructed physical chaos field solves the global Skorokhod mild equation on the prescribed noise throughout the solvable range.
+  keywords: [solvability]
+  file: WXZ/GlobalSolvability.lean
+  status: internal
+- id: wxz-ham/full-range-unique-solution
+  decl: WXZ.uniqueSolutionOn_iff_lt_one
+  kind: theorem
+  summary: On every positive horizon for H below one, existence with uniqueness against all divergences is equivalent to H above minus one quarter.
+  keywords: [solvability]
+  file: WXZ/GlobalSolvability.lean
+  status: internal
+- id: wxz-ham/full-range-annular-tail
+  decl: WXZ.BrownianTail.ordered_annular_bound_lt_one
+  kind: theorem
+  summary: Annular resolvents have the same sharp cutoff decay below H equal to one.
+  keywords: [brownian-motion]
+  file: WXZ/BrownianAnnulusEstimate.lean
+  status: internal
+- id: wxz-ham/cauchy-riesz-weight
+  decl: WXZ.BrownianModel.cauchy_riesz_weight
+  kind: theorem
+  summary: Averaging the translated singular Riesz density over temporal Cauchy weight costs one fixed constant.
+  keywords: [riesz]
+  file: WXZ/SmoothFrequencyWeight.lean
+  status: internal
+- id: wxz-ham/integrated-smooth-frequency
+  decl: WXZ.BrownianModel.smooth_frequency_comparison
+  kind: theorem
+  summary: After integration in temporal frequency the smooth-branch resolvent moment costs only a constant times the order.
+  keywords: [moment]
+  file: WXZ/WeightedFrequencyGroups.lean
+  status: internal
+- id: wxz-ham/full-range-brownian-comparison
+  decl: WXZ.physicalSymmetricTensor_brownian_comparison_lt_one
+  kind: theorem
+  summary: The full-range signed Brownian comparison has a cubic polynomial loss and preserves the sharp exponential base.
+  keywords: [brownian-motion]
+  file: WXZ/PhysicalBrownianComparison.lean
+  status: internal
+- id: wxz-ham/full-range-sharp-coefficient
+  decl: WXZ.sharp_unit_kernel_bound_lt_one
+  kind: theorem
+  summary: The sharp time-one symmetric coefficient bound holds throughout the solvable range.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/full-range-exact-moments
+  decl: WXZ.solution_exact_moments_lt_one
+  kind: theorem
+  summary: Every global solution on the prescribed noise has finite real moments and the joint sharp logarithmic limit on the full solvable range.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/full-range-moment-corollary
+  decl: WXZ.solution_moment_corollary_lt_one
+  kind: theorem
+  summary: The fixed-order time limit and fixed-positive-time order limit share the same variational constant.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/bcc-physical-variational-value
+  decl: WXZ.BCC.physicalVariationalValue_eq
+  kind: theorem
+  summary: Both BCC physical variational values have the same explicit scaling relative to the WXZ supremum.
+  keywords: [variational-constant]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/bcc-solution-limit
+  decl: WXZ.BCC.solution_limit
+  kind: theorem
+  summary: In dimension one with unit intensity the actual prescribed-noise solution satisfies BCC equation (1.9) on the white and Riesz branches.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/full-range-existence-criterion
+  decl: WXZ.solutionOn_iff_lt_one
+  kind: theorem
+  summary: On a prescribed noise with H below one, a solution exists on a positive horizon exactly when H is above minus one quarter.
+  keywords: [solvability]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/bcc-log-absolute-moment
+  decl: WXZ.BCC.log_absolute_moment
+  kind: theorem
+  summary: The log of the expected absolute power equals the order times the log Lp norm.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/bcc-absolute-moment-limits
+  decl: WXZ.BCC.absolute_moment_limits
+  kind: theorem
+  summary: Both BCC fixed-parameter limits hold for the actual expected absolute p-th power and their stated denominators.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal

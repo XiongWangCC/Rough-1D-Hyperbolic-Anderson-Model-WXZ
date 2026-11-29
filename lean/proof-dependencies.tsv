@@ -1,0 +1,107 @@
+id	kind	prerequisites	TeX lines	work item and acceptance condition
+model	input	-	504-554	Real spatial isonormal noise with the prescribed covariance, constant displacement 1 and zero initial velocity. H<1/2 overall.
+spectral	definition	model	1052-1155	Weighted Fourier realization, tensor powers, dual pairing and density away from frequency zero. Valid wherever used, including H≤−1/4 for necessity.
+wave	definition	-	550-554	Physical one-dimensional indicator kernel and its Fourier sinc formula, including ξ=0.
+ker_w	definition	wave	813-837	Time simplex and ordered product, full and partial symmetrizations distinguished.
+four_ker	analysis	ker_w	1568-1577	Joint spatial Fourier formula with translation phase and cumulative frequencies.
+Lapa	analysis	wave	1578-1589	Complex Laplace transform on Re z>0, zero-frequency extension and absolute integrability.
+scalar_resolvent_bd	analysis	-	2487-2512	Bound with C depending only on α for 0≤α<3, uniformly in ω.
+real_stirling	analysis	-	1611-1624	Interpolate log Gamma between integers, then use integer Stirling to retain the leading constant.
+factorial_series_cells	analysis	real_stirling	1625-1647	Centered Stirling expansion and exponential tilting dominate the rescaled lattice sum by an integrable function.
+lem_series	analysis	real_stirling factorial_series_cells	1611-1647	Exact real Gamma and factorial-series equivalents and their all-argument estimates.
+lem_wker	analysis	spectral four_ker Lapa scalar_resolvent_bd lem_series ker_scale	2446-2615	Time Plancherel, power expansion, dilation, Gamma estimate, then symmetrization. Bound unsymmetrized kernels first.
+second_div	analysis	four_ker spectral	2374-2439	Two-frequency strip lower bound for the symmetrized second kernel; infinite lintegral at every positive time for H≤−1/4.
+chaos_iso	external-and-proof	spectral	1440-1469	Symmetric multiple integrals, orthogonality with n!, completeness in the noise sigma-algebra (Nualart).
+chaos_hyp	external-and-proof	chaos_iso	1468-1480	Real-p hypercontractivity with (p−1)^(n/2) for p≥2.
+div	external-and-proof	chaos_iso	1478-1493	Hilbert-valued chaos, closed divergence and its exact domain test by full symmetrization.
+def_sol	definition	model spectral wave div	1495-1533	Joint and noise measurability, local bounds, both initial conditions, physical convolution, spectral representative, divergence domain and identity.
+identify	chaos	def_sol chaos_iso div ker_w spectral	2764-2821	Test any solution, recurse, polarize on the dense test class, identify all symmetric kernels, deduce necessity and uniqueness.
+construct	solution	def_sol lem_wker chaos_iso chaos_hyp div lem_series four_ker	2646-2749	Convergent series, measurable version, stationarity, tested velocity, partial symmetrization, matching both limits, closed divergence. Delivers existence and the coarse moment estimate.
+prop_ham_up	solution	construct identify	2632-2752	Unique global solution in the admissible range with the uniform upper moment bound.
+prop_chaos	solution	identify second_div construct	847-864,2754-2821	Both directions on [0,T) for finite or infinite T. For the converse, the deterministic second-chaos bound forces H>−1/4.
+thm_ham	root	identify second_div prop_ham_up	722-726,2374-2442,2847-2852	Sharp iff for H<1/2, including local nonexistence at H=−1/4.
+lem_prod	analysis	spectral	1165-1274	Product estimate, finite positive variational supremum and exact scaling in the coupling.
+ground_state	external-and-proof	-	1275-1317,1378-1410	Rayleigh quotient, existence, positivity and decay for the negative ground-state energy of the 1D Schrödinger operator.
+wave_grow	analysis	ground_state wave	1275-1439	Picard wave with real potential, ground-state pairing and the scalar ODE yield cosh.
+wick_test	external-and-proof	chaos_iso	2928-2969	Generate all chaoses of the Wick exponential and compute Gaussian Lq norm with its exact coefficient.
+lem_prof	moment	construct wick_test spectral wave_grow	2918-2995	Use covariance duality and stationarity, then dilate potentials to obtain the profile lower bound.
+common_C	analysis	lem_prod spectral	3000-3041	Optimize over the finite-dual-norm test potentials with positive spectral value, preserving the exact coefficient.
+lower	moment	lem_prof common_C construct	3043-3047	Lower bound with prefactor 1/2 for every real p≥2.
+brownian	input-and-construction	-	1652-1730	Two independent Brownian motions and two independent unit-rate exponential clocks independent of the paths; Fourier occupation representation.
+brownian_ordered_characters	probability	brownian	1937-1946	Factor the characters of finitely many ordered Brownian increments on the auxiliary space.
+brownian_gap_resolvents	analysis	-	1937-1946	Integrate the Gaussian and exponential survival factors on positive gaps to obtain the product of 2/(2+q²).
+stopped_occupation_moments	probability	brownian brownian_ordered_characters brownian_gap_resolvents	1937-1950	Identify the stopped Fourier occupation moment with the full permutation sum using Fubini, cumulative frequencies and ordered time domains.
+finite_band_signed_moments	probability	stopped_occupation_moments	1923-1977	At every positive order integrate the squared permutation resolvent on a finite band or the difference of two nested bands, with the physical product spectral measure.
+annular_ordered_comparison	analysis	finite_band_signed_moments	1952-2008	Apply Cauchy–Schwarz and permutation invariance to bound the absolute even moment by (n!)² times one ordered integral.
+annular_radius_decay	analysis	annular_ordered_comparison	1970-2045	The large cumulative frequencies carry enough scalar resolvent decay to give the sharp radius exponent uniformly at positive even orders.
+stopped_full_tail	probability	annular_radius_decay	2046-2053	Complete the real-radius cutoff in L2 and pass all positive even moments to the same stopped limit by Fatou.
+stopped_exp_tail	probability	stopped_full_tail	2090-2111	Sum the even Taylor coefficients using the squared factorial bounds to control the square-root exponential uniformly.
+fixed_annular_comparison	probability	finite_band_signed_moments stopped_occupation_moments	2054-2075	Positive deterministic-time character integrals and path independence bound each signed annular moment by exp(s+t) times the stopped one.
+fixed_joint_limit	probability	fixed_annular_comparison stopped_full_tail	2075-2089	Choose a common subsequence with summable stopped L2 increments and take its samplewise limsup at all time pairs and at the random clocks.
+lem_tail_Y	probability	fixed_joint_limit stopped_full_tail stopped_exp_tail	1820-1844,1923-2111	Ordered times, even moments, cutoff removal, jointly measurable two-time limit and evaluation at random clocks.
+eq_Y-moment	probability	lem_tail_Y finite_band_signed_moments	2254-2287	Signed moments of Y at exponential clocks via permutations, including the frequency normalization.
+occupation_band_kernel	analysis	spectral brownian	2140-2183	Physical kernel, spectral energy, mass bound and normalized single-path identity FRXR.
+occupation_variational	analysis	occupation_band_kernel lem_prod	2191-2226	Sum weighted normalized profile payoffs and preserve the exact half-Dirichlet coefficient.
+occupation_coordinates	analysis	occupation_band_kernel	2113-2183	Compact closure of all relative-position test coordinates, continuous band extension and closed-superlevel preimages for the actual path.
+occupation_heat_mesh	probability	brownian	2113-2139	On the actual path law, normalized heat-step multiplicative weights have mean one and the discrete occupation weight has a uniform expectation bound.
+occupation_generator	probability	occupation_heat_mesh	2113-2139	Heat generator approximation, pathwise regular sums and Fatou give continuous-time exponential bounds.
+occupation_translation	probability	occupation_generator brownian	2113-2139	Doob maximal bound plus polynomial center nets give the full scan upper rate.
+occupation_pair_witness	analysis	occupation_coordinates occupation_generator	2113-2176	An open pair-coordinate test supplies local witnesses, of arbitrary height at a Dirac orbit.
+occupation_anchor_moments	analysis	occupation_coordinates occupation_pair_witness	2113-2176	All positive powers of anchored tests extend to continuous coordinates, yielding neighborhoods for every strict integral on a full probability orbit.
+occupation_single_orbit	analysis	occupation_anchor_moments	2113-2176	Smooth square probability densities and arbitrary probabilities with positive atoms admit the local witnesses at their rates.
+occupation_family_component	analysis	occupation_single_orbit occupation_coordinates	2113-2176	Exact mass powers, escaped mass, component neighborhood witnesses and the band value for represented families.
+occupation_probability_sequence	analysis	occupation_coordinates	2113-2176	A countable set of tests separates the closure. Every closure point is a simultaneous limit of a single probability sequence.
+occupation_quantile_limits	analysis	occupation_probability_sequence	2113-2176	Quantile representation and simultaneous Helly selection on a common rank interval.
+occupation_rank_components	analysis	occupation_quantile_limits	2113-2176	Finite relative limits define countably many components. Tuples outside a common component escape compact subsets almost everywhere.
+occupation_orbit_decomposition	analysis	occupation_rank_components	2113-2176	All relative tests converge to the sum of the component integrals. Component masses sum to at most one.
+occupation_disjoint_generators	analysis	occupation_family_component	2113-2176	Finite disjoint generator tests add exactly; joint selection of suitable centers on a neighborhood is still needed.
+occupation_two_component	analysis	occupation_disjoint_generators occupation_family_component	2113-2176	Two distinct positive-mass indices give simultaneous separated centers and their mass-weighted sum of local costs, including repeated profiles.
+occupation_graph_coordinates	analysis	occupation_coordinates occupation_family_component	2113-2176	Connected edge products give relative coordinates. Cutting disconnected graphs gives all finite moments on the labelled orbit law.
+occupation_finite_centers	analysis	occupation_graph_coordinates	2113-2176	Marked polynomial moments separate every collision simultaneously. Injective label rectangles retain arbitrary copies and positive anchor mass.
+occupation_finite_transfer	analysis	occupation_finite_centers occupation_disjoint_generators	2113-2176	Every finite positive-mass subfamily transfers its mass-weighted generator thresholds in one neighborhood.
+occupation_score_density	analysis	occupation_single_orbit	2113-2176	A missed threshold gives a bounded test derivative, a unique square-integrable score and a continuous nonnegative Lebesgue density.
+occupation_single_recovery	analysis	occupation_score_density	2113-2176	Square-root regularization yields the unit Sobolev profile and the exact quarter-score identity. Singular and non-Sobolev probabilities admit every finite threshold.
+occupation_joint_recovery	analysis	occupation_finite_transfer occupation_single_recovery occupation_family_component	2113-2176	Nonnegative finite energy sums give tests up to the countable sum or all levels at infinite energy.
+occupation_dirichlet_separation	analysis	occupation_orbit_decomposition occupation_joint_recovery occupation_family_component	2113-2176	The two deterministic orbit inputs imply local Dirichlet separation for every band superlevel.
+occupation_LDP	probability	occupation_translation occupation_dirichlet_separation occupation_coordinates	2113-2176	Finite open subcovers prove Brownian closed-superlevel upper rates from deterministic local separation.
+occupation_laplace_upper	probability	occupation_LDP occupation_variational	2177-2226	The bounded finite-mesh Laplace upper bound uses only closed superlevels and is applied on the actual path law.
+lem_band	probability	occupation_laplace_upper	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.
+single_clock_killing	probability	lem_band	2228-2253	The eventual fixed-time Laplace rate below one implies the single-path killed bound after integration against exp(-t).
+finite_band_exponential	probability	single_clock_killing	1789-1816,1879-1921	Cauchy-Schwarz on the band and independent path-clock pairs transfer the half-parameter one-path bound of Lemma 3.4 to the stopped double-path cutoff.
+prop_exp	probability	lem_tail_Y finite_band_exponential	1732-1747,1879-1921	Strictly subcritical exponential integrability of sqrt(abs(Y)); keep λ* exact.
+permutation_cube_lower	analysis	eq_Y-moment	2314-2361	Count alternating unit-band events for every permutation inside the common cube.
+rmk_Y-moment	side-result	permutation_cube_lower eq_Y-moment prop_exp	2289-2365	Factorial bounds for signed moments with nonsharp constants; independent side target.
+permutation_group_shift	analysis	eq_Y-moment	3203-3309	Group by the first coordinate and translate the distinguished coordinate to bound the spatial integral with polynomial loss.
+lem_tail	analysis	eq_Y-moment permutation_group_shift	3133-3142,3203-3309	Compare complex-frequency permutation sum with its zero-frequency value; retain the polynomial loss in n.
+symmetric_gamma_frequency	analysis	coeff_scale Lapa	3311-3326	Time Plancherel after permutation averaging and spatial Tonelli retain every Fourier and factorial constant.
+sharp_reciprocal_gamma	analysis	-	3327-3347	Restrict Euler integration to a square-root interval and use the integer Stirling bound.
+lem_brown	moment	lem_tail symmetric_gamma_frequency sharp_reciprocal_gamma	3144-3155,3102-3130,3311-3347	Time Plancherel and scaling of the symmetrized kernel, Gamma/Stirling and Brownian moment identity.
+claim	moment	lem_brown prop_exp lem_series	3056-3064,3157-3195	Use exponential integrability and nth roots to recover the sharp exponential coefficient.
+upper	moment	construct chaos_hyp claim lem_series coeff_scale	3066-3099	Use exact coefficient scaling and factorial series, choose δ depending on ε, uniformly in real p,t,x.
+prop_mom	moment	lower upper	2873-2894,3066-3099	Two-sided inequalities for each ε, uniform multiplicative constant independent of t,x,p.
+thm_mom	root	prop_ham_up prop_mom	738-765,2855-2894	Joint limit at fixed x along t_(p,H)→∞ with real p≥2 and t>0, and finite Lp at all t≥0.
+cor_mom	root	thm_mom	767-791	Specialize to each fixed real p≥2 and each fixed positive t, preserve exact constants.
+smooth_test_spectrum	analysis	spectral_threshold spectral	793-798,1052-1073	Temperate spectrum and Schwartz test integrability for H<1, physical white endpoint energy.
+smooth_profile_scaling	analysis	smooth_test_spectrum	793-798	Square-profile Fourier energy and half-gradient normalization including the physical white value.
+smooth_kernel_series	analysis	smooth_test_spectrum four_ker	793-798	Uniform shifted multiplier bound and ordered time simplex give factorial-squared energies on bounded time strips.
+smooth_extension	extension	thm_ham thm_mom cor_mom smooth_global_solution smooth_sharp_moments smooth_bcc_comparison	793-798	Verified full-range solvability, joint and fixed-parameter moment asymptotics, and the BCC22 one-dimensional conclusion.
+ker_scale	analysis	four_ker spectral	2599-2607	Exact dilation in time and frequency for ordered kernels.
+coeff_scale	analysis	ker_scale	3066-3075	Symmetrization commutes with dilation, giving exact coefficient scaling.
+spectral_threshold	analysis	spectral	957-979	Integrability at the origin and at infinity, with strict threshold.
+negative_covariance	analysis	spectral	957-1005	Dilation of a Gaussian gives a nonnegative Schwartz witness with negative covariance.
+remark_threshold	remark	thm_ham second_div spectral_threshold negative_covariance	957-979	Dalang integral and the nonnegative covariance restriction of CDST25.
+remark_rough	remark	thm_mom lower lem_tail negative_covariance	980-1005	Compare BCC22 spectral scaling and admissible signs.
+unit_potential_kernel_rate	analysis	common_C wave_grow wick_test coeff_scale	1006-1035	Test the time-dilated physical coefficients on unit Schwartz potentials and compare the wave growth with their variational supremum.
+remark_critical	remark	prop_exp lem_brown unit_potential_kernel_rate lower upper	1006-1035	Contradiction for strictly supercritical exponential moments. No assertion at the endpoint.
+rem_order	remark	def_sol wave rem_vel	1535-1565	Time convolution before divergence. For H≤0 the instantaneous wave kernel fails the spectral integrability test.
+rmk_loc-time	remark	brownian lem_tail_Y	1715-1728	Uniform cutoff bound and the reason for a two-path limit.
+rem_vel	remark	construct four_ker chaos_iso	2823-2845	Pointwise initial velocity vanishes when H>0, but the tested velocity is essential for −1/4<H≤0. Also labelled rem_init.
+BCC22	literature	-	793-798	BCC22 Theorem 1.6 and equations (1.7)–(1.9) specify the one-dimensional white and Riesz normalization at unit noise intensity.
+smooth_riesz_covariance	proof	smooth_test_spectrum occupation_band_kernel	793-798	Gaussian mixture, Tonelli and angular Plancherel identify the diffuse-measure and unit-profile Riesz energies.
+smooth_global_solution	proof	smooth_homogeneous_energy construct chaos_iso identify second_div	793-798	Damped kernel energies, the real symmetric tensors, and the Fourier divergence identity construct the unique physical solution above the threshold.
+smooth_frequency_average	proof	eq_Y-moment smooth_annular_comparison	793-798	The scalar Cauchy convolution controls the translated Riesz weight, uniformly in the tensor order after temporal integration.
+smooth_sharp_moments	proof	smooth_global_solution smooth_frequency_average smooth_stopped_exponential symmetric_gamma_frequency sharp_reciprocal_gamma lem_series lower	793-798	The stopped moment comparison with polynomial loss and the variational lower bound give the two-sided rate for every global solution.
+smooth_bcc_comparison	proof	BCC22 smooth_profile_scaling smooth_riesz_covariance smooth_sharp_moments	793-798	Angular-frequency constants, white Plancherel, time filters and rates yield BCC22 (1.9)–(1.11) in dimension one on the prescribed noise.
+smooth_homogeneous_energy	analysis	smooth_test_spectrum four_ker	793-798	Exponential time damping and exact spectral homogeneity recover all-order Gamma and factorial bounds up to H less than one.
+smooth_annular_comparison	analysis	annular_radius_decay smooth_test_spectrum	793-798	On an annulus of radius R the smooth spectral density is at most R to the power minus 2H times the H=0 density.
+smooth_stopped_exponential	probability	smooth_annular_comparison finite_band_exponential smooth_profile_scaling	793-798	Finite band mass, the full variational bound and the annular estimates give stopped subcritical integrability on both smooth branches.
