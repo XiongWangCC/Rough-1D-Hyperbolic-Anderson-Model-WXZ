@@ -2427,3 +2427,52 @@ claims:
   keywords: [occupation, brownian, moments]
   file: WXZ/SmoothGeneratorRecovery.lean
   status: internal
+- id: wxz-ham/anchor-power-coordinate
+  decl: WXZ.Occupation.anchoredPowerTest_integral
+  kind: theorem
+  summary: Relative coordinates of star-shaped products are moments of the translated test at a center sampled from the same probability.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationAnchorMoments.lean
+  status: internal
+- id: wxz-ham/shifted-anchor-power
+  decl: WXZ.Occupation.shiftedPowerCoordinate_eq
+  kind: theorem
+  summary: The shifted moments on actual probabilities agree with polynomial combinations of continuous coordinates of the compactification.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationAnchorMoments.lean
+  status: internal
+- id: wxz-ham/anchored-open-neighborhood
+  decl: WXZ.Occupation.anchor_neighborhood
+  kind: theorem
+  summary: A strict test at a support point of a full probability remains attainable by a moving center throughout an open coordinate neighborhood.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationAnchorMoments.lean
+  status: internal
+- id: wxz-ham/single-orbit-strict-generator
+  decl: WXZ.Occupation.localGenerator_of_strict_integral
+  kind: theorem
+  summary: Every strict fixed-generator inequality on a full probability orbit yields the local deterministic witness used by the Brownian upper bound.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OccupationAnchorMoments.lean
+  status: internal
+- id: wxz-ham/smooth-square-neighborhood
+  decl: WXZ.Occupation.localGenerator_smooth_square
+  kind: theorem
+  summary: The orbit of a probability with nonnegative compact C3 square root has an open-neighborhood generator witness at every level strictly below its half-Dirichlet energy.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SingleOrbitGenerator.lean
+  status: internal
+- id: wxz-ham/shrinking-test-at-atom
+  decl: WXZ.Occupation.shrinking_test_at_atom
+  kind: theorem
+  summary: Shrinking a compact continuous test about a point recovers its value at zero multiplied by the mass at that point.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SingleOrbitGenerator.lean
+  status: internal
+- id: wxz-ham/atom-infinite-local-cost
+  decl: WXZ.Occupation.localGenerator_of_atom
+  kind: theorem
+  summary: Any probability with a positive atom, including one with a diffuse remainder, has local witnesses at all finite thresholds.
+  keywords: [occupation, topology, moments]
+  file: WXZ/SingleOrbitGenerator.lean
+  status: internal

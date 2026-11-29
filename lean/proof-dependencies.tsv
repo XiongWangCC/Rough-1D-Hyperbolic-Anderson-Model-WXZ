@@ -45,7 +45,9 @@ occupation_heat_mesh	probability	brownian	2113-2139	On the actual path law, norm
 occupation_generator	probability	occupation_heat_mesh	2113-2139	Heat generator approximation, pathwise regular sums and Fatou give continuous-time exponential bounds.
 occupation_translation	probability	occupation_generator brownian	2113-2139	Doob maximal bound plus polynomial center nets give the full scan upper rate.
 occupation_pair_witness	analysis	occupation_coordinates occupation_generator	2113-2176	An open pair-coordinate test supplies local witnesses, of arbitrary height at a Dirac orbit.
-occupation_dirichlet_separation	external-and-proof	occupation_pair_witness occupation_variational	2113-2176	Open for general compactified configurations. Positive smooth square densities recover their half-Dirichlet cost with explicit error.
+occupation_anchor_moments	analysis	occupation_coordinates occupation_pair_witness	2113-2176	All positive powers of anchored tests extend to continuous coordinates, yielding neighborhoods for every strict integral on a full probability orbit.
+occupation_single_orbit	analysis	occupation_anchor_moments	2113-2176	Smooth square probability densities and arbitrary probabilities with positive atoms admit the local witnesses at their rates.
+occupation_dirichlet_separation	external-and-proof	occupation_single_orbit occupation_variational	2113-2176	Open for general compactified configurations, including mixtures of escaping subprobability orbits and general Sobolev or singular profiles.
 occupation_LDP	probability	occupation_translation occupation_dirichlet_separation occupation_coordinates	2113-2176	Finite open subcovers prove Brownian closed-superlevel upper rates from deterministic local separation.
 occupation_laplace_upper	probability	occupation_LDP occupation_variational	2177-2226	The bounded finite-mesh Laplace upper bound uses only closed superlevels and is applied on the actual path law.
 lem_band	probability	occupation_laplace_upper	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.

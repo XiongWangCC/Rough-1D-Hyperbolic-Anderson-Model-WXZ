@@ -72,3 +72,4 @@ import WXZ.OccupationCoordinates
 import WXZ.BrownianHeatTilt
 import WXZ.OccupationPairWitness
 import WXZ.SmoothGeneratorRecovery
+import WXZ.SingleOrbitGenerator

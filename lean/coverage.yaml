@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V19 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V20 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -220,6 +220,13 @@ rows:
   - wxz-ham/pair-coordinate-generator
   - wxz-ham/local-generator-dirac
   - wxz-ham/smooth-dirichlet-recovery
+  - wxz-ham/anchor-power-coordinate
+  - wxz-ham/shifted-anchor-power
+  - wxz-ham/anchored-open-neighborhood
+  - wxz-ham/single-orbit-strict-generator
+  - wxz-ham/smooth-square-neighborhood
+  - wxz-ham/shrinking-test-at-atom
+  - wxz-ham/atom-infinite-local-cost
   - wxz-ham/band-energy-translate
   - wxz-ham/physical-band-energy
   - wxz-ham/empirical-occupation-probability
@@ -235,7 +242,7 @@ rows:
     text: At each relevant compactified band superlevel point, neighborhoods of probability measures admit translated generators approaching the Dirichlet cost lower bound.
   - hypothesis: WXZ.BrownianModel.OccupationSuperlevelUpper
     text: The actual Brownian occupation probabilities satisfy the closed-superlevel upper estimate against the mass-weighted Dirichlet cost.
-  note: Both band_lap and band_kill follow with the stated constants. The band functional extends continuously to the compact closure of probability coordinates. The generator upper rate for all translated centers and its finite compact cover are verified. General local Dirichlet separation remains open; the ledger includes single smooth-density recovery and local witnesses at a Dirac probability.
+  note: Both band_lap and band_kill follow from deterministic local Dirichlet separation. The unrestricted center scan and compact cover are proved. On full probability orbits strict generator tests give neighborhoods, including sharp lower tests for smooth square densities and infinite-cost tests at atoms. General compactified configurations remain open.
 - paper:
     number: Lemma 3.5
     title: Two-sided factorial growth of Brownian moments
