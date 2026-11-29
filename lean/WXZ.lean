@@ -68,3 +68,5 @@ import WXZ.BrownianStoppedExponential
 import WXZ.SharpMomentAsymptotics
 import WXZ.FrequencyMomentComparison
 import WXZ.FixedBandClock
+import WXZ.OccupationCoordinates
+import WXZ.BrownianHeatTilt

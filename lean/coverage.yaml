@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V17 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V18 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -30,13 +30,16 @@ rows:
   claims:
   - wxz-ham/solution-joint-limit-from-stopped-integrability
   - wxz-ham/solution-joint-limit-from-band-kill
+  - wxz-ham/solution-joint-limit-from-superlevels
   - wxz-ham/solution-joint-limit-from-fixed-band-laplace
   - wxz-ham/solution-joint-moment-limit-from-unit-kernel
   - wxz-ham/physical-real-moments
   inputs:
+  - hypothesis: WXZ.BrownianModel.OccupationSuperlevelUpper
+    text: One sufficient upstream input is the Brownian occupation upper bound on closed superlevels for each positive cutoff.
   - hypothesis: WXZ.StoppedSubcriticalIntegrability
     text: The strictly subcritical exponential moment of Proposition 3.2 for the two-path interaction.
-  note: Proposition 3.2 yields the unit-time estimate and the joint limit for every global solution. The fixed-time upper rate of Lemma 3.4 implies its one-path stopped bound and suffices for the full theorem.
+  note: Proposition 3.2 yields the unit-time estimate and the joint limit for every global solution. The superlevel estimate is a separately sufficient upstream input through both conclusions of Lemma 3.4.
 - paper:
     number: Corollary 1.3
     title: Fixed-order and fixed-time limits
@@ -188,8 +191,33 @@ rows:
     number: Lemma 3.4
     title: Fixed-band Laplace bound and exponential killing
     label: lem_band
-  class: outside
-  note: The fixed-time upper rate band_lap still requires the occupation-measure estimate. Its stopped-clock consequence band_kill has been derived for the actual process with the stated threshold.
+  class: inputs-supplied
+  claims:
+  - wxz-ham/finite-band-kernel-continuity
+  - wxz-ham/finite-band-kernel-decay
+  - wxz-ham/finite-band-kernel-real
+  - wxz-ham/occupation-family-test-bound
+  - wxz-ham/occupation-band-coordinate
+  - wxz-ham/occupation-compact-band-continuity
+  - wxz-ham/occupation-band-extension-single
+  - wxz-ham/occupation-closed-superlevels
+  - wxz-ham/brownian-heat-tilt-step
+  - wxz-ham/brownian-heat-tilt-mesh
+  - wxz-ham/brownian-heat-occupation-mesh
+  - wxz-ham/band-energy-translate
+  - wxz-ham/physical-band-energy
+  - wxz-ham/empirical-occupation-probability
+  - wxz-ham/brownian-orbit-energy
+  - wxz-ham/band-orbit-invariance
+  - wxz-ham/band-configuration-mass-bound
+  - wxz-ham/band-configuration-variational-bound
+  - wxz-ham/bounded-laplace-upper
+  - wxz-ham/band-laplace-from-superlevels
+  - wxz-ham/band-kill-from-superlevels
+  inputs:
+  - hypothesis: WXZ.BrownianModel.OccupationSuperlevelUpper
+    text: The actual Brownian occupation probabilities satisfy the closed-superlevel upper estimate against the mass-weighted Dirichlet cost.
+  note: Both band_lap and band_kill follow with the stated constants. The band functional extends continuously to the compact closure of probability coordinates. Identification of limiting configurations and the Brownian closed-set upper bound of MV16 remain open.
 - paper:
     number: Lemma 3.5
     title: Two-sided factorial growth of Brownian moments

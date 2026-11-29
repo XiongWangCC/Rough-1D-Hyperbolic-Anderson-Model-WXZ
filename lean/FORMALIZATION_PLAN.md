@@ -8,7 +8,7 @@
 | [coverage.yaml](coverage.yaml) | 论文级覆盖表，收录全部 26 个编号项。按纸面标签或编号与源码对照。 |
 | [claims.yaml](claims.yaml) | WXZ 已登记的 Lean 声明。含已编译的局部证明及显式前提。 |
 | [分阶段实施计划](PHASED_FORMALIZATION_PLAN.md) | 各阶段的前置依赖、可并行的证明和交付条件。 |
-| [源点分类与验收状态（V17）](WXZ_源点分类与验收状态_V17.md) | 67 个源点的分类汇总、逐项证据与剩余验收条件。 |
+| [源点分类与验收状态（V18）](WXZ_源点分类与验收状态_V18.md) | 67 个源点的分类汇总、逐项证据与剩余验收条件。 |
 | [SOURCE_AND_REUSE.md](SOURCE_AND_REUSE.md) | 两条证明路线的数学接口、外部文献，以及两个上游库中 7 组有证明体的声明及其适用条件。 |
 
 源码基准是仓库提交 `be8541d48f6555502a03b859b5cf7c2608a40805`，TeX 的 SHA-256 是 `2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64`。本文中的行号均可在该快照复核。[论文源码](https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ/blob/be8541d48f6555502a03b859b5cf7c2608a40805/WXZ26_HAM_main.tex)
@@ -56,7 +56,7 @@ flowchart TD
 | 上游已有证明 | 固定版本、导入具体声明、证明与 WXZ 定义的转换，然后对本地准确类型运行 consumer 和公理检查。 |
 | 依赖外部数学定理 | 例如 Nualart 的混沌与散度定理、Schrödinger 基态和占用测度大偏差。先记录书目、精确输入及消费者。可用显式形参先证明一个条件命题；后续为本模型提供实例，逐项消除形参。 |
 | WXZ 局部已证 | 将实际导出的 Lean 声明加入 `claims.yaml`，记录范围及余留输入，再更新对应覆盖行。局部引理的证据只归给该步骤。|
-| 原论文同假设结论 | 核对整条 Lean 声明的模型、量词、参数范围、结论及常数。V17 登记为 `same-assumptions` 的编号项有定理 1.1、命题 1.4、引理 2.1 和 2.2、定义 2.3、备注 2.4、备注 3.1、引理 3.3、引理 4.1、命题 4.2、备注 4.3、引理 5.2、5.3、5.5 和 5.6。P03 的作者核对、外部声明比对与注册收据另行记录。[论文级覆盖表](coverage.yaml) |
+| 原论文同假设结论 | 核对整条 Lean 声明的模型、量词、参数范围、结论及常数。V18 登记为 `same-assumptions` 的编号项有定理 1.1、命题 1.4、引理 2.1 和 2.2、定义 2.3、备注 2.4、备注 3.1、引理 3.3、引理 4.1、命题 4.2、备注 4.3、引理 5.2、5.3、5.5 和 5.6。P03 的作者核对、外部声明比对与注册收据另行记录。[论文级覆盖表](coverage.yaml) |
 
 例如可以早期证明“假定所给函数满足 `thm_mom` 的联合极限，则有 `cor_mom` 的两个极限”。此时应在声明里显式传入联合极限，记录已证明的蕴含和输入；当该函数被识别为真实解的对数矩、且联合极限已经证明时，再更新推论的覆盖状态。
 
@@ -66,7 +66,7 @@ flowchart TD
 
 [版本与目标](#wxz-pkg) · [确定性核](#wxz-det) · [谱空间与混沌](#wxz-space) · [局部非存在性](#wxz-negative) · [全阶识别与构造](#wxz-construct) · [矩下界](#wxz-lower) · [矩上界](#wxz-upper) · [主矩定理](#wxz-limits) · [备注与延拓](#wxz-side) · [验收记录](#wxz-log)
 
-**可解性定理 S16 与正向粗矩界 S14 均已验收。** 对于 $-1/4<H<1/2$，从给定噪声的实数阶超压缩和核阶乘估计推出所有 $p\ge2$ 的显式时间上界。M01 已给出正变分值与伸缩律，M04 已完成正谱值势上的优化。M02 的确定性增长、M03 的固定势测试及 M05 的实际解尖锐下界均已验收。M06 已给出实际路径、时钟及可测截断。V15 已完成引理 3.3 的联合可测极限、随机时钟取值等式与截断误差界，备注 3.1 的截断量具有全部非负实数阶绝对矩。V16 已验证全频有符号矩等式与引理 5.5。V17 已证明 M12 的物理核比较，矩渐近仍需 M10 的严格次临界指数可积性。[全阶超压缩](WXZ/StandardMehlerBound.lean) · [实际场的粗矩界](WXZ/GlobalMomentBounds.lean)
+**可解性定理 S16 与正向粗矩界 S14 均已验收。** 对于 $-1/4<H<1/2$，从给定噪声的实数阶超压缩和核阶乘估计推出所有 $p\ge2$ 的显式时间上界。M01 已给出正变分值与伸缩律，M04 已完成正谱值势上的优化。M02 的确定性增长、M03 的固定势测试及 M05 的实际解尖锐下界均已验收。M06 已给出实际路径、时钟及可测截断。V15 已完成引理 3.3 的联合可测极限、随机时钟取值等式与截断误差界，备注 3.1 的截断量具有全部非负实数阶绝对矩。V16 已验证全频有符号矩等式与引理 5.5。V17 已证明 M12 的物理核比较，矩渐近仍需 M10 的严格次临界指数可积性。[全阶超压缩](WXZ/StandardMehlerBound.lean) · [实际场的粗矩界](WXZ/GlobalMomentBounds.lean) V18 已从实际占用测度的超水平集概率上界推出引理 3.4 及定理 1.2。[最新证明入口](WXZ/OccupationLaplaceUpper.lean)
 
 | 状态 | 判定依据 |
 |---|---|
@@ -76,7 +76,7 @@ flowchart TD
 | 待证明 | 尚无完成本行交付的证明。文档或接口审阅使用“待核对”。 |
 | 验证失败 | 本轮构建、声明回放或公理审计失败。记录失败项和最近成功版本，修复后重新验收。 |
 
-下表累计到 **V17**，每项只评价该行写明的范围。V01 的历史快照保留在逐轮验收记录下。论文编号项是否达到同假设覆盖，由 [coverage.yaml](coverage.yaml) 单独记录。
+下表累计到 **V18**，每项只评价该行写明的范围。V01 的历史快照保留在逐轮验收记录下。论文编号项是否达到同假设覆盖，由 [coverage.yaml](coverage.yaml) 单独记录。
 
 <a id="wxz-pkg"></a>
 
@@ -181,7 +181,7 @@ flowchart TD
 | M06 | `def_fLt, def_YR, def_XR`，1652–1730、1783–1811 | Brownian 路径、占用测度、独立指数时钟 | 在同一概率空间构造两条独立标准 Brownian 路径和一对独立 Exp(1) 时钟，时钟与路径独立。实现两路径截断量 $Y_R$、单路径量 $X_R$ 及对称截断所得的实值性。 | **已验收 · V12**。两条连续标准 Brownian 路径与两个单位指数时钟已在同一概率空间构造，四者联合独立。双路径截断实值，单路径截断非负，两者对路径样本、带宽和终止时间联合可测。`clock_survival` 给出非负时间的生存概率。[概率模型](WXZ/BrownianModel.lean) · [时钟](WXZ/BrownianTimeGaps.lean) |
 | M07 | `lem_tail_Y, ieq_tail_Y, exp33`，1820–1844、1923–2111 | M06、Brownian 增量特征函数、时间单纯形排列 | 对所有正偶数 $n$ 得到尾差界 $C^n(n!)^2 R^{-(2H+1/2)n}$，建立固定时间及随机时钟的 $L^2$ 极限、联合可测版本及 $Y(\tau,\tau')=\mathbf Y$ 几乎必然，推出尾差指数可积性。 | **已验收 · V15**。对每个确定的 $s,t\ge0$，二阶截断误差至多为停时误差的 $e^{s+t}$ 倍。实半径截断在 $L^2$ 中收敛。同一列半径给出联合可测的 $Y(s,t)$，并且 $Y(\tau,\tau')=\mathbf Y$ 几乎必然。结合 V14 的所有正偶数阶的尾差矩界与平方根指数界，引理 3.3 已验收。[二阶比较](WXZ/FixedInteractionMoments.lean) · [联合可测版本](WXZ/FixedInteractionLimit.lean) · [指数界](WXZ/BrownianStoppedExponential.lean) |
 | M08 | `eq_Y-moment, def_Dn`，2254–2287 | M06、M07 | 对每个整数 $n\ge1$，将截断量的有符号矩转成非负 Fourier 排列积分，取极限并作 $\xi=\sqrt2\eta$ 换元，证明 $\mathbb E[\mathbf Y^n]=(2^{-H}/\pi)^n F_n$。 | **已验收 · V16**。对每个整数 $n\ge1$，停时截断量的有符号矩沿实半径收敛，频率侧的非负积分有限。换元 $\xi=\sqrt2\,\eta$ 给出 $\mathbb E[\mathbf Y^n]=(2^{-H}/\pi)^n F_n(0)$，含奇数阶。[有符号矩收敛](WXZ/StoppedMomentConvergence.lean) · [全频矩及常数](WXZ/FullBrownianMoments.lean) |
-| M09 | `lem_band, band_lap, band_kill`，1845–1865、2113–2253 | M01、M06、MV16 平移轨道紧化及占用测度 LDP、DZ10 的 Varadhan 引理 | 对每个截断半径证明截断泛函在紧化空间上的有界连续性，得到固定时间的精确速率上界，并在随机时钟处对 $0<\lambda<\lambda_*/2$ 证明指数可积。 | **部分完成 · V17**。已证明确定时间的上速率推出单路径停时指数矩。具体做法是按单位时钟的密度积分，在有界时间段用逐路径占用界，在大时间用严格小于 1 的指数速率。剩余是从占用测度的大偏差原理与变分估计推出论文的确定时间上界。[时钟与精确阈值](WXZ/FixedBandClock.lean) |
+| M09 | `lem_band, band_lap, band_kill`，1845–1865、2113–2253 | M01、M06、MV16 平移轨道紧化及占用测度 LDP、DZ10 的 Varadhan 引理 | 对每个截断半径证明截断泛函在紧化空间上的有界连续性，得到固定时间的精确速率上界，并在随机时钟处对 $0<\lambda<\lambda_*/2$ 证明指数可积。 | **部分完成 · V18**。已证有限频带核实值、连续且在无穷远趋零。单轨道能量等于归一化路径的谱能量。可数带重数轨道族有统一质量界，有限代价剖面满足精确变分界。实时间的有限分割证明将超水平集概率界推出引理 3.4 两式。余下是在实际 Brownian 路径律下证明 `OccupationSuperlevelUpper`，已在全部相对位置测试坐标的紧闭包上证明泛函连续，实际事件为闭集原像。实际 Brownian 路径的离散热半群乘积期望及网格一致界已证。仍需连续时间概率界，以及极限配置和 Dirichlet 速率的识别。[离散占用界](WXZ/BrownianHeatTilt.lean) · [紧闭包及其连续泛函](WXZ/OccupationCoordinates.lean)[核与占用测度](WXZ/CutoffSpatialKernel.lean) · [可数配置](WXZ/BandConfiguration.lean) · [超水平集与引理 3.4](WXZ/OccupationLaplaceUpper.lean) |
 | M10 | `prop_exp, ieq_exp`，1732–1747、1879–1921 | M07、M09 | 对模型实际构造的 $\mathbf Y$ 和每一个 $0<\lambda<(2/G)^{(1+H)/2}$ 证明 $\mathbb E e^{\lambda\sqrt{\lvert\mathbf Y\rvert}}<\infty$。 | **条件通过 · V17**。由频带上的 Cauchy–Schwarz 不等式与两对路径、时钟的独立性，把参数平分到两条路径。M07 的尾界随后完成去截断。余下的输入是引理 3.4 对每个半径 $R\ge1$ 及 $0<b<\lambda_*/2$ 的单路径停时指数矩。[有限频带比较](WXZ/StoppedSelfEnergy.lean) · [去截断](WXZ/SubcriticalCutoffRemoval.lean) |
 | M11 | `freq_def, lem_tail, freq_int`，3102–3142、3203–3309 | Fourier 核、复预解式、M08 | 按排列首坐标分组，比较两个平移的实预解式乘积，证明 $\int F_n(\omega)/(1+\omega^2)\,d\omega\le C_H n^{3/2-H}F_n(0)$ 并识别 $F_n(0)=(2^H\pi)^n\mathbb E[\mathbf Y^n]$。 | **已验收 · V16**。对 $-1/4<H<1/2$，按首坐标分组控制复排列和的交叉项。时间频率积分有限，且至多为 $C_H n^{3/2-H}(2^H\pi)^n\mathbb E[\mathbf Y^n]$，同一正数 $C_H$ 适用于所有 $n\ge1$。引理 5.5 按原假设成立。[空间频率比较](WXZ/WeightedFrequencyGroups.lean) · [引理 5.5](WXZ/FrequencyMomentComparison.lean) |
 | M12 | `coeff_scale, lem_brown, gamma_id`，3066–3075、3144–3155、3311–3347 | M08、M11、对称核、时间 Plancherel、Gamma/Stirling | 得到时间一的实际对称核平方范数上界 `brown_bd`，保留 $n^2/(n!)^{2H+4}$、$[2^{H-1}/(1+H)^{2+2H}]^n$ 和有符号矩。尺度恒等式对任意 $t>0,n\ge0$ 成立。 | **已验收 · V17**。对 $-1/4<H<1/2$ 和所有整数 $n\ge1$，引理 5.6 已在实际单位时间对称张量与同一个停时相互作用上证明。平方前取排列平均，做时间 Plancherel 并对谱测度积分，再用单侧 Gamma 比较，保留论文的 $n^2$、$(n!)^{2H+4}$ 与指数底数。[Gamma 恒等式](WXZ/SymmetricFrequencyEnergy.lean) · [引理 5.6](WXZ/PhysicalBrownianComparison.lean) |
@@ -195,7 +195,7 @@ flowchart TD
 | ID | 论文源点（标签、TeX 行） | 前置 | 本行验收条件 | 当前状态及证据 |
 |---|---|---|---|---|
 | M15 | `prop_mom, mom_bounds`，2873–2894、3043–3099 | M05、M14 | 在同一实际解和同一变分 $G,K$ 上合并上下界。对所有 $p\ge2,t\ge0,x$ 共用 $C_{H,\varepsilon}\ge1$。 | **条件通过 · V12**。`sharpMomentBounds_of_unitKernel` 在任意全局解上合并已验收下界与尖锐上界，唯一额外输入为 M13 的单位时间核界。[命题 5.1](WXZ/SharpMomentAsymptotics.lean) |
-| M16 | `thm_mom, tpHK, joint_lim`，738–765、2873–2894 | M01、M15、`prop_ham_up` | 对每个 $x$ 证明所有实 $p\ge2$、$t\ge0$ 的可积性，并在 $S\to\infty$ 的联合滤子上得到极限 $K$。$G$ 由论文的单位 Sobolev 剖面变分式给出。 | **条件通过 · V17**。已从引理 3.4 的确定时间单路径 Laplace 上速率推出给定噪声上任意全局解的定理 1.2。该上速率仍待按论文假设证明。[定理 1.2 的确定时间前提](WXZ/FixedBandClock.lean) |
+| M16 | `thm_mom, tpHK, joint_lim`，738–765、2873–2894 | M01、M15、`prop_ham_up` | 对每个 $x$ 证明所有实 $p\ge2$、$t\ge0$ 的可积性，并在 $S\to\infty$ 的联合滤子上得到极限 $K$。$G$ 由论文的单位 Sobolev 剖面变分式给出。 | **条件通过 · V18**。给定噪声上任意全局解的定理 1.2 已从单路径占用测度的超水平集概率上界推出。这个 Brownian 大偏差上界仍是显式假设。[条件定理](WXZ/OccupationLaplaceUpper.lean) |
 | M17 | `cor_mom`，767–791 | M16 | 对固定实数 $p\ge2$ 和固定正时间 $t$ 分别给出两个极限，保留相应系数 $K(p-1)^{1/(2H+1)}$ 和 $K t^{(2H+2)/(2H+1)}$。 | **条件通过 · V12**。`momentCorollary_of_unitKernel` 由同一单位时间核界推出固定矩阶和固定时间的两个极限，两者共用实际变分常数。验收缺口同 M16。[推论 1.3](WXZ/SharpMomentAsymptotics.lean) |
 
 <a id="wxz-side"></a>
@@ -244,8 +244,9 @@ flowchart TD
 | V15 · 2026-11-29 | 基线 a5a09a2。8 个变更 Lean 文件按仓库根相对路径与内容计算的 SHA-256 前缀为 78cd90121ac7。 | M07、R05 由部分完成升为已验收。`cutoff_sub_second_bound` 给出固定时间尾差界，`exists_measurable_interaction` 给出同时适用于所有确定时间对的联合可测版本及其停时识别。`integrable_killedCutoff_abs_rpow` 覆盖全部有限非负实数阶。 | 全包构建 3699 项。逐名匹配内核回放 WXZ 172、MarkovSemigroups 17、ChenH1 1、BrownianMotion 26、KolmogorovExtension4 3 个模块。公理审计分别覆盖 2740、825、58、742、84 个声明。268 条登记声明均经公开入口检查。26 个论文编号项中 13 项同假设、4 项带输入、9 项在覆盖外，5 项外部检查跳过。 | 引理 3.3 和备注 3.1 登记为同假设。M08 仍需全频有符号矩和常数，M09 仍需固定频带 Laplace 上界，M16 继续依赖引理 5.4。[V15 源点表](WXZ_源点分类与验收状态_V15.md) |
 | V16 · 2026-11-29 | 基线 989371a。8 个变更 Lean 文件按仓库根相对路径与内容计算的 SHA-256 前缀为 c93ccbadea48。 | M08、M11 升为已验收。实半径去截断、正负部分解及乘积谱测度伸缩给出全频有符号矩等式。首坐标分组与平移比较给出引理 5.5 的全时间频率界。 | 全包构建 3704 项。逐名匹配内核回放 WXZ 177、MarkovSemigroups 17、ChenH1 1、BrownianMotion 26、KolmogorovExtension4 3 个模块。公理审计分别覆盖 2825、825、58、742、84 个声明。276 条登记声明均经公开入口检查。26 个编号项中 14 项同假设、4 项带输入、8 项在覆盖外。离线检查跳过 5 项外部核对。 | M12 还需物理对称核的时间 Plancherel 等式及 Gamma 比较。M09、M10 的严格次临界指数矩分支尚待完成，M16 仍条件通过。[V16 源点表](WXZ_源点分类与验收状态_V16.md) |
 | V17 · 2026-11-29 | 基线 e640176。12 个变更 Lean 文件内容及仓库根相对路径的 SHA-256 前缀为 1391df537973。 | M12 由部分完成升为已验收。D13 给出所需的实参数 Gamma 单侧界。M10 由待证明升为条件通过，路径和时钟的独立性、参数平分和严格次临界去截断已证。M09 从待证明升为部分完成，时钟的积分公式已证。引理 3.4 的确定时间 Laplace 上速率可直接推出 M16。 | 全包 3714 项，逐名回放 WXZ 185、MarkovSemigroups 17、ChenH1 1、BrownianMotion 26、KolmogorovExtension4 3 个模块。公理审计分别为 2879、825、58、742、84 个声明。核对全部 291 条登记声明。26 个编号项中 15 项同假设、5 项带输入、6 项在覆盖外。离线覆盖检查跳过 5 项外部核对。 | 引理 5.6 已按原假设证明，定理 1.2 仍需引理 3.4 的确定时间单路径 Laplace 上速率。[V17 源点表](WXZ_源点分类与验收状态_V17.md) |
+| V18 · 2026-11-29 | 基线 9c414c8。本轮 7 个 Lean 文件的路径与内容 SHA-256 前缀 d51c815ead36。 | M09 仍部分完成，已识别实际占用谱能量、可数配置变分常数，并在实时间证明有界泛函的 Laplace 上界。全阶相对位置测试坐标的闭包紧，有限带泛函在其上有连续延拓。已从实际路径的弱 Markov 性推出离散热半群占用权重的期望界。M16 仍条件通过，输入已归约到实际 Brownian 占用测度的闭超水平集概率界。 | 全包 3725 项。逐名内核回放 WXZ 190、MarkovSemigroups 17、ChenH1 1、BrownianMotion 26、KolmogorovExtension4 3 个模块。公理审计分别为 2970、825、58、742、84 个声明。核对全部 313 条登记声明。 | 引理 3.4 从覆盖外转为带输入。26 个编号项中 15 项同假设、6 项带输入、5 项在覆盖外。离线检查跳过 5 项外部核对。[V18 源点表](WXZ_源点分类与验收状态_V18.md) |
 
-当前 V17 共 67 项，52 项已验收、6 项条件通过、4 项部分完成、4 项待证明、1 项待作者核对。[V17 源点表](WXZ_源点分类与验收状态_V17.md) · [V16 历史快照](WXZ_源点分类与验收状态_V16.md)
+当前 V18 共 67 项，52 项已验收、6 项条件通过、4 项部分完成、4 项待证明、1 项待作者核对。[V18 源点表](WXZ_源点分类与验收状态_V18.md) · [V17 历史快照](WXZ_源点分类与验收状态_V17.md)
 
 V01 的逐项快照如下。后续更新当前状态时保留此快照。
 

@@ -38,8 +38,13 @@ fixed_annular_comparison	probability	finite_band_signed_moments stopped_occupati
 fixed_joint_limit	probability	fixed_annular_comparison stopped_full_tail	2075-2089	Choose a common subsequence with summable stopped L2 increments and take its samplewise limsup at all time pairs and at the random clocks.
 lem_tail_Y	probability	fixed_joint_limit stopped_full_tail stopped_exp_tail	1820-1844,1923-2111	Ordered times, even moments, cutoff removal, jointly measurable two-time limit and evaluation at random clocks.
 eq_Y-moment	probability	lem_tail_Y finite_band_signed_moments	2254-2287	Signed moments of Y at exponential clocks via permutations, including the frequency normalization.
-occupation_LDP	external-and-proof	brownian	1866-1876,2113-2207	Mukherjee–Varadhan compactified occupation-measure LDP plus Varadhan integral lemma for the cutoff functional.
-lem_band	probability	occupation_LDP lem_prod	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.
+occupation_band_kernel	analysis	spectral brownian	2140-2183	Physical kernel, spectral energy, mass bound and normalized single-path identity FRXR.
+occupation_variational	analysis	occupation_band_kernel lem_prod	2191-2226	Sum weighted normalized profile payoffs and preserve the exact half-Dirichlet coefficient.
+occupation_coordinates	analysis	occupation_band_kernel	2113-2183	Compact closure of all relative-position test coordinates, continuous band extension and closed-superlevel preimages for the actual path.
+occupation_heat_mesh	probability	brownian	2113-2139	On the actual path law, normalized heat-step multiplicative weights have mean one and the discrete occupation weight has a uniform expectation bound.
+occupation_LDP	external-and-proof	occupation_heat_mesh occupation_coordinates	2113-2176	Open Brownian closed-superlevel probability upper estimate via the MV16 compactification and Dirichlet rate.
+occupation_laplace_upper	probability	occupation_LDP occupation_variational	2177-2226	The bounded finite-mesh Laplace upper bound uses only closed superlevels and is applied on the actual path law.
+lem_band	probability	occupation_laplace_upper	1845-1865,2113-2253	Rate for the frequency band and subcritical exponential moment after killing.
 single_clock_killing	probability	lem_band	2228-2253	The eventual fixed-time Laplace rate below one implies the single-path killed bound after integration against exp(-t).
 finite_band_exponential	probability	single_clock_killing	1789-1816,1879-1921	Cauchy-Schwarz on the band and independent path-clock pairs transfer the half-parameter one-path bound of Lemma 3.4 to the stopped double-path cutoff.
 prop_exp	probability	lem_tail_Y finite_band_exponential	1732-1747,1879-1921	Strictly subcritical exponential integrability of sqrt(abs(Y)); keep λ* exact.

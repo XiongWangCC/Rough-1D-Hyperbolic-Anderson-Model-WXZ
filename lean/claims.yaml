@@ -2170,3 +2170,160 @@ claims:
   keywords: [brownian, occupation, moments]
   file: WXZ/FixedBandClock.lean
   status: reusable
+- id: wxz-ham/finite-band-kernel-continuity
+  decl: WXZ.finiteBandKernel_continuous
+  kind: theorem
+  summary: The actual finite-band spatial kernel is continuous for H less than one half.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/finite-band-kernel-decay
+  decl: WXZ.finiteBandKernel_zero_at_infty
+  kind: theorem
+  summary: The Fourier transform of the truncated density vanishes at infinity.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/finite-band-kernel-real
+  decl: WXZ.finiteBandKernel_real
+  kind: theorem
+  summary: The even real spectral density yields a real spatial kernel.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/band-energy-translate
+  decl: WXZ.bandEnergy_translate
+  kind: theorem
+  summary: Translation preserves the single-measure finite-band energy.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/physical-band-energy
+  decl: WXZ.bandEnergy_eq_spatial
+  kind: theorem
+  summary: The finite-band squared Fourier energy equals the spatial kernel integral against the product of a finite measure with itself.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/empirical-occupation-probability
+  decl: WXZ.Occupation.normalizedMeasure_probability
+  kind: theorem
+  summary: A measurable path has a probability occupation measure after division by positive elapsed time.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/brownian-orbit-energy
+  decl: WXZ.BrownianModel.normalizedOccupation_sqrt_energy
+  kind: theorem
+  summary: The normalized occupation measure of each actual Brownian path has square-root energy equal to the square root of its cutoff self interaction divided by elapsed time.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/band-orbit-invariance
+  decl: WXZ.configurationFunctional_orbit_invariance
+  kind: theorem
+  summary: The square-root functional is invariant under independent translations and permutations of the family.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/BandConfiguration.lean
+  status: internal
+- id: wxz-ham/band-configuration-mass-bound
+  decl: WXZ.configuration_energy_bound
+  kind: theorem
+  summary: Summable component masses of total at most one give summability of the component energies and a uniform bound on the square-root functional.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/BandConfiguration.lean
+  status: internal
+- id: wxz-ham/band-configuration-variational-bound
+  decl: WXZ.configuration_variational_bound
+  kind: theorem
+  summary: The functional of a countable family of mass-weighted unit Sobolev profiles minus its Dirichlet cost has the exact upper coefficient from band_lap.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/BandConfiguration.lean
+  status: internal
+- id: wxz-ham/bounded-laplace-upper
+  decl: WXZ.bounded_laplace_upper
+  kind: theorem
+  summary: Eventual exponential upper bounds on superlevel probabilities of bounded nonnegative real observables imply the real-time Laplace upper bound.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/OccupationLaplaceUpper.lean
+  status: internal
+- id: wxz-ham/band-laplace-from-superlevels
+  decl: WXZ.BrownianModel.fixed_band_laplace_of_superlevel
+  hypotheses: [WXZ.BrownianModel.OccupationSuperlevelUpper]
+  kind: theorem
+  summary: The closed-superlevel occupation estimate on the actual path implies the exact deterministic-time upper rate band_lap.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/OccupationLaplaceUpper.lean
+  status: reusable
+- id: wxz-ham/band-kill-from-superlevels
+  decl: WXZ.BrownianModel.band_kill_of_superlevel
+  hypotheses: [WXZ.BrownianModel.OccupationSuperlevelUpper]
+  kind: theorem
+  summary: The same closed-superlevel estimate implies exponential integrability at the independent clock throughout the strict half-critical interval.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/OccupationLaplaceUpper.lean
+  status: reusable
+- id: wxz-ham/solution-joint-limit-from-superlevels
+  decl: WXZ.BrownianModel.momentTheoremFor_of_occupation_superlevel
+  hypotheses: [WXZ.BrownianModel.OccupationSuperlevelUpper]
+  kind: theorem
+  summary: The closed-superlevel occupation upper bound implies the joint moment theorem on the prescribed noise.
+  keywords: [brownian, occupation, moments]
+  file: WXZ/OccupationLaplaceUpper.lean
+  status: reusable
+- id: wxz-ham/occupation-family-test-bound
+  decl: WXZ.Occupation.family_test_bound
+  kind: theorem
+  summary: All orders of relative-position test integrals are absolutely summable on a family of mass at most one.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationCoordinates.lean
+  status: internal
+- id: wxz-ham/occupation-band-coordinate
+  decl: WXZ.Occupation.bandTest_integral
+  kind: theorem
+  summary: The finite-band physical energy equals a degree-two relative-position test coordinate of any finite measure.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationCoordinates.lean
+  status: internal
+- id: wxz-ham/occupation-compact-band-continuity
+  decl: WXZ.Occupation.continuous_extendedBandFunctional
+  kind: theorem
+  summary: The square-root band functional extends continuously to the compact closure of all probability test coordinates.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationCoordinates.lean
+  status: internal
+- id: wxz-ham/occupation-band-extension-single
+  decl: WXZ.Occupation.extendedBandFunctional_eq
+  kind: theorem
+  summary: On probability points the continuous extension recovers the original finite-band energy functional.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationCoordinates.lean
+  status: internal
+- id: wxz-ham/occupation-closed-superlevels
+  decl: WXZ.Occupation.brownian_superlevel_closed_preimage
+  kind: theorem
+  summary: At positive time the actual Brownian path superlevel event is the preimage of a closed set in the compact coordinate closure.
+  keywords: [occupation, topology]
+  file: WXZ/OccupationCoordinates.lean
+  status: internal
+- id: wxz-ham/brownian-heat-tilt-step
+  decl: WXZ.BrownianModel.heat_tilt_step
+  kind: theorem
+  summary: One normalized heat step preserves the expectation of every nonnegative measurable functional of the full Brownian past.
+  keywords: [brownian, occupation, probability]
+  file: WXZ/BrownianHeatTilt.lean
+  status: internal
+- id: wxz-ham/brownian-heat-tilt-mesh
+  decl: WXZ.BrownianModel.heat_tilt_grid
+  kind: theorem
+  summary: The product of heat-normalized transition weights on every regular time mesh has expectation one under the actual Brownian law.
+  keywords: [brownian, occupation, probability]
+  file: WXZ/BrownianHeatTilt.lean
+  status: internal
+- id: wxz-ham/brownian-heat-occupation-mesh
+  decl: WXZ.BrownianModel.heat_occupation_grid_bound
+  kind: theorem
+  summary: For tests between one and a finite constant the expected product of discrete occupation weights is bounded by that constant at every step size and mesh length.
+  keywords: [brownian, occupation, probability]
+  file: WXZ/BrownianHeatTilt.lean
+  status: internal

@@ -6,7 +6,7 @@ open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal ComplexConjugate
 namespace WXZ.BrownianModel
 
-private theorem self_band_norm {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R)
+theorem selfCutoff_eq_band_norm {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R)
     (s : ℝ) (i : Fin 2) (ω : Sample) :
     selfCutoff H R s i ω = ∫ ξ in Ioc (-R) R, ‖Occupation.multiplier (realPath i ω) s ξ‖^2 ∂spectralMeasure H := by
   rw [selfCutoff,band_interaction hH hR]
@@ -31,7 +31,7 @@ theorem cutoff_sqrt_le_self {H R s t : ℝ} (hH : H < 1/2) (hR : 0 ≤ R)
   have h := integral_mul_norm_le_Lp_mul_Lq Real.HolderConjugate.two_two (hLp 0 hs) (hLp 1 ht)
   simp only [Real.rpow_two, ← Real.sqrt_eq_rpow] at h
   have hcs : |cutoff H R s t ω| ≤ Real.sqrt (selfCutoff H R s 0 ω) * Real.sqrt (selfCutoff H R t 1 ω) := by
-    rw [self_band_norm hH hR,self_band_norm hH hR,← Real.norm_eq_abs,← Complex.norm_real,cutoff_eq_band_at hH hR]
+    rw [selfCutoff_eq_band_norm hH hR,selfCutoff_eq_band_norm hH hR,← Real.norm_eq_abs,← Complex.norm_real,cutoff_eq_band_at hH hR]
     apply (norm_integral_le_integral_norm _).trans
     simpa only [norm_mul,Complex.norm_conj] using h
   apply Real.sqrt_le_iff.mpr
