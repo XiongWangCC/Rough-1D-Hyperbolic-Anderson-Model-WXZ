@@ -2,6 +2,16 @@
 
 This package develops proofs for *Hyperbolic Anderson model with time-independent rough noise: solvability and exact asymptotics*. The two main theorems concern the Skorokhod solution for the prescribed Gaussian noise. The first gives the exact solvability threshold $H>-1/4$ for $H<1/2$. The second gives joint moment asymptotics for real $p\ge 2$. The package proves Theorem 1.1 and the finite- or infinite-horizon chaos criterion in Proposition 1.4. Proposition 4.2 gives a uniform moment bound on the resulting solution for every finite real order $p\ge2$. Theorem 1.2 and Corollary 1.3 hold for the constructed solution and every global solution on the given noise. The paper and the package use the positive-sign angular Fourier transform and spectral density $|\xi|^{1-2H}/(2\pi)$. [Manuscript](../WXZ26_HAM_main.tex)
 
+## Source and verification records
+
+| Contents | Location |
+|---|---|
+| Mathematical proofs and public entry point | [WXZ modules](WXZ/) · [WXZ.lean](WXZ.lean) |
+| Current status of the 67 source points | [V30 verification table](WXZ_源点分类与验收状态_V30.md) |
+| Acceptance criteria and earlier verification rounds | [Formalization plan](FORMALIZATION_PLAN.md) · [Historical tables](archive/) |
+| Manuscript results and Lean declarations | [Numbered results](coverage.yaml) · [Declarations](claims.yaml) · [Proof dependencies](proof-dependencies.tsv) |
+| Adapted libraries and their licenses | [Sources and reuse](SOURCE_AND_REUSE.md) · [Third-party files](third-party/) |
+
 ## Reproduce the local check
 
 Run these commands in the repository's `lean/` directory. Lake uses Lean 4.35.0 and the Mathlib revision pinned in the manifest. The optional cache download saves a source build of Mathlib.
