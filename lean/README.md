@@ -7,7 +7,7 @@ This package develops proofs for *Hyperbolic Anderson model with time-independen
 | Contents | Location |
 |---|---|
 | Mathematical proofs and public entry point | [WXZ modules](WXZ/) · [WXZ.lean](WXZ.lean) |
-| Current status of the 67 source points | [V30 verification table](WXZ_源点分类与验收状态_V30.md) |
+| Current status of the 67 source points | [Verification table](WXZ_Source_Point_Classification_and_Acceptance_Status.md) |
 | Acceptance criteria and earlier verification rounds | [Formalization plan](FORMALIZATION_PLAN.md) · [Historical tables](archive/) |
 | Manuscript results and Lean declarations | [Numbered results](coverage.yaml) · [Declarations](claims.yaml) · [Proof dependencies](proof-dependencies.tsv) |
 | Adapted libraries and their licenses | [Sources and reuse](SOURCE_AND_REUSE.md) · [Third-party files](third-party/) |
@@ -53,4 +53,4 @@ Lemma 3.5 bounds every positive integer signed moment of the stopped interaction
 
 第一阶段证明了复半平面上的波核 Laplace 公式、带权预解式的空间积分上界，以及 $H\le -1/4$ 时显式对称二阶核的能量发散。随机部分在给定噪声上证明了高斯多项式的全备性，构造了相应的闭散度算子，并实现了随机场的解定义。覆盖表收录的 26 个编号项均已按原假设证明。
 
-定理 1.1 与定理 1.2 均已在论文的给定噪声和参数范围内完成形式化。V25 的分位数抽取证明了每个坐标闭包点的可数轨道表示，并给出实际两路径停时相互作用的严格次临界指数矩。将它接入物理核估计和混沌级数，得到实际解的双边矩界、联合极限及两个固定参数极限。[证明](WXZ/ExactSolutionMoments.lean) · [源点状态](WXZ_源点分类与验收状态_V30.md)
+定理 1.1 与定理 1.2 均已在论文的给定噪声和参数范围内完成形式化。V25 的分位数抽取证明了每个坐标闭包点的可数轨道表示，并给出实际两路径停时相互作用的严格次临界指数矩。将它接入物理核估计和混沌级数，得到实际解的双边矩界、联合极限及两个固定参数极限。[证明](WXZ/ExactSolutionMoments.lean) · [源点状态](WXZ_Source_Point_Classification_and_Acceptance_Status.md)

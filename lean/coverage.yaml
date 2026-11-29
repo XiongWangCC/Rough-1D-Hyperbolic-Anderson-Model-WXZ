@@ -7,10 +7,11 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V29 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
-  external statement comparison and registry verification receipts still outstanding.
+summary: All 26 numbered items have local kernel-checked proofs. On 2026-11-30 Xiong Wang confirmed the five P03
+  manuscript comparisons for proof commit 5db5821. Formal graph verification, external statement comparison and
+  registry verification receipts remain outstanding.
 nothing_excluded:
-  reason: All 26 numbered items in the pinned manuscript have same-assumption proofs. The unnumbered one-dimensional extension is proved in SmoothExtension.lean. Source point P03 tracks author sign-off.
+  reason: All 26 numbered items in the pinned manuscript have same-assumption proofs. The unnumbered extension invokes BCC22, Theorem 1.6, for 1/2 ≤ H < 1. SmoothExtension.lean supplies additional formal verification in one dimension.
 rows:
 - paper:
     number: Theorem 1.1

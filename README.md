@@ -1,5 +1,7 @@
 # Hyperbolic Anderson model with time-independent rough noise: solvability and exact asymptotics
 
+[![Lean formalization](https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ/actions/workflows/lean.yml)
+
 Xiong Wang, Panqiu Xia, and Guangqu Zheng
 
 [Read the paper (PDF)](WXZ26_HAM_main.pdf) · [中文简介](#中文简介)
@@ -37,9 +39,9 @@ The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates pr
 
 The Lean proofs of Theorems 1.1 and 1.2 and Corollary 1.3 require only the rough regime. Theorem 1.1 assumes $H<1/2$ and gives optimal solvability for the prescribed noise. For $-1/4<H<1/2$, Theorem 1.2 proves finiteness of all real moments of order $p\ge2$ and the joint limit for each fixed spatial point as $t_{p,H}$ diverges. The proof constructs the orbit decomposition needed for the Brownian estimate and identifies the leading constant with equation (tpHK). Proposition 5.1 gives the uniform two-sided bounds and Corollary 1.3 gives both fixed-parameter limits on the same interval. The local ledger covers all 26 numbered manuscript items. [Theorem 1.2](lean/WXZ/ExactSolutionMoments.lean) · [Lean package](lean/README.md) · [Manuscript coverage](lean/coverage.yaml)
 
-The companion proves the unnumbered extension directly as additional coverage. R08 recovers the BCC22 normalization and moment limits for one-dimensional spatial white noise ($H=1/2$) and Riesz covariance ($1/2<H<1$) at unit noise intensity. R09 extends solvability and moment asymptotics to the full parameter ranges stated above. [Full-range proof](lean/WXZ/SmoothExtension.lean) · [Verification table](lean/WXZ_源点分类与验收状态_V30.md)
+The companion proves the unnumbered extension directly as additional coverage. R08 recovers the BCC22 normalization and moment limits for one-dimensional spatial white noise ($H=1/2$) and Riesz covariance ($1/2<H<1$) at unit noise intensity. R09 extends solvability and moment asymptotics to the full parameter ranges stated above. [Full-range proof](lean/WXZ/SmoothExtension.lean) · [Verification table](lean/WXZ_Source_Point_Classification_and_Acceptance_Status.md)
 
-验证定理 1.1、定理 1.2 与推论 1.3 只需覆盖各自的粗糙区间。定理 1.1 假设 $H<1/2$，定理 1.2 与推论 1.3 假设 $-1/4<H<1/2$。联合极限包括矩阶增大、时间趋零而 $t_{p,H}$ 仍趋于无穷的情形。全部 26 个编号项均已验收。V29 的 R08 和 R09 是对未编号延拓的附加验证。R08 在一维白噪声和 Riesz 协方差两种情形下核对 BCC22 的归一化与矩极限，R09 给出完整区间的可解性和矩渐近。[主定理证明](lean/WXZ/ExactSolutionMoments.lean) · [源点验收表](lean/WXZ_源点分类与验收状态_V30.md)
+验证定理 1.1、定理 1.2 与推论 1.3 只需覆盖各自的粗糙区间。定理 1.1 假设 $H<1/2$，定理 1.2 与推论 1.3 假设 $-1/4<H<1/2$。联合极限包括矩阶增大、时间趋零而 $t_{p,H}$ 仍趋于无穷的情形。全部 26 个编号项均已验收。V29 的 R08 和 R09 是对未编号延拓的附加验证。R08 在一维白噪声和 Riesz 协方差两种情形下核对 BCC22 的归一化与矩极限，R09 给出完整区间的可解性和矩渐近。[主定理证明](lean/WXZ/ExactSolutionMoments.lean) · [源点验收表](lean/WXZ_Source_Point_Classification_and_Acceptance_Status.md)
 
 ## Build the PDF
 

@@ -1,0 +1,29 @@
+name: Lean formalization
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          build: "true"
+          build-args: WXZ
+      - name: Audit axioms and recheck proofs
+        working-directory: lean
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          lake env lean Audit.lean
+          lake env leanchecker WXZ
