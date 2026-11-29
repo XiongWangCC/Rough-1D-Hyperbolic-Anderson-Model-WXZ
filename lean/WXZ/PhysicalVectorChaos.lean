@@ -11,10 +11,11 @@ open scoped NNReal
 set_option backward.isDefEq.respectTransparency false
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {H : ℝ} (W : SpatialGaussianField H P)
 
-variable (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+variable (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
 
 /-- The deterministic energy criterion for the partially symmetrized convolutions
 at a physical point, with scalar-chaos order n and physical order n+1. -/

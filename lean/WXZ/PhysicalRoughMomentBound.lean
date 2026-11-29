@@ -10,6 +10,7 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal NNReal
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- Summing the numerical majorant in (ham_tail) produces the paper's exact
 scale; the same constant works for every real moment order and every time. -/
@@ -68,7 +69,7 @@ universe u
 /-- Proposition 4.2 before supplying Nelson's critical Gaussian contraction.
 The single constant is selected before the model, time, position and moment order. -/
 theorem physicalRoughMomentProposition_of_standardMehler {H : ℝ}
-    (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) :
+    (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
       (W : SpatialGaussianField H P),
       let u := physicalCandidateField W hlo hhi
@@ -81,7 +82,7 @@ theorem physicalRoughMomentProposition_of_standardMehler {H : ℝ}
   obtain ⟨C,hC,hbound⟩ := physicalChaos_majorant_exp hlo hB
   refine ⟨C,hC,?_⟩
   intro Ω _ P _ W
-  have hu := physicalCandidateField_global_solution W hlo hhi
+  have hu := physicalCandidateField_global_solution_of_spectral_bound W hlo hhi
   refine ⟨physicalChaosCondition_of_above_threshold W hlo hhi ⊤, hu, fun _ hv => hu.equalOnHorizon hv, ?_⟩
   intro p hp hc t x
   exact ⟨physicalCandidateField_memLp W hlo hhi hp hc t x,

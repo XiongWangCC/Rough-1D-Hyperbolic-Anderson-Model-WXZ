@@ -10,6 +10,7 @@ open scoped ENNReal InnerProductSpace
 noncomputable section
 
 namespace WXZ
+variable {cap : ℝ}
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {H : ℝ} (W : SpatialGaussianField H P)
@@ -28,33 +29,43 @@ private theorem wickPowerLp_mem_range (n : ℕ) (h : spectralSpace H) :
 
 /-- The order-n spectral Wiener–Itô integral takes every symmetric kernel to the
 closed n-th homogeneous chaos. -/
-theorem spectralWienerIto_mem_homogeneousChaos (hH : H < 1/2) (n : ℕ)
+theorem wienerItoIntegral_mem_homogeneousChaos (n : ℕ)
     (f : symmetricSpectralPower H n) :
-    ∃ y : homogeneousChaos W n, (y.val.val : Lp ℝ 2 P) = spectralWienerIto W hH n f := by
-  let I := spectralWienerIto W hH n
+    ∃ y : homogeneousChaos W n, (y.val.val : Lp ℝ 2 P) = wienerItoIntegral W n f := by
+  let I := wienerItoIntegral W n
   let R := LinearMap.range (chaosInL2 W n).toLinearMap
   have hle : (Submodule.span ℝ (Set.range (spectralDiagonalTensor (H := H) n))).topologicalClosure ≤
       R.comap I.toLinearMap := by
     apply Submodule.topologicalClosure_minimal
     · apply Submodule.span_le.mpr
       rintro _ ⟨h, rfl⟩
-      change spectralWienerIto W hH n (spectralDiagonalTensor n h) ∈ R
-      rw [spectralWienerIto_diagonal]
+      change wienerItoIntegral W n (spectralDiagonalTensor n h) ∈ R
+      rw [wienerItoIntegral_diagonal]
       exact wickPowerLp_mem_range W n h
     · exact (closed_chaosInL2 W n).preimage I.continuous
   rw [symmetricSpectralPower_dense] at hle
   exact hle (Submodule.mem_top (x := f))
 
+theorem spectralWienerIto_mem_homogeneousChaos (hH : H < cap) (n : ℕ)
+    (f : symmetricSpectralPower H n) :
+    ∃ y : homogeneousChaos W n, (y.val.val : Lp ℝ 2 P) = spectralWienerIto W hH n f :=
+  wienerItoIntegral_mem_homogeneousChaos W n f
+
 /-- Distinct spectral orders are orthogonal for arbitrary completed kernels. -/
-theorem spectralWienerIto_cross_inner (hH : H < 1/2) {m n : ℕ} (hmn : m ≠ n)
+theorem wienerItoIntegral_cross_inner {m n : ℕ} (hmn : m ≠ n)
     (f : symmetricSpectralPower H m) (g : symmetricSpectralPower H n) :
-    inner ℝ (spectralWienerIto W hH m f) (spectralWienerIto W hH n g) = 0 := by
-  obtain ⟨u, hu⟩ := spectralWienerIto_mem_homogeneousChaos W hH m f
-  obtain ⟨v, hv⟩ := spectralWienerIto_mem_homogeneousChaos W hH n g
+    inner ℝ (wienerItoIntegral W m f) (wienerItoIntegral W n g) = 0 := by
+  obtain ⟨u, hu⟩ := wienerItoIntegral_mem_homogeneousChaos W m f
+  obtain ⟨v, hv⟩ := wienerItoIntegral_mem_homogeneousChaos W n g
   rw [← hu, ← hv]
   exact (homogeneousChaos_orthogonal W hmn u v)
 
-private theorem spectralWienerIto_antilipschitz (hH : H < 1/2) (n : ℕ) :
+theorem spectralWienerIto_cross_inner (hH : H < cap) {m n : ℕ} (hmn : m ≠ n)
+    (f : symmetricSpectralPower H m) (g : symmetricSpectralPower H n) :
+    inner ℝ (spectralWienerIto W hH m f) (spectralWienerIto W hH n g) = 0 :=
+  wienerItoIntegral_cross_inner W hmn f g
+
+private theorem spectralWienerIto_antilipschitz (hH : H < cap) (n : ℕ) :
     AntilipschitzWith 1 (spectralWienerIto W hH n) := by
   apply AntilipschitzWith.of_le_mul_dist
   intro f g
@@ -65,7 +76,7 @@ private theorem spectralWienerIto_antilipschitz (hH : H < 1/2) (n : ℕ) :
     norm_nonneg (spectralWienerIto W hH n (f-g)), norm_nonneg (f-g)]
 
 /-- Every element of the homogeneous chaos is the integral of a unique symmetric kernel. -/
-theorem homogeneousChaos_existsUnique_kernel (hH : H < 1/2) (n : ℕ) (y : homogeneousChaos W n) :
+theorem homogeneousChaos_existsUnique_kernel (hH : H < cap) (n : ℕ) (y : homogeneousChaos W n) :
     ∃! f : symmetricSpectralPower H n, spectralWienerIto W hH n f = (y.val.val : Lp ℝ 2 P) := by
   let I := spectralWienerIto W hH n
   have hA := spectralWienerIto_antilipschitz W hH n
@@ -82,7 +93,7 @@ theorem homogeneousChaos_existsUnique_kernel (hH : H < 1/2) (n : ℕ) (y : homog
 
 /-- Each noise-observable scalar L² random variable is the sum of its spectral
 multiple integrals. The squared kernel norms satisfy the factorial Parseval identity. -/
-theorem exists_spectralWienerIto_expansion (hH : H < 1/2) (X : NoiseL2 W) :
+theorem exists_spectralWienerIto_expansion (hH : H < cap) (X : NoiseL2 W) :
     ∃ f : (n : ℕ) → symmetricSpectralPower H n,
       HasSum (fun n => spectralWienerIto W hH n (f n)) (X.val : Lp ℝ 2 P) ∧
       HasSum (fun n => (n.factorial : ℝ) * ‖f n‖ ^ 2) (‖X‖ ^ 2) := by
@@ -103,7 +114,7 @@ theorem exists_spectralWienerIto_expansion (hH : H < 1/2) (X : NoiseL2 W) :
 
 /-- Pairing an expansion against an arbitrary order-m integral recovers the
 corresponding kernel through the factorial isometry. -/
-theorem spectralWienerIto_expansion_pairing (hH : H < 1/2) {X : Lp ℝ 2 P}
+theorem spectralWienerIto_expansion_pairing (hH : H < cap) {X : Lp ℝ 2 P}
     {f : (n : ℕ) → symmetricSpectralPower H n}
     (hf : HasSum (fun n => spectralWienerIto W hH n (f n)) X)
     (m : ℕ) (u : symmetricSpectralPower H m) :
@@ -119,7 +130,7 @@ theorem spectralWienerIto_expansion_pairing (hH : H < 1/2) {X : Lp ℝ 2 P}
   · exact spectralWienerIto_cross_inner W hH (Ne.symm h) u (f n)
 
 /-- Uniqueness holds for any two convergent series of spectral multiple integrals. -/
-theorem spectralWienerIto_expansion_unique (hH : H < 1/2) {X : Lp ℝ 2 P}
+theorem spectralWienerIto_expansion_unique (hH : H < cap) {X : Lp ℝ 2 P}
     {f g : (n : ℕ) → symmetricSpectralPower H n}
     (hf : HasSum (fun n => spectralWienerIto W hH n (f n)) X)
     (hg : HasSum (fun n => spectralWienerIto W hH n (g n)) X) : f = g := by

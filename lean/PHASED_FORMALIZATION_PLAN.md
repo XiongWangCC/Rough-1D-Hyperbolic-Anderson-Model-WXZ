@@ -2,7 +2,7 @@
 
 截至 V25，M01–M17 全部已验收。定理 1.2 在给定噪声的每个全局解上成立。[主定理与精确常数](WXZ/ExactSolutionMoments.lean)
 
-67 个源点中，64 项已验收、2 项部分完成、1 项待作者核对。V28 的逐源点清单列出剩余 3 项。
+67 个源点中，66 项已验收。P03 待作者核对核心声明。[V29 源点表](WXZ_源点分类与验收状态_V29.md)
 
 ## 里程碑与执行顺序
 
@@ -15,17 +15,17 @@
 | 4　变分问题与下界 | M01–M05 | S07 的谱对偶、Wick 指数的矩、标量优化及实际随机解 | M01–M05 全部已验收。引理 2.2 给出确定性波增长，引理 5.2 将它转移到实际解，M04 的精确优化给出命题 5.1 的下界。 |
 | 5　Brownian 表示与上界 | M06–M14 | 占用测度的轨道分解、Dirichlet 恢复、实际双路径指数矩和频率比较 | 已验收，得到单位时间核界与实际解的尖锐矩上界。 |
 | 6　矩渐近 | M15–M17 | 同一实际解的双边界和变分常数 | 已验收，得到定理 1.2 的联合极限和推论 1.3。 |
-| 7　备注与光滑区 | R01–R09 | 负向阈值、弱初速度、离零谱测试及已有截断估计 | 随前置证据分别验收备注。R08 核对 BCC22，R09 最后拼接到 $1/2\le H<1$。 |
+| 7　备注与光滑区 | R01–R09 | 负向阈值、弱初速度、离零谱测试及已有截断估计 | R01–R09 全部已验收。R08 验证 BCC22 的一维归一化，R09 将可解性和矩渐近延拓至光滑区间。 |
 
 ### 剩余源点的执行与验收
 
-**基线**　计划更新于 2026-11-29，证明状态以 V28 验收记录为准。下面每个 ID 占一行，列明可以先做的子证明和最终验收条件。粗糙区矩估计统一取 $-1/4<H<1/2$。记 $Y_R(s,t)$ 为双路径在频带 $[-R,R]$ 的相互作用，$X_R(t)$ 为单路径对应的非负量，$\mathbf Y$ 为两个独立时钟处的全频极限，$\lambda_*=(2/\mathsf G_H)^{(1+H)/2}$。定义及归一化使用论文的 $1/(2\pi)$。[原文第三节](../WXZ26_HAM_main.tex#L1650) · [V28 的 67 项状态](WXZ_源点分类与验收状态_V28.md)
+**基线**　计划更新于 2026-11-29，证明状态以 V29 验收记录为准。下面每个 ID 占一行，列明可以先做的子证明和最终验收条件。粗糙区矩估计统一取 $-1/4<H<1/2$。记 $Y_R(s,t)$ 为双路径在频带 $[-R,R]$ 的相互作用，$X_R(t)$ 为单路径对应的非负量，$\mathbf Y$ 为两个独立时钟处的全频极限，$\lambda_*=(2/\mathsf G_H)^{(1+H)/2}$。定义及归一化使用论文的 $1/(2\pi)$。[原文第三节](../WXZ26_HAM_main.tex#L1650) · [V29 的 67 项状态](WXZ_源点分类与验收状态_V29.md)
 
 #### V25 复核后的八项计划
 
-第一至四批已验收。第五批已证谱变分缩放和白噪声物理能量，第六批已证全参数区间的确定性级数判据。[V28 源点表](WXZ_源点分类与验收状态_V28.md)
+第一至六批的数学证明均已验收。第五批给出一维 BCC22 归一化与实际解的联合矩极限，第六批把可解性及两个矩推论延拓至完整参数区间。[V29 源点表](WXZ_源点分类与验收状态_V29.md)
 
-V25 在提交 `2603e58` 时有 59 项已验收。V26 完成谱积分与负协方差测试，V27 完成两个 Brownian 源点。V28 完成 D13 并推进 R08、R09。[逐项现状](WXZ_源点分类与验收状态_V28.md)
+V25 在提交 `2603e58` 时有 59 项已验收。V26 完成谱积分与负协方差测试，V27 完成两个 Brownian 源点。V28 完成 D13，V29 完成 R08 和 R09。[V29 源点表](WXZ_源点分类与验收状态_V29.md)
 
 | 批次 | 源点与当前状态 | 第一份可复验的交付 | 整项验收条件 |
 |---|---|---|---|
@@ -33,8 +33,8 @@ V25 在提交 `2603e58` 时有 59 项已验收。V26 完成谱积分与负协方
 | 2　有符号矩 | R06 已验收（V27） | 用 M10 得绝对矩上界，用 M08 把有符号矩精确化为非负排列积分。 | 对实际停时量和所有整数 $n\ge1$ 同时证明上下界，常数只依赖 $H$。 |
 | 3　临界指数矩 | R03 已验收（V27） | 在假定某个严格超临界参数可积时，把该参数保留到 $p=2$ 的解矩上界。 | 从严格速率差推出矛盾，再与 M10 合并得到可积参数集合的上确界。 |
 | 4　引理 2.5 的精确常数 | D13 已验收（V28） | 由 log Stirling、指数倾斜和阶梯函数的支配收敛计算原级数的精确常数。 | 两个等价式与两个全区间推论均已验证。 |
-| 5　外部定理在一维的对应 | R08 部分完成（V28） | 已完成谱变分缩放与白噪声物理变分值。接下来验证 Riesz 物理核及两个分支在给定噪声上的解与矩定理。 | BCC22 的解、噪声强度、弱初值、联合极限和常数都与项目实际对象一致。 |
-| 6　宽参数区间拼接 | R09 部分完成（V28） | 正时限上已完成全范围确定性混沌级数判据。将光滑核接入实际混沌张量与闭散度，或用已证明的光滑模型解定理。 | 证明宽区间可解性、逐点唯一性、联合矩极限与两个特化。 |
+| 5　外部定理在一维的对应 | R08 已验收（V29） | `Riesz.profile_energy` 给出任意单位弱 $H^1$ 剖面的 Riesz 双积分及其 Fourier 系数。白噪声取 $\int g^4$。`BCC.physicalVariationalValue_eq` 在两支上得到 $\mathcal M=2^{(1-H)/(1+H)}\mathsf G_H$。`BCC.solution_limit` 在一维、单位噪声强度下重证 BCC22 式 (1.9)，包括时间标度和首项常数。`BCC.absolute_moment_limits` 另给出式 (1.10)、(1.11) 中实际绝对矩的两个极限。 | 已检验白噪声端点、Riesz 分支、联合极限的滤子和物理变分值。[Riesz 能量](WXZ/RieszCovariance.lean) · [标度与常数](WXZ/BCCNormalization.lean) · [BCC22 矩结论](WXZ/SmoothExtension.lean) |
+| 6　宽参数区间拼接 | R09 已验收（V29） | `solutionOn_iff_lt_one` 和 `uniqueSolutionOn_iff_lt_one` 在每个 $H<1$、每个正时限上验证存在性阈值和逐点 $L^2$ 唯一性。`solution_exact_moments_lt_one` 和 `solution_moment_corollary_lt_one` 对 $-1/4<H<1$ 的任意给定噪声上的全局解，证明全部实数阶 $p\ge2$ 的矩有限、精确联合极限及固定矩阶和固定正时间两个极限。 | 已检验给定噪声上的实际解、任意局部解的唯一性及临界以下的非存在性。[给定噪声上的唯一解](WXZ/GlobalSolvability.lean) · [时间频率积分](WXZ/WeightedFrequencyGroups.lean) · [完整延拓](WXZ/SmoothExtension.lean) |
 | 作者核对，可从首批开始 | P03 待核对 | 准备论文与 Lean 声明的逐项对照，附固定版本和已有边界检查。 | 作者签认具体版本，处理意见并复核受影响的证明，冻结声明后核对正式依赖图。 |
 
 **第一批的交接点。** R01 以非负函数的可积性表述结论。在原点附近用 $1-2H>-1$，在 $|\xi|\ge1$ 作双向幂比较，尾指数为 $1-2H-2s$；在 $H=1-s$ 单独检验对数发散。R02 可取非负 Schwartz 测试 $x^2e^{-x^2/2}$，按项目 Fourier 约定计算配对。记 $\beta=1-2H>0$，高斯矩递推把符号化为 $-\beta$ 乘以一个正数。此见证须覆盖 $H\le-1/4$，才能用于 R01 的第二个反例。R01 随即可分别代入 $s=1,3/2$，与 S16、N06、N09 对照。R02 另用 $\alpha=2-2H$ 化简时间和矩阶的幂，把 M11 中含固定乘法常数的多项式损失取 $n$ 次根，再与 M05、M16 相接。[备注 1.5 和 1.6](../WXZ26_HAM_main.tex#L957) · [实势的符号](WXZ/PotentialSign.lean)
@@ -43,7 +43,7 @@ V25 在提交 `2603e58` 时有 59 项已验收。V26 完成谱积分与负协方
 
 **第四批验收（V28）。** 令 $t=x^{1/(2a)}$。在 $n=\lfloor t^2+tz\rfloor$ 的每个格点，log Stirling 给出正规化项的极限 $e^{-z^2/2}$。对两个方向作指数倾斜，得到最终对所有 $z$ 成立的共同上界 $2e^{3-|z|}$。取 $a>0$ 次幂后可积。阶梯函数积分精确等于缩放后的原级数，支配收敛给出 $\sqrt{2\pi/a}$。还原 $x$ 即得论文的前置常数。独立复验取 $a=2$ 和 $a=1/2$。[级数证明](WXZ/FactorialSeriesAsymptotic.lean) · [引理 2.5](../WXZ26_HAM_main.tex#L1611)
 
-**第五、六批。** `smooth_half_gradient_normalization` 在 $1/2\le H<1$ 上给出谱变分值 $2^{(1-H)/(1+H)}\mathsf G_H$。`white_half_gradient_normalization` 将白噪声的物理变分值识别为 $2^{1/3}\mathsf G_{1/2}$。仍需把 Riesz 物理双积分与谱能量按原常数对应，并将 BCC22 两支的解与矩结论接入给定噪声。[变分证明](WXZ/SmoothVariational.lean) · [文献核对](SOURCE_AND_REUSE.md#bcc22-r08) `smooth_kernel_factorial_bound` 在各有限时间条带上一致控制所有阶物理对称核；`physicalChaosCondition_iff_lt_one` 在给定噪声、每个 $H<1$、每个正时限上证明确定性级数收敛当且仅当 $H>-1/4$。仍需在 $1/2\le H<1$ 构造并识别实际 Skorokhod 解，证明逐点唯一性、联合矩极限与两个特化。[全阶核及级数](WXZ/SmoothKernelSeries.lean)
+**第五、六批验收（V29）。** 光滑分支的阻尼波核估计给出全阶真实对称张量，散度升阶恒等式给出温和方程。对一个空间频率作相反方向的平移，再积分时间频率，得到保持尖锐指数率的比较。[给定噪声上的唯一解](WXZ/GlobalSolvability.lean) · [时间频率积分](WXZ/WeightedFrequencyGroups.lean) · [完整延拓](WXZ/SmoothExtension.lean)
 
 **作者签认与逐轮结账。** P03 对照给定噪声、$[0,T)$、逐点 $L^2$ 唯一性、空间弱初速度、实数阶 $p$ 及共享的变分常数。记录作者意见所对应的 TeX 摘要和 Lean 提交；这一项可独立于数学批次验收。每完成一个子步骤，在当轮记录中写明源点、声明、剩余输入和前后状态。整项通过时从公共入口核对类型、公理、边界实例和全包回放，再同步分类表及适用的编号覆盖行。V28 完成最后一个编号项引理 2.5，编号覆盖达到 26/26。R08、R09 对应未编号段落，P03 对应作者签认，三项另计入 67 个源点。[验收台账](FORMALIZATION_PLAN.md#wxz-log) · [论文覆盖表](coverage.yaml)
 
@@ -59,6 +59,7 @@ V25 在提交 `2603e58` 时有 59 项已验收。V26 完成谱积分与负协方
 | 定义 2.3 的初值与散度 | 位移在每个空间点取 1，右极限以 $L^2$ 范数给出。速度对每个实 Schwartz 测试在空间积分后取右极限。物理时间卷积先作 Bochner 积分，再取 Fourier 代表并进入同一噪声的散度定义域。[原定义](../WXZ26_HAM_main.tex#L1495) · [卷积代表](WXZ/RandomField.lean#L292) |
 | 定理 1.1 | 给定 $H<1/2$ 的噪声，$H>-1/4$ 一侧给出全局解及逐点唯一性。$H\le-1/4$ 一侧排除每个正时间窗，包括临界值及无限时间窗。[原式](../WXZ26_HAM_main.tex#L722) · [定理类型](WXZ/Manuscript.lean#L43) |
 | 定理 1.2 与推论 1.3 | 实数阶 $p\ge2$ 的有限矩含 $t=0$。极限域为 $p\ge2,t>0$ 且论文尺度发散，每个固定 $x$ 的分子是对数 $L^p$ 范数。正变分值由所有单位弱 Sobolev 剖面的上确界定义，并在两个特化中共用。[原式](../WXZ26_HAM_main.tex#L738) · [联合滤子](WXZ/MomentLimits.lean#L24) · [显式常数及推论](WXZ/ExactSolutionMoments.lean#L79) |
+| 推论 1.3 后的宽区间延拓（V29） | 对每个 $H<1$ 和正时限 $T$，核对存在性阈值及在 $[0,T)$ 上的逐点唯一性。对 $-1/4<H<1$，核对同一给定噪声上任意全局解的联合矩极限。BCC22 对应取 $d=1$、单位噪声强度，白噪声与 Riesz 分支分别使用其物理协方差。[宽区间入口](WXZ/SmoothExtension.lean) |
 
 #### 定理 1.2 所用的 M09 证明
 
@@ -106,11 +107,9 @@ $$
 
 #### 逐源点验收清单
 
-| 源点 | V28 状态 | 前置与要做的证明 | 升为“已验收”的判据 |
+| 源点 | V29 状态 | 前置与要做的证明 | 升为“已验收”的判据 |
 |---|---|---|---|
 | P03 | 待核对 | 作者对照 `def_sol`、`thm_ham`、`thm_mom` 与当前公开声明，核对给定噪声、局部时间窗 $[0,T)$、逐点 $L^2$ 相等、弱初速度、$p,t,x$ 及变分常数的量词。 | 记录作者核对的 TeX 和 Lean 版本及结论。如有调整，修订声明，复核受影响的依赖和下游证明。数学各线可同时进行。[解定义](WXZ/RandomField.lean) · [主声明](WXZ/Manuscript.lean) |
-| R08 | 部分完成 | `smooth_half_gradient_normalization` 在 $1/2\le H<1$ 上给出谱变分值 $2^{(1-H)/(1+H)}\mathsf G_H$。`white_half_gradient_normalization` 将白噪声的物理变分值识别为 $2^{1/3}\mathsf G_{1/2}$。仍需把 Riesz 物理双积分与谱能量按原常数对应，并将 BCC22 两支的解与矩结论接入给定噪声。[变分证明](WXZ/SmoothVariational.lean) · [文献核对](SOURCE_AND_REUSE.md#bcc22-r08) | 证明 Riesz 物理能量的常数，将 BCC22 白噪声与 Riesz 分支的解与矩定理落实至同一高斯噪声、初值和矩规范。 |
-| R09 | 部分完成 | `smooth_kernel_factorial_bound` 在各有限时间条带上一致控制所有阶物理对称核；`physicalChaosCondition_iff_lt_one` 在给定噪声、每个 $H<1$、每个正时限上证明确定性级数收敛当且仅当 $H>-1/4$。仍需在 $1/2\le H<1$ 构造并识别实际 Skorokhod 解，证明逐点唯一性、联合矩极限与两个特化。[全阶核及级数](WXZ/SmoothKernelSeries.lean) | 延拓实际解定理和矩渐近，分别在 $H=1/2,3/4$ 检验，保留 $H=-1/4$ 的局部非存在性。 |
 
 ### 阶段 0　沿用已验收的底座
 
@@ -212,19 +211,19 @@ M16 的本轮复验取 $H=0$、$p=1+r^3$、$t=1/r$。当 $r$ 趋于无穷时，�
 | R04、R07 · 积分次序及初速度 | 已验收 | 复用任意解在 $H\le0$ 的瞬时核代表障碍和空间弱初速度；逐点速度在 $H>0$、$H=0$、$H<0$ 的分界均已验证。[积分顺序](WXZ/InstantaneousWaveObstruction.lean) · [点态初速度](WXZ/PointwiseInitialVelocity.lean) |
 | R05 · 已验收 | M06、M07 | 截断 Fourier 乘子满足逐路径时间界，双路径截断满足 $C_H R^{2-2H}st$ 界。在两只时钟处，每个有限非负实数阶绝对矩均存在。对 $-1/4<H\le0$，用双路径截断的 $L^2$ 极限定义全频配对，已验证随机时钟取值等式，所用假设中无需单条路径局部时属于噪声 Hilbert 空间。[逐路径界](WXZ/Occupation.lean) · [实数阶矩](WXZ/ClockMoments.lean) · [全频配对](WXZ/FixedInteractionLimit.lean) |
 | R06 · 有符号矩的阶乘增长 | 已验收 · V27 | `stopped_signed_factorial_bounds` 在实际双路径停时量上以一对正数统一控制所有 $n\ge1$ 的有符号矩。`momentFrequencyIntegral_factorial_lower` 在同一立方体计数排列，得 $F_n\ge (1/200)^n(n!)^2$。上界取 $\lambda_*/2$。独立核对 $n=1,3$ 和原文的 $15^{-n}n!$ 平方根下界。[引理 3.5](WXZ/SignedFactorialMoments.lean) |
-| R08 · BCC22 对应 | 部分完成 · V28 | `smooth_half_gradient_normalization` 在 $1/2\le H<1$ 上给出谱变分值 $2^{(1-H)/(1+H)}\mathsf G_H$。`white_half_gradient_normalization` 将白噪声的物理变分值识别为 $2^{1/3}\mathsf G_{1/2}$。仍需把 Riesz 物理双积分与谱能量按原常数对应，并将 BCC22 两支的解与矩结论接入给定噪声。[变分证明](WXZ/SmoothVariational.lean) · [文献核对](SOURCE_AND_REUSE.md#bcc22-r08) |
-| R09 · 光滑区延拓 | 部分完成 · V28 | `smooth_kernel_factorial_bound` 在各有限时间条带上一致控制所有阶物理对称核；`physicalChaosCondition_iff_lt_one` 在给定噪声、每个 $H<1$、每个正时限上证明确定性级数收敛当且仅当 $H>-1/4$。仍需在 $1/2\le H<1$ 构造并识别实际 Skorokhod 解，证明逐点唯一性、联合矩极限与两个特化。[全阶核及级数](WXZ/SmoothKernelSeries.lean) |
+| R08 · BCC22 对应 | 已验收 · V29 | `Riesz.profile_energy` 给出任意单位弱 $H^1$ 剖面的 Riesz 双积分及其 Fourier 系数。白噪声取 $\int g^4$。`BCC.physicalVariationalValue_eq` 在两支上得到 $\mathcal M=2^{(1-H)/(1+H)}\mathsf G_H$。`BCC.solution_limit` 在一维、单位噪声强度下重证 BCC22 式 (1.9)，包括时间标度和首项常数。`BCC.absolute_moment_limits` 另给出式 (1.10)、(1.11) 中实际绝对矩的两个极限。 [Riesz 能量](WXZ/RieszCovariance.lean) · [标度与常数](WXZ/BCCNormalization.lean) · [BCC22 矩结论](WXZ/SmoothExtension.lean) |
+| R09 · 光滑区延拓 | 已验收 · V29 | `solutionOn_iff_lt_one` 和 `uniqueSolutionOn_iff_lt_one` 在每个 $H<1$、每个正时限上验证存在性阈值和逐点 $L^2$ 唯一性。`solution_exact_moments_lt_one` 和 `solution_moment_corollary_lt_one` 对 $-1/4<H<1$ 的任意给定噪声上的全局解，证明全部实数阶 $p\ge2$ 的矩有限、精确联合极限及固定矩阶和固定正时间两个极限。 [给定噪声上的唯一解](WXZ/GlobalSolvability.lean) · [时间频率积分](WXZ/WeightedFrequencyGroups.lean) · [完整延拓](WXZ/SmoothExtension.lean) |
 
 R01 与 R02 可共用一个负协方差例子。对 $\varphi(x)=x^2 e^{-x^2/2}$，正号角频率 Fourier 变换是 $(1-\xi^2)e^{-\xi^2/2}$ 的正倍数。令 $\beta=1-2H>0$，以分部积分得 $I_{\beta+2}=(\beta+1)I_\beta$，其中 $I_\beta=\int_{\mathbb R}|\xi|^\beta e^{-\xi^2/2}\,d\xi>0$。配对的符号因此为负。如使用紧支撑测试定义正分布，再用非负光滑截断逼近。这个例子覆盖 $H<1/2$，包括 R01 的不可解区间。[备注 1.5 与 1.6](../WXZ26_HAM_main.tex#L957)
 
-R08 的下一个可独立验收的等式是在 $\beta=2H-1\in(0,1)$ 时，将 $g^2$ 的谱能量识别为
+对 $1/2<H<1$，高斯混合与 Gamma 积分给出物理协方差
 \[
- \frac{\Gamma((1-\beta)/2)}{2^\beta\sqrt\pi\,\Gamma(\beta/2)}
- \iint g(x)^2g(y)^2\,|x-y|^{\beta-1}\,dx\,dy .
+\gamma_H(z)=\frac{\Gamma(1-H)}
+{2^{2H-1}\sqrt{\pi}\,\Gamma(H-1/2)}|z|^{2H-2}\qquad (z\ne0).
 \]
-可先用 Gamma 积分将 $|\xi|^{-\beta}$ 表为 $e^{-s\xi^2}$ 的混合，再用一维热核的 Fourier 公式和 Tonelli 交换积分。该等式与已证的谱变分缩放合并后，再验收 BCC22 两支的解及矩结论，包括 $p^{-1}\log\mathbb E|u|^p$ 的归一化。[谱变分缩放](WXZ/SmoothVariational.lean) · [文献版本](SOURCE_AND_REUSE.md#bcc22-r08)
+此系数适用于每个单位弱 $H^1$ 剖面。白噪声端点的能量为 $\int g^4$。在 BCC22 的 $\theta=1$、$\alpha=2-2H$ 约定下，Lean 验证了两个时间滤子、两个变分值和两个极限常数之间的精确等式。[物理能量](WXZ/RieszCovariance.lean) · [BCC22 式 (1.7)–(1.9)](https://arxiv.org/pdf/2007.10203#page=5)
 
-R09 已有确定性级数和条带一致上界。下一步用 Hermitian 性和置换对称性把可积核放入实对称张量空间，扩展全阶 Wiener–Itô 等距，在同一给定噪声上合成 $L^2$ 候选场。随后验证联合可测、初值、散度温和方程及逐点唯一性，再转移宽参数区间的联合矩极限及两个特化。[物理张量的粗糙区实现](WXZ/PhysicalTensorPower.lean) · [全阶积分的粗糙区入口](WXZ/SpectralTensorPower.lean) · [已证的光滑区核界](WXZ/SmoothKernelSeries.lean)
+在实际解的证明中，对偶势检验给出尖锐下界。在上界中，有限频带用其实际谱质量，高频环带与 $H=0$ 的密度比较。对 $b=2H-1\in[0,1)$、$x\ne0$，先验证 $\int |x-\omega|^{-b}/(1+\omega^2)\,d\omega\le C_b|x|^{-b}$，再对张量的一个空间坐标应用 Tonelli。停时 Brownian 矩比较至多损失 $n^3$，取指数增长率后保留原首项常数。任意全局解的矩极限使用同一个 $\mathsf G_H$。[标量积分](WXZ/SmoothFrequencyWeight.lean) · [停时矩比较](WXZ/PhysicalBrownianComparison.lean) · [联合及特化极限](WXZ/SmoothExtension.lean)
 
 ## 每次形式化后的回填
 
@@ -245,7 +244,7 @@ lean-pkg coverage check --file coverage.yaml --claims claims.yaml
 
 **每轮记录格式**　记录「源点 ID｜本轮证明的声明与源码版本｜旧状态 → 新状态｜仍缺的数学前提｜构建、内核及台账检查结果」。例如 M01 在 V09 为部分完成，当时一般弱剖面的 Fourier 导数关系尚缺。V10 证明该关系、乘积界、变分上确界及伸缩后，M01 升为已验收。
 
-**论文编号覆盖。** V28 的 26 个编号项均已按原假设证明。下表对应各章源点。[覆盖表](coverage.yaml)
+**论文编号覆盖。** 26 个编号项均已按原假设证明。下表对应各章源点。[覆盖表](coverage.yaml)
 
 | 章 | 本计划需回填的编号项 |
 |---|---|

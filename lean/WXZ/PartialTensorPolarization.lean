@@ -5,6 +5,7 @@ import WXZ.PartialSpectralPower
 noncomputable section
 open MeasureTheory
 namespace WXZ
+variable {cap : ℝ}
 variable {H : ℝ} {n : ℕ}
 
 private abbrev M (H : ℝ) (n : ℕ) := Measure.pi fun _ : Fin n => spectralMeasure H
@@ -113,7 +114,7 @@ theorem partialSymmetrizeFin_mem_partialSpectralPower {f : KernelL2 (Fin (n+1)) 
   rw [← hA]
   exact hl hf
 
-variable {t : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) (ht : 0 ≤ t)
+variable [Fact (cap ≤ 1)] {t : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap) (ht : 0 ≤ t)
 
 /-- The actual time-integrated physical tensor in the coefficient domain of
 the spectral-space-valued Wiener–Itô expansion. -/

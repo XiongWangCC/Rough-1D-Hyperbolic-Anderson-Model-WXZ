@@ -8,6 +8,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal ComplexConjugate
 namespace WXZ.BrownianModel
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 def permutationResolvent {n : ℕ} (ξ : Fin n → ℝ) : ℝ :=
   ∑ σ : Equiv.Perm (Fin n), ∏ j, 2 / (2 + (cumulativeFrequency (ξ ∘ σ) j)^2)
@@ -97,41 +98,17 @@ private theorem finiteMeasure_moment (ν : Measure ℝ) [IsFiniteMeasure ν] {n 
       rw [← integral_complex_ofReal]
       exact integral_congr_ae (.of_forall fun ξ => product_crossFactor_mean ξ)
 
-theorem finite_spectral_restriction {H R : ℝ} (hH : H < 1/2) {B : Set ℝ}
-    (hm : MeasurableSet B) (hb : B ⊆ Icc (-R) R) :
-    IsFiniteMeasure ((spectralMeasure H).restrict B) := by
-  apply isFiniteMeasure_restrict.2
-  rw [spectralMeasure, withDensity_apply _ hm]
-  exact ((hasFiniteIntegral_iff_ofReal (.of_forall fun x => spectralDensity_nonneg H x)).1
-    ((continuous_spectralDensity hH).integrableOn_Icc.mono_set hb).hasFiniteIntegral).ne
-
-theorem band_interaction {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R)
-    (p q : ℝ → ℝ) (s t : ℝ) :
-    Occupation.interaction H R p q s t = ∫ ξ in Ioc (-R) R,
-      Occupation.multiplier p s ξ * conj (Occupation.multiplier q t ξ) ∂spectralMeasure H := by
-  rw [Occupation.interaction, intervalIntegral.integral_of_le (by linarith), spectralMeasure,
-    restrict_withDensity measurableSet_Ioc,integral_withDensity_eq_integral_toReal_smul
-      (continuous_spectralDensity hH).measurable.ennreal_ofReal (.of_forall fun _ => ENNReal.ofReal_lt_top),
-    Complex.real_smul, ← integral_const_mul]
-  apply integral_congr_ae
-  exact .of_forall fun ξ => by
-    dsimp only
-    rw [ENNReal.toReal_ofReal (spectralDensity_nonneg _ _), Complex.real_smul]
-    unfold spectralDensity
-    push_cast
-    ring
-
-theorem cutoff_eq_band_at {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (s t : ℝ) (ω : Sample) :
+theorem cutoff_eq_band_at {H R : ℝ} (hH : H < cap) (hR : 0 ≤ R) (s t : ℝ) (ω : Sample) :
     (cutoff H R s t ω : ℂ) = ∫ ξ in Ioc (-R) R, Occupation.multiplier (realPath 0 ω) s ξ *
       conj (Occupation.multiplier (realPath 1 ω) t ξ) ∂spectralMeasure H := by
   rw [ofReal_cutoff, band_interaction hH hR]
 
-private theorem cutoff_eq_band {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (ω : Sample) :
+private theorem cutoff_eq_band {H R : ℝ} (hH : H < cap) (hR : 0 ≤ R) (ω : Sample) :
     (killedCutoff H R ω : ℂ) = ∫ ξ in Ioc (-R) R, crossFactor ω ξ ∂spectralMeasure H :=
   cutoff_eq_band_at hH hR _ _ _
 
 /-- Signed moments at one finite symmetric cutoff for all positive integer orders. -/
-theorem killedCutoff_moment {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (n : ℕ) [NeZero n] :
+theorem killedCutoff_moment {H R : ℝ} (hH : H < cap) (hR : 0 ≤ R) (n : ℕ) [NeZero n] :
     (∫ ω, (killedCutoff H R ω)^n ∂law) =
       ∫ ξ : Fin n → ℝ, permutationResolvent ξ ^ 2
         ∂Measure.pi (fun _ => (spectralMeasure H).restrict (Ioc (-R) R)) := by
@@ -143,7 +120,7 @@ theorem killedCutoff_moment {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (n : ℕ) 
 
 /-- Signed moments of a finite annular difference. For positive even orders these
 also give the absolute tail moments in the cutoff-removal estimate. -/
-theorem killedCutoff_sub_moment {H R S : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (hRS : R ≤ S)
+theorem killedCutoff_sub_moment {H R S : ℝ} (hH : H < cap) (hR : 0 ≤ R) (hRS : R ≤ S)
     (n : ℕ) [NeZero n] : (∫ ω, (killedCutoff H S ω - killedCutoff H R ω)^n ∂law) =
       ∫ ξ : Fin n → ℝ, permutationResolvent ξ ^ 2
         ∂Measure.pi (fun _ => (spectralMeasure H).restrict (Ioc (-S) S \ Ioc (-R) R)) := by
@@ -173,7 +150,7 @@ theorem killedCutoff_sub_moment {H R S : ℝ} (hH : H < 1/2) (hR : 0 ≤ R) (hRS
 
 /-- Cauchy–Schwarz in the permutation sum and symmetry of the product frequency
 law reduce an absolute even moment to one ordered integral, at the cost of (n!)². -/
-theorem killedCutoff_sub_abs_moment_le {H R S : ℝ} (hH : H < 1/2)
+theorem killedCutoff_sub_abs_moment_le {H R S : ℝ} (hH : H < cap)
     (hR : 0 ≤ R) (hRS : R ≤ S) (n : ℕ) [NeZero n] (hn : Even n) :
     (∫ ω, |killedCutoff H S ω - killedCutoff H R ω|^n ∂law) ≤
       (n.factorial : ℝ)^2 * ∫ ξ : Fin n → ℝ, (∏ j, (2:ℝ) / (2 + (cumulativeFrequency ξ j)^2))^2

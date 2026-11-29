@@ -5,7 +5,8 @@ the last variable for the Skorokhod convolution. -/
 noncomputable section
 open MeasureTheory
 namespace WXZ
-variable {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) (ht : 0 ≤ t)
+variable {cap : ℝ} [Fact (cap ≤ 1)]
+variable {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) (ht : 0 ≤ t)
 
 /-- First-n-variable symmetrization of the ordered physical coefficient of degree n+1. -/
 def physicalPartialTensor (n : ℕ) (x : ℝ) : spectralTensorPower H (n+1) :=

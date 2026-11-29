@@ -1,3 +1,4 @@
+import WXZ.SmoothVariational
 import WXZ.StoppedMomentReduction
 import WXZ.BrownianStoppedExponential
 
@@ -6,13 +7,14 @@ physical interaction, using the uniform high-frequency estimate (exp33). -/
 noncomputable section
 open MeasureTheory Filter
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 open BrownianModel
 
 /-- The high-frequency error can absorb any prescribed exponential coefficient
 by choosing a sufficiently large cutoff. The finite band keeps a strictly
 subcritical coefficient. -/
 theorem stoppedSubcriticalIntegrability_of_cutoffs {H : ℝ}
-    (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+    (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (hband : ∀ {R : ℝ}, 1 ≤ R → ∀ {a : ℝ}, 0 < a → a < (2/variationalSupremum H 1)^((1+H)/2) →
       Integrable (fun ω => Real.exp (a * Real.sqrt |killedCutoff H R ω|)) law) :
     StoppedSubcriticalIntegrability hlo hhi := by

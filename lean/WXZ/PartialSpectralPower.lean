@@ -10,6 +10,7 @@ open scoped ENNReal InnerProductSpace
 noncomputable section
 
 namespace WXZ
+variable {cap : ℝ}
 
 variable {H : ℝ} {n : ℕ}
 
@@ -37,7 +38,7 @@ theorem partialSpectralPower_le : partialSpectralPower H n ≤ spectralTensorPow
 def partialSpectralGenerator (n : ℕ) (p : spectralSpace H × spectralSpace H) : partialSpectralPower H n :=
   ⟨partialSpectralPure n p, Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨p,rfl⟩)⟩
 
-theorem partialSpectralGenerator_inner (hH : H < 1/2) (n : ℕ) (p q : spectralSpace H × spectralSpace H) :
+theorem partialSpectralGenerator_inner (hH : H < cap) (n : ℕ) (p q : spectralSpace H × spectralSpace H) :
     inner ℝ (partialSpectralGenerator n p) (partialSpectralGenerator n q) =
       (inner ℝ p.1 q.1)^n * inner ℝ p.2 q.2 := by
   change inner ℝ (spectralPureTensor _) (spectralPureTensor _) = _

@@ -1,3 +1,4 @@
+import WXZ.SmoothVariational
 import WXZ.StoppedSelfEnergy
 
 /-! The unit exponential clock on one Brownian path. -/
@@ -5,6 +6,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Set Filter
 open scoped NNReal ENNReal
 namespace WXZ.BrownianModel
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 private theorem rawPathLaw (i : Fin 2) : HasLaw (fun ω : Sample => ω (.inl i)) gaussianLimit law :=
   ⟨(measurable_pi_apply _).aemeasurable,(measurePreserving_eval marginal (.inl i)).map_eq⟩
@@ -36,17 +38,17 @@ theorem stopped_path_observable_mass (i : Fin 2) {F : PathClock → ℝ≥0∞} 
 
 /-- Integration over a unit exponential clock turns any strictly subunit
 eventual exponential rate for the fixed-time moment into finite stopped mass. -/
-theorem stopped_self_integrable_of_fixed_rate {H R a r : ℝ} (hH : H < 1/2) (hR : 0 < R) (ha : 0 ≤ a)
+theorem stopped_self_integrable_of_fixed_rate {H R a r : ℝ} (hH : H < cap) (hR : 0 < R) (ha : 0 ≤ a)
     (hr : r < 1) (i : Fin 2)
     (hlarge : ∀ᶠ t : ℝ in atTop, (∫ ω, Real.exp (a*Real.sqrt (selfCutoff H R t i ω)) ∂law) ≤ Real.exp (r*t)) :
     Integrable (fun ω => Real.exp (a*Real.sqrt (selfCutoff H R (clock i ω) i ω))) law := by
   let F := singleStoppedExp H R a
   let g := fun t : ℝ => ∫ ω, F (ω (.inl i),t) ∂law
   have hpos (x) : 0 ≤ F x := (Real.exp_pos _).le
-  let K := Real.sqrt ((1/Real.pi)*R^(2-2*H))
+  let K := Real.sqrt (Occupation.bandMass H R)
   have hpoint {t : ℝ} (ht : 0 ≤ t) (ω : Sample) : F (ω (.inl i),t) ≤ Real.exp (a*K*t) := by
-    have h := (Complex.abs_re_le_norm _).trans (Occupation.interaction_norm_le hH hR ht ht (realPath i ω) (realPath i ω))
-    have hself : selfCutoff H R t i ω ≤ (1/Real.pi)*R^(2-2*H)*t*t :=
+    have h := (Complex.abs_re_le_norm _).trans (Occupation.interaction_norm_le_mass hH hR ht ht (realPath i ω) (realPath i ω))
+    have hself : selfCutoff H R t i ω ≤ Occupation.bandMass H R*t*t :=
       (le_abs_self _).trans h
     apply Real.exp_le_exp.2
     rw [mul_assoc]
@@ -54,7 +56,7 @@ theorem stopped_self_integrable_of_fixed_rate {H R a r : ℝ} (hH : H < 1/2) (hR
     apply Real.sqrt_le_iff.2
     constructor
     · exact mul_nonneg (Real.sqrt_nonneg _) ht
-    · rw [mul_pow,show K^2 = (1/Real.pi)*R^(2-2*H) from Real.sq_sqrt (by positivity)]
+    · rw [mul_pow,show K^2 = Occupation.bandMass H R from Real.sq_sqrt (show 0 ≤ Occupation.bandMass H R from ENNReal.toReal_nonneg)]
       exact hself.trans_eq (by ring)
   have hi {t : ℝ} (ht : 0 ≤ t) : Integrable (fun ω : Sample => F (ω (.inl i),t)) law :=
     (integrable_const _).mono_nonneg ((measurable_singleStoppedExp H R a).comp ((measurable_pi_apply _).prodMk measurable_const)).aestronglyMeasurable
@@ -111,7 +113,7 @@ theorem band_rate_lt_one {H G a : ℝ} (hH : -1 < H) (hG : 0 < G) (ha : 0 < a)
 
 /-- The quantitative deterministic-time upper rate in (band_lap), in its
 eventual form, implies (band_kill) with the manuscript's sharp threshold. -/
-theorem stopped_self_integrable_of_band_laplace {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem stopped_self_integrable_of_band_laplace {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (hR : 0 < R) (ha : 0 < a) (i : Fin 2)
     (hcrit : a < (2/variationalSupremum H 1)^((1+H)/2)/2)
     (hLap : ∀ ε : ℝ, 0 < ε → ∀ᶠ t : ℝ in atTop,
@@ -119,7 +121,7 @@ theorem stopped_self_integrable_of_band_laplace {H R a : ℝ} (hlo : -(1/4:ℝ) 
         (2:ℝ)^((1-H)/(1+H))*a^(2/(1+H))*variationalSupremum H 1 + ε) :
     Integrable (fun ω => Real.exp (a*Real.sqrt (selfCutoff H R (clock i ω) i ω))) law := by
   let rate := (2:ℝ)^((1-H)/(1+H))*a^(2/(1+H))*variationalSupremum H 1
-  have hrate : rate < 1 := band_rate_lt_one (by linarith) (variationalConstant_positive_scaling hlo hhi).1 ha hcrit
+  have hrate : rate < 1 := band_rate_lt_one (by linarith) (variationalConstant_positive_scaling_lt_one hlo (hhi.trans_le Fact.out)).1 ha hcrit
   obtain ⟨r,h₁,h₂⟩ := exists_between hrate
   apply stopped_self_integrable_of_fixed_rate hhi hR ha.le h₂
   filter_upwards [hLap (r-rate) (sub_pos.2 h₁),eventually_gt_atTop (0:ℝ)] with t h ht

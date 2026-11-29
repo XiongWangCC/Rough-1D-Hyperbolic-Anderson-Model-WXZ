@@ -8,14 +8,14 @@ open MeasureTheory
 namespace WXZ
 open BrownianModel
 
-private theorem comparison_constants {H : ℝ} (hlo : -(1/4:ℝ) < H)
+private theorem comparison_constants {H : ℝ} (m : ℕ) (hlo : -(1/4:ℝ) < H)
     (n : ℕ) (hn : 0 < n) (C D : ℝ) :
     let b := 2*H+2
     let f : ℝ := n.factorial
     let d := (2*Real.pi)⁻¹
     ((1/2:ℝ)^(b*n+1))⁻¹ * (D * (n:ℝ)^((b-1)/2) / (b^(b*n)*f^b)) *
-      (d^(n+1)*(f^2)⁻¹) * (C*(n:ℝ)^(3/2-H)*((2:ℝ)^H*Real.pi)^n) =
-      (C*D/Real.pi) * (n:ℝ)^2 / f^(2*H+4) * ((2:ℝ)^(H-1)/(1+H)^(2+2*H))^n := by
+      (d^(n+1)*(f^2)⁻¹) * (C*(n:ℝ)^(3/2-H+(m:ℝ))*((2:ℝ)^H*Real.pi)^n) =
+      (C*D/Real.pi) * (n:ℝ)^(2+m) / f^(2*H+4) * ((2:ℝ)^(H-1)/(1+H)^(2+2*H))^n := by
   intro b f d
   have hb : 0 < b := by dsimp [b]; linarith
   have hH : 0 < 1+H := by linarith
@@ -34,8 +34,8 @@ private theorem comparison_constants {H : ℝ} (hlo : -(1/4:ℝ) < H)
       rw [← hnorm]; ring
     rw [he]
     field_simp
-  have hncombine : (n:ℝ)^((b-1)/2) * (n:ℝ)^(3/2-H) = (n:ℝ)^2 := by
-    rw [← Real.rpow_add (Nat.cast_pos.2 hn), show (b-1)/2+(3/2-H)=2 by dsimp [b]; ring,Real.rpow_two]
+  have hncombine : (n:ℝ)^((b-1)/2) * (n:ℝ)^(3/2-H+(m:ℝ)) = (n:ℝ)^(2+m) := by
+    rw [← Real.rpow_add (Nat.cast_pos.2 hn), show (b-1)/2+(3/2-H+(m:ℝ))=((2+m:ℕ):ℝ) by dsimp [b]; push_cast; ring,Real.rpow_natCast]
   have hfcombine : f^(2*H+4) = f^b*f^2 := by
     rw [show 2*H+4=b+2 by dsimp [b]; ring, Real.rpow_add (by dsimp [f]; positivity),Real.rpow_two]
   rw [hhalf,Real.rpow_mul_natCast hb.le,pow_succ d,← hbase,div_pow,mul_pow,mul_pow,
@@ -46,16 +46,17 @@ private theorem comparison_constants {H : ℝ} (hlo : -(1/4:ℝ) < H)
   ring
 
 /-- Lemma 5.6 with the unmodified exponential base and polynomial loss n². -/
-theorem physicalSymmetricTensor_brownian_comparison {H : ℝ}
-    (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) :
+private theorem physicalComparison_of_frequency {H cap C : ℝ} [Fact (cap ≤ 1)] {m : ℕ}
+    (hlo : -(1/4:ℝ) < H) (hhi : H<cap) (hC : 0<C) (hcomp : ∀ (n : ℕ) [NeZero n],
+      (∫ ω, frequencyIntegral H n ω/(1+ω^2)) ≤ C*(n:ℝ)^(3/2-H+(m:ℝ))*
+        ((2:ℝ)^H*Real.pi)^n*∫ ω, (stoppedInteraction hlo hhi ω)^n ∂law) :
     ∃ A : ℝ, 0 < A ∧ ∀ n : ℕ, 0 < n →
       ‖physicalSymmetricTensor hlo hhi zero_le_one n 0‖^2 ≤
-        A * (n:ℝ)^2 / (n.factorial:ℝ)^(2*H+4) *
+        A * (n:ℝ)^(2+m) / (n.factorial:ℝ)^(2*H+4) *
         ((2:ℝ)^(H-1)/(1+H)^(2+2*H))^n * ∫ ω, (stoppedInteraction hlo hhi ω)^n ∂law := by
   let b := 2*H+2
   have hb : 0 < b := by dsimp [b]; linarith
   obtain ⟨D,hD,hg⟩ := sharp_gamma_factorial_comparison hb
-  obtain ⟨C,hC,hcomp⟩ := frequency_moment_comparison hlo hhi
   refine ⟨C*D/Real.pi,by positivity,fun n hn => ?_⟩
   have : NeZero n := ⟨hn.ne'⟩
   let Y := ∫ ω, (stoppedInteraction hlo hhi ω)^n ∂law
@@ -82,10 +83,29 @@ theorem physicalSymmetricTensor_brownian_comparison {H : ℝ}
       gcongr
       exact hg n hn
     _ ≤ s⁻¹ * (D * (n:ℝ)^((b-1)/2)/(b^(b*n)*f^b)) * (d^(n+1)*(f^2)⁻¹) *
-          (C*(n:ℝ)^(3/2-H)*((2:ℝ)^H*Real.pi)^n * Y) :=
-      mul_le_mul_of_nonneg_left (hcomp n).2 (by positivity)
+          (C*(n:ℝ)^(3/2-H+(m:ℝ))*((2:ℝ)^H*Real.pi)^n * Y) :=
+      mul_le_mul_of_nonneg_left (hcomp n) (by positivity)
     _ = _ := by
       rw [← mul_assoc _ _ Y, show s⁻¹ * (D * (n:ℝ)^((b-1)/2)/(b^(b*n)*f^b)) * (d^(n+1)*(f^2)⁻¹) *
-        (C*(n:ℝ)^(3/2-H)*((2:ℝ)^H*Real.pi)^n) = _ from comparison_constants hlo n hn C D]
+        (C*(n:ℝ)^(3/2-H+(m:ℝ))*((2:ℝ)^H*Real.pi)^n) = _ from comparison_constants m hlo n hn C D]
+
+/-- Lemma 5.6 with the unmodified exponential base and polynomial loss n². -/
+theorem physicalSymmetricTensor_brownian_comparison {H : ℝ}
+    (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) :
+    ∃ A : ℝ, 0 < A ∧ ∀ n : ℕ, 0 < n →
+      ‖physicalSymmetricTensor hlo hhi zero_le_one n 0‖^2 ≤
+        A * (n:ℝ)^2 / (n.factorial:ℝ)^(2*H+4) *
+        ((2:ℝ)^(H-1)/(1+H)^(2+2*H))^n * ∫ ω, (stoppedInteraction hlo hhi ω)^n ∂law := by
+  obtain ⟨C,hC,hb⟩ := frequency_moment_comparison hlo hhi
+  simpa using physicalComparison_of_frequency (m := 0) hlo hhi hC (fun n _ => by simpa using (hb n).2)
+
+/-- The full-range comparison retains the same exponential base. -/
+theorem physicalSymmetricTensor_brownian_comparison_lt_one {H : ℝ} (hl : -(1/4:ℝ)<H) (hu : H<1) :
+    ∃ A : ℝ, 0<A ∧ ∀ n : ℕ, 0<n →
+      ‖physicalSymmetricTensor hl hu zero_le_one n 0‖^2 ≤
+        A*(n:ℝ)^3/(n.factorial:ℝ)^(2*H+4)*((2:ℝ)^(H-1)/(1+H)^(2+2*H))^n *
+          ∫ ω, (stoppedInteraction hl hu ω)^n ∂law := by
+  obtain ⟨C,hC,hb⟩ := frequency_moment_comparison_lt_one hl hu
+  exact physicalComparison_of_frequency (m := 1) hl hu hC (fun n _ => by simpa using (hb n).2)
 
 end WXZ

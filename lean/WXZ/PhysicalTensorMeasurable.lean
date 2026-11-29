@@ -8,6 +8,7 @@ noncomputable section
 open MeasureTheory Set Metric TopologicalSpace
 open scoped ENNReal NNReal
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 private theorem stronglyMeasurable_of_dist {A E : Type*} [MeasurableSpace A]
     [MetricSpace E] [SecondCountableTopology E] {F : A → E}
@@ -52,7 +53,7 @@ theorem stronglyMeasurable_l2_of_joint_rep {A X : Type*} [MeasurableSpace A] [Me
 
 local instance : Fact ((2 : ℝ≥0∞) ≠ ∞) := ⟨by norm_num⟩
 
-variable {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+variable {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
 
 private theorem measurable_physicalSymmetricFourier (n : ℕ) :
     Measurable (fun p : (ℝ≥0 × ℝ) × (Fin n → ℝ) =>

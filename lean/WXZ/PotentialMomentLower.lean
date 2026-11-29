@@ -15,9 +15,10 @@ open MeasureTheory Set
 open scoped ENNReal NNReal
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {H : ℝ}
-variable (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+variable (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
 
 /-- Hölder's inequality with the exact Gaussian cost for a Wick test at conjugate exponent. -/
 theorem norm_integral_mul_wickExponential_le {p : ℝ} (hp : 2 ≤ p) {f : Ω → ℝ}

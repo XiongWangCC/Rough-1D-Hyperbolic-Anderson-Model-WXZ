@@ -35,10 +35,10 @@ lean-pkg coverage check --file coverage.yaml --claims claims.yaml
 
 Lemma 3.5 bounds every positive integer signed moment of the stopped interaction on both sides by exponential multiples of the squared factorial. Remark 1.7 identifies the exact supremum of integrable positive square-root exponential parameters. The endpoint itself remains open. Both equivalents in Lemma 2.5 now hold with their exact constants for every positive real parameter. All 26 numbered items have local same-assumption proofs. [Signed moments](WXZ/SignedFactorialMoments.lean) · [Critical parameter](WXZ/CriticalBrownianMoment.lean) · [Gamma equivalent](WXZ/GammaAsymptotic.lean) · [Factorial-series equivalent](WXZ/FactorialSeriesAsymptotic.lean)
 
-For the unnumbered extension, the package proves the spectral variational rescaling on the white and Riesz branches and the deterministic chaos-energy criterion for all $H<1$. The smooth-branch solution identification and moment limits remain open. [Variational normalization](WXZ/SmoothVariational.lean) · [Kernel summability](WXZ/SmoothKernelSeries.lean)
+For each $H<1$ and every positive horizon, a solution exists exactly when $H>-1/4$. Uniqueness holds pointwise in $L^2$. Throughout $-1/4<H<1$, every global solution has the sharp joint log-moment limit and both fixed-parameter limits. On the white and Riesz branches the package recovers BCC22 (1.9) with its physical variational value, time parameter and unit noise intensity. [Existence and uniqueness](WXZ/GlobalSolvability.lean) · [Physical Riesz energy](WXZ/RieszCovariance.lean) · [Moment theorems](WXZ/SmoothExtension.lean)
 
 ## 中文说明
 
-第一阶段证明了复半平面上的波核 Laplace 公式、带权预解式的空间积分上界，以及 $H\le -1/4$ 时显式对称二阶核的能量发散。随机部分在给定噪声上证明了高斯多项式的全备性，构造了相应的闭散度算子，并实现了随机场的解定义。覆盖表收录 26 个编号项。V28 已按原假设证明全部 26 项。未编号延拓已验证谱变分缩放与确定性混沌级数判据，光滑区间实际解的存在、唯一性和精确矩渐近仍待证明。
+第一阶段证明了复半平面上的波核 Laplace 公式、带权预解式的空间积分上界，以及 $H\le -1/4$ 时显式对称二阶核的能量发散。随机部分在给定噪声上证明了高斯多项式的全备性，构造了相应的闭散度算子，并实现了随机场的解定义。覆盖表收录 26 个编号项。全部 26 项均已按原假设证明。V29 完成未编号延拓，对每个 $H<1$ 验证可解性阈值，并在 $-1/4<H<1$ 验证实际解的精确矩渐近。
 
-定理 1.1 与定理 1.2 均已在论文的给定噪声和参数范围内完成形式化。V25 的分位数抽取证明了每个坐标闭包点的可数轨道表示，并给出实际两路径停时相互作用的严格次临界指数矩。将它接入物理核估计和混沌级数，得到实际解的双边矩界、联合极限及两个固定参数极限。[证明](WXZ/ExactSolutionMoments.lean) · [源点状态](WXZ_源点分类与验收状态_V28.md)
+定理 1.1 与定理 1.2 均已在论文的给定噪声和参数范围内完成形式化。V25 的分位数抽取证明了每个坐标闭包点的可数轨道表示，并给出实际两路径停时相互作用的严格次临界指数矩。将它接入物理核估计和混沌级数，得到实际解的双边矩界、联合极限及两个固定参数极限。[证明](WXZ/ExactSolutionMoments.lean) · [源点状态](WXZ_源点分类与验收状态_V29.md)

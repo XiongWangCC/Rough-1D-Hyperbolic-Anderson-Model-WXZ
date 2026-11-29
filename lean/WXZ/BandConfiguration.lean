@@ -1,3 +1,4 @@
+import WXZ.SmoothVariational
 import WXZ.CutoffSpatialKernel
 import WXZ.VariationalProfileTheorem
 
@@ -8,6 +9,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- Square root of the sum of the within-orbit energies. -/
 def configurationFunctional {ι : Type*} (H R : ℝ) (η : ι → Measure ℝ) : ℝ :=
@@ -21,7 +23,7 @@ theorem configurationFunctional_orbit_invariance {ι κ : Type*} (H R : ℝ)
 
 /-- The mass constraint makes the interaction series summable and uniformly bounded.
 This applies also to repeated orbits. -/
-theorem configuration_energy_bound {ι : Type*} {H : ℝ} (hH : H < 1/2) (R : ℝ)
+theorem configuration_energy_bound {ι : Type*} {H : ℝ} (hH : H < cap) (R : ℝ)
     (η : ι → Measure ℝ) [∀ i, IsFiniteMeasure (η i)]
     (hs : Summable fun i => (η i).real univ) (hm : ∑' i, (η i).real univ ≤ 1) :
     Summable (fun i => bandEnergy H R (η i)) ∧
@@ -42,7 +44,7 @@ theorem configuration_energy_bound {ι : Type*} {H : ℝ} (hH : H < 1/2) (R : �
 def profileMeasure (m : ℝ) (g : UnitProfile) : Measure ℝ :=
   ENNReal.ofReal m • volume.withDensity (fun x => ENNReal.ofReal (g.g x ^ 2))
 
-private theorem profile_charFun {m : ℝ} (hm : 0 ≤ m) (g : UnitProfile) (ξ : ℝ) :
+theorem profile_charFun {m : ℝ} (hm : 0 ≤ m) (g : UnitProfile) (ξ : ℝ) :
     charFun (profileMeasure m g) ξ =
       (m : ℂ) * fourierPositive (fun x => ((g.g x ^ 2 : ℝ) : ℂ)) ξ := by
   rw [charFun_apply_real, profileMeasure, integral_smul_measure, ENNReal.toReal_ofReal hm,
@@ -74,12 +76,12 @@ private theorem profile_band_le {m H R : ℝ} (hm : 0 ≤ m) {g : UnitProfile}
       rw [← real_inner_self_eq_norm_sq, L2.inner_def]
       simp only [real_inner_self_eq_norm_sq]
 
-private theorem profile_payoff_le {H a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) (ha : 0 < a)
+private theorem profile_payoff_le {H a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap) (ha : 0 < a)
     {g : UnitProfile} {f : spectralSpace H} (hf : RepresentsSquaredProfile H g f) :
     a * ‖f‖ - ‖g.dg‖ ^ 2 ≤ a ^ (2/(1+H)) * variationalSupremum H 1 := by
-  obtain ⟨_,hG,_⟩ := variationalConstant_positive_scaling hlo hhi
+  obtain ⟨_,hG,_⟩ := variationalConstant_positive_scaling_lt_one hlo (hhi.trans_le Fact.out)
   have hmem : a * ‖f‖ - ‖g.dg‖ ^ 2 ∈ variationalPayoffs H a := ⟨g,f,hf,rfl⟩
-  rw [variationalPayoffs_eq_image hlo hhi ha hG.1] at hmem
+  rw [variationalPayoffs_eq_image_of_rep hlo ha hG.1] at hmem
   obtain ⟨r,hr,he⟩ := hmem
   obtain ⟨u,v,hv,hr⟩ := hr
   rw [← he, hr, one_mul]
@@ -88,13 +90,13 @@ private theorem profile_payoff_le {H a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 
 /-- The finite-rate variational inequality with the paper's exact Laplace coefficient.
 The masses scale both the squared-profile measures and their Dirichlet costs. -/
 theorem configuration_variational_bound {ι : Type*} {H a : ℝ} (hlo : -(1/4:ℝ) < H)
-    (hhi : H < 1/2) (ha : 0 < a) (R : ℝ) (m : ι → ℝ) (g : ι → UnitProfile)
+    (hhi : H < cap) (ha : 0 < a) (R : ℝ) (m : ι → ℝ) (g : ι → UnitProfile)
     (hm : ∀ i, 0 ≤ m i) (hs : Summable m) (hM : ∑' i, m i ≤ 1)
     (hd : Summable fun i => m i * ‖(g i).dg‖ ^ 2) :
     a * configurationFunctional H R (fun i => profileMeasure (m i) (g i)) -
         (∑' i, m i * ‖(g i).dg‖ ^ 2)/2 ≤
       (2:ℝ)^((1-H)/(1+H)) * a^(2/(1+H)) * variationalSupremum H 1 := by
-  obtain ⟨hG,hrep,_⟩ := variationalConstant_positive_scaling hlo hhi
+  obtain ⟨hG,hrep,_⟩ := variationalConstant_positive_scaling_lt_one hlo (hhi.trans_le Fact.out)
   choose v hv using fun i => hrep.1 (g i)
   let G := (2*a)^(2/(1+H)) * variationalSupremum H 1
   let cost := fun i => m i * ‖(g i).dg‖^2

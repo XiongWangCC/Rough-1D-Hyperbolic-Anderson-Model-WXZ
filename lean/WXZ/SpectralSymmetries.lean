@@ -1,3 +1,4 @@
+import WXZ.SpectralReflection
 import WXZ.SpectralTestSeparation
 import Mathlib.Analysis.Complex.OperatorNorm
 
@@ -5,16 +6,6 @@ import Mathlib.Analysis.Complex.OperatorNorm
 noncomputable section
 open MeasureTheory
 namespace WXZ
-
-theorem spectral_neg_preserving (H : ℝ) :
-    MeasurePreserving (fun x : ℝ => -x) (spectralMeasure H) (spectralMeasure H) := by
-  refine ⟨measurable_neg, ?_⟩
-  ext s hs
-  rw [Measure.map_apply measurable_neg hs, spectralMeasure,
-    withDensity_apply _ (measurable_neg hs), withDensity_apply _ hs]
-  have e := (Measure.measurePreserving_neg (volume : Measure ℝ)).setLIntegral_comp_preimage_emb
-    (MeasurableEquiv.neg ℝ).measurableEmbedding (fun x => ENNReal.ofReal (spectralDensity H x)) s
-  simpa [spectralDensity] using e
 
 private def averageTest {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {e : X → X} (he : MeasurePreserving e μ μ) : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ :=

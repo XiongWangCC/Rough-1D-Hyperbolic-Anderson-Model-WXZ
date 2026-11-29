@@ -8,6 +8,7 @@ open MeasureTheory Set
 open scoped ENNReal
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
 private theorem norm_integral_l2_bound {E : Type*} [NormedAddCommGroup E] (u : Lp E 2 P) :
@@ -146,7 +147,7 @@ theorem integrable_sampleWaveConvolution {u : SquareIntegrableField P}
 /-- The physical chaos candidate supplies the very same joint sample
 representative to the spatial Fourier transform for every section y. -/
 theorem physicalCandidateField_convolution_rep {H : ℝ} (W : SpatialGaussianField H P)
-    (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) (t x : ℝ) :
+    (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) (t x : ℝ) :
     let u := physicalCandidateField W hlo hhi
     let ψ := sampleWaveConvolution u t x
     Measurable (Function.uncurry ψ) ∧
@@ -162,7 +163,7 @@ theorem physicalCandidateField_convolution_rep {H : ℝ} (W : SpatialGaussianFie
 /-- For the chaos candidate the existence of a representative reduces to a
 single Fourier identity for its explicitly time-integrated sample. -/
 theorem physicalCandidateField_representsConvolution_iff {H : ℝ} (W : SpatialGaussianField H P)
-    (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) (t x : ℝ) (v : Lp (spectralSpace H) 2 P) :
+    (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) (t x : ℝ) (v : Lp (spectralSpace H) 2 P) :
     let u := physicalCandidateField W hlo hhi
     RepresentsConvolution (physicalConvolution u t x) v ↔ ∀ᵐ ω ∂P, ∀ᵐ ξ ∂spectralMeasure H,
       (v ω).val ξ = fourierPositive (fun y => (sampleWaveConvolution u t x ω y : ℂ)) ξ := by

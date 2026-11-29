@@ -4,6 +4,7 @@ import WXZ.FullBrownianMoments
 noncomputable section
 open MeasureTheory Finset
 namespace WXZ.BrownianModel
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 def frequencyAmplitude {n : ℕ} (ω : ℝ) (ξ : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) : ℂ :=
   ∏ k, ((1 - Complex.I * (ω:ℂ))^2 + ((cumulativeFrequency (ξ ∘ σ) k:ℝ):ℂ)^2)⁻¹
@@ -22,6 +23,16 @@ def realGroup {n : ℕ} [NeZero n] (j : Fin n) (ξ : Fin n → ℝ) :=
 
 def complexGroup {n : ℕ} [NeZero n] (j : Fin n) (ω : ℝ) (ξ : Fin n → ℝ) :=
   ∑ σ : Equiv.Perm (Fin n) with σ 0 = j, frequencyAmplitude ω ξ σ
+
+theorem measurable_realGroup {n : ℕ} [NeZero n] (j : Fin n) : Measurable (realGroup j) := by
+  unfold realGroup term
+  apply Finset.measurable_sum
+  intro σ _
+  apply Finset.measurable_prod
+  intro k _
+  have hm : Measurable (fun ξ : Fin n → ℝ => cumulativeFrequency (ξ ∘ σ) k) := (measurable_pi_apply k).comp ((cumulativeFrequency (n := n)).continuous_of_finiteDimensional.measurable.comp
+    (Measurable.of_eval fun l => measurable_pi_apply (σ l)))
+  exact (measurable_const.add (hm.pow_const 2)).inv
 
 theorem realGroup_nonneg {n : ℕ} [NeZero n] (j : Fin n) (ξ : Fin n → ℝ) :
     0 ≤ realGroup j ξ := sum_nonneg fun σ _ => term_nonneg ξ σ
@@ -44,7 +55,7 @@ theorem frequencyIntegral_zero (H : ℝ) (n : ℕ) :
   simp_rw [amplitude_zero, ← Complex.ofReal_sum, Complex.norm_real, Real.norm_eq_abs, sq_abs]
   rfl
 
-theorem frequencyIntegral_zero_moment {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem frequencyIntegral_zero_moment {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (n : ℕ) [NeZero n] :
     frequencyIntegral H n 0 = ((2:ℝ)^H * Real.pi)^n * ∫ ω, (stoppedInteraction hlo hhi ω)^n ∂law := by
   rw [frequencyIntegral_zero, (stoppedInteraction_moment_eq hlo hhi n).2,
@@ -101,10 +112,9 @@ private theorem resolvent_translate (u δ : ℝ) :
     div_le_iff₀ (by positivity)]
   exact hb.trans (mul_le_mul_of_nonneg_right hc (by positivity))
 
-/-- Moving the first coordinate of a group by plus or minus 1/n has uniform cost. -/
-theorem realGroup_unit_shift {n : ℕ} [NeZero n] (j : Fin n) (ξ : Fin n → ℝ)
-    {δ : ℝ} (hδ : |δ| = (n:ℝ)⁻¹) :
-    realGroup j ξ ≤ Real.exp 2 * realGroup j (shiftFrequency j δ ξ) := by
+/-- Any translation has a finite cost at fixed temporal frequency. -/
+theorem realGroup_shift {n : ℕ} [NeZero n] (j : Fin n) (ξ : Fin n → ℝ) (δ : ℝ) :
+    realGroup j ξ ≤ Real.exp ((n:ℝ)*(2*|δ|)) * realGroup j (shiftFrequency j δ ξ) := by
   unfold realGroup
   rw [mul_sum]
   apply sum_le_sum
@@ -114,8 +124,14 @@ theorem realGroup_unit_shift {n : ℕ} [NeZero n] (j : Fin n) (ξ : Fin n → �
   have ht := prod_le_prod₀ (s := univ) (fun k _ => by positivity : ∀ k ∈ (univ : Finset (Fin n)),
     0 ≤ (1+(cumulativeFrequency (ξ ∘ σ) k)^2)⁻¹)
     (fun k _ => resolvent_translate (cumulativeFrequency (ξ ∘ σ) k) δ)
-  simp only [prod_mul_distrib, prod_const, card_univ, Fintype.card_fin, ← Real.exp_nat_mul,hδ] at ht
+  simp only [prod_mul_distrib, prod_const, card_univ, Fintype.card_fin, ← Real.exp_nat_mul] at ht
+  exact ht
+
+/-- Moving the first coordinate of a group by plus or minus 1/n has uniform cost. -/
+theorem realGroup_unit_shift {n : ℕ} [NeZero n] (j : Fin n) (ξ : Fin n → ℝ)
+    {δ : ℝ} (hδ : |δ| = (n:ℝ)⁻¹) :
+    realGroup j ξ ≤ Real.exp 2 * realGroup j (shiftFrequency j δ ξ) := by
   have hn : (n:ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
-  rwa [show (n:ℝ)*(2*(n:ℝ)⁻¹) = 2 by field_simp] at ht
+  simpa only [hδ,show (n:ℝ)*(2*(n:ℝ)⁻¹) = 2 by field_simp] using realGroup_shift j ξ δ
 
 end WXZ.BrownianModel

@@ -7,6 +7,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal
 namespace WXZ.BrownianModel
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- Sum nonnegative even Taylor coefficients with geometrically bounded integrals. -/
 private theorem exp_bound_of_cosh_terms {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
@@ -44,7 +45,7 @@ private theorem exp_bound_of_cosh_terms {Ω : Type*} [MeasurableSpace Ω] (μ : 
   linarith
 
 /-- Equation (exp33) with a constant uniform in all real radii R ≥ 1. -/
-theorem stoppedInteraction_exponential_tail {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) :
+theorem stoppedInteraction_exponential_tail {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap) :
     ∃ c : ℝ, 0 < c ∧ ∀ {R : ℝ}, 1 ≤ R →
       let z := fun ω => c * R^(H+1/4) * Real.sqrt |stoppedInteraction hlo hhi ω - killedCutoff H R ω|
       Integrable (fun ω => Real.exp (z ω)) law ∧ (∫ ω, Real.exp (z ω) ∂law) ≤ 4 := by

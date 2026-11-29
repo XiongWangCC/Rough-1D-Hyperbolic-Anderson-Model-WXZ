@@ -9,26 +9,27 @@ open scoped Topology ENNReal NNReal
 namespace WXZ
 
 namespace BrownianModel
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
-theorem occupation_superlevel {H : ℝ} (hhi : H < 1/2) (R : ℝ) (i : Fin 2) :
+theorem occupation_superlevel {H : ℝ} (hhi : H < cap) (R : ℝ) (i : Fin 2) :
     OccupationSuperlevelUpper H R i :=
   Occupation.occupation_superlevel_of_local_separation hhi R
     (Occupation.local_separation_of_orbit_decompositions Occupation.has_orbit_decompositions
       Occupation.joint_family_dirichlet_recovery hhi R) i
 
 /-- Deterministic-time exponential moments in the logarithmic rate are finite. -/
-theorem fixed_band_exp_integrable {H R a t : ℝ} (hhi : H < 1/2) (hR : 0 < R)
+theorem fixed_band_exp_integrable {H R a t : ℝ} (hhi : H < cap) (hR : 0 < R)
     (ha : 0 ≤ a) (ht : 0 ≤ t) (i : Fin 2) :
     Integrable (fun ω => Real.exp (a*Real.sqrt (selfCutoff H R t i ω))) law := by
-  refine (integrable_const (Real.exp (a*Real.sqrt ((1/Real.pi)*R^(2-2*H)*t*t)))).mono_nonneg
+  refine (integrable_const (Real.exp (a*Real.sqrt (Occupation.bandMass H R*t*t)))).mono_nonneg
     (((measurable_selfCutoff measurable_id measurable_const measurable_const i).sqrt.const_mul _).exp.aestronglyMeasurable)
     (.of_forall fun _ => (Real.exp_pos _).le) (.of_forall fun ω => ?_)
   apply Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt _) ha)
   exact (le_abs_self _).trans ((Complex.abs_re_le_norm _).trans
-    (Occupation.interaction_norm_le hhi hR ht ht (realPath i ω) (realPath i ω)))
+    (Occupation.interaction_norm_le_mass hhi hR ht ht (realPath i ω) (realPath i ω)))
 
 /-- Lemma 3.4, the limsup in the extended reals. -/
-theorem fixed_band_laplace_limsup {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem fixed_band_laplace_limsup {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (hR : 0 < R) (ha : 0 < a) (i : Fin 2) :
     limsup (fun t : ℝ => ((Real.log (∫ ω, Real.exp (a*Real.sqrt (selfCutoff H R t i ω)) ∂law)/t : ℝ) : EReal)) atTop ≤
       (((2:ℝ)^((1-H)/(1+H))*a^(2/(1+H))*variationalSupremum H 1 : ℝ) : EReal) := by
@@ -40,14 +41,14 @@ theorem fixed_band_laplace_limsup {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H 
   exact hb'.not_ge (limsup_le_of_le (by isBoundedDefault) (h.mono fun t ht =>
     EReal.coe_le_coe_iff.mpr (by dsimp [C] at ht; linarith only [ht])))
 
-theorem fixed_band_killed_integrable {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem fixed_band_killed_integrable {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (hR : 0 < R) (ha : 0 < a) (i : Fin 2)
     (hc : a < (2/variationalSupremum H 1)^((1+H)/2)/2) :
     Integrable (fun ω => Real.exp (a*Real.sqrt (selfCutoff H R (clock i ω) i ω))) law :=
   band_kill_of_superlevel hlo hhi hR ha i (occupation_superlevel hhi R i) hc
 
 /-- Proposition 3.2 for the full two-path interaction at independent exponential clocks. -/
-theorem stopped_subcritical_integrability {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) :
+theorem stopped_subcritical_integrability {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap) :
     StoppedSubcriticalIntegrability hlo hhi := by
   apply stoppedSubcriticalIntegrability_of_self hlo hhi
   intro R hR b hb hc i

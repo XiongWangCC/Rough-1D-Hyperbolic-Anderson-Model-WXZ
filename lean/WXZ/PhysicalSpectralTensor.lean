@@ -1,3 +1,4 @@
+import WXZ.SmoothKernelBounds
 import WXZ.PhysicalSymmetricFourier
 import WXZ.HermitianProductProjection
 import WXZ.SymmetricTensorAverage
@@ -9,6 +10,7 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- Fourier transformation of a real kernel intertwines joint frequency negation
 and complex conjugation. -/
@@ -54,7 +56,7 @@ private theorem zero_dim_memLp (H : ℝ) (F : (Fin 0 → ℝ) → ℂ) :
   exact memLp_const _
 
 /-- The ordered physical Fourier transform has finite weighted second moment at all orders. -/
-theorem physicalOrderedFourier_memLp {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalOrderedFourier_memLp {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (n : ℕ) (x : ℝ) : MemLp (spatialFourier (physicalOrderedKernel n t x)) 2
       (Measure.pi fun _ : Fin n => spectralMeasure H) := by
   cases n with
@@ -62,11 +64,11 @@ theorem physicalOrderedFourier_memLp {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi :
   | succ n =>
     apply spectral_memLp_of_energy_lt_top
     · exact (continuous_spatialFourier (physicalOrderedKernel_integrable (n+1) ht x)).measurable
-    · obtain ⟨_, _, h⟩ := physicalOrderedEnergy_gamma_factorial_bounds H hlo hhi
+    · obtain ⟨_, _, h⟩ := physicalOrderedEnergy_bounds_lt_one hlo (hhi.trans_le Fact.out)
       exact (h (n+1) (by omega) t ht x).1
 
 /-- The symmetrized physical Fourier transform lies in the same weighted L² space. -/
-theorem physicalSymmetricFourier_memLp {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalSymmetricFourier_memLp {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (n : ℕ) (x : ℝ) : MemLp (spatialFourier (physicalSymmetricKernel n t x)) 2
       (Measure.pi fun _ : Fin n => spectralMeasure H) := by
   cases n with
@@ -74,16 +76,16 @@ theorem physicalSymmetricFourier_memLp {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi
   | succ n =>
     apply spectral_memLp_of_energy_lt_top
     · exact (continuous_spatialFourier (physicalSymmetricKernel_integrable (n+1) t x)).measurable
-    · obtain ⟨_, _, h⟩ := physicalSymmetricEnergy_gamma_factorial_bounds H hlo hhi
+    · obtain ⟨_, _, h⟩ := physicalSymmetricEnergy_bounds_lt_one hlo (hhi.trans_le Fact.out)
       exact (h (n+1) (by omega) t ht x).1
 
 /-- L² class of the ordered Fourier kernel, including its spatial translation phase. -/
-def physicalOrderedFourierLp {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+def physicalOrderedFourierLp {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (n : ℕ) (x : ℝ) : KernelL2 (Fin n) (spectralMeasure H) :=
   (physicalOrderedFourier_memLp hlo hhi ht n x).toLp _
 
 /-- L² class of the symmetrized Fourier kernel with physical-space translation. -/
-def physicalSymmetricFourierLp {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+def physicalSymmetricFourierLp {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (n : ℕ) (x : ℝ) : KernelL2 (Fin n) (spectralMeasure H) :=
   (physicalSymmetricFourier_memLp hlo hhi ht n x).toLp _
 
@@ -97,19 +99,19 @@ theorem spatialFourier_toLp_hermitian {n : ℕ} {H : ℝ} (f : (Fin n → ℝ) �
     with ξ hx hy
   exact hy.trans ((spatialFourier_neg f ξ).trans (congrArg (starRingEnd ℂ) hx.symm))
 
-theorem physicalOrderedFourierLp_ae {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalOrderedFourierLp_ae {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
     ⇑(physicalOrderedFourierLp hlo hhi ht n x) =ᵐ[Measure.pi (fun _ : Fin n => spectralMeasure H)]
       spatialFourier (physicalOrderedKernel n t x) :=
   (physicalOrderedFourier_memLp hlo hhi ht n x).coeFn_toLp
 
-theorem physicalSymmetricFourierLp_ae {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalSymmetricFourierLp_ae {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
     ⇑(physicalSymmetricFourierLp hlo hhi ht n x) =ᵐ[Measure.pi (fun _ : Fin n => spectralMeasure H)]
       spatialFourier (physicalSymmetricKernel n t x) :=
   (physicalSymmetricFourier_memLp hlo hhi ht n x).coeFn_toLp
 
-theorem physicalOrderedFourierLp_hermitian {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalOrderedFourierLp_hermitian {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
     ∀ᵐ ξ ∂Measure.pi (fun _ : Fin n => spectralMeasure H),
       starRingEnd ℂ (physicalOrderedFourierLp hlo hhi ht n x (-ξ)) =
@@ -117,7 +119,7 @@ theorem physicalOrderedFourierLp_hermitian {H t : ℝ} (hlo : -(1/4 : ℝ) < H) 
   filter_upwards [spatialFourier_toLp_hermitian _ (physicalOrderedFourier_memLp hlo hhi ht n x)]
     with ξ hξ using by simp [physicalOrderedFourierLp, hξ]
 
-theorem physicalSymmetricFourierLp_hermitian {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalSymmetricFourierLp_hermitian {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
     ∀ᵐ ξ ∂Measure.pi (fun _ : Fin n => spectralMeasure H),
       starRingEnd ℂ (physicalSymmetricFourierLp hlo hhi ht n x (-ξ)) =
@@ -128,7 +130,7 @@ theorem physicalSymmetricFourierLp_hermitian {H t : ℝ} (hlo : -(1/4 : ℝ) < H
 /-- Taking the Fourier transform of the symmetrized physical kernel gives the
 uniform Hilbert-space permutation average of the ordered Fourier kernel. -/
 theorem physicalSymmetricFourierLp_eq_symmetrizeKernel {H t : ℝ} (hlo : -(1/4 : ℝ) < H)
-    (hhi : H < 1/2) (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
+    (hhi : H < cap) (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
     physicalSymmetricFourierLp hlo hhi ht n x =
       symmetrizeKernel (spectralMeasure H) (physicalOrderedFourierLp hlo hhi ht n x) :=
   Lp.ext ((physicalSymmetricFourierLp_ae hlo hhi ht n x).trans
@@ -137,7 +139,7 @@ theorem physicalSymmetricFourierLp_eq_symmetrizeKernel {H t : ℝ} (hlo : -(1/4 
 /-- When only the first n variables are symmetrized, the distinguished last
 frequency remains fixed in the physical Fourier representative. -/
 theorem physicalOrderedFourierLp_partialSymmetrize_ae {H t : ℝ} (hlo : -(1/4 : ℝ) < H)
-    (hhi : H < 1/2) (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
+    (hhi : H < cap) (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
     ⇑(partialSymmetrizeFin (physicalOrderedFourierLp hlo hhi ht (n+1) x))
       =ᵐ[Measure.pi (fun _ : Fin (n+1) => spectralMeasure H)] fun ξ =>
         (n.factorial : ℝ)⁻¹ • ∑ σ : Equiv.Perm (Fin n),

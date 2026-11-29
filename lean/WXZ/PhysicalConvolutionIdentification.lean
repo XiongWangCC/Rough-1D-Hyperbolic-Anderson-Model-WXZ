@@ -8,6 +8,7 @@ noncomputable section
 open MeasureTheory Set
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- Average over the stochastic coordinates at a fixed physical output coordinate. -/
 def partialPhysicalKernel (n : ℕ) (t x z : ℝ) (y : Fin n → ℝ) : ℝ :=
@@ -90,7 +91,7 @@ private theorem free_section_integrable {n : ℕ} {F : (Fin (n+1) → ℝ) → �
 
 /-- The partially symmetric spectral coefficient is the output Fourier transform
 of the input-coordinate Fourier transform of the actual partially symmetric physical kernel. -/
-theorem physicalPartialCoefficient_free_output {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalPartialCoefficient_free_output {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
     ⇑(physicalPartialCoefficient hlo hhi ht n x).val =ᵐ[Measure.pi (fun _ : Fin (n+1) => spectralMeasure H)]
       fun ξ => ∫ z : ℝ, angularPhase (ξ (Fin.last n)) z * spatialFourier
@@ -196,7 +197,7 @@ theorem partialPhysicalKernel_input_fourier (n : ℕ) {t : ℝ} (ht : 0 ≤ t) (
 /-- The concrete Fourier representative at every order consists of the output Fourier
 transform of the time integral of the preceding scalar symmetric kernel. -/
 theorem physicalPartialCoefficient_fourier_recursion {H t : ℝ} (hlo : -(1/4 : ℝ) < H)
-    (hhi : H < 1/2) (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
+    (hhi : H < cap) (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
     ⇑(physicalPartialCoefficient hlo hhi ht n x).val =ᵐ[Measure.pi (fun _ : Fin (n+1) => spectralMeasure H)]
       fun ξ => ∫ z : ℝ, angularPhase (ξ (Fin.last n)) z * ∫ s in Ioc 0 t,
         (waveKernel (t-s) (x-z) : ℂ) * spatialFourier (physicalSymmetricKernel n s z) (Fin.init ξ) := by

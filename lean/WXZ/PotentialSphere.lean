@@ -9,8 +9,9 @@ noncomputable section
 open MeasureTheory Set
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
-private theorem dense_schwartz_potential_reps {H : ℝ} (hH : H < 1/2) :
+private theorem dense_schwartz_potential_reps {H : ℝ} (hH : H < cap) :
     Dense {v : dualSpectralSpace H | ∃ V, SchwartzPotentialRep V v} := by
   apply Subtype.dense_iff.mpr
   intro v hv
@@ -31,7 +32,7 @@ private theorem potential_functional_norm_bound {H : ℝ} (v : dualSpectralSpace
 
 /-- Equation dual_id for all admissible real Schwartz potentials on the exact
 dual sphere. The approximants can be obtained from tests supported away from zero. -/
-theorem potentialSpherePairings_isLUB {H : ℝ} (hH : H < 1/2) (κ : ℝ) (hκ : 0 < κ)
+theorem potentialSpherePairings_isLUB {H : ℝ} (hH : H < cap) (κ : ℝ) (hκ : 0 < κ)
     (g : UnitProfile) (f : spectralSpace H) (hf : RepresentsSquaredProfile H g f) :
     IsLUB (potentialSpherePairings H κ g) (Real.sqrt κ * ‖f‖) := by
   let r := Real.sqrt κ

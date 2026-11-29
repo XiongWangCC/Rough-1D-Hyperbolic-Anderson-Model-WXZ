@@ -8,6 +8,7 @@ noncomputable section
 open MeasureTheory Filter
 open scoped Topology ENNReal
 namespace WXZ
+variable {cap : ℝ}
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {H : ℝ} (W : SpatialGaussianField H P)
@@ -50,7 +51,7 @@ theorem homogeneousChaos_hypercontractivity_of_finite {n : ℕ} {p : ℝ} (hp : 
 
 /-- The paper's factorial estimate for every completed symmetric kernel,
 conditional only on the finite Wick-polynomial inequality. -/
-theorem spectralWienerIto_hypercontractivity_of_finite (hhi : H < 1/2) {n : ℕ} {p : ℝ}
+theorem spectralWienerIto_hypercontractivity_of_finite (hhi : H < cap) {n : ℕ} {p : ℝ}
     (hp : 2 ≤ p) (hfin : FiniteWickHypercontractivity W n p)
     (f : symmetricSpectralPower H n) :
     MemLp (spectralWienerIto W hhi n f : Ω → ℝ) (ENNReal.ofReal p) P ∧

@@ -18,7 +18,7 @@ def unitChaosNorm (H : ℝ) (n : ℕ) : ℝ :=
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {H : ℝ} (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
 
-theorem physicalChaosTerm_norm_unit (n : ℕ) (x : ℝ) :
+theorem physicalChaosTerm_norm_unit {cap : ℝ} [Fact (cap ≤ 1)] (hhi : H < cap) (n : ℕ) (x : ℝ) :
     ‖physicalChaosTerm W hlo hhi n 1 x‖ = unitChaosNorm H n := by
   rw [← Real.sqrt_sq (norm_nonneg _), physicalChaosTerm, spectralWienerIto_norm_sq,
     physicalSymmetricTensor_norm_sq]

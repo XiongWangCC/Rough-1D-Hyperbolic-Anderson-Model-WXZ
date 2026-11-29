@@ -78,7 +78,7 @@ private theorem variationalPayoffs_nonempty {H : ℝ}
   exact ⟨_,g,f,hf,rfl⟩
 
 /-- Lemma `g-scale` identifies the full set of realized payoffs as a positive scalar image. -/
-theorem variationalPayoffs_eq_image {H κ : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem variationalPayoffs_eq_image_of_rep {H κ : ℝ} (hlo : -(1/4 : ℝ) < H)
     (hκ : 0 < κ) (hrep : ∀ g : UnitProfile, ∃ f, RepresentsSquaredProfile H g f) :
     variationalPayoffs H κ = (fun r : ℝ => κ ^ (2/(1+H)) * r) '' variationalPayoffs H 1 := by
   let a := κ ^ (1/(1+H))
@@ -88,7 +88,7 @@ theorem variationalPayoffs_eq_image {H κ : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi :
       (hf : RepresentsSquaredProfile H g f) (hv : RepresentsSquaredProfile H (g.dilate ha) v) :
       κ * ‖v‖ - ‖(g.dilate ha).dg‖^2 =
         κ ^ (2/(1+H)) * (1 * ‖f‖ - ‖g.dg‖^2) := by
-    rw [RepresentsSquaredProfile.norm_eq_of_dilate hhi ha (g.dilate_g_ae ha) hf hv,
+    rw [RepresentsSquaredProfile.norm_eq_of_positive_dilate ha (g.dilate_g_ae ha) hf hv,
       g.dilate_dg_norm ha, mul_pow, ← mul_assoc]
     change κ * a^(1-H) * ‖f‖ - a^2 * ‖g.dg‖^2 = _
     rw [hc,hd]
@@ -102,6 +102,37 @@ theorem variationalPayoffs_eq_image {H κ : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi :
   · rintro ⟨_,⟨g,f,hf,rfl⟩,rfl⟩
     obtain ⟨v,hv⟩ := hrep (g.dilate ha)
     exact ⟨g.dilate ha,v,hv,(hvalue g hf hv).symm⟩
+
+/-- Lemma `g-scale` identifies the full set of realized payoffs as a positive scalar image. -/
+theorem variationalPayoffs_eq_image {H κ : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+    (hκ : 0 < κ) (hrep : ∀ g : UnitProfile, ∃ f, RepresentsSquaredProfile H g f) :
+    variationalPayoffs H κ = (fun r : ℝ => κ ^ (2/(1+H)) * r) '' variationalPayoffs H 1 :=
+  variationalPayoffs_eq_image_of_rep hlo hκ hrep
+
+/-- A finite unit-coupling supremum on all unit profiles determines a positive
+variational constant and all other positive couplings by dilation. -/
+theorem variationalSupremum_of_lub {H : ℝ} (hlo : -(1/4:ℝ)<H)
+    (hrep : ∀ g : UnitProfile, ∃ f, RepresentsSquaredProfile H g f)
+    (hlub : IsLUB (variationalPayoffs H 1) (variationalSupremum H 1)) :
+    0 < variationalSupremum H 1 ∧ IsVariationalConstant H (variationalSupremum H 1) ∧
+    ∀ κ : ℝ, 0 < κ → variationalSupremum H κ = κ^(2/(1+H)) * variationalSupremum H 1 := by
+  refine ⟨?_, ⟨hrep,?_⟩, ?_⟩
+  · obtain ⟨g⟩ := unitProfile_nonempty
+    obtain ⟨f,hf⟩ := hrep g
+    obtain ⟨a,ha,hpos⟩ := exists_positive_dilation hf.norm_pos (sq_nonneg ‖g.dg‖)
+      (by linarith : 1-H < 2)
+    obtain ⟨v,hv⟩ := hrep (g.dilate ha)
+    have hmem : 1 * ‖v‖ - ‖(g.dilate ha).dg‖^2 ∈ variationalPayoffs H 1 :=
+      ⟨_,_,hv,rfl⟩
+    apply lt_of_lt_of_le _ (hlub.1 hmem)
+    rwa [one_mul, RepresentsSquaredProfile.norm_eq_of_positive_dilate ha (g.dilate_g_ae ha) hf hv,
+      g.dilate_dg_norm ha, mul_pow]
+  · simpa only [variationalPayoffs, one_mul] using hlub
+  · intro κ hκ
+    have hs : IsLUB (variationalPayoffs H κ) (κ ^ (2/(1+H)) * variationalSupremum H 1) := by
+      rw [variationalPayoffs_eq_image_of_rep hlo hκ hrep]
+      exact hlub.mul_left (Real.rpow_nonneg hκ.le _)
+    exact hs.csSup_eq (variationalPayoffs_nonempty hrep κ)
 
 /-- A representation with the Sobolev interpolation bound gives a finite positive
 variational constant and the exact family of coefficient-dependent suprema. -/
@@ -123,22 +154,6 @@ theorem variationalSupremum_of_profile_estimate {H C : ℝ}
     exact (sub_le_sub_right hb _).trans (hM _ (norm_nonneg _))
   have hlub : IsLUB (variationalPayoffs H 1) (variationalSupremum H 1) :=
     isLUB_csSup (variationalPayoffs_nonempty hrep 1) hbdd
-  refine ⟨?_, ⟨hrep,?_⟩, ?_⟩
-  · obtain ⟨g⟩ := unitProfile_nonempty
-    obtain ⟨f,hf⟩ := hrep g
-    obtain ⟨a,ha,hpos⟩ := exists_positive_dilation hf.norm_pos (sq_nonneg ‖g.dg‖)
-      (by linarith : 1-H < 2)
-    obtain ⟨v,hv⟩ := hrep (g.dilate ha)
-    have hmem : 1 * ‖v‖ - ‖(g.dilate ha).dg‖^2 ∈ variationalPayoffs H 1 :=
-      ⟨_,_,hv,rfl⟩
-    apply lt_of_lt_of_le _ (hlub.1 hmem)
-    rwa [one_mul, RepresentsSquaredProfile.norm_eq_of_dilate hhi ha (g.dilate_g_ae ha) hf hv,
-      g.dilate_dg_norm ha, mul_pow]
-  · simpa only [variationalPayoffs, one_mul] using hlub
-  · intro κ hκ
-    have hs : IsLUB (variationalPayoffs H κ) (κ ^ (2/(1+H)) * variationalSupremum H 1) := by
-      rw [variationalPayoffs_eq_image hlo hhi hκ hrep]
-      exact hlub.mul_left (Real.rpow_nonneg hκ.le _)
-    exact hs.csSup_eq (variationalPayoffs_nonempty hrep κ)
+  exact variationalSupremum_of_lub hlo hrep hlub
 
 end WXZ

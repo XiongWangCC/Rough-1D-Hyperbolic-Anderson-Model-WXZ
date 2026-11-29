@@ -9,6 +9,7 @@ open MeasureTheory
 open scoped ENNReal
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- The potential used in the wave equation after changing spatial and temporal units. -/
 def schwartzPotentialDilate {a : ℝ} (ha : 0 < a) (V : SchwartzMap ℝ ℝ) : SchwartzMap ℝ ℝ :=
@@ -71,7 +72,7 @@ private theorem potentialEnergy_dilate {H a : ℝ} (ha : 0 < a) (V : SchwartzMap
 
 /-- The rescaled potential is again admissible, with the exact squared dual norm
 appearing in the lower moment estimate. This applies to every H < 1/2. -/
-theorem SchwartzPotentialRep.dilate {H a : ℝ} (hH : H < 1/2) (ha : 0 < a)
+theorem SchwartzPotentialRep.dilate {H a : ℝ} (hH : H < cap) (ha : 0 < a)
     {V : SchwartzMap ℝ ℝ} {v : dualSpectralSpace H} (hv : SchwartzPotentialRep V v) :
     ∃ va : dualSpectralSpace H, SchwartzPotentialRep (schwartzPotentialDilate ha V) va ∧
       ‖va‖^2 = a^(2*H+2) * ‖v‖^2 := by

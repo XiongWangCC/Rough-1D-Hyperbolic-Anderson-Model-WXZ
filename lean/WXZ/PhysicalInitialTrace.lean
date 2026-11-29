@@ -10,9 +10,10 @@ open scoped NNReal ENNReal Topology
 set_option backward.isDefEq.respectTransparency false
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-    {H : ℝ} (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+    {H : ℝ} (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
 
 theorem physicalChaosTerm_zero_order (t : ℝ≥0) (x : ℝ) :
     physicalChaosTerm W hlo hhi 0 t x = unitField P := by
@@ -53,7 +54,7 @@ theorem physicalChaosTerm_norm_dilate_one (n : ℕ) {t : ℝ≥0} (ht : 0 < t) (
     ‖physicalChaosTerm W hlo hhi n t x‖ =
       ((t : ℝ) ^ (H+1)) ^ n * ‖physicalChaosTerm W hlo hhi n 1 x‖ := by
   have ht' : 0 < (t : ℝ) := ht
-  have hscale := physicalSymmetricEnergy_dilate hhi ht' n 1 x
+  have hscale := physicalSymmetricEnergy_dilate_pos (H := H) ht' n 1 x
   rw [mul_one] at hscale
   have htime : (((t : ℝ) ^ (H+1)) ^ n)^2 = (t : ℝ)^((2*H+2)*n) := by
     rw [pow_right_comm, Real.rpow_mul_natCast ht'.le (2*H+2), ← Real.rpow_mul_natCast ht'.le (H+1) 2]

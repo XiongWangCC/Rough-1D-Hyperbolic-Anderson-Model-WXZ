@@ -8,6 +8,7 @@ open MeasureTheory Filter
 open scoped NNReal ENNReal Topology
 set_option backward.isDefEq.respectTransparency false
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 private theorem integral_lp_eq_of_fubini {α : Type*} [MeasurableSpace α] {μ : Measure α} [SigmaFinite μ]
     {v : ℝ → Lp ℂ 2 μ} (hv : Integrable v) {K : ℝ → α → ℂ}
     (hk : ∀ x, ⇑(v x) =ᵐ[μ] K x)
@@ -33,7 +34,7 @@ private theorem integral_lp_eq_of_fubini {α : Type*} [MeasurableSpace α] {μ :
       rw [RCLike.inner_apply, h, integral_mul_const]
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-    {H : ℝ} (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+    {H : ℝ} (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
 
 private theorem physicalTensor_test_integrable (φ : SchwartzMap ℝ ℝ) (t : ℝ≥0) (n : ℕ) :
     Integrable (fun x : ℝ => φ x • physicalSymmetricTensor hlo hhi t.2 n x) := by
@@ -60,7 +61,7 @@ theorem physicalChaosTerm_one_schwartz_bound (φ : SchwartzMap ℝ ℝ) :
   have he : MeasurePreserving e μ (spectralMeasure H) := measurePreserving_funUnique _ _
   let T (ξ : Fin 1 → ℝ) := angularSchwartz φ (ξ 0)
   have hT : MemLp T 2 μ := by
-    let := spectralMeasure_temperate hhi
+    let := spectralMeasure_temperate_lt_one (hhi.trans_le Fact.out)
     exact ((angularSchwartz φ).memLp 2 (spectralMeasure H)).comp_measurePreserving he
   refine ⟨‖hT.toLp T‖, norm_nonneg _, fun t => ?_⟩
   let A (x : ℝ) := physicalSymmetricTensor hlo hhi t.2 1 x

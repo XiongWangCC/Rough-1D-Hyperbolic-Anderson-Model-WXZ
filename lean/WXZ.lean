@@ -91,3 +91,4 @@ import WXZ.SmoothSpectrum
 import WXZ.FactorialSeriesAsymptotic
 import WXZ.SmoothVariational
 import WXZ.SmoothKernelSeries
+import WXZ.SmoothExtension

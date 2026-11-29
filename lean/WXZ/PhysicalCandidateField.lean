@@ -9,8 +9,9 @@ open MeasureTheory Set
 open scoped ENNReal NNReal
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 variable {H : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-  (W : SpatialGaussianField H P) (hlo : -(1 / 4 : ℝ) < H) (hhi : H < 1 / 2)
+  (W : SpatialGaussianField H P) (hlo : -(1 / 4 : ℝ) < H) (hhi : H < cap)
 
 private theorem exists_physicalCandidateField :
     ∃ u : SquareIntegrableField P,

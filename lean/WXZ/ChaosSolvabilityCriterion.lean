@@ -29,11 +29,11 @@ theorem PhysicalChaosCondition.above_threshold {H : ℝ} {T : ℝ≥0∞} (h : P
   rw [physicalSymmetricEnergy_two_eq_top hH hp] at hb
   norm_num [Nat.factorial] at hb
 
-variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+variable {cap : ℝ} [Fact (cap ≤ 1)] {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {H : ℝ} (W : SpatialGaussianField H P)
 
 /-- Parseval with convergence for the actual physical tensor energies, including order zero. -/
-theorem physicalChaosCandidate_energy_hasSum (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalChaosCandidate_energy_hasSum (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (t : ℝ≥0) (x : ℝ) :
     HasSum (fun n : ℕ => (n.factorial : ℝ) * ‖physicalSymmetricTensor hlo hhi t.2 n x‖^2)
       (‖physicalChaosCandidate W hlo hhi t x‖^2) := by
@@ -44,14 +44,14 @@ theorem physicalChaosCandidate_energy_hasSum (hlo : -(1/4 : ℝ) < H) (hhi : H <
   exact he
 
 include W in
-theorem physicalChaosCondition_of_above_threshold (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalChaosCondition_of_above_threshold (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (T : ℝ≥0∞) : PhysicalChaosCondition H T := by
   intro t x _
   have hs := (physicalChaosCandidate_energy_hasSum W hlo hhi t x).summable
   have ht := (summable_nat_add_iff 1).mpr hs
   convert ht.tsum_ofReal_lt_top using 2
   funext n
-  have hfin := (physicalSymmetricEnergy_gamma_factorial_bounds H hlo hhi).choose_spec.2
+  have hfin := (physicalSymmetricEnergy_bounds_lt_one hlo (hhi.trans_le Fact.out)).choose_spec.2
     (n+1) (by omega) (t : ℝ) t.2 x
   simp only [physicalSymmetricTensor_norm_sq, ENNReal.ofReal_mul (Nat.cast_nonneg _),
     ENNReal.ofReal_natCast]

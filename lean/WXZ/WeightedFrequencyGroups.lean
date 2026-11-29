@@ -1,9 +1,11 @@
+import WXZ.SmoothFrequencyWeight
 import WXZ.PermutationFrequencyGroups
 
 /-! Weighted spatial integrals of the first-coordinate groups. Translating the
 distinguished coordinate outward by 1/n absorbs the regularization of its power. -/
 noncomputable section
 open MeasureTheory Finset
+open scoped ENNReal
 namespace WXZ.BrownianModel
 
 variable {n : ℕ} [NeZero n]
@@ -249,5 +251,153 @@ theorem spatial_frequency_comparison {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H <
   change (∑ j, K*(∫ ξ, base a j ξ)) ≤ _
   rw [← mul_sum, ← integral_finsetSum _ (fun j _ => hbase j)]
   exact mul_le_mul_of_nonneg_left (integral_mono (integrable_finsetSum _ (fun j _ => hbase j)) hi hsum) hK
+
+/-- The fixed-frequency integral exists on both sides of the white endpoint.
+The translation estimate here is used only for finiteness. -/
+theorem spatial_frequency_integrable_lt_one {H : ℝ} (hl : -(1/4:ℝ)<H) (hu : H<1)
+    (n : ℕ) [NeZero n] (ω : ℝ) :
+    Integrable (fun ξ : Fin n → ℝ => (∏ k, |ξ k|^(1-2*H)) * ‖∑ σ, frequencyAmplitude ω ξ σ‖^2) := by
+  let c := Real.exp ((n:ℝ)*(2*|ω|))
+  have hc : 0≤c := (Real.exp_pos _).le
+  have hs (j : Fin n) (a : ℝ) (ha : |a| = |ω|) (ξ : Fin n → ℝ) :
+      realGroup j (shiftFrequency j a ξ) ≤ c*realGroup j ξ := by
+    simpa [c,shiftFrequency,Pi.single_neg,ha] using realGroup_shift j (shiftFrequency j a ξ) (-a)
+  have hg (j : Fin n) (ξ : Fin n → ℝ) : ‖complexGroup j ω ξ‖ ≤ c*realGroup j ξ := by
+    apply le_of_sq_le_sq _ (mul_nonneg hc (realGroup_nonneg ..))
+    exact (complexGroup_sq_le j ω ξ).trans ((mul_le_mul (hs j ω rfl ξ) (hs j (-ω) (abs_neg _) ξ)
+      (realGroup_nonneg ..) (mul_nonneg hc (realGroup_nonneg ..))).trans_eq (sq _).symm)
+  have hi := (stoppedInteraction_moment_eq hl hu n).1
+  apply (hi.const_mul (c^2)).mono_nonneg _ (.of_forall fun ξ => by positivity) (.of_forall fun ξ => ?_)
+  · exact ((Finset.measurable_prod _ fun k _ => (continuous_abs.measurable.comp (measurable_pi_apply k)).pow_const _).mul
+      ((Finset.measurable_sum _ fun σ _ => (measurable_frequencyAmplitude σ).comp
+        (f := fun ξ : Fin n → ℝ => (ω,ξ)) (measurable_const.prodMk measurable_id)).norm.pow_const 2)).aestronglyMeasurable
+  have hb := (norm_sum_le univ (fun j => complexGroup j ω ξ)).trans (sum_le_sum fun j _ => hg j ξ)
+  rw [sum_complexGroup,←mul_sum,sum_realGroup] at hb
+  simpa only [momentFrequencyIntegrand,mul_pow,mul_left_comm] using
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hb 2)
+      (show 0 ≤ ∏ k, |ξ k|^(1-2*H) from prod_nonneg fun _ _ => by positivity)
+
+private theorem measurable_groupEnergy_joint (a : ℝ) (j : Fin n) :
+    Measurable (Function.uncurry (groupEnergy a j)) := by
+  exact (Finset.measurable_prod _ fun k _ => ((continuous_abs.measurable.comp (measurable_pi_apply k)).comp
+    measurable_snd).pow_const _).mul ((Finset.measurable_sum _ fun σ _ => measurable_frequencyAmplitude σ).norm.pow_const 2)
+
+/-- Bound the Cauchy-weighted integral of one first-coordinate group by its
+centered real group. The same two translations work for all tensor orders. -/
+private theorem smooth_group {b C : ℝ} (hC : 0<C)
+    (hc : ∀ {x : ℝ}, x ≠ 0 → (∫⁻ ω : ℝ, ENNReal.ofReal (|x-ω|^(-b)/(1+ω^2))) ≤
+      ENNReal.ofReal (C*|x|^(-b))) (j : Fin n) :
+    let a := -b/2
+    (∫⁻ ω : ℝ, ∫⁻ ξ : Fin n → ℝ, ENNReal.ofReal (groupEnergy a j ω ξ / (1+ω^2))) ≤
+      ENNReal.ofReal (2*C) * ∫⁻ ξ, ENNReal.ofReal (base a j ξ) := by
+  intro a
+  have ha : 2*a = -b := by dsimp [a]; ring
+  let g (ξ : Fin n → ℝ) := ENNReal.ofReal (rest a j ξ * realGroup j ξ^2)
+  have hg : Measurable g := ((Finset.measurable_prod _ fun k _ => (continuous_abs.measurable.comp
+    (measurable_pi_apply k)).pow_const _).mul ((measurable_realGroup j).pow_const 2)).ennreal_ofReal
+  let B (ω : ℝ) (ξ : Fin n → ℝ) := ENNReal.ofReal (|ξ j|^(-b)/(1+ω^2))*g (shiftFrequency j ω ξ)
+  have hm : Measurable (Function.uncurry B) := by
+    have ht : Measurable (fun z : ℝ × (Fin n → ℝ) => shiftFrequency j z.1 z.2) := by
+      apply Measurable.of_eval; intro k
+      by_cases h : k=j <;> simp [shiftFrequency,Pi.single_apply,h] <;> fun_prop
+    exact (by fun_prop : Measurable (fun z : ℝ × (Fin n → ℝ) => ENNReal.ofReal (|z.2 j|^(-b)/(1+z.1^2)))).mul (hg.comp ht)
+  have hpos := cauchy_riesz_coordinate hC hc j g hg
+  have hb (ξ : Fin n → ℝ) : ENNReal.ofReal (|ξ j|^(-b))*g ξ = ENNReal.ofReal (base a j ξ) := by
+    dsimp only [g]; rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ |ξ j|^(-b)),base,weight_eq,ha]; congr 1; ring
+  simp_rw [hb] at hpos
+  have point (ω : ℝ) (ξ : Fin n → ℝ) : ENNReal.ofReal (groupEnergy a j ω ξ / (1+ω^2)) ≤ B ω ξ + B (-ω) ξ := by
+    let p := |ξ j|^(-b)/(1+ω^2)
+    have hp : 0≤p := by dsimp [p]; positivity
+    have hm (δ : ℝ) : 0 ≤ rest a j ξ * realGroup j (shiftFrequency j δ ξ)^2 :=
+      mul_nonneg (rest_nonneg ..) (sq_nonneg _)
+    simp only [B,g,rest_shift,neg_sq]
+    change _ ≤ ENNReal.ofReal p * _ + ENNReal.ofReal p * _
+    rw [←ENNReal.ofReal_mul hp,←ENNReal.ofReal_mul hp,←ENNReal.ofReal_add
+      (mul_nonneg hp (hm ω)) (mul_nonneg hp (hm (-ω)))]
+    dsimp only [p]
+    apply ENNReal.ofReal_le_ofReal
+    have h := (complexGroup_sq_le j ω ξ).trans (show _ ≤ realGroup j (shiftFrequency j ω ξ)^2 +
+        realGroup j (shiftFrequency j (-ω) ξ)^2 by nlinarith [sq_nonneg (realGroup j (shiftFrequency j ω ξ)
+        -realGroup j (shiftFrequency j (-ω) ξ)),sq_nonneg (realGroup j (shiftFrequency j ω ξ)),sq_nonneg (realGroup j (shiftFrequency j (-ω) ξ))])
+    rw [groupEnergy,weight_eq,ha]
+    convert mul_le_mul_of_nonneg_left h (show 0 ≤ rest a j ξ*|ξ j|^(-b)/(1+ω^2) by positivity [rest_nonneg a j ξ]) using 1 <;> ring
+  calc
+    _ ≤ ∫⁻ ω, ∫⁻ ξ, B ω ξ + B (-ω) ξ := lintegral_mono fun ω => lintegral_mono (point ω)
+    _ = (∫⁻ ω, ∫⁻ ξ, B ω ξ) + ∫⁻ ω, ∫⁻ ξ, B ω ξ := by
+      simp_rw [lintegral_add_left (hm.of_uncurry_left) _]
+      have hi : Measurable (fun ω => ∫⁻ ξ, B ω ξ) := hm.lintegral_prod_right'
+      rw [lintegral_add_left hi _,lintegral_neg_eq_self (fun ω => ∫⁻ ξ, B ω ξ)]
+    _ ≤ _ := by
+      apply (add_le_add hpos hpos).trans_eq
+      rw [show 2*C=C+C by ring,ENNReal.ofReal_add hC.le hC.le,add_mul]
+
+/-- Temporal frequency comparison on the smooth branch, with a polynomial
+factor n and a constant independent of n. -/
+theorem smooth_frequency_comparison {H : ℝ} (hs : 1/2≤H) (hu : H<1) :
+    ∃ C : ℝ, 0<C ∧ ∀ (n : ℕ) [NeZero n],
+      Integrable (fun ω : ℝ => frequencyIntegral H n ω/(1+ω^2)) ∧
+      (∫ ω : ℝ, frequencyIntegral H n ω/(1+ω^2)) ≤ C*(n:ℝ)*frequencyIntegral H n 0 := by
+  let b := 2*H-1
+  let a := -b/2
+  obtain ⟨C,hC,hc⟩ := cauchy_riesz_weight (b := b) (by dsimp [b]; linarith) (by dsimp [b]; linarith)
+  have hα : 1-2*H = 2*a := by dsimp [a,b]; ring
+  refine ⟨2*C,by positivity,fun n _ => ?_⟩
+  let f (ω : ℝ) (ξ : Fin n → ℝ) := (∏ k, |ξ k|^(1-2*H)) * ‖∑ σ, frequencyAmplitude ω ξ σ‖^2
+  let L (j : Fin n) (ω : ℝ) (ξ : Fin n → ℝ) := ENNReal.ofReal (groupEnergy a j ω ξ/(1+ω^2))
+  have hmL (j : Fin n) : Measurable (Function.uncurry (L j)) :=
+    ((measurable_groupEnergy_joint a j).div (measurable_const.add (measurable_fst.pow_const 2))).ennreal_ofReal
+  have hsum (ξ : Fin n → ℝ) : (∑ j, base a j ξ) ≤ momentFrequencyIntegrand H ξ := by
+    unfold base momentFrequencyIntegrand
+    rw [hα, ← sum_realGroup, ← mul_sum]
+    exact mul_le_mul_of_nonneg_left (sum_sq_le_sq_sum_of_nonneg fun j _ => realGroup_nonneg j ξ) (weight_nonneg ..)
+  have hle (ω : ℝ) (ξ : Fin n → ℝ) : f ω ξ ≤ n * ∑ j, groupEnergy a j ω ξ := by
+    dsimp [f,groupEnergy]
+    rw [←sum_complexGroup,hα,←mul_sum]
+    have h := (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le univ (fun j => complexGroup j ω ξ)) 2).trans
+      (sq_sum_le_card_mul_sum_sq (s := univ) (f := fun j => ‖complexGroup j ω ξ‖))
+    simp only [card_univ,Fintype.card_fin] at h
+    exact (mul_le_mul_of_nonneg_left h (weight_nonneg a ξ)).trans_eq (by ring)
+  have hnF (ω) : 0 ≤ frequencyIntegral H n ω := integral_nonneg fun _ => by positivity
+  have hσ (ω) : ENNReal.ofReal (frequencyIntegral H n ω / (1+ω^2)) ≤ n * ∑ j, ∫⁻ ξ, L j ω ξ := by
+    have hi := (spatial_frequency_integrable_lt_one (by linarith) hu n ω).div_const (1+ω^2)
+    rw [frequencyIntegral,←integral_div,ofReal_integral_eq_lintegral_ofReal hi (.of_forall fun _ => by positivity)]
+    rw [←lintegral_finsetSum univ (fun j _ => (hmL j).of_uncurry_left),←lintegral_const_mul' _ _ (ENNReal.natCast_ne_top n)]
+    apply lintegral_mono
+    intro ξ
+    change ENNReal.ofReal (f ω ξ/(1+ω^2)) ≤ _
+    have hp (j : Fin n) : 0 ≤ groupEnergy a j ω ξ/(1+ω^2) := div_nonneg (mul_nonneg (weight_nonneg ..) (sq_nonneg _)) (by positivity)
+    have h := ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right (hle ω ξ) (by positivity : 0≤1+ω^2))
+    simpa only [mul_div_assoc,Finset.sum_div,ENNReal.ofReal_mul (Nat.cast_nonneg _),ENNReal.ofReal_natCast,
+      ENNReal.ofReal_sum_of_nonneg (fun j _ => hp j),L] using h
+  have htot : (∫⁻ ω, ENNReal.ofReal (frequencyIntegral H n ω/(1+ω^2))) ≤
+      ENNReal.ofReal (2*C*(n:ℝ)*frequencyIntegral H n 0) := by
+    apply (lintegral_mono hσ).trans
+    have hI (j : Fin n) : Measurable (fun ω => ∫⁻ ξ, L j ω ξ) := (hmL j).lintegral_prod_right'
+    rw [lintegral_const_mul' _ _ (ENNReal.natCast_ne_top n),lintegral_finsetSum univ (fun j _ => hI j)]
+    apply (mul_le_mul_right (sum_le_sum fun j _ => smooth_group (n := n) hC hc j) _).trans
+    rw [← mul_sum,← mul_assoc,← lintegral_finsetSum univ (fun j _ => (base_measurable a j).ennreal_ofReal)]
+    have hz := (stoppedInteraction_moment_eq (H := H) (by linarith) hu n).1
+    rw [frequencyIntegral_zero,momentFrequencyIntegral,ENNReal.ofReal_mul (by positivity : 0≤2*C*(n:ℝ)),ofReal_integral_eq_lintegral_ofReal hz
+      (.of_forall fun ξ => mul_nonneg (prod_nonneg fun _ _ => by positivity) (sq_nonneg _)),
+      ENNReal.ofReal_mul (by positivity : 0≤2*C),
+      ENNReal.ofReal_natCast,mul_comm (n:ℝ≥0∞)]
+    apply mul_le_mul_right
+    apply lintegral_mono
+    intro ξ
+    dsimp only
+    rw [← ENNReal.ofReal_sum_of_nonneg (fun j _ => base_nonneg a j ξ)]
+    exact ENNReal.ofReal_le_ofReal (hsum ξ)
+  have hmF : Measurable (fun ω : ℝ => frequencyIntegral H n ω) := by
+    let f' : ℝ × (Fin n → ℝ) → ℝ := Function.uncurry f
+    have hmf : Measurable f' := (Finset.measurable_prod _ fun k _ => ((continuous_abs.measurable.comp
+      (measurable_pi_apply k)).comp measurable_snd).pow_const _).mul ((Finset.measurable_sum _ fun σ _ => measurable_frequencyAmplitude σ).norm.pow_const 2)
+    exact (hmf.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
+  have hpos := fun ω => div_nonneg (hnF ω) (by positivity : 0≤1+ω^2)
+  have hi : Integrable (fun ω : ℝ => frequencyIntegral H n ω/(1+ω^2)) :=
+    ⟨(hmF.div (measurable_const.add (measurable_id.pow_const 2))).aestronglyMeasurable,
+      (hasFiniteIntegral_iff_ofReal (.of_forall hpos)).mpr (htot.trans_lt ENNReal.ofReal_lt_top)⟩
+  refine ⟨hi,?_⟩
+  rw [← ofReal_integral_eq_lintegral_ofReal hi (.of_forall hpos)] at htot
+  exact (ENNReal.ofReal_le_ofReal_iff (by positivity [hnF 0])).mp htot
 
 end WXZ.BrownianModel

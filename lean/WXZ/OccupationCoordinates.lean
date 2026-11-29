@@ -8,6 +8,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped ZeroAtInfty Topology
 namespace WXZ.Occupation
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 abbrev RelativeTest := Σ n : ℕ, C₀((Fin (n+1) → ℝ), ℝ)
 
@@ -52,14 +53,14 @@ instance : CompactSpace CoordinateClosure := isCompact_iff_compactSpace.mp isClo
 def occupationPoint (μ : ProbabilityMeasure ℝ) : CoordinateClosure :=
   ⟨probabilityCoordinates μ, subset_closure (mem_range_self μ)⟩
 
-def bandTest {H : ℝ} (hH : H < 1/2) (R : ℝ) : RelativeTest :=
+def bandTest {H : ℝ} (hH : H < cap) (R : ℝ) : RelativeTest :=
   ⟨0, ⟨⟨fun v => (finiteBandKernel H R (v 0)).re,
     Complex.continuous_re.comp ((finiteBandKernel_continuous hH R).comp (continuous_apply 0))⟩, by
     let e := Homeomorph.funUnique (Fin 1) ℝ
     exact ((Complex.continuous_re.tendsto 0).comp (finiteBandKernel_zero_at_infty H R)).comp
       (show Tendsto e (cocompact _) (cocompact _) from e.map_cocompact.le)⟩⟩
 
-theorem bandTest_integral {H : ℝ} (hH : H < 1/2) (R : ℝ) (μ : Measure ℝ) [IsFiniteMeasure μ] :
+theorem bandTest_integral {H : ℝ} (hH : H < cap) (R : ℝ) (μ : Measure ℝ) [IsFiniteMeasure μ] :
     testIntegral (bandTest hH R) μ = bandEnergy H R μ := by
   let k := finiteBandKernel H R
   have hk : Integrable (fun z : ℝ × ℝ => k (z.1-z.2)) (μ.prod μ) := by
@@ -74,14 +75,14 @@ theorem bandTest_integral {H : ℝ} (hH : H < 1/2) (R : ℝ) (μ : Measure ℝ) 
       rw [← RCLike.re_eq_complex_re, integral_re hk, ← bandEnergy_eq_spatial hH R μ]
       rfl
 
-def extendedBandFunctional {H : ℝ} (hH : H < 1/2) (R : ℝ) (p : CoordinateClosure) : ℝ :=
+def extendedBandFunctional {H : ℝ} (hH : H < cap) (R : ℝ) (p : CoordinateClosure) : ℝ :=
   Real.sqrt (p.val (bandTest hH R)).val
 
-theorem continuous_extendedBandFunctional {H : ℝ} (hH : H < 1/2) (R : ℝ) :
+theorem continuous_extendedBandFunctional {H : ℝ} (hH : H < cap) (R : ℝ) :
     Continuous (extendedBandFunctional hH R) :=
   (continuous_subtype_val.comp ((continuous_apply (bandTest hH R)).comp continuous_subtype_val)).sqrt
 
-theorem extendedBandFunctional_eq {H : ℝ} (hH : H < 1/2) (R : ℝ) (μ : ProbabilityMeasure ℝ) :
+theorem extendedBandFunctional_eq {H : ℝ} (hH : H < cap) (R : ℝ) (μ : ProbabilityMeasure ℝ) :
     extendedBandFunctional hH R (occupationPoint μ) = Real.sqrt (bandEnergy H R μ) :=
   congrArg Real.sqrt (bandTest_integral hH R μ)
 
@@ -97,7 +98,7 @@ def brownianOccupationPoint (i : Fin 2) (ω : BrownianModel.Sample) {t : ℝ} (h
 
 /-- The Brownian superlevels in the remaining probability bound are precisely
 preimages of closed subsets of the compact coordinate closure. -/
-theorem brownian_superlevel_closed_preimage {H : ℝ} (hH : H < 1/2) (R a x : ℝ)
+theorem brownian_superlevel_closed_preimage {H : ℝ} (hH : H < cap) (R a x : ℝ)
     (i : Fin 2) {t : ℝ} (ht : 0 < t) :
     ∃ C : Set CoordinateClosure, IsClosed C ∧
       {ω | x ≤ a * BrownianModel.pathBandFunctional H R t i ω} =

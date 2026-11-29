@@ -7,10 +7,11 @@ noncomputable section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal
 namespace WXZ.BrownianModel
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- At all positive orders, including odd orders, the full signed moment equals the
 integral of the squared (unnormalized) permutation sum against the product noise spectrum. -/
-theorem full_permutation_moment {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) (n : ℕ) [NeZero n] :
+theorem full_permutation_moment {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap) (n : ℕ) [NeZero n] :
     let μ := Measure.pi (fun _ : Fin n => spectralMeasure H)
     let f := fun ξ : Fin n → ℝ => permutationResolvent ξ ^ 2
     Integrable f μ ∧ (∫ ω, (stoppedInteraction hlo hhi ω)^n ∂law) = ∫ ξ, f ξ ∂μ := by
@@ -82,7 +83,7 @@ private theorem scaled_resolvent {n : ℕ} (ξ : Fin n → ℝ) :
 
 /-- The manuscript's full signed moment (eq_Y-moment); finiteness of F_n is
 proved before evaluating its real integral. -/
-theorem stoppedInteraction_moment_eq {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem stoppedInteraction_moment_eq {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (n : ℕ) [NeZero n] :
     Integrable (momentFrequencyIntegrand H (n := n)) ∧
       (∫ ω, (stoppedInteraction hlo hhi ω)^n ∂law) =
@@ -96,7 +97,7 @@ theorem stoppedInteraction_moment_eq {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H <
   have hd : 0 < d := by dsimp [d]; positivity
   let k := fun η : Fin n → ℝ => unitPermutationResolvent η ^ 2
   have he (ξ : Fin n → ℝ) : k (c • ξ) = permutationResolvent ξ ^ 2 := congrArg (fun x : ℝ => x^2) (scaled_resolvent ξ)
-  have hmap := spectralMeasure_pi_map_dilate hhi hc n
+  have hmap := spectralMeasure_pi_map_mul_pos (H := H) hc n
   change μ.map (fun ξ => c • ξ) = (ENNReal.ofReal b)^n • μ at hmap
   have emb : MeasurableEmbedding (fun ξ : Fin n → ℝ => c • ξ) := measurableEmbedding_const_smul₀ hc.ne'
   obtain ⟨hi, hY⟩ := full_permutation_moment hlo hhi n
@@ -109,7 +110,7 @@ theorem stoppedInteraction_moment_eq {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H <
   simp only [he] at hchange
   let w := fun η : Fin n → ℝ => ∏ j, ENNReal.ofReal (spectralDensity H (η j))
   have hw : Measurable w := Finset.measurable_prod _ fun j _ =>
-    ((continuous_spectralDensity hhi).measurable.comp (measurable_pi_apply j)).ennreal_ofReal
+    ((spectralDensity_measurable H).comp (measurable_pi_apply j)).ennreal_ofReal
   have hfin : ∀ᵐ η, w η < ⊤ := .of_forall fun _ => ENNReal.prod_lt_top fun _ _ => ENNReal.ofReal_lt_top
   have hdens (η) : (w η).toReal • k η = d^n * momentFrequencyIntegrand H η := by
     simp only [w, ENNReal.toReal_prod, ENNReal.toReal_ofReal (spectralDensity_nonneg _ _)]

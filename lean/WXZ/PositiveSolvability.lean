@@ -9,12 +9,13 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped Topology ENNReal
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {H : ℝ} (W : SpatialGaussianField H P)
 
 theorem physicalCandidateField_solution_of_mild
-    (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) :
+    (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) :
     let u := physicalCandidateField W hlo hhi
     (∀ t x : ℝ, 0 < t → ∃ v : W.divergence.operator.domain,
       RepresentsConvolution (physicalConvolution u t x) v.val ∧ u.value t x = unitField P + W.divergence.operator v) →

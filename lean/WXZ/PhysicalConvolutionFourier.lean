@@ -7,8 +7,9 @@ open MeasureTheory Set
 open scoped ENNReal NNReal
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-  {H : ℝ} (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+  {H : ℝ} (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
 
 private abbrev candidateConv (t x : ℝ) : ℝ → Lp ℝ 2 P :=
   physicalConvolution (physicalCandidateField W hlo hhi) t x

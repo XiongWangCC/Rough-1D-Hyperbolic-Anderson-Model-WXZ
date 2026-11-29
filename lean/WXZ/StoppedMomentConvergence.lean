@@ -6,6 +6,7 @@ noncomputable section
 open MeasureTheory Filter Topology
 open scoped ENNReal
 namespace WXZ.BrownianModel
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 private theorem lp_nat_moment (n : ℕ) [NeZero n] (u : Lp ℝ n μ) :
@@ -38,7 +39,7 @@ theorem continuous_signed_moment (n : ℕ) [NeZero n] [Fact (1 ≤ (n:ℝ≥0∞
 
 /-- The stopped full-frequency interaction has all positive integer moments. The
 physical cutoff moments converge with their signs on the entire real-radius filter. -/
-theorem tendsto_stopped_signed_moment {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem tendsto_stopped_signed_moment {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (n : ℕ) [NeZero n] :
     Integrable (fun ω => (stoppedInteraction hlo hhi ω)^n) law ∧
       Tendsto (fun R => ∫ ω, (killedCutoff H R ω)^n ∂law) atTop

@@ -2915,7 +2915,7 @@ claims:
   kind: theorem
   summary: For H < 1 and positive s the spectral weight is integrable exactly when H > 1-s.
   keywords: [spectrum, covariance]
-  file: WXZ/SpectralThreshold.lean
+  file: WXZ/SpectralIntegrability.lean
   status: reusable
 - id: wxz-ham/solvable-without-dalang
   decl: WXZ.solvable_without_dalang
@@ -3118,14 +3118,14 @@ claims:
   kind: theorem
   summary: Every compact set has finite spectral mass for H below one.
   keywords: [spectral-measure]
-  file: WXZ/SmoothVariational.lean
+  file: WXZ/SmoothSpectrum.lean
   status: internal
 - id: wxz-ham/smooth-bounded-multiplier
   decl: WXZ.smooth_bounded_multiplier_energy
   kind: theorem
   summary: A uniformly bounded unweighted square-integrable multiplier has controlled white or Riesz spectral energy.
   keywords: [spectral-measure]
-  file: WXZ/SmoothVariational.lean
+  file: WXZ/SmoothSpectrum.lean
   status: internal
 - id: wxz-ham/smooth-unit-profile-energy
   decl: WXZ.smooth_unit_profile_energy
@@ -3160,7 +3160,7 @@ claims:
   kind: theorem
   summary: Ordered and symmetrized wave-kernel energies have a common geometric over factorial-squared bound on bounded time intervals.
   keywords: [wave-kernel]
-  file: WXZ/SmoothKernelSeries.lean
+  file: WXZ/SmoothKernelBounds.lean
   status: internal
 - id: wxz-ham/smooth-physical-chaos-series
   decl: WXZ.SmoothKernel.smooth_physicalChaosCondition
@@ -3175,4 +3175,200 @@ claims:
   summary: For H below one on every positive horizon the deterministic chaos condition is equivalent to H above minus one quarter on the prescribed noise.
   keywords: [wave-kernel]
   file: WXZ/SmoothKernelSeries.lean
+  status: internal
+- id: wxz-ham/charfun-pair-energy
+  decl: WXZ.charFun_energy_eq_pair
+  kind: theorem
+  summary: The energy of a finite characteristic function against a finite spectral measure equals its physical pair integral.
+  keywords: [fourier]
+  file: WXZ/CutoffSpatialKernel.lean
+  status: internal
+- id: wxz-ham/riesz-covariance-constant
+  decl: WXZ.Riesz.covarianceConstant_pos
+  kind: theorem
+  summary: The physical Riesz normalization is strictly positive when one half is less than H and H is less than one.
+  keywords: [riesz]
+  file: WXZ/RieszCovariance.lean
+  status: internal
+- id: wxz-ham/riesz-measure-energy
+  decl: WXZ.Riesz.measure_energy
+  kind: theorem
+  summary: The extended spectral and physical Riesz energies agree for every finite diffuse measure.
+  keywords: [riesz]
+  file: WXZ/RieszCovariance.lean
+  status: internal
+- id: wxz-ham/riesz-profile-energy
+  decl: WXZ.Riesz.profile_energy
+  kind: theorem
+  summary: The physical Riesz interaction of a squared unit Sobolev profile is integrable and equals its spectral energy with the exact coefficient.
+  keywords: [riesz]
+  file: WXZ/RieszCovariance.lean
+  status: internal
+- id: wxz-ham/riesz-half-gradient
+  decl: WXZ.Riesz.half_gradient_normalization
+  kind: theorem
+  summary: The physical Riesz half-gradient optimization has the exact power-of-two scaling.
+  keywords: [variational-constant]
+  file: WXZ/RieszCovariance.lean
+  status: internal
+- id: wxz-ham/full-range-variational-coupling
+  decl: WXZ.variationalConstant_positive_scaling_lt_one
+  kind: theorem
+  summary: The variational constant is positive, realized as a supremum over all unit profiles and has the exact coupling scaling throughout the solvable range.
+  keywords: [variational-constant]
+  file: WXZ/SmoothVariational.lean
+  status: internal
+- id: wxz-ham/bcc-time-scale
+  decl: WXZ.BCC.scale_eq
+  kind: theorem
+  summary: The temporal power in BCC equation (1.9) equals the WXZ joint scale.
+  keywords: [moment]
+  file: WXZ/BCCNormalization.lean
+  status: internal
+- id: wxz-ham/bcc-joint-filter
+  decl: WXZ.BCC.jointFilter_eq
+  kind: theorem
+  summary: BCC and WXZ take the same joint limit at positive times and real orders at least two.
+  keywords: [moment]
+  file: WXZ/BCCNormalization.lean
+  status: internal
+- id: wxz-ham/bcc-leading-constant
+  decl: WXZ.BCC.rate_eq
+  kind: theorem
+  summary: The physical BCC leading constant equals the WXZ leading constant after the half-gradient change of normalization.
+  keywords: [variational-constant]
+  file: WXZ/BCCNormalization.lean
+  status: internal
+- id: wxz-ham/bcc-limit-equivalence
+  decl: WXZ.BCC.limit_iff
+  kind: theorem
+  summary: Both normalized joint-limit statements coincide for any log moment function.
+  keywords: [moment]
+  file: WXZ/BCCNormalization.lean
+  status: internal
+- id: wxz-ham/tensor-hermitian-full
+  decl: WXZ.mem_spectralTensorPower_of_temperate_hermitian
+  kind: theorem
+  summary: A Hermitian product-space kernel in weighted L2 is a real spectral tensor for a locally finite temperate spectrum.
+  keywords: [hilbert-space]
+  file: WXZ/RealSpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/wiener-ito-all-orders-inner
+  decl: WXZ.wienerItoIntegral_inner
+  kind: theorem
+  summary: The multiple Wiener-Ito integral on the given field satisfies its factorial inner-product identity in every order.
+  keywords: [chaos]
+  file: WXZ/SpectralTensorPower.lean
+  status: internal
+- id: wxz-ham/full-range-kernel-factorial
+  decl: WXZ.physicalOrderedEnergy_bounds_lt_one
+  kind: theorem
+  summary: Damped estimates and homogeneity give Gamma and factorial bounds on all ordered physical kernel energies throughout the solvable range.
+  keywords: [wave-kernel]
+  file: WXZ/SmoothKernelBounds.lean
+  status: internal
+- id: wxz-ham/full-range-symmetric-kernel
+  decl: WXZ.physicalSymmetricEnergy_bounds_lt_one
+  kind: theorem
+  summary: The same Gamma and factorial control holds for the physical symmetric kernels.
+  keywords: [wave-kernel]
+  file: WXZ/SmoothKernelBounds.lean
+  status: internal
+- id: wxz-ham/full-range-physical-solution
+  decl: WXZ.physicalCandidateField_global_solution_of_spectral_bound
+  kind: theorem
+  summary: The constructed physical chaos field solves the global Skorokhod mild equation on the prescribed noise throughout the solvable range.
+  keywords: [solvability]
+  file: WXZ/GlobalSolvability.lean
+  status: internal
+- id: wxz-ham/full-range-unique-solution
+  decl: WXZ.uniqueSolutionOn_iff_lt_one
+  kind: theorem
+  summary: On every positive horizon for H below one, existence with uniqueness against all divergences is equivalent to H above minus one quarter.
+  keywords: [solvability]
+  file: WXZ/GlobalSolvability.lean
+  status: internal
+- id: wxz-ham/full-range-annular-tail
+  decl: WXZ.BrownianTail.ordered_annular_bound_lt_one
+  kind: theorem
+  summary: Annular resolvents have the same sharp cutoff decay below H equal to one.
+  keywords: [brownian-motion]
+  file: WXZ/BrownianAnnulusEstimate.lean
+  status: internal
+- id: wxz-ham/cauchy-riesz-weight
+  decl: WXZ.BrownianModel.cauchy_riesz_weight
+  kind: theorem
+  summary: Averaging the translated singular Riesz density over temporal Cauchy weight costs one fixed constant.
+  keywords: [riesz]
+  file: WXZ/SmoothFrequencyWeight.lean
+  status: internal
+- id: wxz-ham/integrated-smooth-frequency
+  decl: WXZ.BrownianModel.smooth_frequency_comparison
+  kind: theorem
+  summary: After integration in temporal frequency the smooth-branch resolvent moment costs only a constant times the order.
+  keywords: [moment]
+  file: WXZ/WeightedFrequencyGroups.lean
+  status: internal
+- id: wxz-ham/full-range-brownian-comparison
+  decl: WXZ.physicalSymmetricTensor_brownian_comparison_lt_one
+  kind: theorem
+  summary: The full-range signed Brownian comparison has a cubic polynomial loss and preserves the sharp exponential base.
+  keywords: [brownian-motion]
+  file: WXZ/PhysicalBrownianComparison.lean
+  status: internal
+- id: wxz-ham/full-range-sharp-coefficient
+  decl: WXZ.sharp_unit_kernel_bound_lt_one
+  kind: theorem
+  summary: The sharp time-one symmetric coefficient bound holds throughout the solvable range.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/full-range-exact-moments
+  decl: WXZ.solution_exact_moments_lt_one
+  kind: theorem
+  summary: Every global solution on the prescribed noise has finite real moments and the joint sharp logarithmic limit on the full solvable range.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/full-range-moment-corollary
+  decl: WXZ.solution_moment_corollary_lt_one
+  kind: theorem
+  summary: The fixed-order time limit and fixed-positive-time order limit share the same variational constant.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/bcc-physical-variational-value
+  decl: WXZ.BCC.physicalVariationalValue_eq
+  kind: theorem
+  summary: Both BCC physical variational values have the same explicit scaling relative to the WXZ supremum.
+  keywords: [variational-constant]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/bcc-solution-limit
+  decl: WXZ.BCC.solution_limit
+  kind: theorem
+  summary: In dimension one with unit intensity the actual prescribed-noise solution satisfies BCC equation (1.9) on the white and Riesz branches.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/full-range-existence-criterion
+  decl: WXZ.solutionOn_iff_lt_one
+  kind: theorem
+  summary: On a prescribed noise with H below one, a solution exists on a positive horizon exactly when H is above minus one quarter.
+  keywords: [solvability]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/bcc-log-absolute-moment
+  decl: WXZ.BCC.log_absolute_moment
+  kind: theorem
+  summary: The log of the expected absolute power equals the order times the log Lp norm.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
+  status: internal
+- id: wxz-ham/bcc-absolute-moment-limits
+  decl: WXZ.BCC.absolute_moment_limits
+  kind: theorem
+  summary: Both BCC fixed-parameter limits hold for the actual expected absolute p-th power and their stated denominators.
+  keywords: [moment]
+  file: WXZ/SmoothExtension.lean
   status: internal

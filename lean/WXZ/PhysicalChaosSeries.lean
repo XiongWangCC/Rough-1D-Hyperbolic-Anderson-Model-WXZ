@@ -10,11 +10,12 @@ open MeasureTheory Filter
 open scoped ENNReal NNReal Topology
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {H : ℝ} (W : SpatialGaussianField H P)
 
-theorem wienerIto_factorial_majorant {b : ℝ} (hb : 0 ≤ b) (hhi : H < 1/2)
+theorem wienerIto_factorial_majorant {b : ℝ} (hb : 0 ≤ b) (hhi : H < cap)
     (n : ℕ) (f : symmetricSpectralPower H n)
     (h : ‖f‖ ^ 2 ≤ b ^ n / (n.factorial : ℝ) ^ (2*H+2)) :
     ‖spectralWienerIto W hhi n f‖ ≤ (Real.sqrt b)^n / (n.factorial : ℝ) ^ (H+1/2) := by
@@ -40,10 +41,10 @@ private theorem physicalSymmetricEnergy_zero_order (H t x : ℝ) :
 
 /-- A single exponential base majorizes the kernel energies throughout the
 strip, including both t = 0 and the constant zeroth chaos. -/
-private theorem physical_energy_strip_bound (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+private theorem physical_energy_strip_bound (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (T : ℝ≥0) : ∃ b : ℝ, 0 ≤ b ∧ ∀ n (t : ℝ≥0), t ≤ T → ∀ x : ℝ,
       (physicalSymmetricEnergy H n t x).toReal ≤ b^n / (n.factorial : ℝ) ^ (2*H+2) := by
-  obtain ⟨K, hK, hbound⟩ := physicalSymmetricEnergy_gamma_factorial_bounds H hlo hhi
+  obtain ⟨K, hK, hbound⟩ := physicalSymmetricEnergy_bounds_lt_one hlo (hhi.trans_le Fact.out)
   refine ⟨K * (T : ℝ) ^ (2*H+2), by positivity, ?_⟩
   intro n t ht x
   cases n with
@@ -58,7 +59,7 @@ private theorem physical_energy_strip_bound (hlo : -(1/4 : ℝ) < H) (hhi : H < 
     gcongr
     linarith
 
-variable (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+variable (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
 
 /-- The n-th Wiener–Itô integral of the symmetrized physical kernel. -/
 def physicalChaosTerm (n : ℕ) (t : ℝ≥0) (x : ℝ) : Lp ℝ 2 P :=

@@ -9,6 +9,7 @@ open scoped ENNReal
 noncomputable section
 
 namespace WXZ
+variable {cap : ℝ}
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {H : ℝ} (W : SpatialGaussianField H P)
@@ -64,7 +65,7 @@ theorem finiteWickHypercontractivity_of_standardMehler {p : ℝ} (hp : 2 ≤ p)
 
 /-- Wiener–Itô hypercontractivity in every order, conditional only on the critical standard
 Gaussian Mehler contraction for the specified real exponent. -/
-theorem spectralWienerIto_hypercontractivity_of_standardMehler (hhi : H < 1/2)
+theorem spectralWienerIto_hypercontractivity_of_standardMehler (hhi : H < cap)
     {p : ℝ} (hp : 2 ≤ p)
     (hstandard : StandardMehlerL2Bound (Real.sqrt (p-1))⁻¹ (ENNReal.ofReal p))
     (n : ℕ) (f : symmetricSpectralPower H n) :

@@ -144,11 +144,17 @@ theorem physicalOrderedEnergy_dilate {H c : ℝ} (hH : H < 1/2) (hc : 0 < c)
       ENNReal.ofReal (c ^ ((2*H+2)*n)) * physicalOrderedEnergy H n t x := by
   simpa only [physicalOrderedEnergy_eq] using orderedSpectralEnergy_dilate hH hc n t
 
-theorem physicalSymmetricEnergy_dilate {H c : ℝ} (hH : H < 1/2) (hc : 0 < c)
+theorem physicalSymmetricEnergy_dilate_pos {H c : ℝ} (hc : 0 < c)
     (n : ℕ) (t x : ℝ) :
     physicalSymmetricEnergy H n (c*t) x =
       ENNReal.ofReal (c ^ ((2*H+2)*n)) * physicalSymmetricEnergy H n t x := by
-  simpa only [physicalSymmetricEnergy_eq] using symmetrizedSpectralEnergy_dilate hH hc n t
+  simpa only [physicalSymmetricEnergy_eq] using symmetrizedSpectralEnergy_dilate_pos (H := H) hc n t
+
+theorem physicalSymmetricEnergy_dilate {H c : ℝ} (hH : H < 1/2) (hc : 0 < c)
+    (n : ℕ) (t x : ℝ) :
+    physicalSymmetricEnergy H n (c*t) x =
+      ENNReal.ofReal (c ^ ((2*H+2)*n)) * physicalSymmetricEnergy H n t x :=
+  physicalSymmetricEnergy_dilate_pos hc n t x
 
 /-- Gamma and factorial bounds for the symmetrized physical energy, uniformly in space. -/
 theorem physicalSymmetricEnergy_gamma_factorial_bounds (H : ℝ) (hlo : -(1/4 : ℝ) < H)

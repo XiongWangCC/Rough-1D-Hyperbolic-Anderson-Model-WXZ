@@ -13,12 +13,13 @@ open MeasureTheory Set
 open scoped ENNReal InnerProductSpace NNReal
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 variable {H : ℝ} {n : ℕ}
 private abbrev freqMeasure (H : ℝ) (n : ℕ) := Measure.pi (fun _ : Fin n => spectralMeasure H)
 
 /-- Every scalar symmetric spectral kernel pairs real-valuedly against a diagonal kernel. -/
-theorem diagonal_kernel_complex_inner (hH : H < 1/2) (h : spectralSpace H) (f : symmetricSpectralPower H n) :
+theorem diagonal_kernel_complex_inner (hH : H < cap) (h : spectralSpace H) (f : symmetricSpectralPower H n) :
     inner ℂ (spectralDiagonalTensor n h).val f.val = (inner ℝ (spectralDiagonalTensor n h) f : ℂ) := by
   let d := spectralDiagonalTensor n h
   let A := ((innerSL ℂ d.val).restrictScalars ℝ).comp (symmetricSpectralPower H n).subtypeL
@@ -83,7 +84,7 @@ private theorem wave_box_integral
       simp only [waveKernel, indicator_of_notMem hh, Complex.ofReal_zero, zero_mul]
     rw [he, mul_zero]
 
-private theorem spatialInput_integrable_tested {t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+private theorem spatialInput_integrable_tested {t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (x η : ℝ) (d : KernelL2 (Fin n) (spectralMeasure H)) :
     Integrable (fun p : (ℝ × ℝ) × (Fin n → ℝ) =>
       starRingEnd ℂ (d p.2) * (angularPhase η p.1.1 * ((waveKernel (t-p.1.2) (x-p.1.1) : ℂ) *
@@ -147,7 +148,7 @@ private theorem spectral_snoc_ae {G K : (Fin (n+1) → ℝ) → ℂ}
     G ((MeasurableEquiv.piFinSuccAbove _ _).symm p) = K ((MeasurableEquiv.piFinSuccAbove _ _).symm p) at h
   simpa [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv, Fin.insertNth_last'] using h
 
-private theorem tested_output_fubini {t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+private theorem tested_output_fubini {t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (x η : ℝ) (d : KernelL2 (Fin n) (spectralMeasure H)) :
     (∫ q, starRingEnd ℂ (d q) * (∫ z : ℝ, angularPhase η z * ∫ s in Ioc 0 t,
       (waveKernel (t-s) (x-z) : ℂ) * spatialInput n s z q) ∂freqMeasure H n) =
@@ -185,7 +186,7 @@ private theorem tested_output_fubini {t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H
 
 /-- The contraction of a partial physical kernel at the output frequency with a
 diagonal input test, computed entirely from the preceding scalar physical kernels. -/
-theorem physicalPartialCoefficient_contraction {t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalPartialCoefficient_contraction {t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (ht : 0 ≤ t) (x : ℝ) (h : spectralSpace H) (n : ℕ) :
     ∀ᵐ η ∂spectralMeasure H,
       (∫ q, starRingEnd ℂ ((spectralDiagonalTensor n h).val q) *
@@ -220,7 +221,7 @@ theorem physicalPartialCoefficient_contraction {t : ℝ} (hlo : -(1/4 : ℝ) < H
 section Stochastic
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-  (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+  (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
 
 private theorem wick_candidate_value (s z : ℝ) (h : spectralSpace H) (n : ℕ) :
     inner ℝ (wickPowerLp W h n) ((physicalCandidateField W hlo hhi).value s z) = (n.factorial : ℝ) *

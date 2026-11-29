@@ -8,6 +8,7 @@ open scoped NNReal
 set_option backward.isDefEq.respectTransparency false
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 variable {H : ℝ} {n : ℕ}
 
 private abbrev kernelMeasure (H : ℝ) (n : ℕ) := Measure.pi fun _ : Fin n => spectralMeasure H
@@ -113,7 +114,7 @@ private theorem contractionLp_inner (h u : spectralSpace H) (F : partialSpectral
   simp only [hq, RCLike.inner_apply, map_mul]
   ring
 
-private theorem partialGenerator_complex_inner (hH : H < 1/2) (h u : spectralSpace H) (F : partialSpectralPower H n) :
+private theorem partialGenerator_complex_inner (hH : H < cap) (h u : spectralSpace H) (F : partialSpectralPower H n) :
     inner ℂ (partialSpectralGenerator n (h,u)).val F.val =
       (inner ℝ (partialSpectralGenerator n (h,u)) F : ℂ) := by
   let G := partialSpectralGenerator n (h,u)
@@ -134,7 +135,7 @@ private theorem partialGenerator_complex_inner (hH : H < 1/2) (h u : spectralSpa
   exact hd (Submodule.mem_top : F ∈ ⊤)
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-  (W : SpatialGaussianField H P) (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+  (W : SpatialGaussianField H P) (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
 
 theorem physicalVectorChaosCandidate_wick_pair (n : ℕ) (t : ℝ≥0) (x : ℝ) (h u : spectralSpace H) :
     inner ℝ (vectorWickPower W n (h,u)) (physicalVectorChaosCandidate W hlo hhi t x) =
@@ -178,7 +179,9 @@ theorem physicalVectorWickMoment_ae (n : ℕ) (t : ℝ≥0) (x : ℝ) (h : spect
     rw [inner_smul_right, contractionLp_inner, partialGenerator_complex_inner hhi]
     simp [F]
   have he (w : Lp ℂ 2 (spectralMeasure H)) : inner ℂ w Y.val = inner ℂ w Z := by
-    obtain ⟨a,b,rfl⟩ := exists_spectralSpace_decomposition hhi w
+    let := spectralMeasure_temperate_lt_one (hhi.trans_le Fact.out)
+    let := spectralMeasure_finiteOnCompacts_lt_one (hhi.trans_le Fact.out)
+    obtain ⟨a,b,rfl⟩ := spectralSpace_complexification w
     simp only [inner_add_left, inner_smul_left, hw]
   have hzero : inner ℂ (Y.val-Z) (Y.val-Z) = 0 := by rw [inner_sub_right, he, sub_self]
   have heq : Y.val = Z := sub_eq_zero.mp (inner_self_eq_zero.mp hzero)

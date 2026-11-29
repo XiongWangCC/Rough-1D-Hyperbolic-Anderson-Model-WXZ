@@ -39,14 +39,14 @@ private theorem lintegral_coordinate_prod {n : ℕ} (μ : Fin n → Measure ℝ)
           ih, Fin.prod_univ_succ]
 
 /-- The product of n spectral measures has the product spectral density. -/
-theorem pi_spectralMeasure_eq_withDensity {H : ℝ} (hH : H < 1 / 2) (n : ℕ) :
+theorem pi_spectralMeasure_eq_withDensity {H cap : ℝ} (hH : H < cap) (n : ℕ) :
     Measure.pi (fun _ : Fin n => spectralMeasure H) =
       volume.withDensity (fun ξ : Fin n → ℝ => ∏ j, ENNReal.ofReal (spectralDensity H (ξ j))) := by
   apply Measure.pi_eq
   intro s hs
   rw [withDensity_apply _ (MeasurableSet.univ_pi hs), volume_pi, Measure.restrict_pi_pi]
   simp only [spectralMeasure, withDensity_apply']
-  exact lintegral_coordinate_prod _ _ (measurable_density hH)
+  exact lintegral_coordinate_prod _ (fun x => ENNReal.ofReal (spectralDensity H x)) (by unfold spectralDensity; fun_prop)
 
 private theorem measurable_kernelWeight {n : ℕ} (a : ℝ) :
     Measurable (fun η : Fin n → ℝ => kernelWeight a η) := by

@@ -7,6 +7,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped NNReal ENNReal
 namespace WXZ.Occupation
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 open BrownianModel
 
 /-- Near this coordinate point, every probability measure admits real centers
@@ -63,7 +64,7 @@ theorem compact_generator_upper {S : Set CoordinateClosure} (hS : IsCompact S) {
 
 /-- Deterministic local separation at the Dirichlet cost. Its quantifiers
 include all points of the coordinate closure, including diffuse and singular limits. -/
-def LocalDirichletSeparation {H : ℝ} (hH : H < 1/2) (R : ℝ) : Prop :=
+def LocalDirichletSeparation {H : ℝ} (hH : H < cap) (R : ℝ) : Prop :=
   ∀ a > (0:ℝ), ∀ x ≥ (0:ℝ), ∀ r : ℝ,
     (∀ (ι : Type) [Countable ι] (m : ι → ℝ) (g : ι → UnitProfile),
       (∀ j, 0 ≤ m j) → Summable m → (∑' j, m j) ≤ 1 →
@@ -73,7 +74,7 @@ def LocalDirichletSeparation {H : ℝ} (hH : H < 1/2) (R : ℝ) : Prop :=
     ∀ p : CoordinateClosure, x ≤ a * extendedBandFunctional hH R p →
       ∀ ε > (0:ℝ), HasLocalGenerator p (r-ε)
 
-theorem occupation_superlevel_of_local_separation {H : ℝ} (hH : H < 1/2) (R : ℝ)
+theorem occupation_superlevel_of_local_separation {H : ℝ} (hH : H < cap) (R : ℝ)
     (hsep : LocalDirichletSeparation hH R) (i : Fin 2) : OccupationSuperlevelUpper H R i := by
   intro a ha x hx r hcost δ hδ
   let S := {p | x ≤ a * extendedBandFunctional hH R p}

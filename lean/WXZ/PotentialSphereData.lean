@@ -8,6 +8,7 @@ noncomputable section
 open MeasureTheory
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- A real Schwartz potential is admissible when its Fourier transform represents
 an element of the reciprocal-weighted spectral space. -/
@@ -21,7 +22,7 @@ def potentialSpherePairings (H κ : ℝ) (g : UnitProfile) : Set ℝ :=
 
 /-- Every admissible angular spectrum of a real Schwartz potential gives an actual
 Hermitian dual vector, including for singular reciprocal weights. -/
-theorem schwartzPotentialRep_of_memLp {H : ℝ} (hH : H < 1/2) (V : SchwartzMap ℝ ℝ)
+theorem schwartzPotentialRep_of_memLp {H : ℝ} (hH : H < cap) (V : SchwartzMap ℝ ℝ)
     (hm : MemLp (angularSchwartz V) 2 (spectralMeasure (1-H))) :
     ∃ v : dualSpectralSpace H, SchwartzPotentialRep V v := by
   let v := hm.toLp (angularSchwartz V)

@@ -6,6 +6,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped NNReal ENNReal
 namespace WXZ.Occupation
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 theorem represents_full_orbit (μ : ProbabilityMeasure ℝ) :
     RepresentsOrbitFamily (occupationPoint μ) (fun _ : Unit => (1:ℝ≥0)) (fun _ => μ) := by
@@ -15,7 +16,7 @@ theorem represents_full_orbit (μ : ProbabilityMeasure ℝ) :
 
 theorem band_of_represented_family {ι : Type*} {p : CoordinateClosure} {m : ι → ℝ≥0}
     {μ : ι → ProbabilityMeasure ℝ} (hr : RepresentsOrbitFamily p m μ)
-    {H : ℝ} (hH : H < 1/2) (R : ℝ) :
+    {H : ℝ} (hH : H < cap) (R : ℝ) :
     extendedBandFunctional hH R p =
       configurationFunctional H R (fun j => m j • (μ j : Measure ℝ)) := by
   unfold extendedBandFunctional configurationFunctional
@@ -42,7 +43,7 @@ def JointFamilyDirichletRecovery : Prop := ∀ (ι : Type) [Countable ι] (p : C
 /-- Compactified band superlevels need only the existence of orbit decompositions
 and the local lower test at the summed Dirichlet cost of a represented family. -/
 theorem local_separation_of_orbit_decompositions (hr : HasOrbitDecompositions)
-    (hd : JointFamilyDirichletRecovery) {H : ℝ} (hH : H < 1/2) (R : ℝ) :
+    (hd : JointFamilyDirichletRecovery) {H : ℝ} (hH : H < cap) (R : ℝ) :
     LocalDirichletSeparation hH R := by
   intro a ha x hx r hcost p hp ε hε
   obtain ⟨ι,hι,m,μ,hm,h1,hrep⟩ := hr p

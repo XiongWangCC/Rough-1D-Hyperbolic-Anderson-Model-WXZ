@@ -16,6 +16,7 @@ set_option synthInstance.maxHeartbeats 100000
 noncomputable section
 
 namespace WXZ
+variable {cap : ℝ}
 
 variable {H : ℝ} {n : ℕ}
 
@@ -97,7 +98,7 @@ private theorem exists_gram_equiv {ι A B : Type*} [NormedAddCommGroup A] [Inner
   rw [hb] at hr
   exact ⟨LinearIsometryEquiv.ofSurjective U (LinearMap.range_eq_top.mp (top_unique hr)), hU⟩
 
-private theorem exists_vectorSpectralEquiv (hH : H < 1/2) (n : ℕ) :
+private theorem exists_vectorSpectralEquiv (hH : H < cap) (n : ℕ) :
     ∃ U : partialSpectralPower H n ≃ₗᵢ[ℝ] vectorHomogeneousChaos W (spectralSpace H) n,
       ∀ p, U (partialSpectralGenerator n p) = (Real.sqrt (n.factorial : ℝ))⁻¹ • vectorGenerator W n p := by
   refine exists_gram_equiv (A := ↥(partialSpectralPower H n)) (B := ↥(vectorHomogeneousChaos W (spectralSpace H) n))
@@ -108,18 +109,18 @@ private theorem exists_vectorSpectralEquiv (hH : H < 1/2) (n : ℕ) :
 
 /-- Unit-normalized identification of physical spectral coefficients and the
 random Hilbert-valued homogeneous chaos. -/
-def vectorSpectralEquiv (hH : H < 1/2) (n : ℕ) :
+def vectorSpectralEquiv (hH : H < cap) (n : ℕ) :
     partialSpectralPower H n ≃ₗᵢ[ℝ] vectorHomogeneousChaos W (spectralSpace H) n :=
   (exists_vectorSpectralEquiv W hH n).choose
 
 /-- Spectral-space-valued multiple integral with the manuscript's normalization. -/
-def vectorSpectralIntegral (hH : H < 1/2) (n : ℕ) :
+def vectorSpectralIntegral (hH : H < cap) (n : ℕ) :
     partialSpectralPower H n →L[ℝ] ObservableL2 W (spectralSpace H) :=
   Real.sqrt (n.factorial : ℝ) • ((vectorHomogeneousChaos W (spectralSpace H) n).subtypeL.comp
     (vectorSpectralEquiv W hH n).toLinearIsometry.toContinuousLinearMap)
 
 /-- On pure kernels the integral is the scalar Wick power times the free output direction. -/
-theorem vectorSpectralIntegral_generator (hH : H < 1/2) (n : ℕ) (h u : spectralSpace H) :
+theorem vectorSpectralIntegral_generator (hH : H < cap) (n : ℕ) (h u : spectralSpace H) :
     vectorSpectralIntegral W hH n (partialSpectralGenerator n (h,u)) = vectorWickPower W n (h,u) := by
   have hgen := (exists_vectorSpectralEquiv W hH n).choose_spec (h,u)
   have hp : 0 < Real.sqrt (n.factorial : ℝ) := Real.sqrt_pos.mpr (by positivity)
@@ -133,7 +134,7 @@ private theorem inner_scaled_factorial {E : Type*} [NormedAddCommGroup E] [Inner
       (n.factorial : ℝ) * inner ℝ x y := by
   rw [real_inner_smul_left, real_inner_smul_right, ← mul_assoc, ← sq, Real.sq_sqrt (by positivity)]
 
-theorem vectorSpectralIntegral_inner (hH : H < 1/2) (n : ℕ) (f g : partialSpectralPower H n) :
+theorem vectorSpectralIntegral_inner (hH : H < cap) (n : ℕ) (f g : partialSpectralPower H n) :
     inner ℝ (vectorSpectralIntegral W hH n f) (vectorSpectralIntegral W hH n g) =
       (n.factorial : ℝ) * inner ℝ f g := by
   let U := vectorSpectralEquiv W hH n
@@ -145,7 +146,7 @@ private theorem inner_scaled_zero {E : Type*} [NormedAddCommGroup E] [InnerProdu
     (c d : ℝ) (u v : E) (h : inner ℝ u v = 0) : inner ℝ (c • u) (d • v) = 0 := by
   rw [real_inner_smul_left, real_inner_smul_right, h, mul_zero, mul_zero]
 
-theorem vectorSpectralIntegral_cross_inner (hH : H < 1/2) {m n : ℕ} (hmn : m ≠ n)
+theorem vectorSpectralIntegral_cross_inner (hH : H < cap) {m n : ℕ} (hmn : m ≠ n)
     (f : partialSpectralPower H m) (g : partialSpectralPower H n) :
     inner ℝ (vectorSpectralIntegral W hH m f) (vectorSpectralIntegral W hH n g) = 0 :=
   inner_scaled_zero _ _ ((vectorSpectralEquiv W hH m f).val) ((vectorSpectralEquiv W hH n g).val)
@@ -153,7 +154,7 @@ theorem vectorSpectralIntegral_cross_inner (hH : H < 1/2) {m n : ℕ} (hmn : m �
 
 /-- The n-th deterministic kernel of a spectral-space-valued noise observable,
 as a continuous linear function of that observable. -/
-def vectorSpectralCoefficient (hH : H < 1/2) (n : ℕ) :
+def vectorSpectralCoefficient (hH : H < cap) (n : ℕ) :
     ObservableL2 W (spectralSpace H) →L[ℝ] partialSpectralPower H n :=
   (Real.sqrt (n.factorial : ℝ))⁻¹ • (vectorSpectralEquiv W hH n).symm.toLinearIsometry.toContinuousLinearMap.comp
     ((lp.evalCLM ℝ (fun j => ↥(vectorHomogeneousChaos W (spectralSpace H) j)) 2 n).comp
@@ -163,7 +164,7 @@ private theorem scaled_inverse_cancel {A B : Type*} [NormedAddCommGroup A] [Norm
     [NormedAddCommGroup B] [NormedSpace ℝ B] (e : A ≃ₗᵢ[ℝ] B) (c : ℝ) (hc : c ≠ 0) (x : B) :
     c • e (c⁻¹ • e.symm x) = x := by rw [map_smul, e.apply_symm_apply, smul_smul, mul_inv_cancel₀ hc, one_smul]
 
-theorem vectorSpectralIntegral_coefficient (hH : H < 1/2) (n : ℕ) (X : ObservableL2 W (spectralSpace H)) :
+theorem vectorSpectralIntegral_coefficient (hH : H < cap) (n : ℕ) (X : ObservableL2 W (spectralSpace H)) :
     vectorSpectralIntegral W hH n (vectorSpectralCoefficient W hH n X) = (vectorChaosComponents W X n).val := by
   let e := vectorSpectralEquiv W hH n
   let c := Real.sqrt (n.factorial : ℝ)
@@ -176,13 +177,13 @@ private theorem squared_norm_from_inner {A B : Type*} [NormedAddCommGroup A] [In
     (h : inner ℝ u u = c * inner ℝ v v) : ‖u‖^2 = c * ‖v‖^2 := by
   simpa only [real_inner_self_eq_norm_sq] using h
 
-theorem vectorSpectralIntegral_norm_sq (hH : H < 1/2) (n : ℕ) (f : partialSpectralPower H n) :
+theorem vectorSpectralIntegral_norm_sq (hH : H < cap) (n : ℕ) (f : partialSpectralPower H n) :
     ‖vectorSpectralIntegral W hH n f‖^2 = (n.factorial : ℝ) * ‖f‖^2 :=
   squared_norm_from_inner (A := ↥(ObservableL2 W (spectralSpace H))) (B := ↥(partialSpectralPower H n))
     (vectorSpectralIntegral W hH n f) f _ (vectorSpectralIntegral_inner W hH n f f)
 
 /-- Spectral reconstruction and factorial Parseval for all vector-valued observables. -/
-theorem vectorSpectralCoefficient_expansion (hH : H < 1/2) (X : ObservableL2 W (spectralSpace H)) :
+theorem vectorSpectralCoefficient_expansion (hH : H < cap) (X : ObservableL2 W (spectralSpace H)) :
     HasSum (fun n => vectorSpectralIntegral W hH n (vectorSpectralCoefficient W hH n X)) X ∧
     HasSum (fun n => (n.factorial : ℝ) * ‖vectorSpectralCoefficient W hH n X‖^2) (‖X‖^2) := by
   constructor

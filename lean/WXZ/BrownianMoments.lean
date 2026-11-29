@@ -101,12 +101,12 @@ theorem absoluteMoment_envelope {Ω : Type*} [MeasurableSpace Ω]
 squared kernel norm, `D` is the base in `brown_bd`, and the last hypothesis is
 the absolute-moment upper bound furnished by that lemma. The loss `n²` is absorbed
 into an arbitrarily small increase of the exponential rate. -/
-theorem kernel_envelope_of_brownian_moments {Ω : Type*} [MeasurableSpace Ω]
+theorem kernel_envelope_of_brownian_moments {Ω : Type*} {m : ℕ} [MeasurableSpace Ω]
     {μ : Measure Ω} {Y : Ω → ℝ} (hY : Measurable Y) {lamstar : ℝ} (hstar : 0 < lamstar)
     (hexp : ∀ lam : ℝ, 0 < lam → lam < lamstar →
       Integrable (fun ω => Real.exp (lam * Real.sqrt |Y ω|)) μ)
     {D A : ℝ} (hD : 0 < D) (hA : 0 < A) {f : ℕ → ℝ}
-    (hcoef : ∀ n : ℕ, 0 < n → f n ≤ A * (n : ℝ) ^ 2 * D ^ n *
+    (hcoef : ∀ n : ℕ, 0 < n → f n ≤ A * (n : ℝ)^m * D ^ n *
       ((∫ ω, |Y ω| ^ n ∂μ) / (n.factorial : ℝ) ^ 2))
     {r : ℝ} (hr : (4 / lamstar ^ 2) * D < r) :
     ∃ K : ℝ, 0 < K ∧ ∀ n : ℕ, f n ≤ K * r ^ n := by
@@ -120,7 +120,7 @@ theorem kernel_envelope_of_brownian_moments {Ω : Type*} [MeasurableSpace Ω]
   have hq1 : q < 1 := by
     apply (div_lt_iff₀ hrpos).2
     simpa using (lt_div_iff₀ hD).mp hbr
-  obtain ⟨M, hM⟩ := (tendsto_pow_const_mul_const_pow_of_lt_one 2 hq hq1).bddAbove_range
+  obtain ⟨M, hM⟩ := (tendsto_pow_const_mul_const_pow_of_lt_one m hq hq1).bddAbove_range
   let K := max (f 0) (A * C * max M 1)
   refine ⟨K, lt_of_lt_of_le (mul_pos (mul_pos hA hC)
     (lt_of_lt_of_le zero_lt_one (le_max_right _ _))) (le_max_right _ _), fun n => ?_⟩
@@ -130,15 +130,15 @@ theorem kernel_envelope_of_brownian_moments {Ω : Type*} [MeasurableSpace Ω]
   have hn : 0 < n := Nat.pos_of_ne_zero hzero
   have hfac : 0 < (n.factorial : ℝ) ^ 2 := by positivity
   have hnMom := (div_le_iff₀ hfac).2 (hmoment n)
-  have hg : (n : ℝ) ^ 2 * q ^ n ≤ max M 1 :=
+  have hg : (n : ℝ)^m * q ^ n ≤ max M 1 :=
     (hM (Set.mem_range_self n)).trans (le_max_left _ _)
   have hscale : q * r = b * D := div_mul_cancel₀ _ hrpos.ne'
   calc
-    f n ≤ A * (n : ℝ) ^ 2 * D ^ n * (C * b ^ n) :=
+    f n ≤ A * (n : ℝ)^m * D ^ n * (C * b ^ n) :=
       (hcoef n hn).trans (mul_le_mul_of_nonneg_left hnMom (by positivity))
-    _ = (A * C) * ((n : ℝ) ^ 2 * q ^ n) * r ^ n := by
+    _ = (A * C) * ((n : ℝ)^m * q ^ n) * r ^ n := by
       calc
-        _ = A * C * (n : ℝ) ^ 2 * (b * D) ^ n := by rw [mul_pow]; ring
+        _ = A * C * (n : ℝ)^m * (b * D) ^ n := by rw [mul_pow]; ring
         _ = _ := by rw [← hscale, mul_pow]; ring
     _ ≤ (A * C * max M 1) * r ^ n := by
       exact mul_le_mul_of_nonneg_right
@@ -173,18 +173,18 @@ theorem brownian_rate_identity {H G : ℝ} (hH : -1 < H) (hG : 0 < G) :
 
 /-- Keep the exponential parameter free when converting signed Brownian
 moments into an envelope for the squared physical kernels. -/
-theorem coefficient_envelope_of_brownian_comparison {Ω : Type*} [MeasurableSpace Ω]
+theorem coefficient_envelope_of_brownian_comparison {Ω : Type*} {m : ℕ} [MeasurableSpace Ω]
     {μ : Measure Ω} {Y : Ω → ℝ} (hY : Measurable Y) {H D A lamStar : ℝ}
     (hs : 0 < lamStar)
     (hexp : ∀ lam : ℝ, 0 < lam → lam < lamStar →
       Integrable (fun ω => Real.exp (lam * Real.sqrt |Y ω|)) μ)
     (hD : 0 < D) (hA : 0 < A) {raw : ℕ → ℝ}
     (hbrown : ∀ n : ℕ, 0 < n → raw n ≤
-      A * (n : ℝ)^2 / (n.factorial : ℝ)^(2*H+4) * D^n * ∫ ω, (Y ω)^n ∂μ)
+      A * (n : ℝ)^m / (n.factorial : ℝ)^(2*H+4) * D^n * ∫ ω, (Y ω)^n ∂μ)
     {r : ℝ} (hrate : (4 / lamStar^2) * D < r) :
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, raw n ≤ C / (n.factorial : ℝ)^(2*H+2) * r^n := by
   let f (n : ℕ) := raw n * (n.factorial : ℝ) ^ (2 * H + 2)
-  have hcoef (n : ℕ) (hn : 0 < n) : f n ≤ A * (n : ℝ) ^ 2 * D ^ n *
+  have hcoef (n : ℕ) (hn : 0 < n) : f n ≤ A * (n : ℝ)^m * D ^ n *
       ((∫ ω, |Y ω| ^ n ∂μ) / (n.factorial : ℝ) ^ 2) := by
     have hhalf : 0 < lamStar / 2 := by positivity
     have habs := (absoluteMoment_bound_of_sqrt_exp hY hhalf
@@ -195,7 +195,7 @@ theorem coefficient_envelope_of_brownian_comparison {Ω : Type*} [MeasurableSpac
     have hcmp := integral_mono hsigned habs fun ω => by
       simpa only [← abs_pow] using le_abs_self (Y ω ^ n)
     have hfac : 0 < (n.factorial : ℝ) := by positivity
-    have hn' : raw n ≤ A * (n : ℝ) ^ 2 / (n.factorial : ℝ) ^ (2 * H + 4) *
+    have hn' : raw n ≤ A * (n : ℝ)^m / (n.factorial : ℝ) ^ (2 * H + 4) *
         D ^ n * ∫ ω, |Y ω| ^ n ∂μ :=
       (hbrown n hn).trans (mul_le_mul_of_nonneg_left hcmp (by positivity))
     have hsplit : (n.factorial : ℝ) ^ (2 * H + 4) =
@@ -216,14 +216,14 @@ theorem coefficient_envelope_of_brownian_comparison {Ω : Type*} [MeasurableSpac
 `brown_bd`. `raw n` represents the squared time-one symmetrized kernel norm.
 The construction of that kernel and its comparison with the actual Brownian
 occupation variable are separate hypotheses. -/
-theorem coefficient_bound_of_brownian_comparison {Ω : Type*} [MeasurableSpace Ω]
+theorem coefficient_bound_of_brownian_comparison {Ω : Type*} {m : ℕ} [MeasurableSpace Ω]
     {μ : Measure Ω} {Y : Ω → ℝ} (hY : Measurable Y) {H G : ℝ}
     (hH : -(1 / 4 : ℝ) < H) (hG : 0 < G)
     (hexp : ∀ lam : ℝ, 0 < lam → lam < (2 / G) ^ ((1 + H) / 2) →
       Integrable (fun ω => Real.exp (lam * Real.sqrt |Y ω|)) μ)
     {A : ℝ} (hA : 0 < A) {raw : ℕ → ℝ}
     (hbrown : ∀ n : ℕ, 0 < n → raw n ≤
-      A * (n : ℝ) ^ 2 / (n.factorial : ℝ) ^ (2 * H + 4) *
+      A * (n : ℝ)^m / (n.factorial : ℝ) ^ (2 * H + 4) *
       ((2 : ℝ) ^ (H - 1) / (1 + H) ^ (2 + 2 * H)) ^ n * ∫ ω, (Y ω) ^ n ∂μ)
     {δ : ℝ} (hδ : 0 < δ) :
     let K := (1 + 2 * H) / 2 * VariationalConstant.optimizer H G

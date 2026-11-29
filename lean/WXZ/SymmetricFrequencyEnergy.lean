@@ -7,6 +7,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 open BrownianModel
 
 private def permutationMass {n : ℕ} (ω : ℝ) (ξ : Fin n → ℝ) : ℝ≥0∞ :=
@@ -16,7 +17,7 @@ private theorem measurable_permutationMass (n : ℕ) :
     Measurable (Function.uncurry (permutationMass (n := n))) :=
   ((Finset.measurable_sum _ fun σ _ => measurable_frequencyAmplitude σ).norm.pow_const 2).ennreal_ofReal
 
-private theorem spatial_permutationMass {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+private theorem spatial_permutationMass {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (n : ℕ) [NeZero n] (ω : ℝ) :
     (∫⁻ ξ, permutationMass ω ξ ∂Measure.pi (fun _ : Fin n => spectralMeasure H)) =
       ENNReal.ofReal ((2*Real.pi)⁻¹)^n * ENNReal.ofReal (frequencyIntegral H n ω) := by
@@ -31,16 +32,16 @@ private theorem spatial_permutationMass {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : 
   have hm : Measurable (permutationMass (n := n) ω) :=
     (measurable_permutationMass n).comp (f := fun ξ : Fin n → ℝ => (ω,ξ)) (measurable_const.prodMk measurable_id)
   rw [pi_spectralMeasure_eq_withDensity hhi,lintegral_withDensity_eq_lintegral_mul volume
-    (show Measurable (fun ξ : Fin n → ℝ => ∏ j, ENNReal.ofReal (spectralDensity H (ξ j))) from Finset.measurable_prod Finset.univ fun j _ => ((continuous_spectralDensity hhi).measurable.comp (measurable_pi_apply j)).ennreal_ofReal) hm]
+    (show Measurable (fun ξ : Fin n → ℝ => ∏ j, ENNReal.ofReal (spectralDensity H (ξ j))) from Finset.measurable_prod Finset.univ fun j _ => ((spectralDensity_measurable H).comp (measurable_pi_apply j)).ennreal_ofReal) hm]
   simp only [Pi.mul_apply,hd,mul_assoc]
   rw [lintegral_const_mul' _ _ (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)]
   congr 1
-  rw [frequencyIntegral,ofReal_integral_eq_lintegral_ofReal (spatial_frequency_comparison hlo hhi n ω).1
+  rw [frequencyIntegral,ofReal_integral_eq_lintegral_ofReal (spatial_frequency_integrable_lt_one hlo (hhi.trans_le Fact.out) n ω)
     (.of_forall fun ξ => mul_nonneg (hw ξ) (sq_nonneg _))]
   exact lintegral_congr fun ξ => (ENNReal.ofReal_mul (hw ξ)).symm
 
 /-- Integration of the full symmetric time identity against the physical spectrum. -/
-theorem physicalSymmetricEnergy_damped_frequency {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem physicalSymmetricEnergy_damped_frequency {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (n : ℕ) [NeZero n] :
     (∫⁻ t in Ioi (0:ℝ), ENNReal.ofReal (Real.exp (-(2*t))) * physicalSymmetricEnergy H n t 0) =
     ENNReal.ofReal (((2*Real.pi)⁻¹)^(n+1) * ((n.factorial:ℝ)^2)⁻¹) *
@@ -74,7 +75,7 @@ theorem physicalSymmetricEnergy_damped_frequency {H : ℝ} (hlo : -(1/4:ℝ) < H
       exact lintegral_const_mul' _ _ (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
     _ = _ := by
       have hF (ω) : 0 ≤ frequencyIntegral H n ω := integral_nonneg fun ξ => by positivity
-      obtain ⟨_,_,h⟩ := frequency_moment_comparison hlo hhi
+      obtain ⟨_,_,h⟩ := frequency_moment_comparison_lt_one hlo (hhi.trans_le Fact.out)
       rw [← mul_assoc, ofReal_integral_eq_lintegral_ofReal (h n).1 (.of_forall fun ω => div_nonneg (hF ω) (by positivity))]
       congr 1
       · dsimp [a,z]
@@ -88,7 +89,7 @@ theorem physicalSymmetricEnergy_damped_frequency {H : ℝ} (hlo : -(1/4:ℝ) < H
 
 /-- The Gamma-weighted squared norm of the actual time-one symmetric tensor
 equals the full temporal integral in (gamma_id). -/
-theorem symmetricTensor_gamma_frequency {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem symmetricTensor_gamma_frequency {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (n : ℕ) [NeZero n] :
     (1/2:ℝ)^((2*H+2)*n+1) * Real.Gamma ((2*H+2)*n+1) *
       ‖physicalSymmetricTensor hlo hhi zero_le_one n 0‖^2 =
@@ -97,7 +98,7 @@ theorem symmetricTensor_gamma_frequency {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : 
   have hb : 0 < (2*H+2)*(n:ℝ) := mul_pos (by linarith) (Nat.cast_pos.2 (NeZero.pos n))
   have h := physicalSymmetricEnergy_damped_frequency hlo hhi n
   rw [damped_energy_eq_gamma (by linarith : -1 < (2*H+2)*(n:ℝ))
-    (fun t => physicalSymmetricEnergy H n t 0) (fun t ht => by simpa only [mul_one] using physicalSymmetricEnergy_dilate hhi ht n 1 0)] at h
+    (fun t => physicalSymmetricEnergy H n t 0) (fun t ht => by simpa only [mul_one] using physicalSymmetricEnergy_dilate_pos (H := H) ht n 1 0)] at h
   have hg := Real.Gamma_pos_of_pos (show 0 < (2*H+2)*n+1 by linarith)
   have hF (ω) : 0 ≤ frequencyIntegral H n ω := integral_nonneg fun ξ => by positivity
   rw [physicalSymmetricTensor_norm_sq]

@@ -223,12 +223,97 @@ theorem ordered_annular_bound {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) :
       simp only [hb,ht,mul_pow,b]
       ring
 
+/-- On an annulus of inner radius R ≥ 1 the H-density is bounded by
+R^(-2H) times the H=0 density. The n factors recover the full tail exponent. -/
+theorem ordered_annular_bound_lt_one {H : ℝ} (hl : -(1/4:ℝ)<H) (hu : H<1) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (R S : ℝ), 1 ≤ R → R ≤ S →
+      (∫ ξ : Fin n → ℝ, (∏ j, (2:ℝ)/(2+(cumulativeFrequency ξ j)^2))^2
+        ∂Measure.pi (fun _ => (spectralMeasure H).restrict (Ioc (-S) S \ Ioc (-R) R))) ≤
+          C^n * R^(-(2*H+1/2)*(n:ℝ)) := by
+  rcases lt_or_ge H (1/2) with h | h
+  · exact ordered_annular_bound hl h
+  obtain ⟨C,hC,hb⟩ := ordered_annular_bound (H := 0) (by norm_num) (by norm_num)
+  refine ⟨C,hC,fun n R S hR hRS => ?_⟩
+  let B := Ioc (-S) S \ Ioc (-R) R
+  let T := univ.pi fun _ : Fin n => B
+  let F (ξ : Fin n → ℝ) := (∏ j, (2:ℝ)/(2+(cumulativeFrequency ξ j)^2))^2
+  let w (J : ℝ) (ξ : Fin n → ℝ) := ∏ j, spectralDensity J (ξ j)
+  have hT : MeasurableSet T := MeasurableSet.univ_pi fun _ => measurableSet_Ioc.diff measurableSet_Ioc
+  have hm (J : ℝ) : Measurable (fun ξ : Fin n → ℝ => ∏ j, ENNReal.ofReal (spectralDensity J (ξ j))) :=
+    Finset.measurable_prod _ fun j _ => ((spectralDensity_measurable J).comp (measurable_pi_apply j)).ennreal_ofReal
+  have hμ (J : ℝ) (hJ : J<1) : (∫ ξ, F ξ ∂Measure.pi (fun _ => (spectralMeasure J).restrict B)) =
+      ∫ ξ in T, w J ξ * F ξ := by
+    rw [← Measure.restrict_pi_pi,pi_spectralMeasure_eq_withDensity hJ,restrict_withDensity hT,
+      integral_withDensity_eq_integral_toReal_smul
+        (hm J)
+        (.of_forall fun _ => ENNReal.prod_lt_top fun _ _ => ENNReal.ofReal_lt_top)]
+    simp only [w,ENNReal.toReal_prod,ENNReal.toReal_ofReal (spectralDensity_nonneg _ _),smul_eq_mul]
+  have hp : 0 < R := zero_lt_one.trans_le hR
+  have point (ξ : Fin n → ℝ) (hξ : ξ ∈ T) : w H ξ ≤ (R^(-2*H))^n * w 0 ξ := by
+    have hj (j : Fin n) : R ≤ |ξ j| := by
+      have hn := (hξ j (Set.mem_univ j)).2
+      by_contra! hx
+      exact hn ⟨(abs_lt.mp hx).1,(abs_lt.mp hx).2.le⟩
+    change (∏ j, spectralDensity H (ξ j)) ≤ _
+    rw [show (R^(-2*H))^n * w 0 ξ = ∏ j, R^(-2*H)*spectralDensity 0 (ξ j) by
+      simp [w,Finset.prod_mul_distrib]]
+    apply prod_le_prod₀ (fun _ _ => spectralDensity_nonneg _ _)
+    intro j _
+    have hpos := hp.trans_le (hj j)
+    have hz := Real.rpow_le_rpow_of_nonpos hp (hj j) (show -2*H ≤ 0 by linarith)
+    unfold spectralDensity
+    rw [show 1-2*H = 1+(-2*H) by ring,Real.rpow_add hpos,Real.rpow_one]
+    norm_num only [mul_zero,sub_zero,Real.rpow_one]
+    calc
+      _ ≤ (|ξ j| * R^(-2*H))/(2*Real.pi) := by gcongr
+      _ = _ := by ring
+  have hF (ξ : Fin n → ℝ) : 0 ≤ F ξ := sq_nonneg _
+  have hbounded (ξ : Fin n → ℝ) : F ξ ≤ 1 := by
+    dsimp [F]
+    apply pow_le_one₀ (prod_nonneg fun j _ => by positivity) _
+    calc
+      _ ≤ ∏ _j : Fin n, (1:ℝ) := prod_le_prod₀ (fun j _ => by positivity)
+        (fun j _ => (div_le_one (by positivity)).mpr (by nlinarith [sq_nonneg (cumulativeFrequency ξ j)]))
+      _ = _ := by simp
+  have hfmeas : Measurable F := by
+    apply Measurable.pow_const
+    exact Finset.measurable_prod _ fun j _ => measurable_const.div
+      (measurable_const.add (((measurable_pi_apply j).comp
+        (cumulativeFrequency (n := n)).continuous_of_finiteDimensional.measurable).pow_const 2))
+  have hfin : IsFiniteMeasure ((spectralMeasure 0).restrict B) :=
+    BrownianModel.finite_spectral_restriction (H := 0) (cap := 1) (by norm_num)
+      (measurableSet_Ioc.diff measurableSet_Ioc) (diff_subset.trans Ioc_subset_Icc_self)
+  have hf₀ : Integrable F (Measure.pi fun _ => (spectralMeasure 0).restrict B) :=
+    (integrable_const 1).mono_nonneg hfmeas.aestronglyMeasurable (.of_forall hF) (.of_forall hbounded)
+  have hint : IntegrableOn (fun ξ => w 0 ξ * F ξ) T := by
+    rw [← Measure.restrict_pi_pi,pi_spectralMeasure_eq_withDensity (H := 0) (cap := 1) (by norm_num),
+      restrict_withDensity hT,integrable_withDensity_iff_integrable_smul₀'
+        (hm 0).aemeasurable
+        (.of_forall fun _ => ENNReal.prod_lt_top fun _ _ => ENNReal.ofReal_lt_top)] at hf₀
+    simpa only [IntegrableOn,w,ENNReal.toReal_prod,ENNReal.toReal_ofReal (spectralDensity_nonneg _ _),smul_eq_mul] using hf₀
+  have hb' := hb n R S hR hRS
+  change (∫ ξ, F ξ ∂Measure.pi (fun _ => (spectralMeasure 0).restrict B)) ≤ _ at hb'
+  rw [hμ 0 (by norm_num)] at hb'
+  change (∫ ξ, F ξ ∂Measure.pi (fun _ => (spectralMeasure H).restrict B)) ≤ _
+  rw [hμ H hu]
+  calc
+    _ ≤ ∫ ξ in T, (R^(-2*H))^n * (w 0 ξ * F ξ) := by
+      refine integral_mono_of_nonneg (.of_forall fun ξ => mul_nonneg
+        (prod_nonneg fun _ _ => spectralDensity_nonneg _ _) (hF ξ)) (hint.const_mul _) ?_
+      filter_upwards [ae_restrict_mem hT] with ξ hξ
+      simpa only [mul_assoc] using mul_le_mul_of_nonneg_right (point ξ hξ) (hF ξ)
+    _ = (R^(-2*H))^n * (∫ ξ in T, w 0 ξ * F ξ) := integral_const_mul ..
+    _ ≤ _ := by
+      apply (mul_le_mul_of_nonneg_left hb' (by positivity : 0 ≤ (R^(-2*H))^n)).trans_eq
+      rw [mul_left_comm,← Real.rpow_mul_natCast hp.le,←Real.rpow_add hp]
+      congr 2; ring
+
 /-- Uniform sharp tail decay at the actual independent exponential clocks. -/
-theorem killedCutoff_even_tail_bound {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) :
+theorem killedCutoff_even_tail_bound {H cap : ℝ} [Fact (cap ≤ 1)] (hlo : -(1/4:ℝ) < H) (hhi : H < cap) :
     ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) [NeZero n], Even n → ∀ R S : ℝ, 1 ≤ R → R ≤ S →
       (∫ ω, |BrownianModel.killedCutoff H S ω - BrownianModel.killedCutoff H R ω|^n ∂BrownianModel.law) ≤
         C^n * (n.factorial:ℝ)^2 * R^(-(2*H+1/2)*(n:ℝ)) := by
-  obtain ⟨C,hC,h⟩ := ordered_annular_bound hlo hhi
+  obtain ⟨C,hC,h⟩ := ordered_annular_bound_lt_one hlo (hhi.trans_le Fact.out)
   refine ⟨C,hC,?_⟩
   intro n _ hn R S hR hRS
   exact (BrownianModel.killedCutoff_sub_abs_moment_le hhi (by linarith) hRS n hn).trans

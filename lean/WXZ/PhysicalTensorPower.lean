@@ -8,12 +8,13 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 namespace WXZ
-variable {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) (ht : 0 ≤ t)
+variable {cap : ℝ} [Fact (cap ≤ 1)]
+variable {H t : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) (ht : 0 ≤ t)
 
 /-- The ordered tensor has the Fourier transform of the simplex kernel as representative. -/
 def physicalOrderedTensor (n : ℕ) (x : ℝ) : spectralTensorPower H n :=
   ⟨physicalOrderedFourierLp hlo hhi ht n x,
-   mem_spectralTensorPower_of_hermitian hhi _ (physicalOrderedFourierLp_hermitian hlo hhi ht n x)⟩
+   mem_spectralTensorPower_of_lt_one (hhi.trans_le Fact.out) _ (physicalOrderedFourierLp_hermitian hlo hhi ht n x)⟩
 
 /-- The whole permutation average belongs to the closed span of diagonal tensor powers. -/
 def physicalSymmetricTensor (n : ℕ) (x : ℝ) : symmetricSpectralPower H n := by
@@ -47,12 +48,12 @@ theorem physicalSymmetricTensor_norm_sq (n : ℕ) (x : ℝ) :
   kernelL2_norm_sq (physicalSymmetricFourier_memLp hlo hhi ht n x)
 
 /-- Lemma 4.1 with a single constant for both real tensors and all n,t,x. -/
-theorem physicalTensor_gamma_factorial_bounds (H : ℝ) (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) :
+theorem physicalTensor_gamma_factorial_bounds (H : ℝ) (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) :
     ∃ K : ℝ, 0 < K ∧ ∀ (n : ℕ), 1 ≤ n → ∀ (t : ℝ) (ht : 0 ≤ t) (x : ℝ),
       ‖physicalSymmetricTensor hlo hhi ht n x‖^2 ≤ ‖physicalOrderedTensor hlo hhi ht n x‖^2 ∧
       ‖physicalOrderedTensor hlo hhi ht n x‖^2 ≤ K^n * t^((2*H+2)*n) / Real.Gamma ((2*H+2)*n+1) ∧
       ‖physicalOrderedTensor hlo hhi ht n x‖^2 ≤ K^n * t^((2*H+2)*n) / (n.factorial : ℝ)^(2*H+2) := by
-  obtain ⟨K, hK, hbound⟩ := physicalOrderedEnergy_gamma_factorial_bounds H hlo hhi
+  obtain ⟨K, hK, hbound⟩ := physicalOrderedEnergy_bounds_lt_one hlo (hhi.trans_le Fact.out)
   refine ⟨K, hK, fun n hn t ht x => ?_⟩
   obtain ⟨hfin, hg, hf⟩ := hbound n hn t ht x
   rw [physicalOrderedTensor_norm_sq, physicalSymmetricTensor_norm_sq]

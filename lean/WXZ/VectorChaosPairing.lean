@@ -4,11 +4,12 @@ import WXZ.VectorSpectralIntegral
 noncomputable section
 open MeasureTheory
 namespace WXZ
+variable {cap : ℝ}
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {H : ℝ} (W : SpatialGaussianField H P)
 
 /-- Extract one test pairing from any convergent vector-valued multiple-integral expansion. -/
-theorem vectorSpectral_expansion_pairing (hH : H < 1/2) {X : ObservableL2 W (spectralSpace H)}
+theorem vectorSpectral_expansion_pairing (hH : H < cap) {X : ObservableL2 W (spectralSpace H)}
     {f : (n : ℕ) → partialSpectralPower H n}
     (hf : HasSum (fun n => vectorSpectralIntegral W hH n (f n)) X)
     (m : ℕ) (u : partialSpectralPower H m) :
@@ -24,7 +25,7 @@ theorem vectorSpectral_expansion_pairing (hH : H < 1/2) {X : ObservableL2 W (spe
   · exact vectorSpectralIntegral_cross_inner W hH (Ne.symm h) u (f n)
 
 /-- Every convergent vector expansion has the canonical vector spectral coefficients. -/
-theorem vectorSpectralCoefficient_of_hasSum (hH : H < 1/2) {X : ObservableL2 W (spectralSpace H)}
+theorem vectorSpectralCoefficient_of_hasSum (hH : H < cap) {X : ObservableL2 W (spectralSpace H)}
     {f : (n : ℕ) → partialSpectralPower H n}
     (hf : HasSum (fun n => vectorSpectralIntegral W hH n (f n)) X) (m : ℕ) :
     vectorSpectralCoefficient W hH m X = f m := by

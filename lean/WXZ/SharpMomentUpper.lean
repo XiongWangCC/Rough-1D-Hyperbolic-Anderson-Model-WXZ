@@ -1,7 +1,7 @@
 import WXZ.GlobalMomentBounds
 import WXZ.PointwiseInitialVelocity
 import WXZ.BrownianMoments
-import WXZ.VariationalProfileTheorem
+import WXZ.SmoothVariational
 
 /-! From the unit-time symmetric kernel estimate of Lemma 5.4 to the uniform
 upper bound in Proposition 5.1 for the actual physical chaos field. -/
@@ -9,31 +9,32 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal NNReal
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- Exactly the estimate (ieq_claim) at unit time and spatial point zero,
 with the tensor and the variational leading constant of the actual model. -/
-def SharpUnitKernelBound {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) : Prop :=
+def SharpUnitKernelBound {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) : Prop :=
   ∀ δ : ℝ, 0 < δ → ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ,
     ‖physicalSymmetricTensor hlo hhi zero_le_one n 0‖ ^ 2 ≤ C / (n.factorial : ℝ) ^ (2*H+2) *
       (2 * leadingConstant H (variationalSupremum H 1) / (1+2*H) + δ) ^ ((1+2*H)*(n:ℝ))
 
 /-- The Brownian exponential moment and signed-moment comparison in the paper
 imply the sharp coefficient estimate for the physical, symmetrized wave tensor. -/
-theorem sharpUnitKernelBound_of_brownian_comparison {Ω : Type*} [MeasurableSpace Ω]
+theorem sharpUnitKernelBound_of_brownian_comparison {m : ℕ} {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} {Y : Ω → ℝ} (hY : Measurable Y) {H : ℝ}
-    (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+    (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (hexp : ∀ lam : ℝ, 0 < lam → lam < (2 / variationalSupremum H 1)^((1+H)/2) →
       Integrable (fun ω => Real.exp (lam * Real.sqrt |Y ω|)) μ)
     {A : ℝ} (hA : 0 < A) (hbrown : ∀ n : ℕ, 0 < n →
       ‖physicalSymmetricTensor hlo hhi zero_le_one n 0‖^2 ≤
-        A * (n:ℝ)^2 / (n.factorial : ℝ)^(2*H+4) *
+        A * (n:ℝ)^m / (n.factorial : ℝ)^(2*H+4) *
         ((2:ℝ)^(H-1)/(1+H)^(2+2*H))^n * ∫ ω, (Y ω)^n ∂μ) :
     SharpUnitKernelBound hlo hhi := by
   intro δ hδ
-  exact coefficient_bound_of_brownian_comparison hY hlo (variationalConstant_positive_scaling hlo hhi).1
+  exact coefficient_bound_of_brownian_comparison hY hlo (variationalConstant_positive_scaling_lt_one hlo (hhi.trans_le Fact.out)).1
     hexp hA hbrown hδ
 
-private theorem unitChaos_bound {H C B : ℝ} (hlo : -(1/4:ℝ)<H) (hhi : H<1/2)
+private theorem unitChaos_bound {H C B : ℝ} (hlo : -(1/4:ℝ)<H) (hhi : H < cap)
     (hC : 0 < C) (hB : 0 < B) (n : ℕ)
     (h : ‖physicalSymmetricTensor hlo hhi zero_le_one n 0‖^2 ≤
       C/(n.factorial:ℝ)^(2*H+2) * B^((1+2*H)*(n:ℝ))) :
@@ -62,7 +63,7 @@ private theorem scale_rpow_half {H p : ℝ} (hlo : -(1/4:ℝ)<H) (hp : 2 ≤ p) 
     _ = _ := by rw [← Real.rpow_mul hp₀, ← Real.rpow_mul ht₀, h₁,h₂,Real.sqrt_eq_rpow]
 
 universe u
-variable {H : ℝ} (hlo : -(1/4:ℝ)<H) (hhi : H<1/2)
+variable {H : ℝ} (hlo : -(1/4:ℝ)<H) (hhi : H < cap)
 variable {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
 private theorem scaled_unitChaos (W : SpatialGaussianField H P) (n : ℕ) (t : ℝ≥0) (x : ℝ) :
@@ -167,7 +168,7 @@ theorem physicalMoment_sharp_upper (hcoef : SharpUnitKernelBound hlo hhi)
       lpNorm ((physicalCandidateField W hlo hhi).sample t x) (ENNReal.ofReal p) P ≤
         C * Real.exp ((leadingConstant H (variationalSupremum H 1) + ε) * MomentLimits.scale H (p,t)) := by
   have hd : 0 < 1+2*H := by linarith
-  have hG := (variationalConstant_positive_scaling hlo hhi).1
+  have hG := (variationalConstant_positive_scaling_lt_one hlo (hhi.trans_le Fact.out)).1
   have hK : 0 < leadingConstant H (variationalSupremum H 1) := by
     unfold leadingConstant VariationalConstant.optimizer
     exact mul_pos (div_pos hd (by norm_num)) (Real.rpow_pos_of_pos (div_pos (Real.sqrt_pos.mpr hG) (by linarith)) _)

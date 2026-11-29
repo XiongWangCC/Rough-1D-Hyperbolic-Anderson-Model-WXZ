@@ -9,10 +9,11 @@ open MeasureTheory Filter
 open scoped NNReal ENNReal Topology
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 universe u
 
 variable {H : ℝ} {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-  (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+  (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
 
 private theorem physicalMomentExponent {p : ℝ} (hp : 2 ≤ p) : Fact (1 ≤ ENNReal.ofReal p) :=
   ⟨by rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal (by linarith)⟩
@@ -54,7 +55,7 @@ theorem physicalChaosLp_tail_kernels {p : ℝ} (hp : 2 ≤ p) (t : ℝ≥0) (x :
 
 /-- The finite-tail estimate (ham_tail), with indices strictly above N and
 up to M inclusive. The constant is uniform also in p and in the noise model. -/
-theorem physicalChaosLp_tail {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) :
+theorem physicalChaosLp_tail {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
       (W : SpatialGaussianField H P) {p : ℝ} (hp : 2 ≤ p) (t : ℝ≥0) (x : ℝ) {N M : ℕ}, N ≤ M →
       letI := physicalMomentExponent hp
@@ -74,7 +75,7 @@ theorem physicalChaosLp_tail {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) 
 
 /-- Proposition 4.2. The chaos criterion holds globally, the prescribed noise
 has a unique global solution, and its p-norm satisfies (ham_up). -/
-theorem physicalRoughMomentProposition {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) :
+theorem physicalRoughMomentProposition {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
       (W : SpatialGaussianField H P),
       let u := physicalCandidateField W hlo hhi
@@ -95,7 +96,7 @@ theorem IsSkorokhodSolutionOn.sample_ae_physical {T : ℝ≥0∞} {δ : Gaussian
     (t : ℝ≥0) (x : ℝ) (ht : (t : ℝ≥0∞) < T) :
     v.sample t x =ᵐ[P] (physicalCandidateField W hlo hhi).sample t x := by
   let u := physicalCandidateField W hlo hhi
-  have he := hv.equalOnHorizon ((physicalCandidateField_global_solution W hlo hhi).restrictHorizon
+  have he := hv.equalOnHorizon ((physicalCandidateField_global_solution_of_spectral_bound W hlo hhi).restrictHorizon
     hv.horizon_pos le_top) t x t.2 (by simpa using ht)
   have hv' : ⇑(v.value t x) =ᵐ[P] v.sample t x := (v.memLp t x).coeFn_toLp
   have hu' : ⇑(u.value t x) =ᵐ[P] u.sample t x := (u.memLp t x).coeFn_toLp
@@ -141,7 +142,7 @@ theorem IsSkorokhodSolutionOn.physicalLp_uniform {T : ℝ≥0∞} {δ : Gaussian
 
 /-- The same constant depending only on H works for all local and global
 solutions, with arbitrary realizations of the divergence of the given noise. -/
-theorem physicalRoughMomentBound_all_solutions {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) :
+theorem physicalRoughMomentBound_all_solutions {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
       (W : SpatialGaussianField H P) {T : ℝ≥0∞} {δ : GaussianDivergence W} {v : SquareIntegrableField P},
       IsSkorokhodSolutionOn T W δ v → ∀ {p : ℝ}, 2 ≤ p → ∀ (t : ℝ≥0) (x : ℝ), (t : ℝ≥0∞) < T →

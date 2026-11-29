@@ -28,10 +28,15 @@ theorem measurable_symmetrizedSpectralKernel (n : ℕ) :
   exact (measurable_orderedSpectralKernel n).comp
     (measurable_fst.prodMk (Measurable.of_eval (fun i => (measurable_pi_apply (σ i)).comp measurable_snd)))
 
-theorem symmetrizedSpectralEnergy_dilate {H c : ℝ} (hH : H < 1/2) (hc : 0 < c) (n : ℕ) (t : ℝ) :
+theorem symmetrizedSpectralEnergy_dilate_pos {H c : ℝ} (hc : 0 < c) (n : ℕ) (t : ℝ) :
     spectralSquareEnergy H (symmetrizedSpectralKernel n (c*t)) =
       ENNReal.ofReal (c ^ ((2*H+2)*n)) * spectralSquareEnergy H (symmetrizedSpectralKernel n t) := by
   rw [show symmetrizedSpectralKernel n (c*t) = _ from funext (symmetrizedSpectralKernel_dilate hc n t)]
-  exact spectralSquareEnergy_dilate hH hc _
+  exact spectralSquareEnergy_dilate_pos hc _
+
+theorem symmetrizedSpectralEnergy_dilate {H c : ℝ} (hH : H < 1/2) (hc : 0 < c) (n : ℕ) (t : ℝ) :
+    spectralSquareEnergy H (symmetrizedSpectralKernel n (c*t)) =
+      ENNReal.ofReal (c ^ ((2*H+2)*n)) * spectralSquareEnergy H (symmetrizedSpectralKernel n t) :=
+  symmetrizedSpectralEnergy_dilate_pos hc n t
 
 end WXZ

@@ -15,7 +15,7 @@ variable {H : ℝ}
 
 /-- Proposition 5.1 conditional on the sharp unit-time coefficient bound. The constant for
 the upper estimate is chosen before the noise, the solution, time, position and moment order. -/
-theorem sharpMomentBounds_of_unitKernel (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem sharpMomentBounds_of_unitKernel {cap : ℝ} [Fact (cap ≤ 1)] (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (hcoef : SharpUnitKernelBound hlo hhi) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
       (W : SpatialGaussianField H P) {δ : GaussianDivergence W} {f : SquareIntegrableField P},
@@ -34,14 +34,15 @@ theorem sharpMomentBounds_of_unitKernel (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
   · simpa only [← toReal_eLpNorm, eLpNorm_congr_ae (hf.sample_ae_physical W hlo hhi t x ht)]
       using hupper W hp t x
 
-/-- The joint limit for a given noise follows from the unit-time kernel estimate alone. -/
-theorem momentTheoremFor_of_unitKernel {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
-    [IsProbabilityMeasure P] (W : SpatialGaussianField H P)
-    (hcoef : ∀ (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2), SharpUnitKernelBound hlo hhi) :
-    MomentTheoremFor W := by
-  intro hlo hhi δ f hf
+/-- On any admissible spectral range, it suffices to establish the unit-time
+kernel bound at this one H for the given solution. -/
+theorem exactMoments_of_sharpUnitKernel {cap : ℝ} [Fact (cap ≤ 1)]
+    {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    (W : SpatialGaussianField H P) (hlo : -(1/4:ℝ)<H) (hhi : H<cap)
+    (hcoef : SharpUnitKernelBound hlo hhi) {δ : GaussianDivergence W} {f : SquareIntegrableField P}
+    (hf : IsSkorokhodSolutionOn ⊤ W δ f) : ExactMomentAsymptotics H f := by
   let G := variationalSupremum H 1
-  obtain ⟨hpos, hvar, _⟩ := variationalConstant_positive_scaling hlo hhi
+  obtain ⟨hpos, hvar, _⟩ := variationalConstant_positive_scaling_lt_one hlo (hhi.trans_le Fact.out)
   refine ⟨?_, G, hpos, hvar, ?_⟩
   · intro p t x hp ht
     let s : ℝ≥0 := ⟨t,ht⟩
@@ -50,8 +51,16 @@ theorem momentTheoremFor_of_unitKernel {Ω : Type u} [MeasurableSpace Ω] {P : M
   · intro x
     apply MomentLimits.jointLimit_of_exp_bounds
     intro ε hε
-    obtain ⟨C, hC, hb⟩ := sharpMomentBounds_of_unitKernel.{u} hlo hhi (hcoef hlo hhi) hε
+    obtain ⟨C, hC, hb⟩ := sharpMomentBounds_of_unitKernel.{u} hlo hhi hcoef hε
     exact ⟨C, hC, fun p t hp ht => hb W hf hp ⟨t,ht⟩ x⟩
+
+/-- The joint limit for a given noise follows from the unit-time kernel estimate alone. -/
+theorem momentTheoremFor_of_unitKernel {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] (W : SpatialGaussianField H P)
+    (hcoef : ∀ (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2), SharpUnitKernelBound hlo hhi) :
+    MomentTheoremFor W := by
+  intro hlo hhi δ f hf
+  exact exactMoments_of_sharpUnitKernel W hlo hhi (hcoef hlo hhi) hf
 
 /-- Both fixed-parameter limits for the same solution under the coefficient estimate used
 for its joint limit. The variational witness is shared by both conclusions. -/

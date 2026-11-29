@@ -13,6 +13,7 @@ open MeasureTheory
 open scoped NNReal ENNReal
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 private theorem spatialPhase_eq_prod {n : ℕ} (ξ y : Fin n → ℝ) :
     spatialPhase ξ y = ∏ j, angularPhase (ξ j) (y j) := by
@@ -57,7 +58,7 @@ theorem integral_prod_spatialFourier {n : ℕ} {μ : Measure ℝ} [SigmaFinite �
 /-- A pure tensor tests the ordered physical kernel even after full
 symmetrization. The sole Fourier input is the one-variable character identity. -/
 theorem spectralDiagonalTensor_inner_physical_of_phase {H t : ℝ}
-    (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) (ht : 0 ≤ t)
+    (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) (ht : 0 ≤ t)
     (h : spectralSpace H) (hi : Integrable h.val (spectralMeasure H))
     {V : ℝ → ℝ} (hv : ∀ y, (∫ ξ, starRingEnd ℂ (h.val ξ) * angularPhase ξ y ∂spectralMeasure H) =
       (V y : ℂ)) (n : ℕ) (x : ℝ) :
@@ -92,7 +93,7 @@ Picard series whenever the noise direction has an integrable spectrum whose
 character integral is the prescribed potential. -/
 theorem expectation_wickExponential_eq_potentialPicard_of_phase
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {H : ℝ}
-    (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+    (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (h : spectralSpace H) (hi : Integrable h.val (spectralMeasure H))
     {V : ℝ → ℝ} (hv : ∀ y, (∫ ξ, starRingEnd ℂ (h.val ξ) * angularPhase ξ y ∂spectralMeasure H) =
       (V y : ℂ)) (t : ℝ≥0) (x : ℝ) :
@@ -107,7 +108,7 @@ theorem expectation_wickExponential_eq_potentialPicard_of_phase
 the Wick pairing equals its physical Picard coefficient, with no additional
 factorial or Fourier constant. -/
 theorem SchwartzPotentialRep.inner_diagonal_eq_potentialPicardTerm {H t : ℝ}
-    (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) {V : SchwartzMap ℝ ℝ}
+    (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) {V : SchwartzMap ℝ ℝ}
     {v : dualSpectralSpace H} (hv : SchwartzPotentialRep V v) (ht : 0 ≤ t) (n : ℕ) (x : ℝ) :
     inner ℝ (spectralDiagonalTensor n (dualSpectralToNoise H v))
       (physicalSymmetricTensor hlo hhi ht n x) = potentialPicardTerm V n t x :=
@@ -118,7 +119,7 @@ theorem SchwartzPotentialRep.inner_diagonal_eq_potentialPicardTerm {H t : ℝ}
 actual stochastic solution and the admissible Schwartz potential. -/
 theorem SchwartzPotentialRep.expectation_wickExponential_eq_potentialPicard
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {H : ℝ}
-    (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+    (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     {V : SchwartzMap ℝ ℝ} {v : dualSpectralSpace H} (hv : SchwartzPotentialRep V v)
     (t : ℝ≥0) (x : ℝ) :
     (∫ ω, (physicalCandidateField W hlo hhi).sample t x ω *

@@ -6,6 +6,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 namespace WXZ.BrownianModel
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 theorem integrable_clock_pow (i : Fin 2) (n : ℕ) : Integrable (fun ω => (clock i ω)^n) law := by
   apply (clock_law i).integrable_fun_comp (f := fun x : ℝ => x^n)
@@ -22,24 +23,24 @@ theorem integrable_clock_pow (i : Fin 2) (n : ℕ) : Integrable (fun ω => (cloc
 
 /-- All absolute moments of the two-path cutoff at independent clocks exist before
 the cutoff is removed. -/
-theorem integrable_killedCutoff_abs_pow {H R : ℝ} (hH : H < 1/2) (hR : 0 < R) (n : ℕ) :
+theorem integrable_killedCutoff_abs_pow {H R : ℝ} (hH : H < cap) (hR : 0 < R) (n : ℕ) :
     Integrable (fun ω => |killedCutoff H R ω|^n) law := by
   have hI : IndepFun (clock 0) (clock 1) law :=
     independent.indepFun (show Sum.inr (0:Fin 2) ≠ (Sum.inr (1:Fin 2) : Index) by simp)
   have hpow := hI.comp (measurable_id.pow_const n) (measurable_id.pow_const n)
   have hprod := hpow.integrable_mul (integrable_clock_pow 0 n) (integrable_clock_pow 1 n)
-  let C := 1 / Real.pi * R ^ (2-2*H)
+  let C := Occupation.bandMass H R
   refine (hprod.const_mul (C^n)).mono' ((continuous_abs.measurable.comp (measurable_killedCutoff H R)).pow_const n).aestronglyMeasurable ?_
   filter_upwards [clock_pos_ae 0, clock_pos_ae 1] with ω h0 h1
   have hb : |killedCutoff H R ω| ≤ C * clock 0 ω * clock 1 ω :=
-    (Complex.abs_re_le_norm _).trans (Occupation.interaction_norm_le hH hR h0.le h1.le _ _)
+    (Complex.abs_re_le_norm _).trans (Occupation.interaction_norm_le_mass hH hR h0.le h1.le _ _)
   have hh := pow_le_pow_left₀ (abs_nonneg _) hb n
   simpa [Pi.mul_apply, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (abs_nonneg (killedCutoff H R ω)) n),
     mul_pow, mul_assoc, Function.comp_def] using hh
 
 /-- At finite positive cutoff the stopped interaction has absolute moments of all
 finite nonnegative real orders, including noninteger orders below one. -/
-theorem integrable_killedCutoff_abs_rpow {H R p : ℝ} (hH : H < 1/2) (hR : 0 < R)
+theorem integrable_killedCutoff_abs_rpow {H R p : ℝ} (hH : H < cap) (hR : 0 < R)
     (hp : 0 ≤ p) : Integrable (fun ω => |killedCutoff H R ω|^p) law := by
   apply integrable_norm_rpow_of_le (measurable_killedCutoff H R).aestronglyMeasurable hp
     (Nat.cast_nonneg ⌈p⌉₊) (Nat.le_ceil p)

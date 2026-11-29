@@ -1,3 +1,4 @@
+import WXZ.SmoothSpectrum
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.Complex.Trigonometric
@@ -80,4 +81,57 @@ theorem interaction_norm_le {H R s t : ℝ} (hH : H < 1/2) (hR : 0 < R)
     show 2 - 2*H = (1-2*H) + 1 by ring, Real.rpow_add_one hR.ne']
   apply le_of_eq
   ring
+end WXZ.Occupation
+
+namespace WXZ.BrownianModel
+open Set MeasureTheory
+open scoped ENNReal ComplexConjugate
+variable {cap : ℝ} [Fact (cap ≤ 1)]
+theorem finite_spectral_restriction {H R : ℝ} (hH : H < cap) {B : Set ℝ}
+    (hm : MeasurableSet B) (hb : B ⊆ Icc (-R) R) :
+    IsFiniteMeasure ((spectralMeasure H).restrict B) := by
+  apply isFiniteMeasure_restrict.2
+  rw [spectralMeasure, withDensity_apply _ hm]
+  exact ((hasFiniteIntegral_iff_ofReal (.of_forall fun x => spectralDensity_nonneg H x)).1
+    ((spectralDensity_integrableOn_Icc (hH.trans_le Fact.out) (-R) R).mono_set hb).hasFiniteIntegral).ne
+
+theorem band_interaction {H R : ℝ} (hH : H < cap) (hR : 0 ≤ R)
+    (p q : ℝ → ℝ) (s t : ℝ) :
+    Occupation.interaction H R p q s t = ∫ ξ in Ioc (-R) R,
+      Occupation.multiplier p s ξ * conj (Occupation.multiplier q t ξ) ∂spectralMeasure H := by
+  rw [Occupation.interaction, intervalIntegral.integral_of_le (by linarith), spectralMeasure,
+    restrict_withDensity measurableSet_Ioc,integral_withDensity_eq_integral_toReal_smul
+      (spectralDensity_measurable H).ennreal_ofReal (.of_forall fun _ => ENNReal.ofReal_lt_top),
+    Complex.real_smul, ← integral_const_mul]
+  apply integral_congr_ae
+  exact .of_forall fun ξ => by
+    dsimp only
+    rw [ENNReal.toReal_ofReal (spectralDensity_nonneg _ _), Complex.real_smul]
+    unfold spectralDensity
+    push_cast
+    ring
+
+end WXZ.BrownianModel
+
+namespace WXZ.Occupation
+open MeasureTheory Set
+/-- The mass of the frequency cutoff, finite even for an integrable
+Riesz singularity at the origin. -/
+def bandMass (H R : ℝ) := ((spectralMeasure H).restrict (Ioc (-R) R)).real univ
+
+theorem interaction_norm_le_mass {H cap R s t : ℝ} [Fact (cap ≤ 1)] (hu : H<cap)
+    (hR : 0<R) (hs : 0≤s) (ht : 0≤t) (p q : ℝ → ℝ) :
+    ‖interaction H R p q s t‖ ≤ bandMass H R * s * t := by
+  let ν := (spectralMeasure H).restrict (Ioc (-R) R)
+  let : IsFiniteMeasure ν := BrownianModel.finite_spectral_restriction hu measurableSet_Ioc Ioc_subset_Icc_self
+  rw [BrownianModel.band_interaction hu hR.le]
+  apply (norm_integral_le_integral_norm _).trans
+  have h := integral_mono_of_nonneg (μ := ν)
+    (.of_forall fun ξ => norm_nonneg (multiplier p s ξ * starRingEnd ℂ (multiplier q t ξ)))
+    (integrable_const (s*t)) (.of_forall fun ξ => by
+      dsimp only
+      rw [norm_mul,Complex.norm_conj]
+      exact mul_le_mul (multiplier_norm_le p hs ξ) (multiplier_norm_le q ht ξ) (norm_nonneg _) hs)
+  exact h.trans_eq (by simp [bandMass,ν,smul_eq_mul,mul_assoc])
+
 end WXZ.Occupation

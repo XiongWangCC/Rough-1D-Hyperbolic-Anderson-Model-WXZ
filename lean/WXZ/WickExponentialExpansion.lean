@@ -12,6 +12,7 @@ noncomputable section
 open MeasureTheory Filter Polynomial
 open scoped Topology NNReal
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- The exponential generating function of the variance-adjusted real
 Hermite polynomials, evaluated at unit parameter. -/
@@ -111,7 +112,7 @@ theorem wickPowerLp_hasSum_wickExponential (h : spectralSpace H) :
   exact he ▸ hs.of_norm.hasSum
 
 /-- All orders of the Wiener–Itô expansion with the WXZ factorial normalization. -/
-theorem wickExponential_spectral_hasSum (hH : H < 1/2) (h : spectralSpace H) :
+theorem wickExponential_spectral_hasSum (hH : H < cap) (h : spectralSpace H) :
     HasSum (fun n : ℕ => spectralWienerIto W hH n ((n.factorial : ℝ)⁻¹ • spectralDiagonalTensor n h))
       (wickExponentialL2 W h) := by
   simpa only [map_smul, spectralWienerIto_diagonal] using wickPowerLp_hasSum_wickExponential W h
@@ -140,7 +141,7 @@ theorem integral_wickExponential_mul_wickPower (h k : spectralSpace H) (n : ℕ)
 
 /-- Pairing with a general convergent chaos expansion cancels the factorial,
 leaving the unscaled inner products of the deterministic kernels with h⊗n. -/
-theorem wickExponential_pairing_hasSum (hH : H < 1/2) (h : spectralSpace H)
+theorem wickExponential_pairing_hasSum (hH : H < cap) (h : spectralSpace H)
     {X : Lp ℝ 2 P} {f : (n : ℕ) → symmetricSpectralPower H n}
     (hf : HasSum (fun n => spectralWienerIto W hH n (f n)) X) :
     HasSum (fun n => inner ℝ (spectralDiagonalTensor n h) (f n))
@@ -154,7 +155,7 @@ theorem wickExponential_pairing_hasSum (hH : H < 1/2) (h : spectralSpace H)
 
 /-- The actual solution sample tested by the Wick exponential is the scalar
 sum of its physical kernel pairings. Both factors in the expectation are in L². -/
-theorem physicalCandidateField_wickExponential_hasSum (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem physicalCandidateField_wickExponential_hasSum (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (h : spectralSpace H) (t : ℝ≥0) (x : ℝ) :
     HasSum (fun n => inner ℝ (spectralDiagonalTensor n h) (physicalSymmetricTensor hlo hhi t.2 n x))
       (∫ ω, (physicalCandidateField W hlo hhi).sample t x ω * wickExponential W h ω ∂P) := by

@@ -8,22 +8,23 @@ noncomputable section
 open MeasureTheory Filter Topology
 open scoped ENNReal
 namespace WXZ.BrownianModel
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
-private theorem cutoff_memLp_two {H : ℝ} (hH : H < 1/2) (R : ℝ) :
+private theorem cutoff_memLp_two {H : ℝ} (hH : H < cap) (R : ℝ) :
     MemLp (killedCutoff H (max 1 R)) 2 law := by
   apply (memLp_two_iff_integrable_sq (measurable_killedCutoff ..).aestronglyMeasurable).2
   simpa only [sq_abs] using integrable_killedCutoff_abs_pow hH
     (lt_of_lt_of_le zero_lt_one (le_max_left 1 R)) 2
 
 /-- The radii below one are extended constantly to index the cutoff by the real atTop filter. -/
-def cutoffL2 {H : ℝ} (hH : H < 1/2) (R : ℝ) : Lp ℝ 2 law :=
+def cutoffL2 {H : ℝ} (hH : H < cap) (R : ℝ) : Lp ℝ 2 law :=
   (cutoff_memLp_two hH R).toLp _
 
-theorem cutoffL2_ae {H : ℝ} (hH : H < 1/2) (R : ℝ) :
+theorem cutoffL2_ae {H : ℝ} (hH : H < cap) (R : ℝ) :
     ⇑(cutoffL2 hH R) =ᵐ[law] killedCutoff H (max 1 R) :=
   (cutoff_memLp_two hH R).coeFn_toLp
 
-theorem cutoffL2_dist_sq {H R S : ℝ} (hH : H < 1/2) (hR : 1 ≤ R) (hS : 1 ≤ S) :
+theorem cutoffL2_dist_sq {H R S : ℝ} (hH : H < cap) (hR : 1 ≤ R) (hS : 1 ≤ S) :
     dist (cutoffL2 hH S) (cutoffL2 hH R) ^ 2 =
       ∫ ω, |killedCutoff H S ω - killedCutoff H R ω|^2 ∂law := by
   rw [dist_eq_norm, ← real_inner_self_eq_norm_sq, L2.inner_def]
@@ -35,7 +36,7 @@ theorem cutoffL2_dist_sq {H R S : ℝ} (hH : H < 1/2) (hR : 1 ≤ R) (hS : 1 ≤
   rw [hsub]
   simp [Pi.sub_apply, hs, hr, sq]
 
-theorem cutoffL2_cauchy {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) :
+theorem cutoffL2_cauchy {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap) :
     CauchySeq (cutoffL2 hhi) := by
   obtain ⟨C, _, h⟩ := BrownianTail.killedCutoff_even_tail_bound hlo hhi
   apply Metric.cauchySeq_iff'.2
@@ -53,14 +54,14 @@ theorem cutoffL2_cauchy {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) :
   nlinarith [hb.trans_lt hsmall, dist_nonneg (x := cutoffL2 hhi S) (y := cutoffL2 hhi R)]
 
 /-- The full-frequency stopped random variable in the concrete product probability space. -/
-def stoppedInteraction {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) : Lp ℝ 2 law :=
+def stoppedInteraction {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap) : Lp ℝ 2 law :=
   (cauchySeq_tendsto_of_complete (cutoffL2_cauchy hlo hhi)).choose
 
-theorem tendsto_stoppedInteraction {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) :
+theorem tendsto_stoppedInteraction {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap) :
     Tendsto (cutoffL2 hhi) atTop (𝓝 (stoppedInteraction hlo hhi)) :=
   (cauchySeq_tendsto_of_complete (cutoffL2_cauchy hlo hhi)).choose_spec
 
-theorem killedCutoff_memLp_nat {H R : ℝ} (hhi : H < 1/2) (hR : 0 < R)
+theorem killedCutoff_memLp_nat {H R : ℝ} (hhi : H < cap) (hR : 0 < R)
     (n : ℕ) [NeZero n] : MemLp (killedCutoff H R) n law := by
   apply (integrable_norm_rpow_iff (measurable_killedCutoff ..).aestronglyMeasurable
     (by exact_mod_cast NeZero.ne n) (by simp)).1
@@ -68,7 +69,7 @@ theorem killedCutoff_memLp_nat {H R : ℝ} (hhi : H < 1/2) (hR : 0 < R)
 
 /-- Equation (ieq_tail_Y) for the full stopped interaction, with one constant
 for all radii and positive even orders. Integrability is included explicitly. -/
-theorem stoppedInteraction_even_tail {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2) :
+theorem stoppedInteraction_even_tail {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap) :
     ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) [NeZero n], Even n → ∀ {R : ℝ}, 1 ≤ R →
       let f := fun ω => |stoppedInteraction hlo hhi ω - killedCutoff H R ω|^n
       Integrable f law ∧ (∫ ω, f ω ∂law) ≤

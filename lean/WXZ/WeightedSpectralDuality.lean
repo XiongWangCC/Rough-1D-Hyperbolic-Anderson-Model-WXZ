@@ -170,7 +170,7 @@ theorem spectralMultiplierEquiv_symm_ae (H : ℝ) (g : Lp ℂ 2 (spectralMeasure
     show 1-2*H+(2*H-1)=0 by ring, Real.rpow_zero, one_smul]
 
 /-- Exactly the Hermitian reciprocal-weighted representatives map to the real noise space. -/
-theorem spectralMultiplier_mem_iff_hermitian {H : ℝ} (hH : H < 1/2) (F : Lp ℂ 2 (spectralMeasure (1-H))) :
+theorem spectralMultiplier_mem_iff_hermitian {H cap : ℝ} [Fact (cap ≤ 1)] (hH : H < cap) (F : Lp ℂ 2 (spectralMeasure (1-H))) :
     spectralMultiplier H F ∈ spectralSpace H ↔ ∀ᵐ ξ ∂volume, F (-ξ) = starRingEnd ℂ (F ξ) := by
   rw [mem_spectralSpace_iff_hermitian hH, show (∀ᵐ ξ ∂spectralMeasure H,
     (spectralMultiplier H F) (-ξ) = starRingEnd ℂ (spectralMultiplier H F ξ)) ↔
@@ -195,7 +195,7 @@ private theorem mem_comapIsometry {E G : Type*} [NormedAddCommGroup E] [NormedSp
     [NormedAddCommGroup G] [NormedSpace ℝ G] (e : E ≃ₗᵢ[ℝ] G) (K : Submodule ℝ G) (v : E) :
     v ∈ K.comap e.toLinearEquiv.toLinearMap ↔ e v ∈ K := Iff.rfl
 
-theorem mem_dualSpectralSpace_iff {H : ℝ} (hH : H < 1/2) (F : Lp ℂ 2 (spectralMeasure (1-H))) :
+theorem mem_dualSpectralSpace_iff {H cap : ℝ} [Fact (cap ≤ 1)] (hH : H < cap) (F : Lp ℂ 2 (spectralMeasure (1-H))) :
     F ∈ dualSpectralSpace H ↔ ∀ᵐ ξ ∂volume, F (-ξ) = starRingEnd ℂ (F ξ) :=
   (mem_comapIsometry (spectralMultiplierEquiv H) (spectralSpace H) F).trans
     ((congrArg (· ∈ spectralSpace H) (spectralMultiplierEquiv_apply H F)).to_iff.trans
@@ -431,7 +431,7 @@ private theorem projection_mem_dualAwayTests (H : ℝ) {v : Lp ℂ 2 (spectralMe
 
 /-- Density of real physical Schwartz tests whose Fourier transforms are compactly
 supported away from the origin, including the whole regime H ≤ 0. -/
-theorem closure_dualAwayFourierTests {H : ℝ} (hH : H < 1/2) :
+theorem closure_dualAwayFourierTests {H cap : ℝ} [Fact (cap ≤ 1)] (hH : H < cap) :
     closure (dualAwayFourierTests H) = (dualSpectralSpace H : Set (Lp ℂ 2 (spectralMeasure (1-H)))) := by
   have hnoise : IsClosed (spectralSpace H : Set (Lp ℂ 2 (spectralMeasure H))) := Submodule.isClosed_topologicalClosure _
   have hc : IsClosed (dualSpectralSpace H : Set (Lp ℂ 2 (spectralMeasure (1-H)))) :=
@@ -533,14 +533,14 @@ theorem integrable_spectral_dual_product (H : ℝ) (v : Lp ℂ 2 (spectralMeasur
   linear_combination (norm := ring) ‖v ξ‖ * ‖g ξ‖ * hrec
 
 /-- Original complex-valued unweighted Fourier pairing for Hermitian data. -/
-theorem dualSpectralToFunctional_complex {H : ℝ} (hH : H < 1/2) (v : dualSpectralSpace H) (g : spectralSpace H) :
+theorem dualSpectralToFunctional_complex {H cap : ℝ} [Fact (cap ≤ 1)] (hH : H < cap) (v : dualSpectralSpace H) (g : spectralSpace H) :
     ((dualSpectralToFunctional H v g : ℝ) : ℂ) = ((2*Real.pi : ℝ)⁻¹ : ℂ) *
       ∫ ξ, v.val ξ * starRingEnd ℂ (g.val ξ) := by
   let Z := fun ξ => v.val ξ * starRingEnd ℂ (g.val ξ)
   have hi := integrable_spectral_dual_product H v.val g.val
   have hZ : (fun ξ => starRingEnd ℂ (Z ξ)) =ᵐ[volume] fun ξ => Z (-ξ) := by
     have hv := (mem_dualSpectralSpace_iff hH _).mp v.property
-    have hg := (spectral_ae_eq_iff hH).mp ((mem_spectralSpace_iff_hermitian hH _).mp g.property)
+    have hg := (equivalent_spectral_ae H).mp (spectralSpace_hermitian g)
     filter_upwards [hv,hg] with ξ hv hg
     simp [Z,hv,hg]
   have hreal : ((∫ ξ, Z ξ).re : ℂ) = ∫ ξ, Z ξ := Complex.conj_eq_iff_re.mp (by

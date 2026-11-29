@@ -5,8 +5,9 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal ComplexConjugate
 namespace WXZ.BrownianModel
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
-theorem selfCutoff_eq_band_norm {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R)
+theorem selfCutoff_eq_band_norm {H R : ℝ} (hH : H < cap) (hR : 0 ≤ R)
     (s : ℝ) (i : Fin 2) (ω : Sample) :
     selfCutoff H R s i ω = ∫ ξ in Ioc (-R) R, ‖Occupation.multiplier (realPath i ω) s ξ‖^2 ∂spectralMeasure H := by
   rw [selfCutoff,band_interaction hH hR]
@@ -17,7 +18,7 @@ theorem selfCutoff_eq_band_norm {H R : ℝ} (hH : H < 1/2) (hR : 0 ≤ R)
   rfl
 
 /-- Pathwise bound at all deterministic nonnegative times, on the finite band. -/
-theorem cutoff_sqrt_le_self {H R s t : ℝ} (hH : H < 1/2) (hR : 0 ≤ R)
+theorem cutoff_sqrt_le_self {H R s t : ℝ} (hH : H < cap) (hR : 0 ≤ R)
     (hs : 0 ≤ s) (ht : 0 ≤ t) (ω : Sample) :
     Real.sqrt |cutoff H R s t ω| ≤
       (Real.sqrt (selfCutoff H R s 0 ω) + Real.sqrt (selfCutoff H R t 1 ω))/2 := by
@@ -50,7 +51,7 @@ theorem measurable_singleStoppedExp (H R a : ℝ) : Measurable (singleStoppedExp
     (Occupation.measurable_interaction hp hp measurable_const measurable_snd measurable_snd)).sqrt.const_mul a).exp
 
 /-- Use the single-path killed bound with half the double-path parameter. -/
-theorem stoppedSubcriticalIntegrability_of_self {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem stoppedSubcriticalIntegrability_of_self {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (hband : ∀ {R : ℝ}, 1 ≤ R → ∀ {b : ℝ}, 0 < b → b < (2/variationalSupremum H 1)^((1+H)/2)/2 →
       ∀ i : Fin 2, Integrable (fun ω => Real.exp (b*Real.sqrt (selfCutoff H R (clock i ω) i ω))) law) :
     StoppedSubcriticalIntegrability hlo hhi := by

@@ -8,6 +8,7 @@ open scoped Topology ENNReal NNReal
 set_option backward.isDefEq.respectTransparency false
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 private theorem integral_sq_add {α : Type*} [MeasurableSpace α] (μ : Measure α) (f g : Lp ℂ 2 μ) :
     ∫ x, ‖f x + g x‖ ^ 2 ∂μ = ‖f + g‖ ^ 2 := by
@@ -92,7 +93,7 @@ theorem continuous_physicalSymmetricFourier_at_frequency (n : ℕ) (ξ : Fin n �
     · fun_prop
     · exact (symKernel_one_continuous n).comp (by fun_prop)
 
-variable {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+variable {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
 
 private theorem continuous_physicalSymmetricTensor_norm_sq (n : ℕ) :
     Continuous (fun p : ℝ≥0 × ℝ => ‖physicalSymmetricTensor hlo hhi p.1.2 n p.2‖^2) := by
@@ -110,7 +111,7 @@ private theorem continuous_physicalSymmetricTensor_norm_sq (n : ℕ) :
       | succ n =>
         have hpos : 0 < (2*H+2)*((n:ℝ)+1) := mul_pos hb (by positivity)
         simp [physicalSymmetricEnergy_eq, spectralSquareEnergy, symKernel_time_zero, Real.zero_rpow hpos.ne']
-    · have hd := physicalSymmetricEnergy_dilate hhi (NNReal.coe_pos.mpr (pos_of_ne_zero ht)) n 1 0
+    · have hd := physicalSymmetricEnergy_dilate_pos (H := H) (NNReal.coe_pos.mpr (pos_of_ne_zero ht)) n 1 0
       rw [mul_one] at hd
       rw [hd, ENNReal.toReal_mul, ENNReal.toReal_ofReal (show 0 ≤ (t:ℝ)^((2*H+2)*n) from Real.rpow_nonneg t.2 _)]
   have hc : Continuous (fun p : ℝ≥0 × ℝ =>

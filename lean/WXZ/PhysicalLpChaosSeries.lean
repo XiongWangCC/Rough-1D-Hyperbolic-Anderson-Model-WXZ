@@ -9,10 +9,11 @@ noncomputable section
 open MeasureTheory Filter
 open scoped NNReal ENNReal Topology
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 universe u
 
-variable {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+variable {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
 
 private theorem physicalChaosL2_majorant :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
@@ -127,7 +128,7 @@ theorem physicalChaosLpTerm_tsum_ae (t : ℝ≥0) (x : ℝ) :
   exact he.trans hsample
 
 theorem physicalCandidateField_memLp (W : SpatialGaussianField H P) (hlo : -(1/4 : ℝ) < H)
-    (hhi : H < 1/2) (hp : 2 ≤ p)
+    (hhi : H < cap) (hp : 2 ≤ p)
     (hc : StandardMehlerL2Bound (Real.sqrt (p-1))⁻¹ (ENNReal.ofReal p)) (t : ℝ≥0) (x : ℝ) :
     MemLp ((physicalCandidateField W hlo hhi).sample t x) (ENNReal.ofReal p) P := by
   have := chaosLpFact hp

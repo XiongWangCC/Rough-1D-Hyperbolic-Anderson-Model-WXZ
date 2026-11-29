@@ -1,7 +1,7 @@
 import WXZ.PotentialSphere
 import WXZ.PotentialSpectralValue
 import WXZ.SquaredProfilePairing
-import WXZ.VariationalProfileTheorem
+import WXZ.SmoothVariational
 
 /-! Optimize the physical Schrödinger variational value first on a fixed
 dual-norm sphere of real Schwartz potentials, then over its squared radius. -/
@@ -10,6 +10,7 @@ noncomputable section
 open MeasureTheory Set
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- The values Λ(V) on a sphere of squared dual norm κ. -/
 def potentialSphereValues (H κ : ℝ) : Set ℝ :=
@@ -27,27 +28,27 @@ private theorem schwartzValue_lub (V : SchwartzMap ℝ ℝ) :
   potentialSpectralValue_isLUB V.continuous.aestronglyMeasurable (.of_forall fun x =>
     SchwartzMap.norm_le_seminorm ℝ V x)
 
-private theorem sphereProfile_lub {H κ : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+private theorem sphereProfile_lub {H κ : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (hκ : 0 < κ) :
     IsLUB (variationalPayoffs H (Real.sqrt κ)) (κ^(1/(1+H)) * variationalSupremum H 1) := by
-  obtain ⟨_,hG,_⟩ := variationalConstant_positive_scaling hlo hhi
+  obtain ⟨_,hG,_⟩ := variationalConstant_positive_scaling_lt_one hlo (hhi.trans_le Fact.out)
   have h₁ : IsLUB (variationalPayoffs H 1) (variationalSupremum H 1) := by
     simpa only [variationalPayoffs, one_mul] using hG.2
   have he : (Real.sqrt κ)^(2/(1+H)) = κ^(1/(1+H)) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hκ.le]
     congr 1
     ring
-  rw [variationalPayoffs_eq_image hlo hhi (Real.sqrt_pos.mpr hκ) hG.1, ← he]
+  rw [variationalPayoffs_eq_image_of_rep hlo (Real.sqrt_pos.mpr hκ) hG.1, ← he]
   exact h₁.mul_left (Real.rpow_nonneg (Real.sqrt_nonneg _) _)
 
 /-- Exchange the least upper bounds over physical potentials and unit Sobolev
 profiles, using the exact norm of the physical pairing on each dual sphere. -/
 theorem potentialSphereValues_isLUB_of_pairings {H κ : ℝ} (hlo : -(1/4 : ℝ) < H)
-    (hhi : H < 1/2) (hκ : 0 < κ)
+    (hhi : H < cap) (hκ : 0 < κ)
     (hpair : ∀ (g : UnitProfile) (f : spectralSpace H), RepresentsSquaredProfile H g f →
       IsLUB (potentialSpherePairings H κ g) (Real.sqrt κ * ‖f‖)) :
     IsLUB (potentialSphereValues H κ) (κ^(1/(1+H)) * variationalSupremum H 1) := by
-  obtain ⟨_,hG,_⟩ := variationalConstant_positive_scaling hlo hhi
+  obtain ⟨_,hG,_⟩ := variationalConstant_positive_scaling_lt_one hlo (hhi.trans_le Fact.out)
   have hP := sphereProfile_lub hlo hhi hκ
   constructor
   · rintro _ ⟨V,v,hv,hn,rfl⟩
@@ -64,7 +65,7 @@ theorem potentialSphereValues_isLUB_of_pairings {H κ : ℝ} (hlo : -(1/4 : ℝ)
     rintro _ ⟨V,v,hv,hn,rfl⟩
     exact sub_le_iff_le_add.mp (((schwartzValue_lub V).1 ⟨g,rfl⟩).trans (hb ⟨V,v,hv,hn,rfl⟩))
 
-private theorem radius_pos_of_value_pos {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+private theorem radius_pos_of_value_pos {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     {V : SchwartzMap ℝ ℝ} {v : dualSpectralSpace H} (hv : SchwartzPotentialRep V v)
     (hpos : 0 < potentialSpectralValue V) : 0 < ‖v‖^2 := by
   apply sq_pos_of_pos (norm_pos_iff.mpr ?_)
@@ -72,7 +73,7 @@ private theorem radius_pos_of_value_pos {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi 
   apply hpos.not_ge
   apply (schwartzValue_lub V).2
   rintro _ ⟨g,rfl⟩
-  obtain ⟨f,hf⟩ := (variationalConstant_positive_scaling hlo hhi).2.1.1 g
+  obtain ⟨f,hf⟩ := (variationalConstant_positive_scaling_lt_one hlo (hhi.trans_le Fact.out)).2.1.1 g
   have hz := dualSpectralToFunctional_squaredProfile H 0 V hv hf
   have hzero : dualSpectralToFunctional H 0 f = 0 := by
     change (dualSpectralToFunctional H).toLinearEquiv 0 f = 0
@@ -113,12 +114,12 @@ private theorem radiusProfile_le {H κ A b : ℝ} (hA : 0 < A)
 
 /-- The global potential optimization from the fixed-radius spectral suprema;
 the upper envelope reaches its maximum at a strictly positive squared radius. -/
-theorem positivePotentialValues_isLUB_of_spheres {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem positivePotentialValues_isLUB_of_spheres {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (hs : ∀ κ : ℝ, 0 < κ → IsLUB (potentialSphereValues H κ)
       (κ^(1/(1+H))*variationalSupremum H 1)) :
     IsLUB (positivePotentialValues H) (leadingConstant H (variationalSupremum H 1)) := by
   let G := variationalSupremum H 1
-  have hG : 0 < G := (variationalConstant_positive_scaling hlo hhi).1
+  have hG : 0 < G := (variationalConstant_positive_scaling_lt_one hlo (hhi.trans_le Fact.out)).1
   have hm := VariationalConstant.isGreatest_profile hlo hG
   constructor
   · rintro _ ⟨V,v,hv,hz,rfl⟩
@@ -135,13 +136,13 @@ theorem positivePotentialValues_isLUB_of_spheres {H : ℝ} (hlo : -(1/4 : ℝ) <
 
 /-- On each positive squared dual-norm sphere the physical spectral values have
 the sharp supremum κ^(1/(1+H)) G_H. -/
-theorem potentialSphereValues_isLUB {H κ : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2)
+theorem potentialSphereValues_isLUB {H κ : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap)
     (hκ : 0 < κ) :
     IsLUB (potentialSphereValues H κ) (κ^(1/(1+H)) * variationalSupremum H 1) :=
   potentialSphereValues_isLUB_of_pairings hlo hhi hκ (potentialSpherePairings_isLUB hhi κ hκ)
 
 /-- Lemma 5.3 for the physical Schwartz potentials and the manuscript variational constant. -/
-theorem common_C {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < 1/2) :
+theorem common_C {H : ℝ} (hlo : -(1/4 : ℝ) < H) (hhi : H < cap) :
     sSup (positivePotentialValues H) = leadingConstant H (variationalSupremum H 1) := by
   have h := positivePotentialValues_isLUB_of_spheres hlo hhi (fun _ => potentialSphereValues_isLUB hlo hhi)
   exact h.csSup_eq h.nonempty

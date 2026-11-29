@@ -9,6 +9,7 @@ noncomputable section
 open MeasureTheory Set
 
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- Translating a real Schwartz potential contributes only the angular Fourier phase. -/
 theorem angularSchwartz_translate (V : SchwartzMap ℝ ℝ) (a ξ : ℝ) :
@@ -26,7 +27,7 @@ theorem angularSchwartz_translate (V : SchwartzMap ℝ ℝ) (a ξ : ℝ) :
   ring
 
 /-- A translated test has an admissible dual representative with the original norm. -/
-theorem SchwartzPotentialRep.translate {H : ℝ} (hH : H < 1/2) {V : SchwartzMap ℝ ℝ}
+theorem SchwartzPotentialRep.translate {H : ℝ} (hH : H < cap) {V : SchwartzMap ℝ ℝ}
     {v : dualSpectralSpace H} (hv : SchwartzPotentialRep V v) (a : ℝ) :
     ∃ w : dualSpectralSpace H,
       SchwartzPotentialRep (SchwartzMap.compSubConstCLM ℝ a V) w ∧ ‖w‖ = ‖v‖ := by

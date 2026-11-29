@@ -1,4 +1,4 @@
-import WXZ.WaveSpectralTests
+import WXZ.SpectralReflection
 import WXZ.CandidateSecondTensor
 
 /-! Product spectral tests and the real form of the complex spectral inner product. -/
@@ -6,58 +6,34 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 open MeasureTheory
 namespace WXZ
+variable {cap : ℝ}
 variable {H : ℝ}
 
-private theorem spectral_induction (hH : H < 1/2) (Q : Lp ℂ 2 (spectralMeasure H) → Prop)
-    (hclosed : IsClosed {f | Q f}) (h0 : Q 0)
-    (ha : ∀ f g, Q f → Q g → Q (f+g)) (hs : ∀ c : ℝ, ∀ f, Q f → Q (c • f))
-    (ht : ∀ φ : SchwartzMap ℝ ℝ, Q (testVector hH φ).val) (f : spectralSpace H) : Q f.val := by
-  have hf := (le_of_eq (spectralSpace_eq_schwartz_test_closure hH)) f.property
-  apply closure_minimal (t := {f | Q f}) (s := (Submodule.span ℝ (Set.range (fun φ : SchwartzMap ℝ ℝ => (testVector hH φ).val)) : Set _)) _ hclosed hf
-  intro g hg
-  induction hg using Submodule.span_induction with
-  | mem g h => obtain ⟨φ,rfl⟩ := h; exact ht φ
-  | zero => exact h0
-  | add f g _ _ hf hg => exact ha f g hf hg
-  | smul c f _ hf => exact hs c f hf
-
-private theorem test_complex_inner_real (hH : H < 1/2) (φ ψ : SchwartzMap ℝ ℝ) :
-    (inner ℂ (testVector hH φ).val (testVector hH ψ).val).im = 0 := by
-  rw [L2.inner_def]
-  let A := fun a => angularSchwartz ψ a * starRingEnd ℂ (angularSchwartz φ a)
-  have he : (fun a => inner ℂ ((testVector hH φ).val a) ((testVector hH ψ).val a)) =ᵐ[spectralMeasure H] A := by
-    filter_upwards [testVector_ae hH φ, testVector_ae hH ψ] with a hf hg
-    rw [hf, hg, ← angularSchwartz_apply, ← angularSchwartz_apply, RCLike.inner_apply]
-  rw [integral_congr_ae he]
-  have hh (a : ℝ) : A (-a) = starRingEnd ℂ (A a) := by simp [A, angularSchwartz_neg]
-  have h := hermitian_superposition_real hH hh 0
-  simpa [angularPhase] using (congrArg Complex.im h).symm
-
-theorem spectral_complex_inner (hH : H < 1/2) (f g : spectralSpace H) :
+/-- The complex inner product of two real spectral directions is real. -/
+theorem spectralSpace_complex_inner (f g : spectralSpace H) :
     inner ℂ f.val g.val = (inner ℝ f g : ℂ) := by
-  have hz (φ : SchwartzMap ℝ ℝ) : (inner ℂ (testVector hH φ).val g.val).im = 0 := by
-    apply spectral_induction hH (fun v => (inner ℂ (testVector hH φ).val v).im = 0)
-      (isClosed_eq (by fun_prop) continuous_const) (by simp) _ _ (test_complex_inner_real hH φ) g
-    · intro u v hu hv; simp [inner_add_right, hu, hv]
-    · intro c u hu
-      have e : (c : ℂ) • u = c • u := Lp.ext (by
-        filter_upwards [Lp.coeFn_smul (c : ℂ) u, Lp.coeFn_smul c u] with x hc hr
-        rw [hc, hr]; exact Complex.coe_smul _ _)
-      rw [← e, inner_smul_right]; simp [hu]
-  have him : (inner ℂ f.val g.val).im = 0 := by
-    apply spectral_induction hH (fun v => (inner ℂ v g.val).im = 0)
-      (isClosed_eq (by fun_prop) continuous_const) (by simp) _ _ hz f
-    · intro u v hu hv; simp [inner_add_left, hu, hv]
-    · intro c u hu
-      have e : (c : ℂ) • u = c • u := Lp.ext (by
-        filter_upwards [Lp.coeFn_smul (c : ℂ) u, Lp.coeFn_smul c u] with x hc hr
-        rw [hc, hr]; exact Complex.coe_smul _ _)
-      rw [← e, inner_smul_left]; simp [hu]
+  let q := fun x : ℝ => inner ℂ (f.val x) (g.val x)
+  have he : (∫ x, q x ∂spectralMeasure H) = starRingEnd ℂ (∫ x, q x ∂spectralMeasure H) := by
+    rw [← integral_conj]
+    calc
+      _ = ∫ x, q (-x) ∂spectralMeasure H :=
+        ((spectral_neg_preserving H).integral_comp (Homeomorph.neg ℝ).measurableEmbedding q).symm
+      _ = _ := by
+        apply integral_congr_ae
+        filter_upwards [spectralSpace_hermitian f,spectralSpace_hermitian g] with x hf hg
+        dsimp only [q]; simp [hf,hg,RCLike.inner_apply]
   apply Complex.ext
   · change (inner ℂ f.val g.val).re = (↑(inner ℝ f.val g.val) : ℂ).re
-    rw [Complex.ofReal_re, L2.inner_def, L2.inner_def]
+    rw [Complex.ofReal_re,L2.inner_def,L2.inner_def]
     exact (integral_re (L2.integrable_inner (𝕜 := ℂ) f.val g.val)).symm
-  · simpa using him
+  · have h := congrArg Complex.im he
+    change (∫ x, q x ∂spectralMeasure H).im = _
+    rw [Complex.ofReal_im]
+    simp only [Complex.conj_im] at h
+    linarith
+
+theorem spectral_complex_inner (hH : H < cap) (f g : spectralSpace H) :
+    inner ℂ f.val g.val = (inner ℝ f g : ℂ) := spectralSpace_complex_inner f g
 
 section
 variable {μ : Measure ℝ}
@@ -98,7 +74,7 @@ def symmetricSpectralPair (f g : spectralSpace H) :
     Lp ℂ 2 ((spectralMeasure H).prod (spectralMeasure H)) :=
   (1/2 : ℝ) • (spectralOuter f.val g.val + spectralOuter g.val f.val)
 
-private theorem symmetricSpectralPair_gram (hH : H < 1/2) (f g h k : spectralSpace H) :
+private theorem symmetricSpectralPair_gram (hH : H < cap) (f g h k : spectralSpace H) :
     2 * inner ℝ (symmetricSpectralPair f g) (symmetricSpectralPair h k) =
       inner ℝ f h * inner ℝ g k + inner ℝ f k * inner ℝ g h := by
   have gram (a b c d : spectralSpace H) :

@@ -9,11 +9,12 @@ open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 
 namespace WXZ
+variable {cap : ℝ}
 
 variable {H : ℝ} {n : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (W : SpatialGaussianField H P)
 
-theorem spectralWienerIto_zero_diagonal (hH : H < 1/2) (f : spectralSpace H) :
+theorem spectralWienerIto_zero_diagonal (hH : H < cap) (f : spectralSpace H) :
     spectralWienerIto W hH 0 (spectralDiagonalTensor 0 f) = unitField P := by
   rw [spectralWienerIto_diagonal]
   apply Lp.ext
@@ -22,14 +23,14 @@ theorem spectralWienerIto_zero_diagonal (hH : H < 1/2) (f : spectralSpace H) :
   change (unitField P) ω = 1 at hu
   simp [hf, hu, wickPower, Hermite.varianceHermite]
 
-theorem spectralWienerIto_one_diagonal (hH : H < 1/2) (f : spectralSpace H) :
+theorem spectralWienerIto_one_diagonal (hH : H < cap) (f : spectralSpace H) :
     spectralWienerIto W hH 1 (spectralDiagonalTensor 1 f) = W.isometry f := by
   rw [spectralWienerIto_diagonal]
   apply Lp.ext
   filter_upwards [wickPowerLp_ae W f 1, W.realizes f] with ω hf hw
   simp [hf, wickPower, Hermite.varianceHermite, hw]
 
-theorem spectralWienerIto_two_diagonal (hH : H < 1/2) (f : spectralSpace H) :
+theorem spectralWienerIto_two_diagonal (hH : H < cap) (f : spectralSpace H) :
     spectralWienerIto W hH 2 (spectralDiagonalTensor 2 f) =
       secondWienerIto W (symmetricHilbertPair (spectralSpace H) f f) := by
   refine (spectralWienerIto_diagonal W hH 2 f).trans (Eq.trans ?_ (secondWienerIto_pair W f f).symm)
@@ -44,7 +45,7 @@ private theorem diagonal_continuous_ext {F : Type*} [NormedAddCommGroup F] [Norm
     symmetricSpectralPower_dense) (by rintro _ ⟨f, rfl⟩; exact h f)
 
 /-- Degree zero consists of the constants, with scalar one represented by the empty product. -/
-theorem spectralWienerIto_zero_equiv (hH : H < 1/2) :
+theorem spectralWienerIto_zero_equiv (hH : H < cap) :
     ∃ e : symmetricSpectralPower H 0 ≃ₗᵢ[ℝ] ℝ, (∀ h, e (spectralDiagonalTensor 0 h) = 1) ∧
       ∀ f, spectralWienerIto W hH 0 f = e f • unitField P := by
   obtain ⟨u, hu⟩ := exists_symmetricSpectralPower_isometry hH 0 (fun _ => (1 : ℝ))
@@ -60,7 +61,7 @@ theorem spectralWienerIto_zero_equiv (hH : H < 1/2) :
   exact fun f => DFunLike.congr_fun eqn f
 
 /-- Degree one recovers the isonormal isometry on the full noise Hilbert space. -/
-theorem spectralWienerIto_one_equiv (hH : H < 1/2) :
+theorem spectralWienerIto_one_equiv (hH : H < cap) :
     ∃ e : symmetricSpectralPower H 1 ≃ₗᵢ[ℝ] spectralSpace H,
       (∀ h, e (spectralDiagonalTensor 1 h) = h) ∧
       ∀ f, spectralWienerIto W hH 1 f = W.isometry (e f) := by
@@ -135,7 +136,7 @@ private theorem secondWienerIto_inner (f g : SymmetricHilbertSquare (spectralSpa
 set_option maxHeartbeats 2000000 in
 /-- The order-two construction intertwines the complete diagonal-power model and
 the existing completed symmetric Hilbert square used in the obstruction argument. -/
-theorem spectralWienerIto_two_compat (hH : H < 1/2) :
+theorem spectralWienerIto_two_compat (hH : H < cap) :
     ∃ e : symmetricSpectralPower H 2 ≃ₗᵢ[ℝ] SymmetricHilbertSquare (spectralSpace H),
       (∀ h, e (spectralDiagonalTensor 2 h) = symmetricHilbertPair (spectralSpace H) h h) ∧
       ∀ f, spectralWienerIto W hH 2 f = secondWienerIto W (e f) := by

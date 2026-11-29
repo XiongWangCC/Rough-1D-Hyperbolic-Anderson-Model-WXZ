@@ -84,7 +84,7 @@ cor_mom	root	thm_mom	767-791	Specialize to each fixed real p≥2 and each fixed 
 smooth_test_spectrum	analysis	spectral_threshold spectral	793-798,1052-1073	Temperate spectrum and Schwartz test integrability for H<1, physical white endpoint energy.
 smooth_profile_scaling	analysis	smooth_test_spectrum	793-798	Square-profile Fourier energy and half-gradient normalization including the physical white value.
 smooth_kernel_series	analysis	smooth_test_spectrum four_ker	793-798	Uniform shifted multiplier bound and ordered time simplex give factorial-squared energies on bounded time strips.
-smooth_extension	extension	thm_ham thm_mom cor_mom smooth_profile_scaling smooth_kernel_series BCC22	793-798	Separate comparison with BCC22 Thm 1.6 and spatial normalization for 1/2≤H<1.
+smooth_extension	extension	thm_ham thm_mom cor_mom smooth_global_solution smooth_sharp_moments smooth_bcc_comparison	793-798	Verified full-range solvability, joint and fixed-parameter moment asymptotics, and the BCC22 one-dimensional conclusion.
 ker_scale	analysis	four_ker spectral	2599-2607	Exact dilation in time and frequency for ordered kernels.
 coeff_scale	analysis	ker_scale	3066-3075	Symmetrization commutes with dilation, giving exact coefficient scaling.
 spectral_threshold	analysis	spectral	957-979	Integrability at the origin and at infinity, with strict threshold.
@@ -96,4 +96,12 @@ remark_critical	remark	prop_exp lem_brown unit_potential_kernel_rate lower upper
 rem_order	remark	def_sol wave rem_vel	1535-1565	Time convolution before divergence. For H≤0 the instantaneous wave kernel fails the spectral integrability test.
 rmk_loc-time	remark	brownian lem_tail_Y	1715-1728	Uniform cutoff bound and the reason for a two-path limit.
 rem_vel	remark	construct four_ker chaos_iso	2823-2845	Pointwise initial velocity vanishes when H>0, but the tested velocity is essential for −1/4<H≤0. Also labelled rem_init.
-BCC22	external-and-proof	-	793-798	BCC22 Theorem 1.6 under its own covariance assumptions, white endpoint and normalization crosswalk.
+BCC22	literature	-	793-798	BCC22 Theorem 1.6 and equations (1.7)–(1.9) specify the one-dimensional white and Riesz normalization at unit noise intensity.
+smooth_riesz_covariance	proof	smooth_test_spectrum occupation_band_kernel	793-798	Gaussian mixture, Tonelli and angular Plancherel identify the diffuse-measure and unit-profile Riesz energies.
+smooth_global_solution	proof	smooth_homogeneous_energy construct chaos_iso identify second_div	793-798	Damped kernel energies, the real symmetric tensors, and the Fourier divergence identity construct the unique physical solution above the threshold.
+smooth_frequency_average	proof	eq_Y-moment smooth_annular_comparison	793-798	The scalar Cauchy convolution controls the translated Riesz weight, uniformly in the tensor order after temporal integration.
+smooth_sharp_moments	proof	smooth_global_solution smooth_frequency_average smooth_stopped_exponential symmetric_gamma_frequency sharp_reciprocal_gamma lem_series lower	793-798	The stopped moment comparison with polynomial loss and the variational lower bound give the two-sided rate for every global solution.
+smooth_bcc_comparison	proof	BCC22 smooth_profile_scaling smooth_riesz_covariance smooth_sharp_moments	793-798	Angular-frequency constants, white Plancherel, time filters and rates yield BCC22 (1.9)–(1.11) in dimension one on the prescribed noise.
+smooth_homogeneous_energy	analysis	smooth_test_spectrum four_ker	793-798	Exponential time damping and exact spectral homogeneity recover all-order Gamma and factorial bounds up to H less than one.
+smooth_annular_comparison	analysis	annular_radius_decay smooth_test_spectrum	793-798	On an annulus of radius R the smooth spectral density is at most R to the power minus 2H times the H=0 density.
+smooth_stopped_exponential	probability	smooth_annular_comparison finite_band_exponential smooth_profile_scaling	793-798	Finite band mass, the full variational bound and the annular estimates give stopped subcritical integrability on both smooth branches.

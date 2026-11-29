@@ -10,6 +10,7 @@ noncomputable section
 
 open MeasureTheory
 namespace WXZ
+variable {cap : ℝ}
 variable {H : ℝ} {n : ℕ}
 
 private theorem spectralPureTensor_memLp (v : Fin n → spectralSpace H) :
@@ -41,18 +42,23 @@ theorem spectralPureTensor_complex_inner (v w : Fin n → spectralSpace H) :
   simp only [hv, hw, RCLike.inner_apply, map_prod, Finset.prod_mul_distrib]
 
 /-- Factorization of the real Hilbert inner product of arbitrary ordered generators. -/
-theorem spectralPureTensor_inner (hH : H < 1/2) (v w : Fin n → spectralSpace H) :
+theorem spectralPureTensor_real_inner (v w : Fin n → spectralSpace H) :
     inner ℝ (spectralPureTensor v) (spectralPureTensor w) =
       ∏ i, inner ℝ (v i) (w i) := by
   calc
     _ = (inner ℂ (spectralPureTensor v) (spectralPureTensor w)).re := by
       rw [L2.inner_def, L2.inner_def]
       exact integral_re (L2.integrable_inner (𝕜 := ℂ) _ _)
-    _ = _ := by simp only [spectralPureTensor_complex_inner, spectral_complex_inner hH,
+    _ = _ := by simp only [spectralPureTensor_complex_inner, spectralSpace_complex_inner,
                            ← Complex.ofReal_prod, Complex.ofReal_re]
 
+theorem spectralPureTensor_inner (hH : H < cap) (v w : Fin n → spectralSpace H) :
+    inner ℝ (spectralPureTensor v) (spectralPureTensor w) =
+      ∏ i, inner ℝ (v i) (w i) :=
+  spectralPureTensor_real_inner v w
+
 /-- Squared norm of any finite real linear combination, directly in product spectral L². -/
-theorem spectralPureTensor_sum_norm_sq (hH : H < 1/2) {ι : Type*} (s : Finset ι)
+theorem spectralPureTensor_sum_norm_sq (hH : H < cap) {ι : Type*} (s : Finset ι)
     (c : ι → ℝ) (v : ι → Fin n → spectralSpace H) :
     ‖∑ i ∈ s, c i • spectralPureTensor (v i)‖ ^ 2 =
       ∑ i ∈ s, ∑ j ∈ s, c i * (c j * ∏ k, inner ℝ (v i k) (v j k)) := by
@@ -94,10 +100,14 @@ def spectralDiagonalTensor (n : ℕ) (h : spectralSpace H) : symmetricSpectralPo
   ⟨spectralPureTensor (fun _ => h),
    Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨h, rfl⟩)⟩
 
-theorem spectralDiagonalTensor_inner (hH : H < 1/2) (n : ℕ) (f g : spectralSpace H) :
+theorem spectralDiagonalTensor_real_inner (n : ℕ) (f g : spectralSpace H) :
     inner ℝ (spectralDiagonalTensor n f) (spectralDiagonalTensor n g) = (inner ℝ f g) ^ n := by
   change inner ℝ (spectralPureTensor _) (spectralPureTensor _) = _
-  simp [spectralPureTensor_inner hH]
+  simp [spectralPureTensor_real_inner]
+
+theorem spectralDiagonalTensor_inner (hH : H < cap) (n : ℕ) (f g : spectralSpace H) :
+    inner ℝ (spectralDiagonalTensor n f) (spectralDiagonalTensor n g) = (inner ℝ f g) ^ n :=
+  spectralDiagonalTensor_real_inner n f g
 
 
 /-- Finite linear combinations of diagonal generators are dense in the symmetric space. -/
@@ -113,8 +123,8 @@ theorem symmetricSpectralPower_dense :
 
 /-- Any normalized family in a real Hilbert space with the pure-power Gram matrix
 extends isometrically over the entire symmetric tensor power. -/
-theorem exists_symmetricSpectralPower_isometry {F : Type*} [NormedAddCommGroup F]
-    [InnerProductSpace ℝ F] [CompleteSpace F] (hH : H < 1/2) (n : ℕ)
+theorem symmetricSpectralPower_gram_extension {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] [CompleteSpace F] (n : ℕ)
     (B : spectralSpace H → F) (hB : ∀ f g, inner ℝ (B f) (B g) = (inner ℝ f g) ^ n) :
     ∃ U : symmetricSpectralPower H n →ₗᵢ[ℝ] F, ∀ f, U (spectralDiagonalTensor n f) = B f := by
   let e := Finsupp.linearCombination ℝ (spectralDiagonalTensor (H := H) n)
@@ -127,10 +137,16 @@ theorem exists_symmetricSpectralPower_isometry {F : Type*} [NormedAddCommGroup F
   have hn (x : spectralSpace H →₀ ℝ) : ‖b x‖ = ‖e x‖ := by
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
     simp only [← real_inner_self_eq_norm_sq, b, e, Finsupp.linearCombination_apply, Finsupp.sum,
-      sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right, spectralDiagonalTensor_inner hH,
+      sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right, spectralDiagonalTensor_real_inner,
       hB]
   refine ⟨b.extendOfIsometry he hn, fun f => ?_⟩
   simpa [e, b] using (LinearMap.extendOfIsometry_eq (f := b) he hn (Finsupp.single f 1))
+
+theorem exists_symmetricSpectralPower_isometry {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] [CompleteSpace F] (hH : H < cap) (n : ℕ)
+    (B : spectralSpace H → F) (hB : ∀ f g, inner ℝ (B f) (B g) = (inner ℝ f g) ^ n) :
+    ∃ U : symmetricSpectralPower H n →ₗᵢ[ℝ] F, ∀ f, U (spectralDiagonalTensor n f) = B f :=
+  symmetricSpectralPower_gram_extension n B hB
 
 
 section WienerIto
@@ -146,35 +162,52 @@ private theorem wickNormalization_gram (n : ℕ) (f g : spectralSpace H) :
   field_simp [ne_of_gt (Real.sqrt_pos.2 hp)]
   rw [Real.sq_sqrt hp.le]
 
-private def normalizedWienerIto (hH : H < 1/2) (n : ℕ) :
+private def normalizedWienerIto (n : ℕ) :
     symmetricSpectralPower H n →ₗᵢ[ℝ] Lp ℝ 2 P :=
-  (exists_symmetricSpectralPower_isometry hH n _ (wickNormalization_gram W n)).choose
+  (symmetricSpectralPower_gram_extension n _ (wickNormalization_gram W n)).choose
 
 /-- The order-`n` Wiener–Itô integral on the given field's probability space,
 with the factorial normalization of the manuscript. -/
-def spectralWienerIto (hH : H < 1/2) (n : ℕ) :
+def wienerItoIntegral (n : ℕ) :
     symmetricSpectralPower H n →L[ℝ] Lp ℝ 2 P :=
-  Real.sqrt (n.factorial : ℝ) • (normalizedWienerIto W hH n).toContinuousLinearMap
+  Real.sqrt (n.factorial : ℝ) • (normalizedWienerIto W n).toContinuousLinearMap
 
-theorem spectralWienerIto_diagonal (hH : H < 1/2) (n : ℕ) (f : spectralSpace H) :
-    spectralWienerIto W hH n (spectralDiagonalTensor n f) = wickPowerLp W f n := by
-  have h := (exists_symmetricSpectralPower_isometry hH n _ (wickNormalization_gram W n)).choose_spec f
+def spectralWienerIto (hH : H < cap) (n : ℕ) :
+    symmetricSpectralPower H n →L[ℝ] Lp ℝ 2 P :=
+  wienerItoIntegral W n
+
+theorem wienerItoIntegral_diagonal (n : ℕ) (f : spectralSpace H) :
+    wienerItoIntegral W n (spectralDiagonalTensor n f) = wickPowerLp W f n := by
+  have h := (symmetricSpectralPower_gram_extension n _ (wickNormalization_gram W n)).choose_spec f
   have hp : (0 : ℝ) < n.factorial := by exact_mod_cast Nat.factorial_pos n
-  change Real.sqrt (n.factorial : ℝ) • normalizedWienerIto W hH n (spectralDiagonalTensor n f) = _
-  rw [show normalizedWienerIto W hH n (spectralDiagonalTensor n f) = _ from h, smul_smul,
+  change Real.sqrt (n.factorial : ℝ) • normalizedWienerIto W n (spectralDiagonalTensor n f) = _
+  rw [show normalizedWienerIto W n (spectralDiagonalTensor n f) = _ from h, smul_smul,
     mul_inv_cancel₀ (ne_of_gt (Real.sqrt_pos.2 hp)), one_smul]
 
-theorem spectralWienerIto_inner (hH : H < 1/2) (n : ℕ) (f g : symmetricSpectralPower H n) :
-    inner ℝ (spectralWienerIto W hH n f) (spectralWienerIto W hH n g) =
+theorem spectralWienerIto_diagonal (hH : H < cap) (n : ℕ) (f : spectralSpace H) :
+    spectralWienerIto W hH n (spectralDiagonalTensor n f) = wickPowerLp W f n :=
+  wienerItoIntegral_diagonal W n f
+
+theorem wienerItoIntegral_inner (n : ℕ) (f g : symmetricSpectralPower H n) :
+    inner ℝ (wienerItoIntegral W n f) (wienerItoIntegral W n g) =
       n.factorial * inner ℝ f g := by
-  change inner ℝ (Real.sqrt _ • normalizedWienerIto W hH n f)
-    (Real.sqrt _ • normalizedWienerIto W hH n g) = _
+  change inner ℝ (Real.sqrt _ • normalizedWienerIto W n f)
+    (Real.sqrt _ • normalizedWienerIto W n g) = _
   rw [real_inner_smul_left, real_inner_smul_right, LinearIsometry.inner_map_map,
     ← mul_assoc, ← sq, Real.sq_sqrt (by positivity)]
 
-theorem spectralWienerIto_norm_sq (hH : H < 1/2) (n : ℕ) (f : symmetricSpectralPower H n) :
-    ‖spectralWienerIto W hH n f‖ ^ 2 = n.factorial * ‖f‖ ^ 2 := by
-  simpa only [real_inner_self_eq_norm_sq] using spectralWienerIto_inner W hH n f f
+theorem spectralWienerIto_inner (hH : H < cap) (n : ℕ) (f g : symmetricSpectralPower H n) :
+    inner ℝ (spectralWienerIto W hH n f) (spectralWienerIto W hH n g) =
+      n.factorial * inner ℝ f g :=
+  wienerItoIntegral_inner W n f g
+
+theorem wienerItoIntegral_norm_sq (n : ℕ) (f : symmetricSpectralPower H n) :
+    ‖wienerItoIntegral W n f‖ ^ 2 = n.factorial * ‖f‖ ^ 2 := by
+  simpa only [real_inner_self_eq_norm_sq] using wienerItoIntegral_inner W n f f
+
+theorem spectralWienerIto_norm_sq (hH : H < cap) (n : ℕ) (f : symmetricSpectralPower H n) :
+    ‖spectralWienerIto W hH n f‖ ^ 2 = n.factorial * ‖f‖ ^ 2 :=
+  wienerItoIntegral_norm_sq W n f
 
 end WienerIto
 

@@ -1,23 +1,10 @@
+import WXZ.SmoothFrequencyWeight
 import WXZ.WeightedFrequencyGroups
 
 /-! Integrating the spatial comparison in temporal frequency proves Lemma 5.5. -/
 noncomputable section
 open MeasureTheory
 namespace WXZ.BrownianModel
-
-private theorem integrable_frequency_envelope {a : ℝ} (ha : a < 1) :
-    Integrable (fun ω : ℝ => (1+|ω|)^a / (1+ω^2)) := by
-  have h : Integrable (fun ω : ℝ => (1+‖ω‖)^(-(2-a))) :=
-    integrable_one_add_norm (by simp; linarith : (Module.finrank ℝ ℝ : ℝ) < 2-a)
-  refine (h.const_mul 2).mono' (Measurable.aestronglyMeasurable (by fun_prop)) (.of_forall fun ω => ?_)
-  have hpos : 0 < 1+|ω| := by positivity
-  have hb : (1+|ω|)^2 ≤ 2*(1+ω^2) := by nlinarith [sq_nonneg (|ω|-1),sq_abs ω]
-  change ‖(1+|ω|)^a / (1+ω^2)‖ ≤ 2*(1+|ω|)^(-(2-a))
-  rw [Real.norm_of_nonneg (by positivity),show -(2-a) = a-2 by ring,Real.rpow_sub hpos,
-    Real.rpow_two]
-  apply (div_le_iff₀ (by positivity)).2
-  field_simp
-  nlinarith [mul_le_mul_of_nonneg_right hb (Real.rpow_nonneg hpos.le a)]
 
 private theorem measurable_frequencyIntegral (H : ℝ) (n : ℕ) :
     Measurable (frequencyIntegral H n) := by
@@ -69,5 +56,34 @@ theorem frequency_moment_comparison {H : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 
   calc
     _ ≤ B * (1+∫ ω, g ω) := mul_le_mul_of_nonneg_left (by linarith) hB
     _ = _ := by dsimp only [B]; rw [frequencyIntegral_zero_moment hlo hhi n]; ring
+
+/-- On the full range a single additional polynomial factor suffices;
+the exponential base, and hence the sharp rate, stays the same. -/
+theorem frequency_moment_comparison_lt_one {H : ℝ} (hl : -(1/4:ℝ)<H) (hu : H<1) :
+    ∃ C : ℝ, 0<C ∧ ∀ (n : ℕ) [NeZero n],
+      Integrable (fun ω : ℝ => frequencyIntegral H n ω/(1+ω^2)) ∧
+      (∫ ω : ℝ, frequencyIntegral H n ω/(1+ω^2)) ≤ C*(n:ℝ)^(3/2-H+1)*
+        ((2:ℝ)^H*Real.pi)^n*∫ ω, (stoppedInteraction hl hu ω)^n ∂law := by
+  have hz (n : ℕ) : 0 ≤ frequencyIntegral H n 0 := integral_nonneg fun ξ => by positivity
+  rcases lt_or_ge H (1/2) with h | h
+  · obtain ⟨C,hC,hb⟩ := frequency_moment_comparison hl h
+    refine ⟨C,hC,fun n _ => ⟨(hb n).1,?_⟩⟩
+    have he := (hb n).2
+    rw [mul_assoc _ _ (∫ ω, (stoppedInteraction hl h ω)^n ∂law),← frequencyIntegral_zero_moment hl h] at he
+    rw [mul_assoc _ _ (∫ ω, (stoppedInteraction hl hu ω)^n ∂law),← frequencyIntegral_zero_moment hl hu]
+    apply he.trans
+    gcongr
+    · exact hz n
+    · exact_mod_cast NeZero.pos n
+    · linarith
+  · obtain ⟨C,hC,hb⟩ := smooth_frequency_comparison h hu
+    refine ⟨C,hC,fun n _ => ⟨(hb n).1,?_⟩⟩
+    rw [mul_assoc _ _ (∫ ω, (stoppedInteraction hl hu ω)^n ∂law),← frequencyIntegral_zero_moment hl hu]
+    apply (hb n).2.trans
+    apply mul_le_mul_of_nonneg_right _ (hz n)
+    apply mul_le_mul_of_nonneg_left _ hC.le
+    calc
+      (n:ℝ) = (n:ℝ)^(1:ℝ) := (Real.rpow_one _).symm
+      _ ≤ _ := Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast NeZero.pos n) (by linarith)
 
 end WXZ.BrownianModel

@@ -8,9 +8,10 @@ fully symmetrizing the tensor including its output coordinate. -/
 noncomputable section
 open MeasureTheory
 namespace WXZ
+variable {cap : ℝ}
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-  {H : ℝ} (W : SpatialGaussianField H P) (hH : H < 1/2)
+  {H : ℝ} (W : SpatialGaussianField H P) (hH : H < cap)
 
 /-- The scalar kernel series of the divergence has no constant component. -/
 def divergenceCoefficient (v : ObservableL2 W (spectralSpace H)) :

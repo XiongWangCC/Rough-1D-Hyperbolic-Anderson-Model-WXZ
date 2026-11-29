@@ -1,3 +1,4 @@
+import WXZ.SmoothVariational
 import WXZ.BandConfiguration
 import WXZ.FixedBandClock
 
@@ -7,6 +8,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped ENNReal
 namespace WXZ
+variable {cap : ℝ} [Fact (cap ≤ 1)]
 
 /-- A finite mesh of the range converts superlevel probability bounds to a
 Laplace bound. All estimates use real time and the same underlying law. -/
@@ -89,7 +91,7 @@ def OccupationSuperlevelUpper (H R : ℝ) (i : Fin 2) : Prop :=
     ∀ δ > (0:ℝ), ∀ᶠ t : ℝ in atTop,
       law.real {ω | x ≤ a * pathBandFunctional H R t i ω} ≤ Real.exp ((-r+δ)*t)
 
-theorem fixed_band_laplace_of_superlevel {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem fixed_band_laplace_of_superlevel {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (hR : 0 < R) (ha : 0 < a) (i : Fin 2) (hld : OccupationSuperlevelUpper H R i)
     {ε : ℝ} (hε : 0 < ε) : ∀ᶠ t : ℝ in atTop,
       Real.log (∫ ω, Real.exp (a*Real.sqrt (selfCutoff H R t i ω)) ∂law) / t ≤
@@ -127,7 +129,7 @@ theorem fixed_band_laplace_of_superlevel {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (h
   field_simp
 
 /-- The second assertion of Lemma 3.4 from the same occupation probability bound. -/
-theorem band_kill_of_superlevel {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < 1/2)
+theorem band_kill_of_superlevel {H R a : ℝ} (hlo : -(1/4:ℝ) < H) (hhi : H < cap)
     (hR : 0 < R) (ha : 0 < a) (i : Fin 2) (hld : OccupationSuperlevelUpper H R i)
     (hcrit : a < (2/variationalSupremum H 1)^((1+H)/2)/2) :
     Integrable (fun ω => Real.exp (a*Real.sqrt (selfCutoff H R (clock i ω) i ω))) law :=
