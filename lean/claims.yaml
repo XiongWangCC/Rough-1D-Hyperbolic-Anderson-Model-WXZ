@@ -1698,3 +1698,130 @@ claims:
   keywords: [potential, rough-noise]
   file: WXZ/PotentialSign.lean
   status: internal
+- id: wxz-ham/physical-unit-kernel-from-brownian-moments
+  decl: WXZ.sharpUnitKernelBound_of_brownian_comparison
+  kind: theorem
+  summary: Given the subcritical exponential integrability of a supplied measurable Y and its signed-moment comparison with the physical unit-time symmetric tensors, the actual kernels satisfy the factorial estimate of Lemma 5.4 with the WXZ variational constant.
+  keywords: [kernel, brownian]
+  file: WXZ/SharpMomentUpper.lean
+  status: internal
+- id: wxz-ham/physical-sharp-upper-from-unit-kernel
+  decl: WXZ.physicalMoment_sharp_upper
+  kind: theorem
+  summary: The unit-time coefficient bound gives a sharp exponential upper bound with arbitrary positive rate slack for every p ≥ 2, t ≥ 0 and x, with a single constant uniform over the given noise models.
+  keywords: [moments, kernel]
+  file: WXZ/SharpMomentUpper.lean
+  status: internal
+  hypotheses:
+  - WXZ.SharpUnitKernelBound
+- id: wxz-ham/solution-sharp-bounds-from-unit-kernel
+  decl: WXZ.sharpMomentBounds_of_unitKernel
+  kind: theorem
+  summary: Given the physical unit-time tensor bound, every global solution obeys the two-sided moment bounds of Proposition 5.1 with the same variational leading constant and a uniform upper-bound constant for each positive rate slack.
+  keywords: [solution, moments]
+  file: WXZ/SharpMomentAsymptotics.lean
+  status: internal
+  hypotheses:
+  - WXZ.SharpUnitKernelBound
+- id: wxz-ham/solution-joint-moment-limit-from-unit-kernel
+  decl: WXZ.momentTheoremFor_of_unitKernel
+  kind: theorem
+  summary: The physical unit-time tensor estimate implies the joint logarithmic moment asymptotics in Theorem 1.2 for every global solution on the prescribed noise, with all real p ≥ 2 and a positive variational witness.
+  keywords: [solution, asymptotics]
+  file: WXZ/SharpMomentAsymptotics.lean
+  status: internal
+  hypotheses:
+  - WXZ.SharpUnitKernelBound
+- id: wxz-ham/solution-fixed-limits-from-unit-kernel
+  decl: WXZ.momentCorollary_of_unitKernel
+  kind: theorem
+  summary: For every global solution and spatial point the unit-time tensor estimate implies the fixed-order large-time limit and the fixed-time large-order limit with the same variational witness.
+  keywords: [solution, asymptotics]
+  file: WXZ/SharpMomentAsymptotics.lean
+  status: internal
+  hypotheses:
+  - WXZ.SharpUnitKernelBound
+- id: wxz-ham/brownian-paths
+  decl: WXZ.BrownianModel.path_isBrownian
+  kind: theorem
+  summary: Each observed process on the WXZ auxiliary space is a continuous standard real Brownian motion.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-clock-law
+  decl: WXZ.BrownianModel.clock_law
+  kind: theorem
+  summary: Each clock on the auxiliary space has the unit exponential law.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-clock-positive
+  decl: WXZ.BrownianModel.clock_pos_ae
+  kind: theorem
+  summary: Each exponential clock on the auxiliary space is almost surely strictly positive.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-clock-independence
+  decl: WXZ.BrownianModel.independent
+  kind: theorem
+  summary: The two entire observed Brownian paths and both exponential clocks are jointly independent.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-cutoff-real
+  decl: WXZ.BrownianModel.ofReal_cutoff
+  kind: theorem
+  summary: The real two-path cutoff coincides with the complex WXZ occupation interaction on the symmetric frequency band.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-cutoff-measurable
+  decl: WXZ.BrownianModel.measurable_cutoff
+  kind: theorem
+  summary: The two-path cutoff is measurable under measurable joint changes of sample, frequency cutoff and both terminal times.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-killed-cutoff
+  decl: WXZ.BrownianModel.measurable_killedCutoff
+  kind: theorem
+  summary: The interaction stopped at the two exponential clocks is measurable at every finite frequency cutoff.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-self-cutoff-measurable
+  decl: WXZ.BrownianModel.measurable_selfCutoff
+  kind: theorem
+  summary: Each single-path cutoff is measurable under measurable changes of sample, frequency cutoff and terminal time.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-self-cutoff-positive
+  decl: WXZ.BrownianModel.selfCutoff_nonneg
+  kind: theorem
+  summary: Every single-path occupation cutoff on a frequency band of nonnegative radius is nonnegative.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-ordered-increment-characters
+  decl: WXZ.BrownianModel.ordered_increment_characters
+  kind: theorem
+  summary: At any finite ordered list of times the expected product of Fourier characters of Brownian increments is the product of the real Gaussian factors with the corresponding time gaps.
+  keywords: [brownian, occupation]
+  file: WXZ/BrownianModel.lean
+  status: internal
+- id: wxz-ham/brownian-clock-survival
+  decl: WXZ.BrownianModel.clock_survival
+  kind: theorem
+  summary: For all nonnegative deterministic times the probability that either specified clock survives to that time equals exp of minus the time.
+  keywords: [brownian, clock]
+  file: WXZ/BrownianTimeGaps.lean
+  status: internal
+- id: wxz-ham/brownian-ordered-gap-resolvents
+  decl: WXZ.BrownianModel.integral_ordered_gaps
+  kind: theorem
+  summary: Integration over all positive time gaps of independent Gaussian factors weighted by exponential survival gives the finite product of the resolvents 2/(2 + ξ²).
+  keywords: [brownian, resolvent]
+  file: WXZ/BrownianTimeGaps.lean
+  status: internal

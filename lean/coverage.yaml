@@ -26,27 +26,31 @@ rows:
     number: Theorem 1.2
     title: Exact joint moment asymptotics
     label: thm_mom
-  class: outside
-  note: The actual solution has all finite real moments of order p ≥ 2 and satisfies the sharp lower
-    moment bound with K_H. The joint limit still requires the matching upper bound of Proposition 5.1.
+  class: inputs-supplied
+  claims:
+  - wxz-ham/solution-joint-moment-limit-from-unit-kernel
+  - wxz-ham/physical-real-moments
+  inputs:
+  - hypothesis: WXZ.SharpUnitKernelBound
+    text: The physical symmetrized spectral tensors at (t,x) = (1,0) satisfy the factorial bound of Lemma 5.4 for every n and every positive rate slack, with the manuscript’s variational constant.
+  note: Every global solution on the prescribed noise has all finite moments of real order p ≥ 2.
+    The unit-time tensor estimate yields the joint logarithmic limit at each x as t_{p,H} tends to infinity,
+    with the same variational G_H and K_H as in Lemmas 2.1 and 5.3.
 - paper:
     number: Corollary 1.3
     title: Fixed-order and fixed-time limits
     label: cor_mom
   class: inputs-supplied
-  note: The package also specializes the joint limit for the actual moment norm at each spatial point. Theorem 1.2
-    remains an explicit input.
   claims:
+  - wxz-ham/solution-fixed-limits-from-unit-kernel
   - wxz-ham/fixed-order-limit
   - wxz-ham/fixed-time-limit
   - wxz-ham/solution-joint-limit-corollary
   inputs:
-  - hypothesis: WXZ.MomentLimits.JointLimit
-    text: At each fixed spatial point the supplied log-moment function has the joint limit of Theorem 1.2 with the
-      specified variational constant.
-  - hypothesis: WXZ.ExactMomentAsymptotics
-    text: Theorem 1.2 for the concrete random field, including the variational constant and its joint logarithmic
-      moment limit.
+  - hypothesis: WXZ.SharpUnitKernelBound
+    text: The physical symmetrized spectral tensors at (t,x) = (1,0) satisfy the factorial bound of Lemma 5.4 for every n and every positive rate slack, with the manuscript’s variational constant.
+  note: For the same global solution and the same variational constant, fixing p ≥ 2 gives the large-time
+    limit and fixing t > 0 gives the large-order limit. The unit-time kernel estimate suffices for both.
 - paper:
     number: Proposition 1.4
     title: Chaos criterion on a finite or infinite time interval
@@ -159,8 +163,7 @@ rows:
     title: Existence and high-frequency tail of the two-path limit
     label: lem_tail_Y
   class: outside
-  note: Requires L² convergence, a measurable version compatible with random times, even-moment decay and the exponential
-    tail estimate.
+  note: On the concrete auxiliary space the ordered Brownian increment characters factor, and integration over the positive time gaps gives the resolvents. The complete stopped-occupation permutation identity, even-moment tail bound, jointly measurable limit and random-time identification remain open.
 - paper:
     number: Lemma 3.4
     title: Fixed-band Laplace bound and exponential killing
@@ -223,9 +226,18 @@ rows:
     number: Proposition 5.1
     title: Sharp two-sided moment bounds
     label: prop_mom
-  class: outside
-  note: The sharp lower half, with the variational constant K_H, holds for every solution before its horizon.
-    The sharp upper half still requires the Brownian kernel comparison and summation with the exact exponential rate.
+  class: inputs-supplied
+  claims:
+  - wxz-ham/solution-sharp-bounds-from-unit-kernel
+  - wxz-ham/solution-joint-moment-limit-from-unit-kernel
+  - wxz-ham/physical-sharp-moment-lower
+  - wxz-ham/physical-sharp-upper-from-unit-kernel
+  inputs:
+  - hypothesis: WXZ.SharpUnitKernelBound
+    text: The physical symmetrized spectral tensors at (t,x) = (1,0) satisfy the factorial bound of Lemma 5.4 for every n and every positive rate slack, with the manuscript’s variational constant.
+  note: The leading-constant lower bound holds without the unit-time tensor estimate. Using that estimate,
+    each positive slack gives a single upper-bound constant uniform over the noise, global solution, p ≥ 2,
+    t ≥ 0 and x. The two bounds give the joint limit.
 - paper:
     number: Lemma 5.2
     title: Lower bound for a fixed potential
@@ -257,14 +269,14 @@ rows:
     title: Sharp factorial bound for the unit-time chaos kernel
     label: claim
   class: inputs-supplied
-  note: The conclusion for the supplied sequence retains the full factorial exponent, the arbitrarily small rate
-    slack and n = 0.
   claims:
+  - wxz-ham/physical-unit-kernel-from-brownian-moments
   - wxz-ham/brownian-coefficient-bound
   inputs:
-  - Subcritical integrability of exp(lambda sqrt(abs(Y))) for the Brownian interaction of Proposition 3.2.
-  - Identify raw(n) with the squared norm of the symmetrized unit-time WXZ kernel, G with the variational constant,
-    and supply its signed-moment comparison from Lemma 5.6.
+  - Subcritical integrability of exp(λ√|Y|) for the two-path Brownian interaction in Proposition 3.2.
+  - The signed-moment comparison of Lemma 5.6 for Y and the physical symmetric tensors at (t,x) = (1,0).
+  note: The conclusion bounds the squared norm of the actual unit-time symmetric tensor at every order,
+    including zero, with arbitrary positive rate slack and the specified variational G_H and K_H.
 - paper:
     number: Lemma 5.5
     title: Frequency-integrated comparison with Brownian moments

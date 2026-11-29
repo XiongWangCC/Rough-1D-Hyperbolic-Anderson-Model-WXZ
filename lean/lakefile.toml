@@ -19,3 +19,13 @@ globs = ["MarkovSemigroups.+"]
 name = "ChenH1"
 srcDir = "third-party/chen-h1"
 globs = ["ChenH1.+"]
+
+[[lean_lib]]
+name = "BrownianMotion"
+srcDir = "third-party/wiener"
+globs = ["BrownianMotion.+"]
+
+[[lean_lib]]
+name = "KolmogorovExtension4"
+srcDir = "third-party/wiener"
+globs = ["KolmogorovExtension4.+"]

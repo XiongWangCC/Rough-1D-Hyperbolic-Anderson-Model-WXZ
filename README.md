@@ -35,9 +35,9 @@ The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates pr
 
 ## Lean formalization
 
-The Lean companion proves the optimal solvability threshold in Theorem 1.1 and the chaos criterion on finite or infinite horizons in Proposition 1.4. Proposition 4.2 gives a moment bound for every finite real order. Lemma 2.1 constructs the positive variational constant and proves its scaling. Lemmas 2.2 and 5.2 identify the deterministic wave growth and transfer it to the stochastic solution. Optimizing over potentials with Lemma 5.3 gives the sharp lower bound in Proposition 5.1 at every finite real order $p\ge2$. The matching upper bound and the joint limit in Theorem 1.2 remain open in the formalization. [Proof and build instructions](lean/README.md) · [Phased plan](lean/PHASED_FORMALIZATION_PLAN.md)
+The Lean companion proves the optimal solvability threshold in Theorem 1.1 and the chaos criterion on finite or infinite horizons in Proposition 1.4. Proposition 4.2 gives a moment bound for every finite real order. Lemma 2.1 constructs the positive variational constant and proves its scaling. Lemmas 2.2 and 5.2 identify the deterministic wave growth and transfer it to the stochastic solution. Optimizing over potentials with Lemma 5.3 gives the sharp lower bound in Proposition 5.1 at every finite real order $p\ge2$. Lean derives the matching upper bound and the joint limit in Theorem 1.2 from the sharp unit-time kernel estimate in Lemma 5.4. The auxiliary Brownian paths and clocks have been constructed. The subcritical exponential moment and the signed-moment kernel comparison remain open. [Proof and build instructions](lean/README.md) · [Phased plan](lean/PHASED_FORMALIZATION_PLAN.md)
 
-Lean 已证明定理 1.1 的最优可解性阈值，以及命题 1.4 在有限或无限时间窗上的混沌判据。命题 4.2 的全实数阶粗矩界也已验证，引理 2.1 的变分常数与伸缩、引理 5.3 的势优化均已证明。引理 2.2 的确定性波增长和引理 5.2 的固定势估计也已验证，合并后得到命题 5.1 对实际解的尖锐矩下界。与它匹配的上界和定理 1.2 的联合极限仍待证明。[中文说明](lean/README.md#中文说明) · [源点验收表](lean/WXZ_源点分类与验收状态_V11.md)
+Lean 已证明定理 1.1 的最优可解性阈值，以及命题 1.4 在有限或无限时间窗上的混沌判据。命题 4.2 的全实数阶粗矩界也已验证，引理 2.1 的变分常数与伸缩、引理 5.3 的势优化均已证明。引理 2.2 的确定性波增长和引理 5.2 的固定势估计也已验证，合并后得到命题 5.1 对实际解的尖锐矩下界。Lean 已从引理 5.4 的单位时间核估计推出匹配的上界及定理 1.2 的联合极限。辅助 Brownian 路径与时钟已构造，严格次临界指数矩和有符号矩与物理核的比较仍待证明。[中文说明](lean/README.md#中文说明) · [源点验收表](lean/WXZ_源点分类与验收状态_V12.md)
 
 ## Build the PDF
 

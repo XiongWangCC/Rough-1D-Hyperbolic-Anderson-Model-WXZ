@@ -8,7 +8,7 @@
 | [coverage.yaml](coverage.yaml) | 论文级覆盖表，收录全部 26 个编号项。按纸面标签或编号与源码对照。 |
 | [claims.yaml](claims.yaml) | WXZ 已登记的 Lean 声明。含已编译的局部证明及显式前提。 |
 | [分阶段实施计划](PHASED_FORMALIZATION_PLAN.md) | 各阶段的前置依赖、可并行的证明和交付条件。 |
-| [源点分类与验收状态（V11）](WXZ_源点分类与验收状态_V11.md) | 67 个源点的分类汇总、逐项证据与剩余验收条件。 |
+| [源点分类与验收状态（V12）](WXZ_源点分类与验收状态_V12.md) | 67 个源点的分类汇总、逐项证据与剩余验收条件。 |
 | [SOURCE_AND_REUSE.md](SOURCE_AND_REUSE.md) | 两条证明路线的数学接口、外部文献，以及两个上游库中 7 组有证明体的声明及其适用条件。 |
 
 源码基准是仓库提交 `be8541d48f6555502a03b859b5cf7c2608a40805`，TeX 的 SHA-256 是 `2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64`。本文中的行号均可在该快照复核。[论文源码](https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ/blob/be8541d48f6555502a03b859b5cf7c2608a40805/WXZ26_HAM_main.tex)
@@ -48,7 +48,7 @@ flowchart TD
 
 ## 如何记录已证、借用和假设
 
-当前 26 项包括 19 条定理、命题、引理或推论，1 个定义和 6 条备注。局部证明见 [claims.yaml](claims.yaml)，逐条对应状态以 [coverage.yaml](coverage.yaml) 为准。给定联合极限后，固定矩阶与固定时间的推论已有 Lean 证明。对真实解的联合极限本身仍属独立任务。上游证明的版本、参数范围和归一化在 [SOURCE_AND_REUSE.md](SOURCE_AND_REUSE.md) 中列出。
+当前 26 项包括 19 条定理、命题、引理或推论，1 个定义和 6 条备注。局部证明见 [claims.yaml](claims.yaml)，逐条对应状态以 [coverage.yaml](coverage.yaml) 为准。给定联合极限后，固定矩阶与固定时间的推论已有 Lean 证明。V12 已从引理 5.4 的单位时间全对称物理核估计推出实际解的联合极限，论文的同假设结论仍需 M13。上游证明的版本、参数范围和归一化在 [SOURCE_AND_REUSE.md](SOURCE_AND_REUSE.md) 中列出。
 
 | 数学身份 | 在计划和台账中的处理 |
 |---|---|
@@ -56,7 +56,7 @@ flowchart TD
 | 上游已有证明 | 固定版本、导入具体声明、证明与 WXZ 定义的转换，然后对本地准确类型运行 consumer 和公理检查。 |
 | 依赖外部数学定理 | 例如 Nualart 的混沌与散度定理、Schrödinger 基态和占用测度大偏差。先记录书目、精确输入及消费者。可用显式形参先证明一个条件命题；后续为本模型提供实例，逐项消除形参。 |
 | WXZ 局部已证 | 将实际导出的 Lean 声明加入 `claims.yaml`，记录范围及余留输入，再更新对应覆盖行。局部引理的证据只归给该步骤。|
-| 原论文同假设结论 | 核对整条 Lean 声明的模型、量词、参数范围、结论及常数。V11 登记为 `same-assumptions` 的编号项有定理 1.1、命题 1.4、引理 2.1 和 2.2、定义 2.3、备注 2.4、引理 4.1、命题 4.2、备注 4.3、引理 5.2 和 5.3。P03 的作者核对、外部声明比对与注册收据另行记录。[论文级覆盖表](coverage.yaml) |
+| 原论文同假设结论 | 核对整条 Lean 声明的模型、量词、参数范围、结论及常数。V12 登记为 `same-assumptions` 的编号项有定理 1.1、命题 1.4、引理 2.1 和 2.2、定义 2.3、备注 2.4、引理 4.1、命题 4.2、备注 4.3、引理 5.2 和 5.3。P03 的作者核对、外部声明比对与注册收据另行记录。[论文级覆盖表](coverage.yaml) |
 
 例如可以早期证明“假定所给函数满足 `thm_mom` 的联合极限，则有 `cor_mom` 的两个极限”。此时应在声明里显式传入联合极限，记录已证明的蕴含和输入；当该函数被识别为真实解的对数矩、且联合极限已经证明时，再更新推论的覆盖状态。
 
@@ -66,7 +66,7 @@ flowchart TD
 
 [版本与目标](#wxz-pkg) · [确定性核](#wxz-det) · [谱空间与混沌](#wxz-space) · [局部非存在性](#wxz-negative) · [全阶识别与构造](#wxz-construct) · [矩下界](#wxz-lower) · [矩上界](#wxz-upper) · [主矩定理](#wxz-limits) · [备注与延拓](#wxz-side) · [验收记录](#wxz-log)
 
-**可解性定理 S16 与正向粗矩界 S14 均已验收。** 对于 $-1/4<H<1/2$，从给定噪声的实数阶超压缩和核阶乘估计推出所有 $p\ge2$ 的显式时间上界。M01 已给出正变分值与伸缩律，M04 已完成正谱值势上的优化。M02 的确定性增长、M03 的固定势测试及 M05 的实际解尖锐下界均已验收。矩渐近尚需 M06–M14 中实际 Brownian 相互作用的构造、指数可积性及有符号矩与物理核的比较。[全阶超压缩](WXZ/StandardMehlerBound.lean) · [实际场的粗矩界](WXZ/GlobalMomentBounds.lean)
+**可解性定理 S16 与正向粗矩界 S14 均已验收。** 对于 $-1/4<H<1/2$，从给定噪声的实数阶超压缩和核阶乘估计推出所有 $p\ge2$ 的显式时间上界。M01 已给出正变分值与伸缩律，M04 已完成正谱值势上的优化。M02 的确定性增长、M03 的固定势测试及 M05 的实际解尖锐下界均已验收。M06 已给出实际路径、时钟及可测截断。矩渐近尚需全频极限、M10 的指数可积性及 M12 的物理核比较。[全阶超压缩](WXZ/StandardMehlerBound.lean) · [实际场的粗矩界](WXZ/GlobalMomentBounds.lean)
 
 | 状态 | 判定依据 |
 |---|---|
@@ -76,7 +76,7 @@ flowchart TD
 | 待证明 | 尚无完成本行交付的证明。文档或接口审阅使用“待核对”。 |
 | 验证失败 | 本轮构建、声明回放或公理审计失败。记录失败项和最近成功版本，修复后重新验收。 |
 
-下表累计到 **V11**，每项只评价该行写明的范围。V01 的历史快照保留在逐轮验收记录下。论文编号项是否达到同假设覆盖，由 [coverage.yaml](coverage.yaml) 单独记录。
+下表累计到 **V12**，每项只评价该行写明的范围。V01 的历史快照保留在逐轮验收记录下。论文编号项是否达到同假设覆盖，由 [coverage.yaml](coverage.yaml) 单独记录。
 
 <a id="wxz-pkg"></a>
 
@@ -178,15 +178,15 @@ flowchart TD
 
 | ID | 论文源点（标签、TeX 行） | 前置 | 本行验收条件 | 当前状态及证据 |
 |---|---|---|---|---|
-| M06 | `def_fLt, def_YR, def_XR`，1652–1730、1783–1811 | Brownian 路径、占用测度、独立指数时钟 | 在同一概率空间构造两条独立标准 Brownian 路径和一对独立 Exp(1) 时钟，时钟与路径独立。实现两路径截断量 $Y_R$、单路径量 $X_R$ 及对称截断所得的实值性。 | **部分完成**。 `Occupation.multiplier_eq_fourier`、`multiplier_norm_le`、`interaction_integrable`、`interaction_norm_le` 处理给定路径的截断积分。时钟、独立性及随机变量接口仍需接入。 [来源](WXZ/Occupation.lean) |
-| M07 | `lem_tail_Y, ieq_tail_Y, exp33`，1820–1844、1923–2111 | M06、Brownian 增量特征函数、时间单纯形排列 | 对所有正偶数 $n$ 得到尾差界 $C^n(n!)^2 R^{-(2H+1/2)n}$，建立固定时间及随机时钟的 $L^2$ 极限、联合可测版本及 $Y(\tau,\tau')=\mathbf Y$ 几乎必然，推出尾差指数可积性。 | **待证明**。核心是 Che07 的指数时钟排列公式及成对高频积分。$H\le0$ 时须经截断构造两路径极限。 [来源](SOURCE_AND_REUSE.md) |
-| M08 | `eq_Y-moment, def_Dn`，2254–2287 | M06、M07 | 对每个整数 $n\ge1$，将截断量的有符号矩转成非负 Fourier 排列积分，取极限并作 $\xi=\sqrt2\eta$ 换元，证明 $\mathbb E[\mathbf Y^n]=(2^{-H}/\pi)^n F_n$。 | **待证明**。需落实两个独立路径的排列求和以及 Fourier 侧单调收敛。 [来源](SOURCE_AND_REUSE.md) |
+| M06 | `def_fLt, def_YR, def_XR`，1652–1730、1783–1811 | Brownian 路径、占用测度、独立指数时钟 | 在同一概率空间构造两条独立标准 Brownian 路径和一对独立 Exp(1) 时钟，时钟与路径独立。实现两路径截断量 $Y_R$、单路径量 $X_R$ 及对称截断所得的实值性。 | **已验收 · V12**。两条连续标准 Brownian 路径与两个单位指数时钟已在同一概率空间构造，四者联合独立。双路径截断实值，单路径截断非负，两者对路径样本、带宽和终止时间联合可测。`clock_survival` 给出非负时间的生存概率。[概率模型](WXZ/BrownianModel.lean) · [时钟](WXZ/BrownianTimeGaps.lean) |
+| M07 | `lem_tail_Y, ieq_tail_Y, exp33`，1820–1844、1923–2111 | M06、Brownian 增量特征函数、时间单纯形排列 | 对所有正偶数 $n$ 得到尾差界 $C^n(n!)^2 R^{-(2H+1/2)n}$，建立固定时间及随机时钟的 $L^2$ 极限、联合可测版本及 $Y(\tau,\tau')=\mathbf Y$ 几乎必然，推出尾差指数可积性。 | **部分完成 · V12**。已证明实际路径在任意有序时间列上增量特征函数的乘积公式，以及在正时间差上逐维积分得到的预解式。尚需把随机时钟下的占用乘子矩拆为所有时间排列的和，证明正偶数阶高频尾界、二时间可测极限及其在随机时钟处的一致性。[增量](WXZ/BrownianModel.lean) · [时间积分](WXZ/BrownianTimeGaps.lean) |
+| M08 | `eq_Y-moment, def_Dn`，2254–2287 | M06、M07 | 对每个整数 $n\ge1$，将截断量的有符号矩转成非负 Fourier 排列积分，取极限并作 $\xi=\sqrt2\eta$ 换元，证明 $\mathbb E[\mathbf Y^n]=(2^{-H}/\pi)^n F_n$。 | **部分完成 · V12**。`integral_ordered_gaps` 验证各频率因子为 $2/(2+\xi^2)$。尚需将各排列之和识别为停止占用乘子的期望，组合两条独立路径，移除截断，并对所有整数阶核对频率换元及归一化。[时间积分](WXZ/BrownianTimeGaps.lean) |
 | M09 | `lem_band, band_lap, band_kill`，1845–1865、2113–2253 | M01、M06、MV16 平移轨道紧化及占用测度 LDP、DZ10 的 Varadhan 引理 | 对每个截断半径证明截断泛函在紧化空间上的有界连续性，得到固定时间的精确速率上界，并在随机时钟处对 $0<\lambda<\lambda_*/2$ 证明指数可积。 | **待证明**。需形成 MV16 第 3.3 推论、第 4.1 定理以及 DZ10 第 4.3.1 定理的 Lean 接口，并验证本截断核满足其条件。 [来源](SOURCE_AND_REUSE.md) |
 | M10 | `prop_exp, ieq_exp`，1732–1747、1879–1921 | M07、M09 | 对模型实际构造的 $\mathbf Y$ 和每一个 $0<\lambda<(2/G)^{(1+H)/2}$ 证明 $\mathbb E e^{\lambda\sqrt{\lvert\mathbf Y\rvert}}<\infty$。 | **待证明**。 `coefficient_bound_of_brownian_comparison` 的 `hexp` 参数精确标出了这一输入。 [来源](WXZ/BrownianMoments.lean) |
 | M11 | `freq_def, lem_tail, freq_int`，3102–3142、3203–3309 | Fourier 核、复预解式、M08 | 按排列首坐标分组，比较两个平移的实预解式乘积，证明 $\int F_n(\omega)/(1+\omega^2)\,d\omega\le C_H n^{3/2-H}F_n(0)$ 并识别 $F_n(0)=(2^H\pi)^n\mathbb E[\mathbf Y^n]$。 | **待证明**。 `scalarResolvent_integral_bound` 和 `spatial_resolvent_bound` 处理有序核的粗界。这里另需对对称排列和作保持指数常数的比较。 [来源](WXZ/KernelWeight.lean) |
 | M12 | `coeff_scale, lem_brown, gamma_id`，3066–3075、3144–3155、3311–3347 | M08、M11、对称核、时间 Plancherel、Gamma/Stirling | 得到时间一的实际对称核平方范数上界 `brown_bd`，保留 $n^2/(n!)^{2H+4}$、$[2^{H-1}/(1+H)^{2+2H}]^n$ 和有符号矩。尺度恒等式对任意 $t>0,n\ge0$ 成立。 | **部分完成**。 `orderedWave_plancherel` 已证明固定频率下的有序波核恒等式，`symmetrizeKernel_norm_le` 已证明范数收缩。D07 已给出全对称核的时间伸缩。余项是保持交叉项的频率比较、Gamma 常数及有符号矩识别。[时间恒等式](WXZ/KernelPlancherel.lean) · [全对称能量](WXZ/PhysicalSymmetricFourier.lean) |
-| M13 | `claim, ieq_claim`，3056–3064、3157–3195 | M01、M10、M12 | 对每个 $\delta>0$ 得到时间一实际对称核的 带任意小速率余量的精确系数界，用同一个常数控制所有 $n\ge0$。 | **条件通过**。 `coefficient_bound_of_brownian_comparison` 由可测实随机量、阈值以下的指数可积性与 `brown_bd` 推出精确结论。`brownian_rate_identity`、`VariationalConstant.sharpCoefficient_base` 核定常数。待实例化 $G$、$\mathbf Y$ 及实际对称核范数。 [来源](WXZ/BrownianMoments.lean) |
-| M14 | `series-asymp, coeff_scale, mom_bounds` 上界，1611–1647、3066–3099 | M12、M13、解的混沌表示、实阶超压缩 | 对任意 $\varepsilon>0$，从时间一核界和 $(p-1)^{n/2}$ 得到 $\lVert u(t,x)\rVert_p\le C_{H,\varepsilon}e^{(K+\varepsilon)S}$。可在所需的上界处直接用带任意小余量的阶乘幂级数估计。 | **部分完成 · V08**。实际场的全实阶超压缩和 $L^p$ 求和、统一的粗矩界，以及阶乘级数带任意正松弛的指数界均已验证。尚需把 M13 的 Brownian 全频系数极限接到实际解，并对每个 $\varepsilon>0$ 得到系数 $K_H+\varepsilon$，前因子只依赖 $H,\varepsilon$。[实际场的粗界](WXZ/GlobalMomentBounds.lean) · [阶乘级数](WXZ/FactorialRate.lean) |
+| M13 | `claim, ieq_claim`，3056–3064、3157–3195 | M01、M10、M12 | 对每个 $\delta>0$ 得到时间一实际对称核的 带任意小速率余量的精确系数界，用同一个常数控制所有 $n\ge0$。 | **条件通过 · V12**。`sharpUnitKernelBound_of_brownian_comparison` 已固定实际核和实际变分常数。须对同一个可测全频相互作用提供 M10 的严格次临界指数可积性及 M12 的有符号矩比较。[引理 5.4 的输入](WXZ/SharpMomentUpper.lean) |
+| M14 | `series-asymp, coeff_scale, mom_bounds` 上界，1611–1647、3066–3099 | M12、M13、解的混沌表示、实阶超压缩 | 对任意 $\varepsilon>0$，从时间一核界和 $(p-1)^{n/2}$ 得到 $\lVert u(t,x)\rVert_p\le C_{H,\varepsilon}e^{(K+\varepsilon)S}$。可在所需的上界处直接用带任意小余量的阶乘幂级数估计。 | **条件通过 · V12**。`physicalMoment_sharp_upper` 从单位时间核界给出 $K_H+\varepsilon$ 的上界，常数对所有 $p,t,x$ 一致。还需按论文原假设验收 M13。[实际矩上界](WXZ/SharpMomentUpper.lean) |
 
 <a id="wxz-limits"></a>
 
@@ -194,9 +194,9 @@ flowchart TD
 
 | ID | 论文源点（标签、TeX 行） | 前置 | 本行验收条件 | 当前状态及证据 |
 |---|---|---|---|---|
-| M15 | `prop_mom, mom_bounds`，2873–2894、3043–3099 | M05、M14 | 在同一实际解和同一变分 $G,K$ 上合并上下界。对所有 $p\ge2,t\ge0,x$ 共用 $C_{H,\varepsilon}\ge1$。 | **待证明**。M05 已为同一个实际解证明统一下界 $\tfrac12 e^{\mathsf K_H t_{p,H}}$。完整双边界还需 M14 证明同一 $\mathsf K_H$ 的上界，并找出先于 $p,t,x$ 选取的 $C_{H,\varepsilon}\ge1$。[实际解的下界](WXZ/PotentialMomentLower.lean) · [联合极限的输入](WXZ/MomentLimits.lean) |
-| M16 | `thm_mom, tpHK, joint_lim`，738–765、2873–2894 | M01、M15、`prop_ham_up` | 对每个 $x$ 证明所有实 $p\ge2$、$t\ge0$ 的可积性，并在 $S\to\infty$ 的联合滤子上得到极限 $K$。$G$ 由论文的单位 Sobolev 剖面变分式给出。 | **部分完成 · V11**。实际解在每个有限实数 $p\ge2$ 都有有限矩。M01 给出论文的正变分值，M05 给出对应于 $\mathsf K_H$ 的实际下界。`MomentLimits.jointLimit_of_exp_bounds` 已从匹配的指数上下界推出联合极限。尚缺 M14 在实际解上的尖锐上界。[有限矩](WXZ/GlobalMomentBounds.lean) · [下界](WXZ/PotentialMomentLower.lean) · [联合极限](WXZ/MomentLimits.lean) |
-| M17 | `cor_mom`，767–791 | M16 | 对固定实数 $p\ge2$ 和固定正时间 $t$ 分别给出两个极限，保留相应系数 $K(p-1)^{1/(2H+1)}$ 和 $K t^{(2H+2)/(2H+1)}$。 | **条件通过**。 `MomentLimits.fixedOrder`、`fixedTime`、`corollary_of_exactMoments` 已检查，显式前提是联合极限或实际解的 `ExactMomentAsymptotics`。 [来源](WXZ/Manuscript.lean) |
+| M15 | `prop_mom, mom_bounds`，2873–2894、3043–3099 | M05、M14 | 在同一实际解和同一变分 $G,K$ 上合并上下界。对所有 $p\ge2,t\ge0,x$ 共用 $C_{H,\varepsilon}\ge1$。 | **条件通过 · V12**。`sharpMomentBounds_of_unitKernel` 在任意全局解上合并已验收下界与尖锐上界，唯一额外输入为 M13 的单位时间核界。[命题 5.1](WXZ/SharpMomentAsymptotics.lean) |
+| M16 | `thm_mom, tpHK, joint_lim`，738–765、2873–2894 | M01、M15、`prop_ham_up` | 对每个 $x$ 证明所有实 $p\ge2$、$t\ge0$ 的可积性，并在 $S\to\infty$ 的联合滤子上得到极限 $K$。$G$ 由论文的单位 Sobolev 剖面变分式给出。 | **条件通过 · V12**。`momentTheoremFor_of_unitKernel` 从 M13 得到给定噪声上任意全局解的全部实阶 $p\ge2$ 有限矩及定理 1.2 的联合极限。正变分常数已构造，仍须证明论文模型满足 M13。[定理 1.2](WXZ/SharpMomentAsymptotics.lean) |
+| M17 | `cor_mom`，767–791 | M16 | 对固定实数 $p\ge2$ 和固定正时间 $t$ 分别给出两个极限，保留相应系数 $K(p-1)^{1/(2H+1)}$ 和 $K t^{(2H+2)/(2H+1)}$。 | **条件通过 · V12**。`momentCorollary_of_unitKernel` 由同一单位时间核界推出固定矩阶和固定时间的两个极限，两者共用实际变分常数。验收缺口同 M16。[推论 1.3](WXZ/SharpMomentAsymptotics.lean) |
 
 <a id="wxz-side"></a>
 
@@ -238,8 +238,9 @@ flowchart TD
 | V09 · 2026-11-28 | V08 基线 `7b3c002`。M01 增加[平方可积能量的频率插值](WXZ/ProfileFrequencyInterpolation.lean)及[平方剖面的代表和变分值](WXZ/VariationalWitness.lean)。 | M01 保持部分完成，67 个源点的分类计数与 V08 相同。 | 按 V04 的路径及内容算法，3 个变更 Lean 文件的 SHA-256 前缀为 `2620cb0221a4`。`lake build WXZ` 通过 3505 项。按源模块审计的 2107 个 WXZ 声明和 825 个移植模块声明仅使用 `propext`、`Classical.choice`、`Quot.sound`。对同一冻结源码执行内核回放，119 个 WXZ 模块全部通过，退出码为 0。另行回放的 17 个 MarkovSemigroups 模块也全部通过。从 `import WXZ` 核对全部 183 个登记声明。离线 `lean-pkg` 检查通过 183 个声明及 26 个编号项，其中 7 项同假设、2 项带输入、17 项在覆盖外，5 项外部检查跳过。 | 需从任意弱导数剖面得到平方函数及其导数的谱关系，证明乘积估计，再由伸缩证明变分常数存在、严格为正及精确伸缩律。 |
 | V10 · 2026-11-28 | V09 基线 `37717bb`。将 Le Chen 的 $H^1$ 密度证明移植到当前工具链并转至实坐标后，在一般实弱导数剖面上，光滑逼近、平方的弱导数和 Fourier 导数乘子给出乘积估计。保范满射伸缩与一个平滑单位剖面给出正变分值及其精确伸缩。实际有序物理核的 Picard 级数对有界可测势在每个有限时间条带上一致收敛，在条带上的有界联合可测类中逐点唯一地解温和方程，并具有阶乘逐项界和 $\cosh(t\sqrt M)$ 上界。实际场与 Wick 指数的期望已展开为对角张量系数和。从真实对偶范数球面的配对等式出发，交换上确界并优化半径，得到 $\Lambda(V)>0$ 势的精确系数。[Wick 指数与实际场](WXZ/WickExponentialExpansion.lean) · [引理 5.3](WXZ/PotentialOptimization.lean) · [上游来源与许可证](third-party/chen-h1/NOTICE.md) · [引理 2.1](WXZ/VariationalProfileTheorem.lean) · [确定性 Picard 级数](WXZ/PotentialPicard.lean) · [温和方程与唯一性](WXZ/PotentialWaveEquation.lean) | M01 与 M04 部分完成 → 已验收，M02 待证明 → 部分完成。 | 按 V04 的路径及内容算法，27 个变更 Lean 文件的 SHA-256 前缀为 `39726672bbd7`。`lake build WXZ` 通过 3534 项。按源模块审计的 2383 个 WXZ 声明、825 个 MarkovSemigroups 声明和 58 个 ChenH1 声明仅使用 `propext`、`Classical.choice`、`Quot.sound`。对冻结源码运行 `leanchecker`，141 个 WXZ 模块全部通过内核回放，退出码为 0。另行回放的 17 个 MarkovSemigroups 模块与 1 个 ChenH1 模块也全部通过。从 `import WXZ` 核对全部 211 个登记声明。离线 `lean-pkg` 检查通过 211 个声明和 26 个编号项，其中 9 项同假设、3 项带输入、14 项在覆盖外，5 项外部检查跳过。 | M02 尚需证明正谱值驱动的增长下界。M03 尚需把实际随机解与确定性势波配对并推出固定势下界，再把 M04 的系数用于 M05。Brownian 上界分支及实际解的联合极限仍在证明中。 |
 | V11 · 2026-11-28 | V10 基线 `0799ca4`。变分极大化者的绝对值给出正基态，基态测试建立确定性波增长。实际随机解逐阶的 Wick 指数配对等于确定性 Picard 系数。Hölder、伸缩及变分优化给出指定空间点的实际矩下界。[引理 2.2、5.2 与命题 5.1 下界](WXZ/PotentialMomentLower.lean) · [实势零平均与变号](WXZ/PotentialSign.lean) | M02、M03 部分完成 → 已验收。M05 待证明 → 已验收。R02 保持部分完成。 | 相对 V10 基线 `0799ca4`，按 V04 的路径及内容算法，17 个变更 Lean 文件的 SHA-256 前缀为 `b086afb896aa`。`lake build WXZ` 通过 3556 项。2522 个 WXZ、825 个 MarkovSemigroups 和 58 个 ChenH1 声明的公理审计均仅列出 `propext`、`Classical.choice`、`Quot.sound`。清理旧构建产物后，全包 `leanchecker` 回放通过，退出码为 0。回放清单逐名匹配 155 个 `WXZ/` 源模块及 `WXZ` 根入口，共 156 个模块。另行回放的 17 个 MarkovSemigroups 模块和 1 个 ChenH1 模块也全部通过。公共入口已核对 225 个登记声明。离线 `lean-pkg` 检查通过 225 个声明和 26 个论文编号项，其中 11 项同假设、2 项带输入、13 项在覆盖外，5 项外部检查跳过。 | M06–M14 还需实际 Brownian 相互作用的构造、次临界指数矩与物理核的精确比较。M15、M16 还缺实际解的尖锐上界，M17 仍以联合极限为输入。 |
+| V12 · 2026-11-29 | 基线 6521640。36 个变更 Lean 文件按仓库根相对路径与内容计算的 SHA-256 前缀为 1ca77d3ad712。 | M06 已验收。M07、M08 待证明 → 部分完成。M14、M16 部分完成 → 条件通过，M15 待证明 → 条件通过。M13 与 M17 条件通过。 | 全包构建 3687 项。逐名回放 WXZ 161、MarkovSemigroups 17、ChenH1 1、BrownianMotion 26、KolmogorovExtension4 3 个模块。公理审计分别覆盖 2593、825、58、742、84 个声明。242 条登记声明从公开入口核对。离线 lean-pkg 的 26 项覆盖为 11 项同假设、4 项带输入、11 项在覆盖外，5 项外部检查跳过。 | 定理 1.2 唯一额外输入是引理 5.4 的单位时间核估计。M10 与 M12 仍须在同一可测全频相互作用上证明。 [本轮源点表](WXZ_源点分类与验收状态_V12.md) |
 
-当前 V11 共 67 项，46 项已验收、2 项条件通过、8 项部分完成、10 项待证明、1 项待核对。[V11 逐项快照](WXZ_源点分类与验收状态_V11.md) · [V10 历史快照](WXZ_源点分类与验收状态_V10.md)
+当前 V12 共 67 项，47 项已验收、5 项条件通过、7 项部分完成、7 项待证明、1 项待作者核对。[V12 源点表](WXZ_源点分类与验收状态_V12.md) · [V11 历史快照](WXZ_源点分类与验收状态_V11.md)
 
 V01 的逐项快照如下。后续更新当前状态时保留此快照。
 
