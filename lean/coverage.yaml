@@ -7,7 +7,7 @@ manuscript:
     repo: https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ
     commit: be8541d48f6555502a03b859b5cf7c2608a40805
     sha256: 2486ef8174f6a8e67752d9b541c6712746b3493fad6c2952b298e011e6f9cf64
-summary: V22 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
+summary: V23 records local kernel-checked mathematical coverage of the pinned manuscript, with author sign-off,
   external statement comparison and registry verification receipts still outstanding.
 rows:
 - paper:
@@ -32,6 +32,7 @@ rows:
   - wxz-ham/solution-joint-limit-from-band-kill
   - wxz-ham/solution-joint-limit-from-family-recovery
   - wxz-ham/solution-joint-limit-from-finite-recovery
+  - wxz-ham/solution-limit-from-single-recovery
   - wxz-ham/solution-joint-limit-from-local-separation
   - wxz-ham/solution-joint-limit-from-superlevels
   - wxz-ham/solution-joint-limit-from-fixed-band-laplace
@@ -40,8 +41,6 @@ rows:
   inputs:
   - hypothesis: WXZ.Occupation.SingleOrbitDirichletRecovery
     text: Every probability orbit admits arbitrarily high tests or a Sobolev square density and local tests below its half-Dirichlet cost.
-  - hypothesis: WXZ.Occupation.FiniteComponentTransfer
-    text: Local generator tests on every finite positive-mass subfamily transfer jointly below their mass-weighted sum.
   - hypothesis: WXZ.Occupation.HasOrbitDecompositions
     text: Every point of the relative-coordinate closure admits a countable orbit decomposition with total mass at most one.
   - hypothesis: WXZ.Occupation.JointFamilyDirichletRecovery
@@ -52,7 +51,7 @@ rows:
     text: One sufficient upstream input is the Brownian occupation upper bound on closed superlevels for each positive cutoff.
   - hypothesis: WXZ.StoppedSubcriticalIntegrability
     text: The strictly subcritical exponential moment of Proposition 3.2 for the two-path interaction.
-  note: On the prescribed noise the joint limit follows from existence of orbit decompositions, recovery for single probability orbits, and transfer for arbitrary finite positive-mass subfamilies. The passage to countable sums covers both finite and infinite total energy.
+  note: For all global solutions on the prescribed noise the remaining deterministic inputs are existence of orbit decompositions and Dirichlet recovery for a single probability orbit. Finite simultaneous transfer and the passage to countable total energy are proved.
 - paper:
     number: Corollary 1.3
     title: Fixed-order and fixed-time limits
@@ -256,6 +255,14 @@ rows:
   - wxz-ham/two-smooth-dirichlet-costs
   - wxz-ham/countable-energy-from-finite
   - wxz-ham/joint-recovery-from-finite
+  - wxz-ham/connected-graph-coordinate
+  - wxz-ham/graph-cut-factorization
+  - wxz-ham/represented-graph-moments
+  - wxz-ham/represented-marked-polynomials
+  - wxz-ham/distinct-label-rectangle
+  - wxz-ham/finite-joint-anchors
+  - wxz-ham/finite-component-transfer
+  - wxz-ham/joint-recovery-from-single
   - wxz-ham/band-energy-translate
   - wxz-ham/physical-band-energy
   - wxz-ham/empirical-occupation-probability
@@ -269,8 +276,6 @@ rows:
   inputs:
   - hypothesis: WXZ.Occupation.SingleOrbitDirichletRecovery
     text: Every probability orbit admits arbitrarily high tests or a Sobolev square density and local tests below its half-Dirichlet cost.
-  - hypothesis: WXZ.Occupation.FiniteComponentTransfer
-    text: Local generator tests on every finite positive-mass subfamily transfer jointly below their mass-weighted sum.
   - hypothesis: WXZ.Occupation.HasOrbitDecompositions
     text: Every point of the relative-coordinate closure admits a countable orbit decomposition with total mass at most one.
   - hypothesis: WXZ.Occupation.JointFamilyDirichletRecovery
@@ -279,7 +284,7 @@ rows:
     text: At each relevant compactified band superlevel point, neighborhoods of probability measures admit translated generators approaching the Dirichlet cost lower bound.
   - hypothesis: WXZ.BrownianModel.OccupationSuperlevelUpper
     text: The actual Brownian occupation probabilities satisfy the closed-superlevel upper estimate against the mass-weighted Dirichlet cost.
-  note: Joint transfer holds for two distinct positive-mass indices, even for identical profiles. Finite transfer plus single-orbit recovery suffices for the full countable family including infinite energy. General finite transfer, single-orbit recovery and orbit decomposition remain open.
+  note: Finite joint transfer is proved for arbitrary positive-mass subfamilies, with repeated profiles and escaped mass. Single-orbit recovery now implies countable family recovery for finite and infinite total costs. General orbit decomposition and single-orbit Dirichlet recovery remain open.
 - paper:
     number: Lemma 3.5
     title: Two-sided factorial growth of Brownian moments

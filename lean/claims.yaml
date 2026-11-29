@@ -2627,3 +2627,68 @@ claims:
   keywords: [occupation, topology, moments]
   file: WXZ/FiniteDirichletRecovery.lean
   status: reusable
+- id: wxz-ham/connected-graph-coordinate
+  decl: WXZ.Occupation.TestGraph.coordinate_integral
+  kind: theorem
+  summary: Every connected finite graph on at least two vertices gives a compact relative-coordinate test with its exact edge product integral.
+  keywords: [occupation, topology, moments]
+  file: WXZ/ConnectedGraphCoordinate.lean
+  status: internal
+- id: wxz-ham/graph-cut-factorization
+  decl: WXZ.Occupation.TestGraph.moment_split
+  kind: theorem
+  summary: Cutting a graph without crossing edges factors its moment for independent samples.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteGraphMoments.lean
+  status: internal
+- id: wxz-ham/represented-graph-moments
+  decl: WXZ.Occupation.TestGraph.represented_graph_moment
+  kind: theorem
+  summary: All finite loopless graph moments extend continuously and agree with the sample law retaining the orbit labels and escaped mass.
+  keywords: [occupation, topology, moments]
+  file: WXZ/OrbitGraphIdentification.lean
+  status: internal
+- id: wxz-ham/represented-marked-polynomials
+  decl: WXZ.Occupation.TestGraph.represented_marked_polynomials
+  kind: theorem
+  summary: Products of polynomial tests of all anchors and pair observables have simultaneous real and labelled moment coordinates.
+  keywords: [occupation, topology, moments]
+  file: WXZ/MarkedPolynomialCoordinates.lean
+  status: internal
+- id: wxz-ham/distinct-label-rectangle
+  decl: WXZ.Occupation.finite_separation_lower
+  kind: theorem
+  summary: Restricting to injective component labels gives a product lower bound for the finite separation statistic.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteSeparationStatistic.lean
+  status: internal
+- id: wxz-ham/finite-joint-anchors
+  decl: WXZ.Occupation.finite_component_anchors
+  kind: theorem
+  summary: One open neighborhood admits simultaneous detection at arbitrarily separated centers for every finite injective assignment of positive-mass components.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteComponentSelection.lean
+  status: internal
+- id: wxz-ham/finite-component-transfer
+  decl: WXZ.Occupation.finite_component_transfer
+  kind: theorem
+  summary: Every finite subfamily transfers its mass-weighted local generator witnesses simultaneously, including repeated normalized profiles.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteComponentGenerator.lean
+  status: reusable
+- id: wxz-ham/joint-recovery-from-single
+  decl: WXZ.Occupation.joint_recovery_of_single
+  hypotheses: [WXZ.Occupation.SingleOrbitDirichletRecovery]
+  kind: theorem
+  summary: Single-orbit Dirichlet recovery suffices for joint recovery over every represented countable family.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteComponentGenerator.lean
+  status: reusable
+- id: wxz-ham/solution-limit-from-single-recovery
+  decl: WXZ.BrownianModel.momentTheoremFor_of_single_recovery
+  hypotheses: [WXZ.Occupation.HasOrbitDecompositions, WXZ.Occupation.SingleOrbitDirichletRecovery]
+  kind: theorem
+  summary: Existence of orbit decompositions and recovery for single probability orbits imply Theorem 1.2 for every global solution on the prescribed noise.
+  keywords: [occupation, topology, moments]
+  file: WXZ/FiniteComponentGenerator.lean
+  status: reusable

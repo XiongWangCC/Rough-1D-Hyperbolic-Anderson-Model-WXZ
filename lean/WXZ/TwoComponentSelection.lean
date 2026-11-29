@@ -8,7 +8,7 @@ namespace WXZ.Occupation
 
 /-- A quadratic polynomial equal to one at the specified local value and
 uniformly below one for the entire rejected half interval. -/
-private theorem peak_polynomial {M v z : ℝ} (hv : |v| ≤ M) (hz : z < v) :
+theorem peak_polynomial {M v z : ℝ} (hv : |v| ≤ M) (hz : z < v) :
     ∃ (P : Polynomial ℝ) (r : ℝ), 0 ≤ r ∧ r < 1 ∧ P.eval v = 1 ∧
       (∀ x : ℝ, |x| ≤ M → P.eval x ∈ Icc (0:ℝ) 1) ∧
       ∀ x : ℝ, x ≤ z → P.eval x ≤ r := by
@@ -34,7 +34,7 @@ private theorem peak_polynomial {M v z : ℝ} (hv : |v| ≤ M) (hz : z < v) :
     have hh := pow_le_pow_left₀ hepos.le hb 2
     rw [show (x-v)/D = -((v-x)/D) by ring,neg_sq]; linarith
 
-private theorem peak_integral_lower (f : LocalTest) (P : Polynomial ℝ) (μ : ProbabilityMeasure ℝ)
+theorem peak_integral_lower (f : LocalTest) (P : Polynomial ℝ) (μ : ProbabilityMeasure ℝ)
     (m : ℝ) {y θ : ℝ} (hy : y ∈ (μ : Measure ℝ).support)
     (hpeak : P.eval (m*anchorValue f μ y) = 1) (hθ : 0 < θ) (hθ1 : θ < 1)
     (hp : ∀ x, 0 ≤ P.eval (m*anchorValue f μ x)) :
@@ -53,7 +53,7 @@ private theorem peak_integral_lower (f : LocalTest) (P : Polynomial ℝ) (μ : P
       · rw [indicator_of_notMem ha]; exact pow_nonneg (hp a) _)
   simpa only [integral_indicator_const _ hs.measurableSet,smul_eq_mul,marginalIntegral] using hle
 
-private theorem cutoff_for_distance (R : ℝ) : ∃ h : LocalTest,
+theorem cutoff_for_distance (R : ℝ) : ∃ h : LocalTest,
     (∀ s, h s ∈ Icc (0:ℝ) 1) ∧ ∀ s, |s| ≤ R → h s = 1 := by
   let B : ContDiffBump (0:ℝ) := ⟨max R 0+1,max R 0+2,by positivity,by linarith⟩
   refine ⟨⟨⟨B,B.continuous⟩,B.hasCompactSupport⟩,fun x => ⟨B.nonneg,B.le_one⟩,fun s hs => ?_⟩

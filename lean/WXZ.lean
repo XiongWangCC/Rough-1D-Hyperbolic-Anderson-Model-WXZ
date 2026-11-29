@@ -77,3 +77,4 @@ import WXZ.FamilyDirichletReduction
 import WXZ.SeparatedOccupationGenerators
 import WXZ.TwoComponentGenerator
 import WXZ.FiniteDirichletRecovery
+import WXZ.FiniteComponentGenerator

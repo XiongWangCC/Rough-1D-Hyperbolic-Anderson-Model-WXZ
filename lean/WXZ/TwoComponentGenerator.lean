@@ -8,7 +8,7 @@ open scoped NNReal ENNReal Topology
 namespace WXZ.Occupation
 open BrownianModel
 
-private theorem generator_anchor {v : ℝ → ℝ} (hv : ContDiff ℝ 3 v)
+theorem generator_anchor {v : ℝ → ℝ} (hv : ContDiff ℝ 3 v)
     (hs : HasCompactSupport v) (hp : ∀ x, 0 ≤ v x) (y : ℝ) :
     ∃ f : LocalTest, ∀ (ν : ProbabilityMeasure ℝ) (a : ℝ), anchorValue f ν a =
       ∫ x, generatorPotential (fun t => 1+v (t-(a-y))) x ∂(ν : Measure ℝ) := by
@@ -21,7 +21,7 @@ private theorem generator_anchor {v : ℝ → ℝ} (hv : ContDiff ℝ 3 v)
   rw [show y + -(a-x) = x-(a-y) by ring]
   simp only [V,generatorPotential,iteratedDeriv_const_add (by decide : 0 < 2),iteratedDeriv_comp_sub_const]
 
-private theorem support_radius {v : ℝ → ℝ} (hs : HasCompactSupport v) :
+theorem support_radius {v : ℝ → ℝ} (hs : HasCompactSupport v) :
     ∃ R : ℝ, ∀ c x : ℝ, x ∈ tsupport (fun t => v (t-c)) → |x-c| ≤ R := by
   obtain ⟨R,_,hR⟩ := hs.isBounded.exists_pos_norm_le
   refine ⟨R,fun c => ?_⟩
@@ -30,7 +30,7 @@ private theorem support_radius {v : ℝ → ℝ} (hs : HasCompactSupport v) :
     exact fun x hx => hR _ (subset_tsupport _ hx)
   exact fun _ hx => hh hx
 
-private theorem single_test_of_witness {μ : ProbabilityMeasure ℝ} {b : ℝ}
+theorem single_test_of_witness {μ : ProbabilityMeasure ℝ} {b : ℝ}
     (h : HasLocalGenerator (occupationPoint μ) b) :
     ∃ v : ℝ → ℝ, ContDiff ℝ 3 v ∧ HasCompactSupport v ∧ (∀ x, 0 ≤ v x) ∧
       b ≤ ∫ x, generatorPotential (fun t => 1+v t) x ∂(μ : Measure ℝ) := by
