@@ -1,14 +1,14 @@
 # WXZ Source Point Classification and Acceptance Status / WXZ 源点分类与验收状态
 
-At proof revision `5db5821`, 66 of 67 source points are accepted. Xiong Wang signed off on all five manuscript comparisons for P03. Formal verification of its proof dependency graph remains open.
+All 67 source points are accepted for proof revision `5db5821`. Xiong Wang signed off on the five P03 manuscript comparisons. The eight frozen Lean interfaces match that revision, and the independently reviewed proof dependency graph passed strict validation.
 
-证明版本 `5db5821` 的 67 个源点中，66 项已验收。Xiong Wang 已签认 P03 的五项论文对照，余下正式证明依赖图验证。
+证明版本 `5db5821` 的 67 个源点均已验收。Xiong Wang 已签认 P03 的五项论文对照。八个冻结的 Lean 接口与该版本一致，证明依赖图已通过独立复核和严格验证。
 
 [Verification log / 逐轮记录](FORMALIZATION_PLAN.md#wxz-log) · [Detailed acceptance criteria (V29) / V29 详细验收条件](archive/WXZ_源点分类与验收状态_V29.md)
 
 | Category<br>类别 | Source points<br>源点 | Accepted<br>已验收 | Conditionally accepted<br>条件通过 | Partially complete<br>部分完成 | Awaiting proof<br>待证明 | Awaiting review<br>待核对 |
 |---|---|---:|---:|---:|---:|---:|
-| A. Versions, formal statements, and correspondence with the manuscript<br>版本、声明与论文对应 | P01–P03 | 2 | 0 | 1 | 0 | 0 |
+| A. Versions, formal statements, and correspondence with the manuscript<br>版本、声明与论文对应 | P01–P03 | 3 | 0 | 0 | 0 | 0 |
 | B. Wave kernels, integrals, and deterministic estimates<br>波核、积分与确定性估计 | D01–D13 | 13 | 0 | 0 | 0 | 0 |
 | C. Spectral spaces, Wiener–Itô chaos, and the definition of a solution<br>谱空间、混沌与解定义 | S01–S08 | 8 | 0 | 0 | 0 | 0 |
 | D. Local nonexistence at and below the critical threshold<br>临界及以下的局部非存在性 | N01–N09 | 9 | 0 | 0 | 0 | 0 |
@@ -17,7 +17,7 @@ At proof revision `5db5821`, 66 of 67 source points are accepted. Xiong Wang sig
 | G. Brownian occupation measures and upper moment bounds<br>Brownian 占用测度与矩上界 | M06–M14 | 9 | 0 | 0 | 0 | 0 |
 | H. Two-sided moment bounds, the joint limit, and its corollary<br>双边矩界、联合极限与推论 | M15–M17 | 3 | 0 | 0 | 0 | 0 |
 | I. Remarks, auxiliary lemmas, and extension to the smooth regime<br>备注、旁支引理与光滑区间延拓 | R01–R09 | 9 | 0 | 0 | 0 | 0 |
-| **Total / 合计** | **67** | **66** | **0** | **1** | **0** | **0** |
+| **Total / 合计** | **67** | **67** | **0** | **0** | **0** | **0** |
 
 The itemized tables link to the Lean declarations checked for each source point. P01 uses the toolchain and dependency lockfile as evidence. P03 links to the author’s sign-off and the dependency review. All 26 numbered manuscript items, identified by section and the shared counter in the TeX source, match their coverage entries one to one.
 
@@ -31,7 +31,7 @@ The itemized tables link to the Lean declarations checked for each source point.
 |---|---|---|---|
 | P01 | Pin the versions of Lean, Mathlib, and the reused upstream libraries<br>固定 Lean、Mathlib 与上游复用版本 | Accepted<br>已验收 | Lean 4.35.0 and all nine Lake dependencies match their pinned versions.<br>Lean 4.35.0 和 9 个 Lake 依赖均与固定版本相符。<br>[Toolchain / 工具链](lean-toolchain) · [Dependency lockfile / 依赖锁](lake-manifest.json) · [Upstream sources / 上游复用](SOURCE_AND_REUSE.md) |
 | P02 | State the solution definition and both main theorems as precise Lean types<br>把解定义和两条主定理写成准确的 Lean 类型 | Accepted<br>已验收 | [IsSkorokhodSolutionOn](WXZ/RandomField.lean#L326) · [EqualOnHorizon](WXZ/RandomField.lean#L382) · [OptimalSolvability](WXZ/Manuscript.lean#L43) · [MomentTheoremFor](WXZ/Manuscript.lean#L62) · [ExactMomentAsymptotics](WXZ/Manuscript.lean#L55) |
-| P03 | Match the core statements to the manuscript and verify the formal proof dependency graph<br>核对论文核心声明并验证正式证明依赖图 | Partially complete<br>部分完成 | Xiong Wang confirmed all five items for `5db5821` on 2026-11-30. The result for $1/2\le H<1$ comes from Balan, Chen and Chen (BCC22), Theorem 1.6. Formal graph verification remains open.<br>Xiong Wang 于 2026-11-30 签认 `5db5821` 的全部五项。$1/2\le H<1$ 的结论来自 Balan、Chen 和 Chen（BCC22）定理 1.6。正式图验证尚待完成。<br>[Author sign-off / 作者签认](PHASED_FORMALIZATION_PLAN.md#p03-signoff) · [Dependency review / 依赖复核](FORMALIZATION_PLAN.md#p03-depgraph) |
+| P03 | Match the core statements to the manuscript and verify the formal proof dependency graph<br>核对论文核心声明并验证正式证明依赖图 | Accepted<br>已验收 | Xiong Wang signed off on all five comparisons for `5db5821` on 2026-11-30. All eight frozen interfaces and the reviewed graph passed verification. The $1/2\le H<1$ result comes from Balan, Chen and Chen (BCC22), Theorem 1.6.<br>Xiong Wang 于 2026-11-30 签认 `5db5821` 的五项对照。八个根声明和正式依赖图已验收。$1/2\le H<1$ 的结论来自 Balan、Chen 和 Chen（BCC22）定理 1.6。<br>[Author sign-off / 作者签认](PHASED_FORMALIZATION_PLAN.md#p03-signoff) · [Frozen anchors and graph / 根声明与依赖图](p03/README.md) · [Independent review / 独立复核](p03/REVIEW.md) |
 
 ## B. Wave kernels, integrals, and deterministic estimates / 波核、积分与确定性估计
 

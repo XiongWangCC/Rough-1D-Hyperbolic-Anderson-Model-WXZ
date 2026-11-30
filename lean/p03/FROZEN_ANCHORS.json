@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "manifest_state": "AUTHOR_APPROVED",
+  "seal_limits": {
+    "max_body_lines": 3,
+    "max_body_bytes": 240
+  },
+  "anchors": [
+    {
+      "id": "def_sol",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Xiong Wang",
+        "approved_at": "2026-11-30",
+        "approval_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff",
+        "approval_version": "5db582153375fcf4415042cef704b2625ecca6f0"
+      },
+      "source": {
+        "revision": "5db582153375fcf4415042cef704b2625ecca6f0",
+        "range": "WXZ26_HAM_main.tex:1495-1533"
+      },
+      "contract": {
+        "id": "WXZ.def_sol",
+        "version": "1"
+      },
+      "path": "lean/p03/anchors/DefSol.lean",
+      "export": "WXZ.IsSkorokhodSolutionOn",
+      "split_policy": {
+        "source_group": "def_sol",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff"
+      },
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "640b6faca76791f037bf47bd6764bfd0520ad1f15ecccfc5373960bbf6b98cf9",
+      "abi_sha256": "199eed2d432f1a60078a0274a31eb5a7ba23c3d54d2ca9720d2ae8a4ca3bf231"
+    },
+    {
+      "id": "thm_ham",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Xiong Wang",
+        "approved_at": "2026-11-30",
+        "approval_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff",
+        "approval_version": "5db582153375fcf4415042cef704b2625ecca6f0"
+      },
+      "source": {
+        "revision": "5db582153375fcf4415042cef704b2625ecca6f0",
+        "range": "WXZ26_HAM_main.tex:722-726"
+      },
+      "contract": {
+        "id": "WXZ.thm_ham",
+        "version": "1"
+      },
+      "path": "lean/p03/anchors/ThmHam.lean",
+      "export": "WXZ.optimalSolvability",
+      "split_policy": {
+        "source_group": "thm_ham",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff"
+      },
+      "definition_closure": [
+        {
+          "path": "lean/p03/anchors/DefSol.lean",
+          "sha256": "640b6faca76791f037bf47bd6764bfd0520ad1f15ecccfc5373960bbf6b98cf9"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "4094ebfbd8ceb6ae0cafc892c9d06b542af3f705f9653a0cbd4bd11453faaef2",
+      "suffix_sha256": "17afa68345ae1d3c0ef51d458dc3a4045af8abbfe484c8bf8e5de7c35cb42305",
+      "abi_sha256": "020c395b0a7639ced5d44f9596421552c3beadc7957ecf5c3708387ed4ece320",
+      "implementation": {
+        "module": "P03Quarantine.GlobalSolvability",
+        "export": "WXZ.p03Signed_optimalSolvability"
+      },
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "thm_mom",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Xiong Wang",
+        "approved_at": "2026-11-30",
+        "approval_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff",
+        "approval_version": "5db582153375fcf4415042cef704b2625ecca6f0"
+      },
+      "source": {
+        "revision": "5db582153375fcf4415042cef704b2625ecca6f0",
+        "range": "WXZ26_HAM_main.tex:738-764"
+      },
+      "contract": {
+        "id": "WXZ.thm_mom",
+        "version": "1"
+      },
+      "path": "lean/p03/anchors/ThmMom.lean",
+      "export": "WXZ.momentTheoremFor",
+      "split_policy": {
+        "source_group": "thm_mom",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff"
+      },
+      "definition_closure": [
+        {
+          "path": "lean/p03/anchors/DefSol.lean",
+          "sha256": "640b6faca76791f037bf47bd6764bfd0520ad1f15ecccfc5373960bbf6b98cf9"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "6314fdbc53955aaffae136162a9d7921f0fd432b70ec82da2fbd8a4dbf79d4e2",
+      "suffix_sha256": "17afa68345ae1d3c0ef51d458dc3a4045af8abbfe484c8bf8e5de7c35cb42305",
+      "abi_sha256": "d19fd86e30f9d4fa43dbbace74409bc68db9f4d6c8caa18431a51fff41275dc8",
+      "implementation": {
+        "module": "P03Quarantine.ExactSolutionMoments",
+        "export": "WXZ.p03Signed_momentTheoremFor"
+      },
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "cor_mom",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Xiong Wang",
+        "approved_at": "2026-11-30",
+        "approval_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff",
+        "approval_version": "5db582153375fcf4415042cef704b2625ecca6f0"
+      },
+      "source": {
+        "revision": "5db582153375fcf4415042cef704b2625ecca6f0",
+        "range": "WXZ26_HAM_main.tex:769-790"
+      },
+      "contract": {
+        "id": "WXZ.cor_mom",
+        "version": "1"
+      },
+      "path": "lean/p03/anchors/CorMom.lean",
+      "export": "WXZ.solution_moment_corollary",
+      "split_policy": {
+        "source_group": "cor_mom",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff"
+      },
+      "definition_closure": [
+        {
+          "path": "lean/p03/anchors/DefSol.lean",
+          "sha256": "640b6faca76791f037bf47bd6764bfd0520ad1f15ecccfc5373960bbf6b98cf9"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "a66acb7e82069f867fdce1c3e6b83cb30feeea2b556ae2b0300d54c82bfed405",
+      "suffix_sha256": "17afa68345ae1d3c0ef51d458dc3a4045af8abbfe484c8bf8e5de7c35cb42305",
+      "abi_sha256": "09542c73b0eefcfbf692f459e075ade262c2a209212e8d57d5c88ba3332bab60",
+      "implementation": {
+        "module": "P03Quarantine.ExactSolutionMoments",
+        "export": "WXZ.p03Signed_solution_moment_corollary"
+      },
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "ext_sol_unique",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Xiong Wang",
+        "approved_at": "2026-11-30",
+        "approval_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff",
+        "approval_version": "5db582153375fcf4415042cef704b2625ecca6f0"
+      },
+      "source": {
+        "revision": "5db582153375fcf4415042cef704b2625ecca6f0",
+        "range": "WXZ26_HAM_main.tex:793-798"
+      },
+      "contract": {
+        "id": "WXZ.ext_sol_unique",
+        "version": "1"
+      },
+      "path": "lean/p03/anchors/ExtSolUnique.lean",
+      "export": "WXZ.uniqueSolutionOn_iff_lt_one",
+      "split_policy": {
+        "source_group": "post_cor_mom.solvability",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff"
+      },
+      "definition_closure": [
+        {
+          "path": "lean/p03/anchors/DefSol.lean",
+          "sha256": "640b6faca76791f037bf47bd6764bfd0520ad1f15ecccfc5373960bbf6b98cf9"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "690351070e41c85f9181f68f69e2640444381fe56a9bf94ab3caa2c5f92128c2",
+      "suffix_sha256": "17afa68345ae1d3c0ef51d458dc3a4045af8abbfe484c8bf8e5de7c35cb42305",
+      "abi_sha256": "6f4ccac1da0c7e1adac6ad9debe9eb3b4208bcb4d84f5c6d8e60335ecd095af9",
+      "implementation": {
+        "module": "P03Quarantine.GlobalSolvability",
+        "export": "WXZ.p03Signed_uniqueSolutionOn_iff_lt_one"
+      },
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "ext_mom",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Xiong Wang",
+        "approved_at": "2026-11-30",
+        "approval_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff",
+        "approval_version": "5db582153375fcf4415042cef704b2625ecca6f0"
+      },
+      "source": {
+        "revision": "5db582153375fcf4415042cef704b2625ecca6f0",
+        "range": "WXZ26_HAM_main.tex:793-798"
+      },
+      "contract": {
+        "id": "WXZ.ext_mom",
+        "version": "1"
+      },
+      "path": "lean/p03/anchors/ExtMom.lean",
+      "export": "WXZ.solution_exact_moments_lt_one",
+      "split_policy": {
+        "source_group": "post_cor_mom.joint_moment_theorem",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff"
+      },
+      "definition_closure": [
+        {
+          "path": "lean/p03/anchors/DefSol.lean",
+          "sha256": "640b6faca76791f037bf47bd6764bfd0520ad1f15ecccfc5373960bbf6b98cf9"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "6f7b419421469ede60e07937cc59e5abf729de3fa260995aa9ef02b350a03426",
+      "suffix_sha256": "17afa68345ae1d3c0ef51d458dc3a4045af8abbfe484c8bf8e5de7c35cb42305",
+      "abi_sha256": "11a29574fd04aca967de2f389a1dd4c34089e0f566756242973e8658c973ff0d",
+      "implementation": {
+        "module": "P03Quarantine.SmoothExtension",
+        "export": "WXZ.p03Signed_solution_exact_moments_lt_one"
+      },
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "ext_cor_mom",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Xiong Wang",
+        "approved_at": "2026-11-30",
+        "approval_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff",
+        "approval_version": "5db582153375fcf4415042cef704b2625ecca6f0"
+      },
+      "source": {
+        "revision": "5db582153375fcf4415042cef704b2625ecca6f0",
+        "range": "WXZ26_HAM_main.tex:793-798"
+      },
+      "contract": {
+        "id": "WXZ.ext_cor_mom",
+        "version": "1"
+      },
+      "path": "lean/p03/anchors/ExtCorMom.lean",
+      "export": "WXZ.solution_moment_corollary_lt_one",
+      "split_policy": {
+        "source_group": "post_cor_mom.two_specializations",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff"
+      },
+      "definition_closure": [
+        {
+          "path": "lean/p03/anchors/DefSol.lean",
+          "sha256": "640b6faca76791f037bf47bd6764bfd0520ad1f15ecccfc5373960bbf6b98cf9"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "148d4a1c5aada4ed23e01cc1b9dee8cdd3f01dcec9734919e3ea0075f5adb4f2",
+      "suffix_sha256": "17afa68345ae1d3c0ef51d458dc3a4045af8abbfe484c8bf8e5de7c35cb42305",
+      "abi_sha256": "39d91d256d9faf200199de0e71c850c1fd2b8d03c68fa173fe5d82af132ef940",
+      "implementation": {
+        "module": "P03Quarantine.SmoothExtension",
+        "export": "WXZ.p03Signed_solution_moment_corollary_lt_one"
+      },
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "ext_sol",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Xiong Wang",
+        "approved_at": "2026-11-30",
+        "approval_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff",
+        "approval_version": "5db582153375fcf4415042cef704b2625ecca6f0"
+      },
+      "source": {
+        "revision": "5db582153375fcf4415042cef704b2625ecca6f0",
+        "range": "WXZ26_HAM_main.tex:793-798"
+      },
+      "contract": {
+        "id": "WXZ.ext_sol",
+        "version": "1"
+      },
+      "path": "lean/p03/anchors/ExtSol.lean",
+      "export": "WXZ.solutionOn_iff_lt_one",
+      "split_policy": {
+        "source_group": "post_cor_mom.existence",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "459825f14a5fa912d1d8b7cabdf0654463f623fb:lean/PHASED_FORMALIZATION_PLAN.md#p03-signoff"
+      },
+      "definition_closure": [
+        {
+          "path": "lean/p03/anchors/DefSol.lean",
+          "sha256": "640b6faca76791f037bf47bd6764bfd0520ad1f15ecccfc5373960bbf6b98cf9"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "9caeec1d70c688f3bd5ea79189a9c8a86c8b7a8b8619a0dc0055dec9c621289a",
+      "suffix_sha256": "17afa68345ae1d3c0ef51d458dc3a4045af8abbfe484c8bf8e5de7c35cb42305",
+      "abi_sha256": "418a55fdb4f3419975106bc67fe3509bb9fbcfdb64d96d19de6a9034b471bcc8",
+      "implementation": {
+        "module": "P03Quarantine.SmoothExtension",
+        "export": "WXZ.p03Signed_solutionOn_iff_lt_one"
+      },
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    }
+  ]
+}
