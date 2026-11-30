@@ -1,0 +1,158 @@
+{
+  "tex.citation.MV16.2": {
+    "nodes": [
+      "ext.MV16.interaction-continuity",
+      "ext.MV16.occupation-ldp"
+    ],
+    "reason": "The strategy invokes Corollary 3.3 for continuity on the orbit compactification and Theorem 4.1 for the single occupation LDP at each fixed cutoff."
+  },
+  "tex.citation.MV16.3": {
+    "nodes": [
+      "ext.MV16.interaction-continuity",
+      "ext.MV16.occupation-ldp"
+    ],
+    "reason": "The text identifies Corollary 3.3 and Theorem 4.1 as the inputs to the fixed-band lemma."
+  },
+  "tex.citation.MV16.4": {
+    "nodes": [
+      "ext.MV16.compactification"
+    ],
+    "reason": "MV16 equation (16) and Theorem 3.2 give the multiset space of translation orbits and its compactness."
+  },
+  "tex.citation.MV16.5": {
+    "nodes": [
+      "ext.MV16.compactification"
+    ],
+    "reason": "MV16 equation (17) supplies the metric on the orbit compactification."
+  },
+  "tex.citation.MV16.6": {
+    "nodes": [
+      "ext.MV16.occupation-ldp"
+    ],
+    "reason": "Theorem 4.1 supplies the normalized single Brownian occupation-orbit LDP with speed t and the sum-of-Dirichlet-energies rate."
+  },
+  "tex.reference.M_exp.5": {
+    "nodes": [
+      "M_exp"
+    ],
+    "reason": "The single normalized-profile formula is the stated specialization of the variational scaling identity; the subsequent band proof uses it at finite rate."
+  },
+  "tex.reference.def_YR.3": {
+    "nodes": [
+      "def_YR",
+      "lem_band#cutoff-kernel",
+      "ineq_YXR"
+    ],
+    "reason": "This reference explains why frequency truncation permits a bounded continuous spatial kernel and a comparison to single-path energies."
+  },
+  "tex.reference.lem_tail_Y.3": {
+    "nodes": [
+      "lem_tail_Y",
+      "prop_exp"
+    ],
+    "reason": "The proof strategy uses the two-path high-frequency estimate to remove the cutoff."
+  },
+  "tex.reference.prop_exp.5": {
+    "nodes": [
+      "prop_exp"
+    ],
+    "reason": "The sentence announces that the auxiliary proofs follow the proposition proof."
+  },
+  "tex.reference.lem_tail_Y.4": {
+    "nodes": [
+      "lem_tail_Y",
+      "prop_exp"
+    ],
+    "reason": "The first auxiliary lemma controls the high-frequency remainder in the proposition."
+  },
+  "tex.reference.lem_band": {
+    "nodes": [
+      "lem_band",
+      "prop_exp"
+    ],
+    "reason": "The second auxiliary lemma supplies the fixed-band exponential estimate used by the proposition."
+  },
+  "tex.reference.def_XR.2": {
+    "nodes": [
+      "def_XR",
+      "band_kill"
+    ],
+    "reason": "The killed band estimate is stated for the one-path cutoff energy evaluated at the independent exponential clock."
+  },
+  "tex.reference.prop_exp.6": {
+    "nodes": [
+      "prop_exp"
+    ],
+    "reason": "This sentence introduces the proof combining the two auxiliary lemmas."
+  },
+  "tex.reference.prop_exp.7": {
+    "nodes": [
+      "prop_exp"
+    ],
+    "reason": "The proof environment is labeled with the proposition whose subcritical exponential integrability it establishes."
+  },
+  "tex.reference.lem_band.3": {
+    "nodes": [
+      "prop_exp",
+      "lem_band"
+    ],
+    "reason": "At pλ/2 below half the threshold, the fixed-band lemma makes J₁ finite."
+  },
+  "tex.reference.lem_tail_Y.5": {
+    "nodes": [
+      "prop_exp",
+      "lem_tail_Y"
+    ],
+    "reason": "A sufficiently large cutoff brings p′λ under the tail lemma’s exponential threshold for J₂."
+  },
+  "tex.reference.lem_tail_Y.6": {
+    "nodes": [
+      "lem_tail_Y"
+    ],
+    "reason": "The sentence introduces the proof of the tail lemma."
+  },
+  "tex.reference.lem_tail_Y.7": {
+    "nodes": [
+      "lem_tail_Y"
+    ],
+    "reason": "The proof environment names the tail lemma."
+  },
+  "tex.paragraph.169fce20d9a3": {
+    "nodes": [
+      "lem_tail_Y"
+    ],
+    "reason": "This paragraph announces the proof of the high-frequency tail lemma."
+  },
+  "tex.reference.FRXR": {
+    "nodes": [
+      "ieq_ldp",
+      "FRXR"
+    ],
+    "reason": "The singleton Fourier identity turns the occupation-orbit Laplace test tλF_R into λ√X_R(t)."
+  },
+  "tex.reference.band_lap.3": {
+    "nodes": [
+      "band_kill",
+      "band_lap"
+    ],
+    "reason": "The deterministic-time rate bound is below the unit exponential killing rate for λ<λ_*/2."
+  },
+  "tex.reference.integral_v8.2": {
+    "nodes": [
+      "band_kill",
+      "integral_v8"
+    ],
+    "reason": "The integrable large-time envelope completes the proof of finiteness of the killed-time mixture."
+  },
+  "tex.paragraph.80ed5f2a6e46": {
+    "nodes": [
+      "M_exp",
+      "band_lap"
+    ],
+    "reason": "The displayed single normalized-profile identity motivates the variational threshold and follows from M_exp. Chen23SILT and CH25 are historical comparisons here."
+  },
+  "tex.label.ss_occ": {
+    "nodes": [],
+    "reason": "The label identifies the entire Brownian local-time section for navigation. Its propositions, lemmas, displays and proof paragraphs are inventoried separately."
+  }
+}

@@ -9,7 +9,8 @@ This package develops proofs for *Hyperbolic Anderson model with time-independen
 | Mathematical proofs and public entry point | [WXZ modules](WXZ/) · [WXZ.lean](WXZ.lean) |
 | Current status of the 67 source points | [Verification table](WXZ_Source_Point_Classification_and_Acceptance_Status.md) |
 | Acceptance criteria and earlier verification rounds | [Formalization plan](FORMALIZATION_PLAN.md) · [Historical tables](archive/) |
-| Manuscript results and Lean declarations | [Numbered results](coverage.yaml) · [Declarations](claims.yaml) · [Proof dependencies](proof-dependencies.tsv) |
+| Manuscript results and Lean declarations | [Numbered results](coverage.yaml) · [Declarations](claims.yaml) · [Implementation working table](proof-dependencies.tsv) |
+| P03 manuscript proof dependencies | [Frozen anchors, source graph and verification](p03/README.md) · [Independent review](p03/REVIEW.md) |
 | Adapted libraries and their licenses | [Sources and reuse](SOURCE_AND_REUSE.md) · [Third-party files](third-party/) |
 
 ## Reproduce the local check

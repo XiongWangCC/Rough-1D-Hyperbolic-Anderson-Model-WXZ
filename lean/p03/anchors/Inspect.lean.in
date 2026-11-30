@@ -1,0 +1,93 @@
+-- Used only in the two independent verification environments.
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+open Lean Elab Command
+
+namespace P03Audit
+
+private def nameData : Name → Array Json
+  | .anonymous => #[]
+  | .str p s => (nameData p).push s
+  | .num p n => (nameData p).push n
+
+private def levelData : Level → Json
+  | .zero => .arr #["zero"]
+  | .succ l => .arr #["succ", levelData l]
+  | .max l r => .arr #["max", levelData l, levelData r]
+  | .imax l r => .arr #["imax", levelData l, levelData r]
+  | .param n => .arr #["param", .arr (nameData n)]
+  | .mvar _ => panic! "unresolved universe metavariable"
+
+private def binderData (n : Name) (bi : BinderInfo) : Json :=
+  .arr #[.arr (nameData n.eraseMacroScopes), toJson (reprStr bi)]
+
+-- Binder positions are de Bruijn indices. Keep source names and all binder kinds.
+-- Macro scopes on binder names and tactic metadata have no kernel meaning.
+private structure Encoder where
+  cache : ExprStructMap Nat := {}
+  ids : Std.HashMap String Nat := {}
+  nodes : Array Json := #[]
+
+private partial def encode (e : Expr) : StateM Encoder Nat := do
+  if let some i := (← get).cache.get? e then return i
+  let node : Json ← match e with
+    | .bvar i => pure <| .arr #["bvar", i]
+    | .sort l => pure <| .arr #["sort", levelData l]
+    | .const n ls => pure <| .arr #["const", .arr (nameData n), toJson (ls.map levelData)]
+    | .app f x => do pure <| .arr #["app", ← encode f, ← encode x]
+    | .lam n t b bi => do pure <| .arr #["lam", binderData n bi, ← encode t, ← encode b]
+    | .forallE n t b bi => do pure <| .arr #["forall", binderData n bi, ← encode t, ← encode b]
+    | .letE n t v b nd => do pure <| .arr #["let", .arr (nameData n.eraseMacroScopes),
+                                      ← encode t, ← encode v, ← encode b, nd]
+    | .lit (.natVal n) => pure <| .arr #["nat", n]
+    | .lit (.strVal s) => pure <| .arr #["str", s]
+    | .mdata _ child => return ← encode child
+    | .proj n i child => do pure <| .arr #["proj", .arr (nameData n), i, ← encode child]
+    | .fvar _ | .mvar _ => panic! "expected closed elaborated expression"
+  let key := node.compress
+  let s ← get
+  if let some i := s.ids.get? key then
+    set {s with cache := s.cache.insert e i}
+    return i
+  let i := s.nodes.size
+  set ({cache := s.cache.insert e i, ids := s.ids.insert key i, nodes := s.nodes.push node} : Encoder)
+  return i
+
+private def exprData (e : Expr) : Json :=
+  let (root, s) := (encode e).run {}
+  .arr #[root, .arr s.nodes]
+
+private def record (ci : ConstantInfo) : Json :=
+  let base := #[.arr (nameData ci.name), toJson (ci.levelParams.map nameData), exprData ci.type]
+  match ci with
+  | .defnInfo d => .arr <| base ++ (#["definition", exprData d.value] : Array Json)
+  | .thmInfo _ => .arr <| base.push "theorem"
+  | .inductInfo i => .arr <| base ++ (#["inductive", i.numParams, i.numIndices, toJson i.ctors] : Array Json)
+  | .ctorInfo c => .arr <| base ++ (#["constructor", c.numParams, c.numFields, c.cidx] : Array Json)
+  | _ => panic! s!"unexpected constant kind for {ci.name}"
+
+def dump (output : String) (target owner : Name) (dependencies : List Name) (draft : Bool) : CommandElabM Unit := do
+  let env ← getEnv
+  let some idx := env.getModuleIdxFor? target | throwError "missing module for {target}"
+  unless env.header.moduleNames[idx]! == owner do throwError "wrong module for {target}, expected {owner}"
+  let mut records := #[]
+  for name in target :: dependencies do
+    let mut names := #[name]
+    if let some si := getStructureInfo? env name then
+      let .inductInfo i ← getConstInfo name | throwError "expected structure {name}"
+      names := names ++ i.ctors.toArray
+      for field in si.fieldNames do
+        let some proj := getProjFnForField? env name field | throwError "missing {name}.{field}"
+        names := names.push proj
+    for decl in names do
+      let ci ← getConstInfo decl
+      let axioms ← collectAxioms decl
+      let draftHere := draft && decl == target
+      if draftHere && !axioms.contains `sorryAx then throwError "expected the isolated draft {decl}"
+      for ax in axioms do
+        unless #[`propext, `Classical.choice, `Quot.sound].contains ax || (draftHere && ax == `sorryAx) do
+          throwError "unexpected axiom {ax} in {decl}"
+      records := records.push (record ci)
+  liftIO <| IO.FS.writeFile output (Json.arr records).compress
+end P03Audit

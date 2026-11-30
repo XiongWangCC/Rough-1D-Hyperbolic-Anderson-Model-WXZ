@@ -2,7 +2,7 @@
 
 截至 V25，M01–M17 全部已验收。定理 1.2 在给定噪声的每个全局解上成立。[主定理与精确常数](WXZ/ExactSolutionMoments.lean)
 
-67 个源点中，66 项已验收。P03 的五项作者核对已完成，余下正式证明依赖图验证。[源点复核表](WXZ_Source_Point_Classification_and_Acceptance_Status.md)
+67 个源点均已验收。P03 的五项作者签认和正式依赖图复核已完成。[正式图验收记录](p03/REVIEW.md) · [源点复核表](WXZ_Source_Point_Classification_and_Acceptance_Status.md)
 
 ## 里程碑与执行顺序
 
@@ -35,7 +35,7 @@ V25 在提交 `2603e58` 时有 59 项已验收。V26 完成谱积分与负协方
 | 4　引理 2.5 的精确常数 | D13 已验收（V28） | 由 log Stirling、指数倾斜和阶梯函数的支配收敛计算原级数的精确常数。 | 两个等价式与两个全区间推论均已验证。 |
 | 5　外部定理在一维的对应 | R08 已验收（V29） | `Riesz.profile_energy` 给出任意单位弱 $H^1$ 剖面的 Riesz 双积分及其 Fourier 系数。白噪声取 $\int g^4$。`BCC.physicalVariationalValue_eq` 在两支上得到 $\mathcal M=2^{(1-H)/(1+H)}\mathsf G_H$。`BCC.solution_limit` 在一维、单位噪声强度下重证 BCC22 式 (1.9)，包括时间标度和首项常数。`BCC.absolute_moment_limits` 另给出式 (1.10)、(1.11) 中实际绝对矩的两个极限。 | 已检验白噪声端点、Riesz 分支、联合极限的滤子和物理变分值。[Riesz 能量](WXZ/RieszCovariance.lean) · [标度与常数](WXZ/BCCNormalization.lean) · [BCC22 矩结论](WXZ/SmoothExtension.lean) |
 | 6　宽参数区间拼接 | R09 已验收（V29） | `solutionOn_iff_lt_one` 和 `uniqueSolutionOn_iff_lt_one` 在每个 $H<1$、每个正时限上验证存在性阈值和逐点 $L^2$ 唯一性。`solution_exact_moments_lt_one` 和 `solution_moment_corollary_lt_one` 对 $-1/4<H<1$ 的任意给定噪声上的全局解，证明全部实数阶 $p\ge2$ 的矩有限、精确联合极限及固定矩阶和固定正时间两个极限。 | 已检验给定噪声上的实际解、任意局部解的唯一性及临界以下的非存在性。[给定噪声上的唯一解](WXZ/GlobalSolvability.lean) · [时间频率积分](WXZ/WeightedFrequencyGroups.lean) · [完整延拓](WXZ/SmoothExtension.lean) |
-| 作者核对与证明图 | P03 部分完成 | Xiong Wang 已签认五项论文与 Lean 表述的对应关系。 | 余下 Armstrong 正式依赖图的独立复核和验证。[签认记录](#p03-signoff) |
+| 作者核对与证明图 | P03 已验收 | Xiong Wang 已签认五项论文与 Lean 表述的对应关系。 | 八个根声明的接口哈希与签认版本一致。分段复核、全图独立复核和严格验证均通过。[作者签认](#p03-signoff) · [正式图复核](p03/REVIEW.md) |
 
 **第一批的交接点。** R01 以非负函数的可积性表述结论。在原点附近用 $1-2H>-1$，在 $|\xi|\ge1$ 作双向幂比较，尾指数为 $1-2H-2s$；在 $H=1-s$ 单独检验对数发散。R02 可取非负 Schwartz 测试 $x^2e^{-x^2/2}$，按项目 Fourier 约定计算配对。记 $\beta=1-2H>0$，高斯矩递推把符号化为 $-\beta$ 乘以一个正数。此见证须覆盖 $H\le-1/4$，才能用于 R01 的第二个反例。R01 随即可分别代入 $s=1,3/2$，与 S16、N06、N09 对照。R02 另用 $\alpha=2-2H$ 化简时间和矩阶的幂，把 M11 中含固定乘法常数的多项式损失取 $n$ 次根，再与 M05、M16 相接。[备注 1.5 和 1.6](../WXZ26_HAM_main.tex#L957) · [实势的符号](WXZ/PotentialSign.lean)
 
@@ -111,11 +111,11 @@ $$
 
 | 源点 | 当前状态 | 前置与要做的证明 | 升为“已验收”的判据 |
 |---|---|---|---|
-| P03 | 部分完成 | Xiong Wang 已核对解的等价关系、初值和散度、可解性阈值、矩极限的量词和共享常数，以及宽区间延拓的文献来源。 | 作者签认已记录，正式图验证见[验收记录](FORMALIZATION_PLAN.md#wxz-log)。[五项签认](#p03-signoff) |
+| P03 | 已验收 | Xiong Wang 已核对解的等价关系、初值和散度、可解性阈值、矩极限的量词和共享常数，以及宽区间延拓的文献来源。 | 八个签认版本的接口已冻结，正式图已通过严格验证。[五项签认](#p03-signoff) · [逐根审阅与验证记录](p03/REVIEW.md) |
 
 ### 阶段 0　沿用已验收的底座
 
-- **版本与声明。** 沿用 P01、P02 的工具链和模型类型。P03 核对 `IsSkorokhodSolutionOn`、`OptimalSolvability`、`MomentTheoremFor` 的时间量词、噪声可测性、解的相等方式和常数见证。作者核对后冻结声明并复核正式证明图。该项与数学实现并行。[主声明](WXZ/Manuscript.lean) · [源码依赖图](proof-dependencies.tsv)
+- **版本与声明。** 沿用 P01、P02 的工具链和模型类型。P03 核对 `IsSkorokhodSolutionOn`、`OptimalSolvability`、`MomentTheoremFor` 的时间量词、噪声可测性、解的相等方式和常数见证。八个接口及对应论文位置已登记，证明依赖及各条边的使用位置已经独立复核。[主声明](WXZ/Manuscript.lean) · [正式证明依赖图](p03/DEPGRAPH.md)
 - **负向可解性。** N01–N06 已给出候选解测试与显式核发散，N07 给出二阶等距，N08、N09 完成谱代表识别与局部非存在性。后续复用 `no_local_solution_of_le_neg_quarter`。N01–N03 提供温和方程测试与 Fourier 配对，N04 在稠密测试类识别二阶配对，N05 用有限正交 Wick 测试族给出能量上界，N06 给出其谱能量发散，N07–N09 将有限二阶张量与同一核比较。若调整复用接口，回放 N09 并核对临界点及无限时限实例。[负向定理](WXZ/SecondSpectralIdentification.lean#L189)
 
 ### 阶段 1　从物理核到引理 4.1

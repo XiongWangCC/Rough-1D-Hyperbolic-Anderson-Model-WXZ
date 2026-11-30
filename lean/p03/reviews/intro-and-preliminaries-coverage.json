@@ -1,0 +1,384 @@
+{
+  "tex.paragraph.d87bde9aac5f": {
+    "nodes": [],
+    "reason": "The isolated TeX delimiter or spacing command has no mathematical assertion."
+  },
+  "tex.paragraph.e6bb6877a7b5": {
+    "nodes": [],
+    "reason": "The isolated TeX delimiter or spacing command has no mathematical assertion."
+  },
+  "tex.paragraph.0a25ecaf35d0": {
+    "nodes": [],
+    "reason": "The isolated TeX delimiter or spacing command has no mathematical assertion."
+  },
+  "tex.paragraph.1ea06a480633": {
+    "nodes": [],
+    "reason": "The isolated TeX delimiter or spacing command has no mathematical assertion."
+  },
+  "tex.paragraph.923e6f2ceee7": {
+    "nodes": [],
+    "reason": "The isolated TeX delimiter or spacing command has no mathematical assertion."
+  },
+  "tex.heading.subsection-Wiener-chaos-and-Skorokhod-solutions": {
+    "nodes": [],
+    "reason": "Navigation heading or its label; the mathematical assertions have individual inventory entries below."
+  },
+  "tex.label.ss_chaos_sol": {
+    "nodes": [],
+    "reason": "Navigation heading or its label; the mathematical assertions have individual inventory entries below."
+  },
+  "tex.paragraph.0524e8eb9ba2": {
+    "nodes": [],
+    "reason": "Navigation heading or its label; the mathematical assertions have individual inventory entries below."
+  },
+  "tex.heading.subsection-Analytic-estimates": {
+    "nodes": [],
+    "reason": "Navigation heading or its label; the mathematical assertions have individual inventory entries below."
+  },
+  "tex.paragraph.e569d827ac52": {
+    "nodes": [],
+    "reason": "Navigation heading or its label; the mathematical assertions have individual inventory entries below."
+  },
+  "tex.citation.BCC22.3": {
+    "nodes": [
+      "ext.BCC22"
+    ],
+    "reason": "The first citation invokes BCC22 Theorem 1.6 under its own hypotheses."
+  },
+  "tex.citation.BCC22.4": {
+    "nodes": [
+      "ext.BCC22.variational"
+    ],
+    "reason": "The second citation specifically invokes formula (1.7), including its factor 1/2 on the kinetic term."
+  },
+  "tex.citation.BCC22.5": {
+    "nodes": [],
+    "reason": "This occurrence describes the obstruction to the BCC22 approach at H<1/2. It supplies no positive-Riesz or white-noise application."
+  },
+  "tex.citation.BCC22.6": {
+    "nodes": [],
+    "reason": "This occurrence describes the obstruction to the BCC22 approach at H<1/2. It supplies no positive-Riesz or white-noise application."
+  },
+  "tex.citation.MV16": {
+    "nodes": [
+      "ext.MV16.occupation-ldp"
+    ],
+    "reason": "The synopsis specifically invokes MV16 Theorem 4.1 for the occupation rate used in the cutoff upper bound."
+  },
+  "tex.citation.BCC22.10": {
+    "nodes": [
+      "ext.BCC22"
+    ],
+    "reason": "The synopsis identifies the previously applied external theorem and its parameter ranges."
+  },
+  "tex.reference.cor_mom": {
+    "nodes": [
+      "ext_cor_mom"
+    ],
+    "reason": "The extension paragraph separately extends the two fixed-parameter conclusions."
+  },
+  "tex.reference.thm_ham": {
+    "nodes": [
+      "ext_sol",
+      "ext_sol_unique"
+    ],
+    "reason": "The extension paragraph invokes the rough solvability criterion in the two solvability conclusions."
+  },
+  "tex.reference.thm_mom.2": {
+    "nodes": [
+      "ext_mom"
+    ],
+    "reason": "The extension carries the rough joint moment theorem to −1/4<H<1."
+  },
+  "tex.reference.tpHK": {
+    "nodes": [
+      "ext_mom#normalization"
+    ],
+    "reason": "After the change of spatial scale, the external coefficient is identified with the coefficient in (tpHK)."
+  },
+  "tex.reference.S_trans": {
+    "nodes": [
+      "S_trans"
+    ],
+    "reason": "The lower-bound synopsis uses the equality between the Wick pairing and the deterministic wave."
+  },
+  "tex.reference.wave_pot": {
+    "nodes": [
+      "wave_pot"
+    ],
+    "reason": "The equation specifies which deterministic wave occurs in the Wick pairing."
+  },
+  "tex.reference.Hast": {
+    "nodes": [
+      "Hast"
+    ],
+    "reason": "The dual norm forces vanishing at zero and explains the signed potentials in this comparison."
+  },
+  "tex.reference.spec_val": {
+    "nodes": [
+      "spec_val"
+    ],
+    "reason": "The spectral variational value parametrizes the lower growth bound."
+  },
+  "tex.reference.wave_grow": {
+    "nodes": [
+      "wave_grow"
+    ],
+    "reason": "The specified lemma gives the cosh lower wave bound."
+  },
+  "tex.reference.holder_sup": {
+    "nodes": [
+      "holder_sup"
+    ],
+    "reason": "The displayed stationary norm inequality transfers wave growth to u."
+  },
+  "tex.reference.prof_bd": {
+    "nodes": [
+      "lem_prof"
+    ],
+    "reason": "This formula is the rescaled profile inequality established by the lemma."
+  },
+  "tex.reference.dual_id": {
+    "nodes": [
+      "dual_id"
+    ],
+    "reason": "The synopsis invokes duality on the fixed dual-norm sphere."
+  },
+  "tex.reference.M_exp": {
+    "nodes": [
+      "M_exp"
+    ],
+    "reason": "The reference identifies the κ-scaled Sobolev variational value."
+  },
+  "tex.reference.common_C": {
+    "nodes": [
+      "common_C"
+    ],
+    "reason": "The optimized profile coefficient equals the common constant."
+  },
+  "tex.reference.mom_bounds": {
+    "nodes": [
+      "prop_mom#lower"
+    ],
+    "reason": "This occurrence names the lower half of the two-sided estimate."
+  },
+  "tex.reference.chaos_hyp": {
+    "nodes": [
+      "chaos_hyp"
+    ],
+    "reason": "Hypercontractivity supplies the p-dependent factor on each chaos."
+  },
+  "tex.reference.coeff_scale": {
+    "nodes": [
+      "coeff_scale"
+    ],
+    "reason": "This identity replaces the time-t coefficients by those at time one."
+  },
+  "tex.reference.freq_int": {
+    "nodes": [
+      "lem_tail"
+    ],
+    "reason": "The frequency comparison gives the polynomial-in-n loss."
+  },
+  "tex.reference.def_Dn": {
+    "nodes": [
+      "def_Dn"
+    ],
+    "reason": "This occurrence identifies the normalized zero-frequency integral."
+  },
+  "tex.reference.def_Y": {
+    "nodes": [
+      "def_Y"
+    ],
+    "reason": "The text names the limiting two-path random variable."
+  },
+  "tex.reference.def_YR": {
+    "nodes": [
+      "def_YR"
+    ],
+    "reason": "The text names the truncated two-path functional."
+  },
+  "tex.reference.eq_Y-moment": {
+    "nodes": [
+      "eq_Y-moment"
+    ],
+    "reason": "The exponential-time moment identity gives the non-absolute moment normalization of the zero-frequency integral."
+  },
+  "tex.reference.lem_tail_Y": {
+    "nodes": [
+      "lem_tail_Y"
+    ],
+    "reason": "The difference from the cutoff is bounded through the cited tail lemma."
+  },
+  "tex.reference.def_XR": {
+    "nodes": [
+      "def_XR"
+    ],
+    "reason": "Here the single-path cutoff energy is used for the divergent-mean comparison."
+  },
+  "tex.reference.ieq_ldp": {
+    "nodes": [
+      "ieq_ldp"
+    ],
+    "reason": "Varadhan’s lemma applies to the bounded continuous cutoff interaction."
+  },
+  "tex.reference.M_exp.2": {
+    "nodes": [
+      "M_exp"
+    ],
+    "reason": "The variational scaling identifies the optimized coefficient in the cutoff LDP."
+  },
+  "tex.reference.band_lap": {
+    "nodes": [
+      "band_lap"
+    ],
+    "reason": "The optimized cutoff Laplace exponent is the formula referred to here."
+  },
+  "tex.reference.prop_exp": {
+    "nodes": [
+      "prop_exp"
+    ],
+    "reason": "The proposition controls the strict subcritical exponential moments."
+  },
+  "tex.reference.ieq_claim": {
+    "nodes": [
+      "claim"
+    ],
+    "reason": "The moment bound yields the root bound on the chaos coefficients."
+  },
+  "tex.reference.series-asymp": {
+    "nodes": [
+      "series-asymp"
+    ],
+    "reason": "The sharp factorial-series asymptotic sums the upper bound."
+  },
+  "tex.reference.mom_bounds.2": {
+    "nodes": [
+      "prop_mom#upper"
+    ],
+    "reason": "This occurrence of the two-sided display identifies its upper inequality."
+  },
+  "tex.reference.thm_mom.3": {
+    "nodes": [
+      "thm_mom"
+    ],
+    "reason": "At this occurrence the authors recall their rough-regime exact moment theorem."
+  },
+  "proof.7b4ddf0dc240": {
+    "nodes": [
+      "chaos_hyp",
+      "coeff_scale",
+      "lem_tail",
+      "def_Dn"
+    ],
+    "reason": "Upper-bound synopsis: hypercontractivity and time scaling precede the polynomial temporal-frequency comparison at the zero-frequency integral."
+  },
+  "proof.c320e22b210c": {
+    "nodes": [
+      "eq_Y-moment",
+      "prop_exp",
+      "lem_band",
+      "lem_tail_Y",
+      "ext.MV16.occupation-ldp",
+      "claim"
+    ],
+    "reason": "Exponential-time identity, truncation, occupation LDP, variational optimization and exponential-series moment bound. The independent two-sided factorial estimate is not required."
+  },
+  "tex.paragraph.7685a0319c9d": {
+    "nodes": [
+      "lem_prof",
+      "wave_grow",
+      "common_C",
+      "M_exp"
+    ],
+    "reason": "Synopsis of the moment lower bound, from Wick testing through profile optimization."
+  },
+  "tex.paragraph.1a8d69124a49": {
+    "nodes": [
+      "chaos_hyp",
+      "coeff_scale",
+      "lem_tail",
+      "def_Dn",
+      "eq_Y-moment",
+      "lem_tail_Y",
+      "ext.MV16.occupation-ldp",
+      "lem_band",
+      "prop_exp",
+      "claim",
+      "series-asymp",
+      "prop_mom#upper"
+    ],
+    "reason": "Synopsis of the sharp upper bound through zero-frequency comparison, Brownian exponential moments and summation."
+  },
+  "tex.paragraph.03a0a74a173d": {
+    "nodes": [
+      "g_sup",
+      "lem_prod#weighted-interpolation"
+    ],
+    "reason": "The Sobolev bound and density argument precede interpolation for the square; positivity and variational scaling occur later."
+  },
+  "tex.paragraph.759e7f235e96": {
+    "nodes": [
+      "lem_prod#finite-positive"
+    ],
+    "reason": "This paragraph supplies the finite upper bound using the preceding product estimate."
+  },
+  "tex.paragraph.242189a0cf2a": {
+    "nodes": [
+      "wave_grow#ground-state-decay",
+      "ext.Sim82.decay"
+    ],
+    "reason": "Exponential decay for the normalized eigenfunction and its derivatives follows from Simon and the eigen-equation."
+  },
+  "tex.paragraph.4e313a620d00": {
+    "nodes": [
+      "wave_grow#ground-state",
+      "ext.Tes14.essential-spectrum",
+      "ext.Tes14.ground-state"
+    ],
+    "reason": "Discrete positive ground-state construction for the proof of the deterministic lower bound."
+  },
+  "tex.paragraph.95badc40dc14": {
+    "nodes": [
+      "stir",
+      "gam_low"
+    ],
+    "reason": "The first clause gives the Gamma asymptotic and its lower bound. The series estimates are the subsequent clause."
+  },
+  "tex.label.M_exp": {
+    "nodes": [
+      "M_exp"
+    ],
+    "reason": "This display defines the κ-dependent variational supremum and states its exact homogeneity."
+  },
+  "tex.label.lem_prod": {
+    "nodes": [
+      "lem_prod"
+    ],
+    "reason": "The label refers to the three-part square and variational lemma."
+  },
+  "tex.label.spec_bot": {
+    "nodes": [
+      "spec_bot"
+    ],
+    "reason": "This label identifies the spectral bottom formula."
+  },
+  "tex.label.iso": {
+    "nodes": [
+      "iso"
+    ],
+    "reason": "This label identifies the chaos isometry and orthogonality formula."
+  },
+  "tex.label.chaos_hyp": {
+    "nodes": [
+      "chaos_hyp"
+    ],
+    "reason": "This label identifies the nth chaos hypercontractivity bound."
+  },
+  "tex.label.div": {
+    "nodes": [
+      "div"
+    ],
+    "reason": "This label identifies the divergence expansion."
+  }
+}
