@@ -2148,30 +2148,28 @@ $|\fA_n|\leq3^n$, we obtain
  \leq C_H^n(n!)^2R^{-(2H+\frac12)n},
 \]
 uniformly in $S>R$.
-
-For $n=2$, this estimate shows that $(\bfY_R)_{R\geq1}$
+Consider $n=2$, this estimate shows that $(\bfY_R)_{R\geq1}$
 is Cauchy in $L^2(\O)$; we define $\bfY$ as its limit.
 Passing to an almost surely convergent subsequence and applying
 Fatou's lemma proves \eqref{ieq_tail_Y} for every positive even
 integer $n$.
 
-To justify the definition at fixed times, set
+For fixed deterministic times $s,t\geq0$, set
 \[
  M_{R,S}(s,t)
  =\E\big[|Y_S(s,t)-Y_R(s,t)|^2\big].
 \]
-Expanding the square in $M_{R,S}(s,t)$ and using the Gaussian
-characteristic function gives a time integral over
-$[0,s]^2\times[0,t]^2$ with a nonnegative integrand. Thus $M_{R,S}$ is
-nondecreasing in each time variable. Independence of the
-exponential times gives
+Expanding the square via \eqref{def_fLt}, we see that the spectral weights are nonnegative and each centered Gaussian phase $Z$ contributes $\E[e^{iZ}] = e^{-\operatorname{Var}(Z)/2} > 0$. Consequently, the time integral over $[0,s]^2\times[0,t]^2$ is nondecreasing in both $s$ and $t$. Conditioning on the independent exponential times yields
 \begin{align*}
  \E\big[|\bfY_S-\bfY_R|^2\big]
  &=\int_0^\infty\int_0^\infty
- e^{-u-v}M_{R,S}(u,v)\,du\,dv\\
- &\geq e^{-s-t}M_{R,S}(s,t).
+ e^{-u-v}M_{R,S}(u,v)\,dv\,du\\
+ &\geq\int_s^\infty\int_t^\infty e^{-u-v}M_{R,S}(u,v)\,dv\,du\\
+ &\geq M_{R,S}(s,t)
+ \int_s^\infty e^{-u}\,du\int_t^\infty e^{-v}\,dv
+ =e^{-s-t}M_{R,S}(s,t).
 \end{align*}
-Consequently,
+It follows that
 $ M_{R,S}(s,t)\leq C_H e^{s+t}R^{-(4H+1)}$,
 $\forall S>R\geq1.$
 Hence $Y_R(s,t)$ converges in $L^2(\O)$ to a limit $Y(s,t)$,
@@ -2248,7 +2246,6 @@ at infinity by the Riemann--Lebesgue lemma. Set
  K_R(x-y)\,\eta_j(dx)\eta_j(dy)
  \bigg)^{1/2}.
 \]
-
 Recall that the class $\mathcal F_2$ in
 \cite[Section~2.2]{MV16} consists of continuous,
 translation-invariant functions of two variables that vanish
@@ -2690,7 +2687,6 @@ Since $1+2H>0$, integration against $(1+\o^2)^{-1}\,d\o$ gives
   \int_0^\infty e^{-2t}\|f_{n,t,0}\|_{\H^{\otimes n}}^2\,dt
  \leq C_H^n.
 \]
-
 For $t>0$, rescaling the time variables in \eqref{four_ker} gives
 \begin{equation}\label{ker_scale}
  g_{n,t,x}(\pmxi{n})
@@ -3066,7 +3062,6 @@ stationarity, we deduce from \eqref{S_trans} and \eqref{exp_norm} that
  \leq \|u(t,x)\|_p
        \exp\!\Big(\frac{\|V\|_{\H^*}^2}{2(p-1)}\Big).
 \end{equation}
-
 Now for $\ld>0$, we set $V_\ld(y)=\ld^2V(\ld y)$.
 Changing variables $\xi=\ld\eta$ in \eqref{Hast} and using the
 $L^2$-preserving dilation $g_\ld(y)=\ld^{1/2}g(\ld y)$ in
@@ -3367,7 +3362,6 @@ the two integrals, we obtain
 Since $|(\log q)'(u)|=2|u|/(1+u^2)\leq1$, we have
 $q(x+a)\leq e^{|x-y|}q(y+a)$. Each summand of $A_j$ has $n$ such factors,
 so $A_j(x)\leq e^{n|x-y|}A_j(y)$.
-
 On each half-line, set $y=x+n^{-1}\sgn(x)$. Then
 $|y|=\rho_n(x)$ and $|x-y|=n^{-1}$, so $A_j(x)\leq eA_j(y)$.
 The two translations map the half-lines onto $\{y>n^{-1}\}$
@@ -3461,7 +3455,9 @@ During revision,  the authors spent substantial time working
 through these arguments and used GPT-6.1 Astra to examine individual
 steps and refine the exposition. The authors take responsibility
 for the mathematical arguments and the manuscript in its present
-form. 
+form. The authors have completed the Lean formalization of the main results
+with the assistance of Codex, and the corresponding Lean proofs are available
+in the \href{https://github.com/XiongWangCC/Rough-1D-Hyperbolic-Anderson-Model-WXZ}{accompanying GitHub repository}.
 
 
 
