@@ -13,6 +13,8 @@
   linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \definecolor{labelkey}{rgb}{0,0,1}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 
 \usepackage{bm,cases}
 \usepackage{enumitem}
@@ -1048,6 +1050,99 @@ Section~\ref{sec_mom} proves the matching lower and upper moment
 bounds in Theorem~\ref{thm_mom}. 
 
 
+
+\begin{figure}[p]
+\centering
+\definecolor{resultFill}{HTML}{F5F1F8}
+\definecolor{resultBorder}{HTML}{857099}
+\definecolor{theoremFill}{HTML}{FCF1F0}
+\definecolor{theoremBorder}{HTML}{A33D3D}
+\hypersetup{linkcolor=black}
+\begin{tikzpicture}[
+  x=1cm,y=-1.12cm,font=\small,text=black,
+  result/.style={draw=resultBorder,fill=resultFill,rounded corners=2pt,
+    align=center,inner xsep=4pt,inner ysep=4pt,minimum height=10mm},
+  main/.style={result,draw=theoremBorder,fill=theoremFill,line width=.8pt},
+  panel/.style={draw=black!30,dashed,rounded corners=4pt},
+  heading/.style={anchor=west,fill=white,inner sep=3pt,font=\small\bfseries},
+  implication/.style={-{Stealth[length=4pt]},draw=black!70,semithick}]
+% Solvability: the second-chaos obstruction and the all-orders construction.
+\draw[panel] (0,0) rectangle (14.9,4.85);
+\node[heading] at (.2,0) {Step 1. Optimal solvability for $H<1/2$};
+\node[result] (criterion) at (2.45,1.0)
+  {\textbf{Proposition~\ref{prop_chaos}}\\Chaos-series criterion};
+\node[result] (obstruction) at (7.45,1.0)
+  {\textbf{Section~\ref{sec_proof}}\\Second chaos diverges\\for $H\leq-1/4$};
+\node[result] (kernels) at (12.4,1.0)
+  {\textbf{Lemma~\ref{lem_wker}}\\Factorial kernel bound};
+\node[result] (existence) at (12.4,2.85)
+  {\textbf{Proposition~\ref{prop_ham_up}}\\Global solution for\\$H>-1/4$};
+\node[main] (threshold) at (7.45,3.75)
+  {\textbf{Theorem~\ref{thm_ham}}\\A unique solution exists iff $H>-1/4$};
+\draw[implication] (kernels) -- (existence);
+\draw[implication] (criterion.south) |- (threshold.west);
+\draw[implication] (obstruction) -- (threshold);
+\draw[implication] (existence.south) |- (threshold.east);
+
+% The two bounds are proved independently on the solvability interval.
+\draw[panel] (0,5.95) rectangle (6.82,13.2);
+\draw[panel] (7.18,5.95) rectangle (14.9,13.2);
+\node[heading] at (.2,5.95) {Step 2. Lower bound};
+\node[heading] at (7.38,5.95) {Step 3. Upper bound};
+\draw[draw=black!70] (threshold.south) -- (7.45,5.25);
+\draw[implication] (7.45,5.25) -| (5.7,5.94);
+\draw[implication] (7.45,5.25) -| (13.5,5.94);
+\node[fill=white,inner sep=2pt] at (7.45,5.25) {$-1/4<H<1/2$};
+
+\node[result] (wave) at (1.62,7.08)
+  {\textbf{Lemma~\ref{wave_grow}}\\Ground-state\\wave bound};
+\node[result] (scaling) at (4.86,7.08)
+  {\textbf{Lemma~\ref{lem_prod}}\\Scaling of the\\variational problem};
+\node[result] (test) at (1.62,9.4)
+  {\textbf{Lemma~\ref{lem_prof}}\\Wick test with a\\fixed potential};
+\node[result] (optimize) at (4.86,9.4)
+  {\textbf{Lemma~\ref{common_C}}\\Optimize over\\potentials};
+\node[main] (lb) at (3.41,12.15)
+  {\textbf{Sharp lower bound}~\eqref{mom_bounds}\\$\log\|u(t,x)\|_p\geq\sfK_H t_{p,H}-\log 2$};
+\draw[implication] (wave) -- (test);
+\draw[implication] (scaling) -- (optimize);
+\draw[implication] (test.south) -- (lb.north);
+\draw[implication] (optimize.south) -- (lb.north);
+
+\node[result] (cutoff) at (9.24,7.08)
+  {\textbf{Lemmas~\ref{lem_tail_Y}, \ref{lem_band}}\\Cutoff error and\\occupation estimates};
+\node[result] (frequency) at (12.95,7.08)
+  {\textbf{Lemmas~\ref{lem_tail}, \ref{lem_brown}}\\Kernel bounds via\\local-time moments};
+\node[result] (integrability) at (9.24,8.98)
+  {\textbf{Proposition~\ref{prop_exp}}\\Exponential moments\\of $\sqrt{|\bfY|}$};
+\node[result] (rate) at (11.04,10.53)
+  {\textbf{Lemma~\ref{claim}}\\Sharp kernel growth rate};
+\node[main] (ub) at (11.04,12.15)
+  {\textbf{Sharp upper bound}~\eqref{mom_bounds}\\$\log\|u(t,x)\|_p\leq(\sfK_H+\varepsilon)t_{p,H}+\log C_{H,\varepsilon}$};
+\draw[implication] (cutoff) -- (integrability);
+\draw[implication] (integrability.south) -- (rate.north);
+\draw[implication] (frequency.south) -- (rate.north);
+\draw[implication] (rate) -- (ub)
+  node[midway,right,font=\footnotesize] {Lemma~\ref{lem_series}};
+
+% Matching bounds and the two one-parameter limits.
+\draw[panel] (0,13.95) rectangle (14.9,17.95);
+\node[heading,anchor=center] at (7.45,13.95) {Step 4. Joint moment asymptotics};
+\node[result] (bounds) at (7.45,14.95)
+  {\textbf{Proposition~\ref{prop_mom}}\\Matching moment bounds};
+\draw[implication] (lb.south) |- (bounds.west);
+\draw[implication] (ub.south) |- (bounds.east);
+\node[main] (joint) at (4.3,16.9)
+  {\textbf{Theorem~\ref{thm_mom}}\\$t_{p,H}^{-1}\log\|u(t,x)\|_p\longrightarrow\sfK_H$ as $t_{p,H}\to\infty$};
+\node[result] (limits) at (11.48,16.9)
+  {\textbf{Corollary~\ref{cor_mom}}\\Large time at fixed $p$\\High moments at fixed $t>0$};
+\draw[implication] (bounds.south) -- ++(0,.35) -| (joint.north);
+\draw[implication] (joint) -- (limits);
+\end{tikzpicture}
+\caption{Dependencies among the solvability criterion, the two moment bounds,
+and the joint asymptotic formula.}
+\end{figure}
+\clearpage
 
 \section{Preliminaries}\label{sec_prelim}  
 

@@ -19,7 +19,7 @@ We study the one-dimensional hyperbolic Anderson model driven by a time-independ
 
 - **Optimal solvability.** A unique global square-integrable random-field solution exists exactly when $H>-\tfrac14$ in the rough regime. For $H\le-\tfrac14$, the second Wiener–Itô chaos diverges, ruling out a square-integrable random-field solution even locally in time.
 - **Sharp moment asymptotics.** Throughout $-\tfrac14<H<\tfrac12$, the manuscript identifies the exact leading variational constant in the joint large-time and high-moment asymptotics, uniformly over all real moment orders $p\ge2$.
-- **Extension to the full spectral range.** The unnumbered paragraph after Corollary 1.3 invokes Theorem 1.6 of Balan, Chen and Chen (BCC22) for $\tfrac12\le H<1$. Together the results give the solvability criterion for $H<1$ and sharp moment asymptotics for $-\tfrac14<H<1$, with the leading constants matched by spatial scaling. [Manuscript](WXZ26_HAM_main.tex#L793-L798) · [BCC22, Theorem 1.6](https://arxiv.org/pdf/2007.10203#page=5)
+- **Extension to the full spectral range.** The unnumbered paragraph after Corollary 1.3 invokes Theorem 1.6 of Balan, Chen and Chen (BCC22) for $\tfrac12\le H<1$. Together the results give the solvability criterion for $H<1$ and sharp moment asymptotics for $-\tfrac14<H<1$, with the leading constants matched by spatial scaling. [Manuscript](WXZ26_HAM_main.tex#L795-L799) · [BCC22, Theorem 1.6](https://arxiv.org/pdf/2007.10203#page=5)
 
 The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates preserving wave-kernel cancellation, Gaussian exponential duality and ground-state testing, complex-resolvent comparison, and two-path Brownian occupation estimates.
 
@@ -29,11 +29,17 @@ The proofs use Wiener–Itô chaos expansions, Fourier–Plancherel estimates pr
 
 - **可解的充要条件。** 当且仅当 $H>-1/4$ 时，模型存在唯一的全局平方可积随机场解。当 $H\le -1/4$ 时，二阶 Wiener–Itô 混沌项的平方范数发散，因此即使在任意短的正时间区间内也不存在平方可积随机场解。
 - **矩的精确渐近。** 在 $-1/4<H<1/2$ 内，论文用变分公式给出 $\log\|u(t,x)\|_p$ 在长时间与高阶矩联合极限下的精确首项系数。该结果适用于所有实数阶 $p\ge 2$，也涵盖固定矩阶而时间趋于无穷、或固定正时间而矩阶趋于无穷的情形。
-- **完整谱参数范围的延拓。** 推论 1.3 后的未编号段落对 $1/2\le H<1$ 引用 BCC22 定理 1.6，并通过空间伸缩核对首项常数。由此，可解性判据延拓至 $H<1$，精确矩渐近延拓至 $-1/4<H<1$。[论文原文](WXZ26_HAM_main.tex#L793-L798)
+- **完整谱参数范围的延拓。** 推论 1.3 后的未编号段落对 $1/2\le H<1$ 引用 BCC22 定理 1.6，并通过空间伸缩核对首项常数。由此，可解性判据延拓至 $H<1$，精确矩渐近延拓至 $-1/4<H<1$。[论文原文](WXZ26_HAM_main.tex#L795-L799)
 
 证明通过 Wiener–Itô 混沌展开和保留波核抵消效应的 Fourier–Plancherel 估计确定可解性阈值，并借助高斯对偶、基态检验、预解算子比较和两条布朗路径的占用时间估计求得矩的渐近常数。
 
 [阅读论文（PDF）](WXZ26_HAM_main.pdf) · [查看 LaTeX 源文件](WXZ26_HAM_main.tex) · [本地编译说明](#build-the-pdf)
+
+## Main result dependencies / 主要结果依赖图
+
+![Figure 1. The solvability criterion (Theorem 1.1) gives the range for the lower and upper moment bounds. The bounds meet in Proposition 5.1, yielding Theorem 1.2 and then Corollary 1.3.](docs/figures/main-results.png)
+
+在 $H<1/2$ 的范围内，二阶混沌项发散给出可解的必要条件，混沌核的阶乘估计给出充分条件，两者确定了定理 1.1 的临界值 $H=-1/4$。在可解区间 $-1/4<H<1/2$ 内，左支用基态估计和势函数优化得到矩的下界，右支用布朗占用估计和局部时矩控制混沌核，得到上界。两支在命题 5.1 汇合，上下界的首项系数相同，由此得到定理 1.2 的联合极限，再得到推论 1.3 中固定矩阶和固定时间的两个极限。[论文第 9 页，图 1](WXZ26_HAM_main.pdf#page=9)
 
 ## Lean formalization
 
